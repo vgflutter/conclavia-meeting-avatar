@@ -1,0 +1,2471 @@
+{
+  "provenance": {
+    "jobId": "6af15ded3a80c1de325ac57c",
+    "scriptSha256": "ee7d9a2811f9b0284b917063b38d66e5dff653c8d2d178fdc689d7511afcd186",
+    "note": "Original wire material and first archived script, unmodified field projections. Tests reconstruct the facts property from proposedFacts and simulate subsequent provider decisions; never a historical approval.",
+    "files": [
+      {
+        "path": ".daily-agent/research-trace/1794203372499-tg_freshness_audit-d24d6c75-3ece-4556-8905-e4eb7a0ac174.request.json",
+        "sha256": "3b62429db4f4cd22864293c2bb7042f642d17b346f80764fe021c4d1a1295e39"
+      },
+      {
+        "path": ".daily-agent/research-trace/1794203372499-tg_freshness_audit-d24d6c75-3ece-4556-8905-e4eb7a0ac174.response.json",
+        "sha256": "c47ca566891f3ea6d08cda381359910237f9043039efafb35221f3c09fe8b504"
+      },
+      {
+        "path": ".daily-agent/research-trace/1794203324238-tg_script-961281d3-59b4-4816-8e0f-b25d8bb1aa9c.request.json",
+        "sha256": "0ff96de0f8682d76601dab788572f2e42503012a72da938bfa3e796a88b835dc"
+      },
+      {
+        "path": ".tg-artifacts/6af15ded3a80c1de325ac57c/drafts/ee7d9a2811f9b0284b917063b38d66e5dff653c8d2d178fdc689d7511afcd186.json",
+        "sha256": "35d15eb173d87910cbe4d24d1cb3251b307f12d126334a416b69e286d3dad5b0"
+      }
+    ]
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "8dd902a168402352b509",
+        "url": "https://www.agi.it/cronaca/news/2026-11-08/attacchi-hacker-comitato-sicurezza-39935456/",
+        "publisher": "AGI",
+        "title": "Attacchi hacker: Piantedosi convoca il Comitato per la sicurezza. Tajani: \"Siamo in grado ...",
+        "evidence": "AGI – Il ministro dell'Interno, Matteo Piantedosi , ha convocato per martedì 10 novembre, al Viminale , una riunione del Comitato nazionale per l'ordine e la sicurezza pubblica . Al centro dell'incontro, l'esame dei rischi per la sicurezza pubblica connessi agli attacchi informatici e alla minaccia cyber . Ieri il ministro degli Esteri, Antonio Tajani , ha rivelato che hacker da giorni stanno diffondendo i suoi dati personali sul dark web . Oggi, in un’intervista su un quotidiano, ha detto che “dal primo gennaio abbiamo rivoluzionato il ministero con una direzione generale e una sala operativa cyber attiva 24 ore su 24 collegata con l' Agenzia per la Cybersicurezza Nazionale . Io ho già il livello di sicurezza più alto, l'attenzione è massima\". \"La minaccia si alza di livello\" \"Oggi la minaccia si alza di livello, toccando gli affetti personali – aggiunge – ma le nostre difese cibernetic",
+        "publishedAt": "2026-11-08T16:46:14.000Z",
+        "independentGroup": "agi"
+      },
+      {
+        "id": "3644d2f3e3ad3189c7fe",
+        "url": "https://www.ilsole24ore.com/art/attacchi-informatici-piantedosi-convoca-comitato-nazionale-la-sicurezza-AJir8J9B",
+        "publisher": "Il Sole 24 Ore",
+        "title": "Attacchi informatici, Piantedosi convoca il comitato nazionale per la sicurezza",
+        "evidence": "Appuntamento martedì 10 novembre. Al centro dell’incontro l’esame dei rischi per la sicurezza pubblica connessi alla minaccia cyber.",
+        "publishedAt": "2026-11-08T14:49:00.000Z",
+        "independentGroup": "ilsole24ore.com"
+      },
+      {
+        "id": "892c1353e2193813364c",
+        "url": "https://www.today.it/economia/decreto-bollette-bis-prezzo-gas-risparmio-sconto.html",
+        "publisher": "Today",
+        "title": "Arriva il nuovo decreto bollette col tetto al prezzo del gas: come funziona e quanto si risparmia",
+        "evidence": "Il provvedimento arriva in Consiglio dei ministri dopo due rinvii. Il meccanismo che porta allo sconto per i consumatori",
+        "publishedAt": "2026-11-09T04:54:00.000Z",
+        "independentGroup": "citynews.it"
+      },
+      {
+        "id": "5cda2247195d7e2486ed",
+        "url": "https://www.adnkronos.com/internazionale/esteri/ucraina-russia-zelensky-accusa-putin_6eWr6UIYZEvWNEzFA68akU",
+        "publisher": "Adnkronos",
+        "title": "Ucraina-Russia, anche Europa ai colloqui di Abu Dhabi. Zelensky: \"Putin usa la tregua di Oleshky per schierare soldati\"",
+        "evidence": "(Adnkronos) - Domani riprendono i negoziati con la mediazione degli Stati Uniti",
+        "publishedAt": "2026-11-08T23:02:46.000Z",
+        "independentGroup": "adnkronos"
+      },
+      {
+        "id": "16cb95bcc1f35f8b8879",
+        "url": "https://www.adnkronos.com/internazionale/esteri/iran-usa-trump-nuovo-attacco-news_Dqo369qIxMDBDtHAQ81bG",
+        "publisher": "Adnkronos",
+        "title": "Iran, Trump frena: \"Nuovo attacco è improbabile\"",
+        "evidence": "(Adnkronos) - Il presidente degli Stati Uniti allontana l'ipotesi di un'altra offensiva su larga scala: \"Teheran vuole un accordo\"",
+        "publishedAt": "2026-11-08T23:02:01.000Z",
+        "independentGroup": "adnkronos"
+      },
+      {
+        "id": "d5f12a94d0a1c8bbb1ce",
+        "url": "https://www.ilfattoquotidiano.it/2026/11/08/ex-ilva-gara-offerte-vincolanti-notizie/8565030/",
+        "publisher": "Il Fatto Quotidiano",
+        "title": "Ex Ilva, a mezzanotte si chiude la gara per quel che resta dell&#8217;acciaieria. E Flacks si sfila: &#8220;Prima un incontro con Meloni&#8221;",
+        "evidence": "La gara per l’ex Ilva arriva al momento della verità con gli altoforni spenti e migliaia di posti di lavoro appesi a un’offerta. Ma a poche ore dalla scadenza per la presentazione delle proposte vincolanti, a mezzanotte, il confronto tra i potenziali compratori sembra trasformarsi in una corsa con un solo concorrente. Flacks Group, il [&#8230;] L'articolo Ex Ilva, a mezzanotte si chiude la gara per quel che resta dell&#8217;acciaieria. E Flacks si sfila: &#8220;Prima un incontro con Meloni&#8221; proviene da Il Fatto Quotidiano .",
+        "publishedAt": "2026-11-08T19:17:37.000Z",
+        "independentGroup": "ilfattoquotidiano.it"
+      },
+      {
+        "id": "f7f835067eb35af86e18",
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/09/rubio-progressi-sullinfrastruttura-di-sicurezza-dopo-la-guerra-in-ucraina_5da65613-14ff-4424-9520-06c11764387b.html",
+        "publisher": "ANSA",
+        "title": "Rubio, 'progressi sull'infrastruttura di sicurezza dopo la guerra in Ucraina'",
+        "evidence": "Ulteriori passi in avanti potrebbero verificarsi nei colloqui previsti ad Abu Dhabi",
+        "publishedAt": "2026-11-08T23:12:00.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "77e39fd0c0723a82d3fb",
+        "url": "https://www.tgcom24.mediaset.it/2026/video/gaza-crollo-sabbia-tendopoli-morti_118779519-02k.shtml",
+        "publisher": "TGcom24",
+        "title": "Gaza, un cumulo di sabbia crolla sulle tende: muoiono tre bambini e due donne",
+        "evidence": "Cinque persone - tre bambini e due donne - hanno perso la vita in un incidente legato alle forti piogge iniziate sabato. \"Un cumulo di sabbia è crollato su alcune tende che ospitavano sfollati, all'interno di un centro di accoglienza a sud di Deir al-Balah, nella Striscia di Gaza centrale\", ha dichiarato Mahmud Bassal, portavoce della protezione civile di Gaza. \"Le squadre di soccorso continuano a cercare i dispersi\", ha aggiunto. Un video che circola sui social media mostra decine di uomini sul posto: alcuni tentano di sollevare una grande lastra di pietra, mentre altri scavano al di sotto con delle pale. L'agenzia ha inoltre avvertito gli sfollati di \"evitare di montare tende o di sostare vicino ad accumuli di sabbia e rilievi di terra, specialmente durante le precipitazioni, poiché rappresentano un serio pericolo per la loro vita\", e ha sollecitato le organizzazioni umanitarie a forni",
+        "publishedAt": "2026-11-08T21:28:00.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "b61c496d9540d09b1eba",
+        "url": "https://www.punto-informatico.it/guerra-ibrida-attacco-tunnel-brennero-smartbox/",
+        "publisher": "Punto Informatico",
+        "title": "Guerra ibrida: attacco al tunnel del Brennero e Smartbox",
+        "evidence": "La società che gestisce il tunnel ferroviario del Brennero e Smartbox hanno confermato intrusioni ai propri sistemi e l'accesso ad alcuni dati. The post Guerra ibrida: attacco al tunnel del Brennero e Smartbox appeared first on Punto Informatico .",
+        "publishedAt": "2026-11-08T11:14:28.000Z",
+        "independentGroup": "punto-informatico.it"
+      },
+      {
+        "id": "8416f4b545ebd3c11955",
+        "url": "https://www.quotidiano.net/cronaca/la-corsa-contro-il-tempo-2103b4fb",
+        "publisher": "Quotidiano Nazionale",
+        "title": "La corsa contro il tempo per sbloccare il piano anti hacker. Ma saremo a regime tra 10 anni",
+        "evidence": "Il Documento programmatico della Difesa che dettaglia obiettivi, costi e stanziamenti atteso da mesi all’esame dell’esecutivo . Nel nostro Paese l’organico di 1.200 specialisti previsto dal disegno di legge fermo al Senato sarà raggiunto soltanto nel 2036",
+        "publishedAt": "2026-11-09T02:40:00.000Z",
+        "independentGroup": "quotidiano.net"
+      },
+      {
+        "id": "964a4fc6a0c03cdc3d91",
+        "url": "https://it.euronews.com/2026/11/07/il-tunnel-del-brennero-sotto-attacco-hacker-sospetti-su-gruppo-filorusso",
+        "publisher": "Euronews Italia",
+        "title": "Il tunnel del Brennero sotto attacco hacker, sospetti su gruppo filorusso",
+        "evidence": "Lo scorso ottobre un gruppo di hacker avrebbe attaccato i sistemi del tunnel del Brennero che collega Italia e Austria. Gli inquirenti starebbero valutando il coinvolgimento degli hacker del gruppo filorusso Everest",
+        "publishedAt": "2026-11-07T11:23:35.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "1fba947b3650fec40886",
+        "url": "https://www.editorialedomani.it/politica/mondo/russia-bombarda-zelensky-ucraina-sanzioni-francia-colloqui-abu-dhabi-europa-pace-rnkn5923",
+        "publisher": "Domani",
+        "title": "La Russia bombarda, Zelensky chiede più sanzioni. Parigi: «Saremo presenti ai negoziati ad Abu Dhabi»",
+        "evidence": "Centinaia di migliaia di ucraini rimasti senza corrente per i raid dell’esercito russo. Rappresentanti di Mosca e Kiev siederanno allo stesso tavolo negli Emirati. A&nbsp;mediare gli americani, ma non solo. Il ministro degli Esteri francese:&nbsp;«Gli europei saranno rappresentati e la Francia ci sarà».&nbsp;",
+        "publishedAt": "2026-11-08T19:34:42.000Z",
+        "independentGroup": "editorialedomani.it"
+      },
+      {
+        "id": "2f845c9e31472bb4d788",
+        "url": "https://www.repubblica.it/economia/2026/11/09/news/decreto_bollette_tetto_gas-425709323/",
+        "publisher": "la Repubblica",
+        "title": "Dl Bollette, pagano le imprese energetiche. Sconto ai consumatori",
+        "evidence": "Il meccanismo del tetto al gas è in attesa della bollinatura della Ragioneria. Il ministro Pichetto prova a portarlo in Cdm lunedì",
+        "publishedAt": "2026-11-09T00:00:00.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "e33b0304fa9e3b679cc3",
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/08/rubio-le-richieste-delliran-sono-inaccettabili_72014379-02e7-4a54-ac95-879b204c93ed.html",
+        "publisher": "ANSA",
+        "title": "Rubio, 'le richieste dell'Iran sono inaccettabili'",
+        "evidence": "'Trump preferirebbe risolvere le questioni per via diplomatica, ma a volte è impossibile'",
+        "publishedAt": "2026-11-08T22:50:11.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "145e6ac5579780155dda",
+        "url": "https://www.ilsole24ore.com/art/cop31-focus-sull-elettrificazione-ma-l-italia-e-indietro-AJogpa8B",
+        "publisher": "Il Sole 24 Ore",
+        "title": "Cop31, focus sull’elettrificazione ma l’Italia è indietro",
+        "evidence": "La presidenza turca punta al 35% dei consumi finali mondiali entro il 2035. Nel nostro Paese l’elettricità è al 22,7%. Il ritardo è soprattutto nei trasporti, mentre l’industria è sopra la media europea",
+        "publishedAt": "2026-11-08T08:04:13.000Z",
+        "independentGroup": "ilsole24ore.com"
+      },
+      {
+        "id": "72cb30917aca20ba98ee",
+        "url": "https://it.euronews.com/2026/11/08/mosca-colpisce-infrastrutture-energetiche-in-ucraina-oltre-850mila-senza-elettricita",
+        "publisher": "Euronews Italia",
+        "title": "Mosca colpisce infrastrutture energetiche in Ucraina: oltre 850mila senza elettricità",
+        "evidence": "Zelensky ha dichiarato che la Russia ha lanciato un attacco con droni sul sito del recente attacco a Komyshuvakha. In quell’area i soccorritori stanno effettuando ricerche dopo un bombardamento che lunedì ha ucciso almeno 55 persone",
+        "publishedAt": "2026-11-08T15:50:10.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "fbf93f63375123b67156",
+        "url": "https://www.editorialedomani.it/ambiente/cop31-antalya-negoziare-clima-turchia-australia-elettrificazione-j5xyoj3k",
+        "publisher": "Domani",
+        "title": "Il tempo è scaduto: l’elettrificazione è l’obiettivo della Cop31",
+        "evidence": "Parte ad Antalya&nbsp;la&nbsp;31esima conferenza dell’Onu&nbsp;sui cambiamenti climatici.&nbsp;La parola chiave è implementazione: serve attuare impegni già presi, non prenderne di nuovi. Nella strategia di Ankara e Canberra&nbsp;(che ha la co-presidenza) c'è l’obiettivo di convincere i paesi a sposare il numero «35»",
+        "publishedAt": "2026-11-08T19:15:34.000Z",
+        "independentGroup": "editorialedomani.it"
+      },
+      {
+        "id": "02c8518d372fdf841e86",
+        "url": "https://www.rainews.it/articoli/2026/11/clima-la-cop31-si-apre-fra-divisioni-e-ritardi-il-mondo-brucia-i-governi-sono-distratti-5dbcf4eb-72e5-415f-97ca-5ada6bad1838.html",
+        "publisher": "Rai News",
+        "title": "Clima, la COP31 si apre fra divisioni e ritardi. Il mondo brucia, i governi sono distratti",
+        "evidence": "La 31ma Conferenza dell&#x27;Onu sul clima si apre in salita. L&#x27;obiettivo di frenare l&#x27;aumento della temperatura globale è lontano, tra guerre ed emissioni in crescita",
+        "publishedAt": "2026-11-09T01:42:00.000Z",
+        "independentGroup": "rai"
+      },
+      {
+        "id": "8ac8d0124a2277c075d9",
+        "url": "https://www.repubblica.it/esteri/2026/11/09/news/vertice_usa_russia_ucraina_europei_abu_dhabi-425709059/",
+        "publisher": "la Repubblica",
+        "title": "Al trilaterale sull’Ucraina presenti anche gli europei. Da Mosca doppia minaccia",
+        "evidence": "Il Vecchio continente rappresentato con il formato E3, teme la resa di Trump, ma anche che Putin alzi le minacce ibride in un anno ricco di elezioni cruciali",
+        "publishedAt": "2026-11-09T00:00:00.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "fd7f63594e0ba179e95d",
+        "url": "https://www.ilfattoquotidiano.it/2026/11/08/israele-eisenkot-incarico-governo-notizie/8564884/",
+        "publisher": "Il Fatto Quotidiano",
+        "title": "Israele, Eisenkot riceve l&#8217;incarico di formare il nuovo governo: &#8220;Momento fragile per la democrazia&#8221;. E apre al Likud senza Netanyahu",
+        "evidence": "Come annunciato, il presidente di Israele, Isaac Herzog, ha affidato ufficialmente al leader di Yashar, Gadi Eisenkot, l’incarico di formare un nuovo governo dopo le elezioni del 27 ottobre. Adesso Eisenkot ha 28 giorni, in base alla Legge fondamentale, per formare un nuovo esecutivo. Qualora fosse necessario più tempo, il presidente potrà concedere una proroga [&#8230;] L'articolo Israele, Eisenkot riceve l&#8217;incarico di formare il nuovo governo: &#8220;Momento fragile per la democrazia&#8221;. E apre al Likud senza Netanyahu proviene da Il Fatto Quotidiano .",
+        "publishedAt": "2026-11-08T15:34:03.000Z",
+        "independentGroup": "ilfattoquotidiano.it"
+      },
+      {
+        "id": "061402d33e7266099b8b",
+        "url": "https://www.tgcom24.mediaset.it/mondo/israele-herzog-eisenkot-nuovo-governo_118749810-202602k.shtml",
+        "publisher": "TGcom24",
+        "title": "Israele, Herzog affida a Eisenkot l'incarico di formare un nuovo governo: \"C'è urgenza per una nuova leadership di cui ci si possa fidare\"",
+        "evidence": "L'appello del presidente dopo le recenti elezioni: \"È il momento di fare tutto il possibile per l'unità nazionale, è il popolo di Israele che lo chiede\". Trump a Netanyahu: \"Procedere con il piano su Gaza\"",
+        "publishedAt": "2026-11-08T18:45:26.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "648dc9a9d5add052b2ad",
+        "url": "https://www.editorialedomani.it/politica/mondo/nubifragio-a-gaza-70mila-tende-allagate-anp-intervenga-lonu-gce2imrp",
+        "publisher": "Domani",
+        "title": "Nubifragio a Gaza, 70mila tende allagate. Anp: «Intervenga l’Onu»",
+        "evidence": "L’arrivo dell’inverno fa scattare l’allarme per le condizioni umanitarie degli abitanti della Striscia, costretti a vivere nelle tende. L’Autorità nazionale palestinese ha ricordato che nelle tendopoli ci sono quasi 2 milioni di persone",
+        "publishedAt": "2026-11-08T15:31:50.000Z",
+        "independentGroup": "editorialedomani.it"
+      },
+      {
+        "id": "ac298a1cf67b49dbab52",
+        "url": "https://www.editorialedomani.it/politica/mondo/israele-governo-eisenkot-netanyahu-herzog-maggioranza-partiti-arabi-n88q523r",
+        "publisher": "Domani",
+        "title": "Israele, l’incarico a Eisenkot: 28 giorni per il nuovo governo",
+        "evidence": "Herzog affida a Eisenkot l’incarico di formare il governo. Ha 28 giorni per trovare una maggioranza e ottenere la fiducia della Knesset. Netanyahu resta in carica, decisivo il sostegno dei partiti arabi",
+        "publishedAt": "2026-11-08T14:43:39.000Z",
+        "independentGroup": "editorialedomani.it"
+      },
+      {
+        "id": "03908d9113fa0dc3cc62",
+        "url": "https://it.euronews.com/2026/11/08/israele-gadi-eisenkot-saro-incaricato-di-formare-il-nuovo-governo",
+        "publisher": "Euronews Italia",
+        "title": "Israele, Gadi Eisenkot incaricato di formare il nuovo governo",
+        "evidence": "In Israele, un candidato incaricato di formare un nuovo governo ha 28 giorni per farlo. Il presidente può prorogare il mandato di al massimo 14 giorni prima di affidarlo a qualcun altro",
+        "publishedAt": "2026-11-08T08:57:35.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "cf9a747e42d9003b5a4c",
+        "url": "https://www.today.it/attualita/tajani-cyberattacchi-strategia-est.html",
+        "publisher": "Today",
+        "title": "Tajani e i cyberattacchi: \"C&#039;è una strategia, guardiamo a est. Se serve siamo pronti a reagire\"",
+        "evidence": "Il ministro degli Esteri è tornato a parlare della recente ondata di incursioni avvenute in Italia e in altri Paesi europei: \"Non ci lasceremo intimidire\". Il chiarimento con la Russia: \"Ho parlato di hacker filorussi, non di attacchi del governo di Mosca\"",
+        "publishedAt": "2026-11-08T17:22:00.000Z",
+        "independentGroup": "citynews.it"
+      },
+      {
+        "id": "f3de508cb8ab40b4f627",
+        "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/08/herzog-affida-a-eisenkot-lincarico-di-formare-il-nuovo-governo_9bce6d47-9f8f-434e-b62a-b429a911d586.html",
+        "publisher": "ANSA",
+        "title": "Eisenkot ha il mandato per il governo, 'momento fragile per la democrazia'",
+        "evidence": "Il leader di Yashar ci prova e apre al Likud. Ma nel Change Bloc veti e differenze",
+        "publishedAt": "2026-11-08T19:45:40.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "ae47324f56e9ee27c066",
+        "url": "https://www.quotidiano.net/esteri/a-gaza-600mila-sfollati-a-rischio-alluvione-si-scava-intorno-alle-tende-per-deviare-lacqua-video-ul71icxg",
+        "publisher": "Quotidiano Nazionale",
+        "title": "A Gaza 600mila sfollati a rischio alluvione, si scava intorno alle tende per deviare l’acqua. Video",
+        "evidence": "Nella Striscia 1,2 milioni di persone vivono in condizioni abitative “catastrofiche”. Save The Children: “Non è solo maltempo ma una scelta di Israele”. La guerra ha distrutto 220 km di fognature",
+        "publishedAt": "2026-11-08T16:39:29.000Z",
+        "independentGroup": "quotidiano.net"
+      },
+      {
+        "id": "1c43c394d49cc1418984",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/08/ex-ilva-scade-il-termine-per-le-offerte-flacks-si-sfila_d6889385-e4fe-42af-85c4-a6d6ef0ad901.html",
+        "publisher": "ANSA",
+        "title": "Ex Ilva: scade il termine per le offerte, Flacks si sfila",
+        "evidence": "Fonti vicine al fondo: 'In grado di aggiornare l'offerta solo dopo un incontro con Meloni'",
+        "publishedAt": "2026-11-08T18:48:12.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "19c8303ef6c35abcf034",
+        "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/08/ucraina-europei-e-francia-al-trilaterale-di-abu-dhabi-ma-i-volenterosi-si-esercitano_093f3a23-531b-4851-ab34-fd51d14f1168.html",
+        "publisher": "ANSA",
+        "title": "Ucraina: Europei e Francia al trilaterale di Abu Dhabi, ma i Volenterosi si esercitano",
+        "evidence": "Da lunedì in Polonia manovre militari per il dopo guerra in Ucraina. 'Raid su soccorsi'",
+        "publishedAt": "2026-11-08T18:22:16.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "f076d292061e6cbc4914",
+        "url": "https://www.quotidiano.net/economia/ex-ilva-offerte-entro-mezzanotte-la-gara-si-gioca-a-impianti-spenti-dh4phmsc",
+        "publisher": "Quotidiano Nazionale",
+        "title": "Ex Ilva, offerte entro mezzanotte. Flacks Group si sfila dalla gara",
+        "evidence": "Solo Jindal resta in corsa per l’intero perimetro, mentre si allontana la cordata guidata da Federacciai. Sul tavolo anche il futuro di 8.622 lavoratori e il nodo della decarbonizzazione",
+        "publishedAt": "2026-11-08T14:16:12.000Z",
+        "independentGroup": "quotidiano.net"
+      },
+      {
+        "id": "d4706f9e1d2848b4fa1f",
+        "url": "https://www.quotidiano.net/esteri/governo-israele-netanyahu-eisenkot-setmewxa",
+        "publisher": "Quotidiano Nazionale",
+        "title": "Israele, Eisenkot incaricato di formare il nuovo governo. Liberman: “Un governo di minoranza incoronerà Netanyahu entro 6 mesi”",
+        "evidence": "“Inviterò tutti”, ma le trattative sono in salita. Apertura a&nbsp;Likud ed estrema destra, ma alle&nbsp;condizioni del neo premier.&nbsp;Ha ora 28 giorni per trovare una maggioranza, ma sugli arabi permane il niet di Israel Beitenu. Il leader Lieberman apre però agli ultraortodossi",
+        "publishedAt": "2026-11-08T10:13:15.000Z",
+        "independentGroup": "quotidiano.net"
+      },
+      {
+        "id": "abafacc6174dc21774df",
+        "url": "https://www.ansa.it/sito/photogallery/primopiano/2026/11/07/gaza-accampamenti-nel-centro-della-striscia-i-piu-colpiti-dagli-allagamenti_e7497d37-f78b-4fab-b274-f63e5f436a19.html",
+        "publisher": "ANSA",
+        "title": "Gaza, accampamenti nel centro della Striscia i più colpiti dagli allagamenti",
+        "evidence": "Vento e pioggia hanno aggravato la già catastrofica situazione degli sfollati",
+        "publishedAt": "2026-11-08T13:14:21.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "23bdf45550210bbd229d",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/08/ex-ilva-a-mezzanotte-scade-il-termine-per-le-offerte-vincolanti_99cfe7b4-0b94-4e3b-ae5c-fb43a5163cea.html",
+        "publisher": "ANSA",
+        "title": "Ex Ilva, a mezzanotte scade il termine per le offerte vincolanti",
+        "evidence": "Gli impianti dell'area a caldo sono spenti",
+        "publishedAt": "2026-11-08T11:51:07.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "e2233cf2dda66953fb1a",
+        "url": "https://www.agi.it/cronaca/news/2026-11-06/copernicus-ottobre-caldo-39910441/",
+        "publisher": "AGI",
+        "title": "Ottobre 2026 il più caldo di tutti i tempi",
+        "evidence": "AGI - Ottobre 2026 è stato il più caldo mai registrato a livello globale, con una temperatura media dell'aria superficiale di 15,35 gradi centigradi , superiore di 1,75 gradi rispetto al periodo preindustriale 1850-1900. Secondo il nuovo bollettino del Copernicus Climate Change Service (C3S), realizzato dal Centro europeo per le previsioni meteorologiche a medio termine (ECMWF), il 2026 ha una probabilità superiore al 99 per cento di diventare il secondo anno solare, dopo il 2024, con una temperatura media globale superiore di almeno 1,5 gradi rispetto ai livelli preindustriali. Per l'Europa, il secondo ottobre più caldo di sempre dopo il 2022 Anche lungo la costa atlantica europea e nel Mediterraneo occidentale le temperature della superficie marina hanno raggiunto livelli record per ottobre, contribuendo alle condizioni di caldo osservate nelle aree terrestri adiacenti. In Europa, otto",
+        "publishedAt": "2026-11-06T14:19:38.000Z",
+        "independentGroup": "agi"
+      },
+      {
+        "id": "9ffd1824cd7570cbdae5",
+        "url": "https://www.agi.it/cronaca/news/2026-11-05/allarme-bomba-voli-italia-dirottati-39889129/",
+        "publisher": "AGI",
+        "title": "Massima allerta nei cieli: allarmi bomba su 25 voli europei, sei interessano gli scali italiani",
+        "evidence": "AGI -&nbsp; Aerei scortati dai caccia, voli deviati, passeggeri fatti scendere e velivoli perquisiti dagli artificieri. Una nuova ondata di falsi allarmi bomba ha coinvolto almeno 25 voli in Europa , facendo scattare dispositivi di sicurezza in diversi Paesi e spingendo la Commissione europea ad attivare il meccanismo di condivisione delle informazioni sulla sicurezza aerea. Nessun ordigno è stato trovato e non sono stati individuati i responsabili. L'emergenza si fa ancora più pesante per l'Italia: oltre a un&nbsp; volo Milano-Varsavia dirottato in Austria e ai due aerei diretti a Roma, fonti qualificate confermano altri due allarmi bomba su voli arrivati all'aeroporto di Milano Malpensa. Un aereo è stato scortato all'aeroporto di Roma Fiumicino dai jet dell'Aeronautica militare italiana, mentre un volo da Varsavia a Bruxelles è atterrato dopo una \"potenziale minaccia alla sicurezza\". I",
+        "publishedAt": "2026-11-06T07:19:57.000Z",
+        "independentGroup": "agi"
+      },
+      {
+        "id": "f3e98970f0cbcc48d291",
+        "url": "https://www.ilsole24ore.com/art/caro-energia-confcommercio-bollette-sempre-piu-pesanti-urgente-ridurre-costi-AJ57zM8B",
+        "publisher": "Il Sole 24 Ore",
+        "title": "Caro energia, Confcommercio: bollette sempre più pesanti, urgente ridurre i costi",
+        "evidence": "Gli aumenti delle bollette energetiche continuano a colpire duramente le imprese del terziario, con effetti sempre più pesanti sui costi di gestione e sulla competitività. A lanciare l’allarme è Confcommercio:...",
+        "publishedAt": "2026-11-07T11:14:23.000Z",
+        "independentGroup": "ilsole24ore.com"
+      },
+      {
+        "id": "5fe016ad482725101520",
+        "url": "https://www.ilsole24ore.com/art/ex-ilva-spenta-l-area-caldo-slitta-tavolo-la-cigs-AJXAVo7B",
+        "publisher": "Il Sole 24 Ore",
+        "title": "Ex Ilva, spenta l’area a caldo. Slitta il tavolo per la Cigs",
+        "evidence": "Tutto spento. Dopo 62 anni di attività, l’ex Ilva ieri ha disattivato anche l’ultimo altoforno in preriscaldo, il 2 - l’1 e il 4 erano stati spenti già in settimana...",
+        "publishedAt": "2026-11-06T19:27:32.000Z",
+        "independentGroup": "ilsole24ore.com"
+      },
+      {
+        "id": "a82efa90373a9b239ad3",
+        "url": "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati",
+        "publisher": "Euronews Italia",
+        "title": "Gli USA colpiscono obiettivi in Iran meridionale, Trump parla di progressi nei negoziati",
+        "evidence": "L'esercito statunitense ha effettuato nuovi attacchi aerei contro sistemi di difesa iraniani nel Golfo; Trump parla di 'colpi minori' mentre la diplomazia tenta di evitare una guerra totale.",
+        "publishedAt": "2026-11-07T11:36:48.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "7c6aced89e1cd4aa1f49",
+        "url": "https://www.editorialedomani.it/fatti/ivano-gabrielli-veri-hacker-depistatori-ed-emulazione-il-caos-nei-cieli-non-ha-una-regia-unica-lowdb95r",
+        "publisher": "Domani",
+        "title": "Ivano Gabrielli: «Veri hacker, depistatori ed emulazione. Il caos nei cieli non ha una regia unica»",
+        "evidence": "Il dirigente della polizia: «Più probabile che siano soggetti diversi che hanno l’unico obiettivo di destabilizzare». Le rivendicazioni? «Sembrano depistaggi, ai quali bisogna stare attenti. Servono maggiori risorse per difenderci»",
+        "publishedAt": "2026-11-07T06:00:00.000Z",
+        "independentGroup": "editorialedomani.it"
+      },
+      {
+        "id": "a6ae19feae5bc158982a",
+        "url": "https://www.editorialedomani.it/politica/italia/governo-maggioranza-destra-consiglio-dei-ministri-decreto-bollette-rinviato-ucraina-fine-vita-meloni-authority-drpva3im",
+        "publisher": "Domani",
+        "title": "Bollette, Ucraina e fine vita Il centrodestra è nel caos",
+        "evidence": "Rinviate a lunedì le misure per ridurre il costo dell’energia. Pronti nuovi aiuti per Kiev. Il Cdm contro la legge veneta sul fine vita, ma la Lega incassa le nomine a Consob e Anac&nbsp;",
+        "publishedAt": "2026-11-05T20:09:50.000Z",
+        "independentGroup": "editorialedomani.it"
+      },
+      {
+        "id": "1552c1e556b6a19beb00",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/07/attacchi-informatici-e-mail-di-allarme-europol-convoca-riunione_54e848c6-198b-4891-a6f8-1678580cd549.html",
+        "publisher": "ANSA",
+        "title": "Attacchi informatici e mail di allarme, Europol convoca riunione",
+        "evidence": "La settimana prossima le polizie dei Paesi coinvolti porteranno elementi",
+        "publishedAt": "2026-11-07T16:41:32.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "6e048e1ce55abf61c09a",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/06/ex-ilva-spenta-larea-a-caldo.-tavolo-sulla-cigs-aggiornato-al-10-novembre_ff5c4603-24e6-416c-9a44-ddcb5ec4c51c.html",
+        "publisher": "ANSA",
+        "title": "Ex Ilva, spenta l'area a caldo. Tavolo sulla cigs aggiornato al 10 novembre",
+        "evidence": "Dopo il vertice i sindacati chiedono chiarimenti. Domenica termine per le offerte",
+        "publishedAt": "2026-11-06T18:44:27.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "web_a8fd2307825597d63109b196",
+        "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/11/07/il-governo-va-avanti-sul-decreto-bollette-nessuna-modifica-sostanziale_b690280f-b604-45c9-906c-3a070568f47c.html",
+        "title": "https://videoembed.ansa.it/sito/notizie/economia/2026/11/07/il-governo-va-avanti-sul-decreto-bollette-nessuna-modifica-sostanziale_b690280f-b604-45c9-906c-3a070568f47c.html",
+        "publisher": "ANSA",
+        "publishedAt": "2026-11-07T17:19:00+01:00",
+        "evidence": "\"La misura andrà in Consiglio dei ministri lunedì, senza modifiche sostanziali... il rinvio di giovedì scorso è stato dovuto a un problema formale di contabilità dello Stato.\"",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "web_5da25ed9239cd91dcb2030a5",
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "title": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "publisher": "ANSA",
+        "publishedAt": "2026-11-06T09:13:00+01:00",
+        "evidence": "\"A distanza di una settimana, slitta ancora il nuovo decreto Bollette... Si lavora per il via libera lunedì, ma intanto... non tutto è pronto.\"",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "web_6b425f4d12148085e835441e",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/08/fonti-flacks-lofferta-per-lex-ilva-solo-dopo-un-incontro-con_d6889385-e4fe-42af-85c4-a6d6ef0ad901.html",
+        "title": "https://www.ansa.it/sito/notizie/economia/2026/11/08/fonti-flacks-lofferta-per-lex-ilva-solo-dopo-un-incontro-con_d6889385-e4fe-42af-85c4-a6d6ef0ad901.html",
+        "publisher": "ANSA",
+        "publishedAt": "2026-11-08T19:25:00+01:00",
+        "evidence": "ROMA, 08 novembre 2026, 19:25 ... fonti vicine al fondo americano di private equity, quando mancano poche ore al termine per presentare le offerte vincolanti.",
+        "independentGroup": "ansa"
+      }
+    ],
+    "stories": [
+      {
+        "selectionReason": "Priorità per conseguenze umane, diplomatiche e di sicurezza; i raid forniscono contesto, non confermano gli annunci negoziali.",
+        "id": "c_7ac2ca8ec93baef8b67fdd99",
+        "headline": "Ucraina, europei attesi ai colloqui di Abu Dhabi mentre continuano i raid",
+        "category": "world",
+        "importance": 96,
+        "sourceIds": [
+          "5cda2247195d7e2486ed",
+          "1fba947b3650fec40886",
+          "72cb30917aca20ba98ee",
+          "f7f835067eb35af86e18",
+          "8ac8d0124a2277c075d9",
+          "19c8303ef6c35abcf034"
+        ],
+        "changedSinceYesterday": "Le fonti dell’8 novembre annunciano la ripresa dei negoziati il 9 novembre; non ne attestano ancora l’avvio.",
+        "whyItMatters": "Il confronto riguarda anche le garanzie di sicurezza dopo la guerra: Rubio riferisce progressi su questo punto, mentre restano estese interruzioni dell’elettricità in Ucraina. La presenza europea annunciata coinvolge quindi sia il negoziato sia la preparazione del dopoguerra.",
+        "uncertainty": "Verificare avvio, partecipanti e risultati. Le dichiarazioni sui progressi negoziali e sull’impiego della tregua sono affermazioni delle parti. Il ledger indica una rappresentanza europea in formato E3, ma non ne documenta la delegazione effettivamente presente. Le esercitazioni in Polonia sono un appuntamento distinto, non un risultato dei colloqui.",
+        "proposedFacts": [
+          {
+            "text": "Adnkronos riferisce l’8 novembre che i colloqui riprenderanno il giorno successivo ad Abu Dhabi, con mediazione statunitense e presenza europea.",
+            "sourceIds": [
+              "5cda2247195d7e2486ed"
+            ]
+          },
+          {
+            "text": "Il ministro degli Esteri francese annuncia che gli europei saranno rappresentati e che la Francia parteciperà.",
+            "sourceIds": [
+              "1fba947b3650fec40886"
+            ]
+          },
+          {
+            "text": "Euronews riferisce l’8 novembre di attacchi russi alle infrastrutture energetiche ucraine e di oltre 850mila persone senza elettricità.",
+            "sourceIds": [
+              "72cb30917aca20ba98ee"
+            ]
+          },
+          {
+            "text": "ANSA riporta l’8 novembre che Rubio parla di progressi sull’infrastruttura di sicurezza dopo la guerra e prospetta ulteriori passi nei colloqui di Abu Dhabi.",
+            "sourceIds": [
+              "f7f835067eb35af86e18"
+            ]
+          },
+          {
+            "text": "Repubblica descrive la rappresentanza europea prevista al trilaterale come formato E3; ANSA annuncia separatamente da lunedì manovre dei Volenterosi in Polonia per il dopoguerra in Ucraina.",
+            "sourceIds": [
+              "8ac8d0124a2277c075d9",
+              "19c8303ef6c35abcf034"
+            ]
+          }
+        ]
+      },
+      {
+        "selectionReason": "Interesse nazionale immediato; privilegia il provvedimento concreto rispetto agli allarmi generici e alle attribuzioni non provate.",
+        "id": "c_2a9a1e94393ac0df296adb28",
+        "headline": "Attacchi informatici, convocato per il 10 novembre il Comitato nazionale di sicurezza",
+        "category": "society",
+        "importance": 93,
+        "sourceIds": [
+          "8dd902a168402352b509",
+          "3644d2f3e3ad3189c7fe",
+          "b61c496d9540d09b1eba",
+          "cf9a747e42d9003b5a4c",
+          "964a4fc6a0c03cdc3d91",
+          "9ffd1824cd7570cbdae5",
+          "7c6aced89e1cd4aa1f49",
+          "1552c1e556b6a19beb00",
+          "8416f4b545ebd3c11955"
+        ],
+        "changedSinceYesterday": "L’8 novembre è stata annunciata una riunione al Viminale per martedì 10; la riunione resta futura.",
+        "whyItMatters": "Le intrusioni riguardano sistemi del Brennero e dati personali di rappresentanti istituzionali; i falsi allarmi hanno inoltre causato deviazioni di voli e controlli di sicurezza. Il vertice arriva mentre il rafforzamento della componente militare cyber è ancora oggetto di un disegno di legge.",
+        "uncertainty": "Da accertare responsabilità e portata delle intrusioni. Non è dimostrata una regia comune tra furti di dati e falsi allarmi bomba. Gabrielli prospetta soggetti diversi e possibili depistaggi; il coinvolgimento di Everest nell’attacco al Brennero resta una pista investigativa. Il disegno di legge e il suo organico previsto non sono capacità già operative.",
+        "proposedFacts": [
+          {
+            "text": "Piantedosi ha convocato per il 10 novembre il Comitato nazionale per l’ordine e la sicurezza pubblica per esaminare i rischi degli attacchi informatici.",
+            "sourceIds": [
+              "8dd902a168402352b509",
+              "3644d2f3e3ad3189c7fe"
+            ]
+          },
+          {
+            "text": "La società della Galleria del Brennero ha confermato intrusioni nei propri sistemi e accesso ad alcuni dati, secondo Punto Informatico.",
+            "sourceIds": [
+              "b61c496d9540d09b1eba"
+            ]
+          },
+          {
+            "text": "Tajani distingue gli hacker filorussi da attacchi attribuiti al governo russo, secondo il resoconto dell’8 novembre.",
+            "sourceIds": [
+              "cf9a747e42d9003b5a4c"
+            ]
+          },
+          {
+            "text": "Euronews colloca in ottobre il presunto attacco ai sistemi del Brennero e riferisce che gli inquirenti starebbero valutando il coinvolgimento del gruppo filorusso Everest.",
+            "sourceIds": [
+              "964a4fc6a0c03cdc3d91"
+            ]
+          },
+          {
+            "text": "Nel resoconto AGI del 6 novembre almeno 25 voli europei erano stati interessati da falsi allarmi: nessun ordigno era stato trovato e i responsabili non erano stati individuati. Il 7 novembre Gabrielli giudicava più probabile l’azione di soggetti diversi e invitava alla cautela sulle rivendicazioni.",
+            "sourceIds": [
+              "9ffd1824cd7570cbdae5",
+              "7c6aced89e1cd4aa1f49"
+            ]
+          },
+          {
+            "text": "ANSA riferisce il 7 novembre una riunione convocata da Europol per raccogliere gli elementi delle polizie coinvolte. La Stampa descrive il 9 novembre un disegno di legge fermo al Senato che prevede 1.200 specialisti militari cyber, con organico completo soltanto nel 2036.",
+            "sourceIds": [
+              "1552c1e556b6a19beb00",
+              "8416f4b545ebd3c11955"
+            ]
+          }
+        ]
+      },
+      {
+        "selectionReason": "Passaggio istituzionale di rilevanza internazionale, distinto dall’emergenza umanitaria nella Striscia.",
+        "id": "c_b6074efed4dd2fc100fa3bf6",
+        "headline": "Israele, Eisenkot riceve l’incarico di formare il governo",
+        "category": "world",
+        "importance": 92,
+        "sourceIds": [
+          "fd7f63594e0ba179e95d",
+          "061402d33e7266099b8b",
+          "ac298a1cf67b49dbab52",
+          "03908d9113fa0dc3cc62",
+          "f3de508cb8ab40b4f627",
+          "d4706f9e1d2848b4fa1f"
+        ],
+        "changedSinceYesterday": "I resoconti dell’8 novembre riferiscono il conferimento dell’incarico, non la formazione di un esecutivo.",
+        "whyItMatters": "L’incarico segue le elezioni del 27 ottobre, ma non risolve il problema delle alleanze: il fronte contrario a Netanyahu presenta veti reciproci e Eisenkot apre anche al Likud. Netanyahu resta in carica durante la ricerca del nuovo esecutivo.",
+        "uncertainty": "Il catalogo contiene anche un articolo del 7 novembre che presenta già l’incarico come assegnato: data effettiva da risolvere. Nessuna maggioranza è dimostrata. Le aperture al Likud non documentano un’intesa; restano inoltre divergenze sull’appoggio dei partiti arabi.",
+        "proposedFacts": [
+          {
+            "text": "Herzog ha affidato a Gadi Eisenkot l’incarico di formare un nuovo governo, secondo i resoconti dell’8 novembre.",
+            "sourceIds": [
+              "fd7f63594e0ba179e95d",
+              "061402d33e7266099b8b"
+            ]
+          },
+          {
+            "text": "Eisenkot dispone di 28 giorni per cercare una maggioranza; Netanyahu resta in carica nella fase delle trattative.",
+            "sourceIds": [
+              "ac298a1cf67b49dbab52",
+              "03908d9113fa0dc3cc62"
+            ]
+          },
+          {
+            "text": "Eisenkot è il leader di Yashar; il conferimento dell’incarico segue le elezioni del 27 ottobre, secondo Il Fatto Quotidiano.",
+            "sourceIds": [
+              "fd7f63594e0ba179e95d"
+            ]
+          },
+          {
+            "text": "Euronews riferisce che il presidente può prorogare il mandato di un massimo di 14 giorni prima di affidarlo a qualcun altro.",
+            "sourceIds": [
+              "03908d9113fa0dc3cc62"
+            ]
+          },
+          {
+            "text": "ANSA descrive aperture di Eisenkot al Likud e veti nel Change Bloc. La Stampa riferisce il rifiuto di Israel Beitenu dell’appoggio arabo e l’apertura di Lieberman agli ultraortodossi.",
+            "sourceIds": [
+              "f3de508cb8ab40b4f627",
+              "d4706f9e1d2848b4fa1f"
+            ]
+          }
+        ]
+      },
+      {
+        "selectionReason": "Emergenza umanitaria concreta e attuale; la fonte sul bilancio è singola nel catalogo, senza ridurne il rilievo.",
+        "id": "c_4e4eb287499a228a3246b322",
+        "headline": "Gaza, piogge sulle tendopoli: cinque morti riferiti dalla protezione civile",
+        "category": "world",
+        "importance": 91,
+        "sourceIds": [
+          "77e39fd0c0723a82d3fb",
+          "abafacc6174dc21774df",
+          "648dc9a9d5add052b2ad",
+          "ae47324f56e9ee27c066"
+        ],
+        "changedSinceYesterday": "L’8 novembre viene riferito un crollo sulle tende dopo le piogge iniziate sabato 7 novembre.",
+        "whyItMatters": "Le piogge colpiscono rifugi precari in un territorio dove La Stampa riferisce 220 chilometri di fognature distrutti dalla guerra e 1,2 milioni di persone in condizioni abitative definite catastrofiche. Il rischio non riguarda soltanto le tende già allagate, ma la possibilità di ripararsi e smaltire l’acqua.",
+        "uncertainty": "Bilancio e dimensioni degli allagamenti richiedono conferma aggiornata. Le diverse cifre sulle persone esposte non sono intercambiabili: tende allagate, residenti nelle tendopoli, persone a rischio e persone in condizioni abitative catastrofiche descrivono grandezze diverse. Il bilancio dei cinque morti resta attribuito alla protezione civile di Gaza; non è documentato l’esito della ricerca dei dispersi.",
+        "proposedFacts": [
+          {
+            "text": "Il portavoce della protezione civile di Gaza riferisce cinque morti, tre bambini e due donne, per il crollo di un cumulo di sabbia sulle tende a sud di Deir al-Balah.",
+            "sourceIds": [
+              "77e39fd0c0723a82d3fb"
+            ]
+          },
+          {
+            "text": "ANSA riferisce l’8 novembre che gli accampamenti nella parte centrale della Striscia sono i più colpiti dagli allagamenti.",
+            "sourceIds": [
+              "abafacc6174dc21774df"
+            ]
+          },
+          {
+            "text": "Domani riporta l’allagamento di 70mila tende e un appello dell’Autorità nazionale palestinese all’ONU.",
+            "sourceIds": [
+              "648dc9a9d5add052b2ad"
+            ]
+          },
+          {
+            "text": "Nello stesso resoconto, l’Autorità nazionale palestinese ricorda che nelle tendopoli vivono quasi due milioni di persone.",
+            "sourceIds": [
+              "648dc9a9d5add052b2ad"
+            ]
+          },
+          {
+            "text": "La Stampa riferisce 600mila sfollati a rischio alluvione, 1,2 milioni di persone in condizioni abitative definite catastrofiche e 220 chilometri di fognature distrutti dalla guerra; descrive gli sfollati intenti a scavare canali attorno alle tende.",
+            "sourceIds": [
+              "ae47324f56e9ee27c066"
+            ]
+          },
+          {
+            "text": "Il portavoce della protezione civile afferma che i soccorritori continuano a cercare i dispersi nel luogo del crollo.",
+            "sourceIds": [
+              "77e39fd0c0723a82d3fb"
+            ]
+          }
+        ]
+      },
+      {
+        "selectionReason": "Impatto economico diffuso; il valore informativo è nello stato reale della misura, non in risparmi ancora da verificare.",
+        "id": "c_d79e40fe96b9dfbb8ae9c067",
+        "headline": "Decreto bollette, il tetto al gas resta in attesa dei passaggi tecnici",
+        "category": "economy",
+        "importance": 88,
+        "sourceIds": [
+          "2f845c9e31472bb4d788",
+          "892c1353e2193813364c",
+          "a6ae19feae5bc158982a",
+          "f3e98970f0cbcc48d291",
+          "web_a8fd2307825597d63109b196",
+          "web_5da25ed9239cd91dcb2030a5"
+        ],
+        "changedSinceYesterday": "Il 9 novembre il provvedimento è descritto come atteso in Consiglio dei ministri, dopo due rinvii, non come approvato.",
+        "whyItMatters": "Il meccanismo proposto riguarda il costo dell’energia per i consumatori e gli oneri per le imprese energetiche. Il 7 novembre Confcommercio aveva denunciato il peso crescente delle bollette sui costi di gestione e sulla competitività delle imprese del terziario.",
+        "uncertainty": "Verificare bollinatura, testo definitivo e ordine del giorno del Consiglio dei ministri. Nessuno sconto può essere presentato come già operativo. Gli estratti non spiegano formula del tetto, coperture, beneficiari, decorrenza o risparmi effettivi.",
+        "proposedFacts": [
+          {
+            "text": "Repubblica riferisce il 9 novembre che il meccanismo del tetto al gas attende la bollinatura della Ragioneria e che Pichetto punta a portarlo in Consiglio dei ministri lunedì.",
+            "sourceIds": [
+              "2f845c9e31472bb4d788"
+            ]
+          },
+          {
+            "text": "Today descrive il provvedimento come in arrivo in Consiglio dei ministri dopo due rinvii.",
+            "sourceIds": [
+              "892c1353e2193813364c"
+            ]
+          },
+          {
+            "text": "Già il 5 novembre Domani riferiva il rinvio a lunedì delle misure per ridurre il costo dell’energia.",
+            "sourceIds": [
+              "a6ae19feae5bc158982a"
+            ]
+          },
+          {
+            "text": "Il Sole 24 Ore riporta il 7 novembre l’allarme di Confcommercio per gli aumenti delle bollette e per le ricadute sui costi di gestione e sulla competitività delle imprese del terziario.",
+            "sourceIds": [
+              "f3e98970f0cbcc48d291"
+            ]
+          }
+        ]
+      },
+      {
+        "selectionReason": "Scadenza industriale e occupazionale di primo piano, con esito ancora da acquisire.",
+        "id": "c_607ad375ec1821291c6d842f",
+        "headline": "Ex Ilva, Flacks si sfila alla vigilia della scadenza delle offerte",
+        "category": "economy",
+        "importance": 87,
+        "sourceIds": [
+          "1c43c394d49cc1418984",
+          "d5f12a94d0a1c8bbb1ce",
+          "6e048e1ce55abf61c09a",
+          "23bdf45550210bbd229d",
+          "5fe016ad482725101520",
+          "f076d292061e6cbc4914",
+          "web_6b425f4d12148085e835441e"
+        ],
+        "changedSinceYesterday": "Le fonti dell’8 novembre collocano la scadenza a mezzanotte: al momento dell’edizione il termine è trascorso, ma il catalogo non documenta l’esito.",
+        "whyItMatters": "La vendita si intreccia con la fermata dell’area a caldo, il futuro di 8.622 lavoratori indicati dalla Stampa e il nodo della decarbonizzazione. Il tavolo sulla cassa integrazione è previsto dopo la scadenza delle offerte.",
+        "uncertainty": "Occorre accertare quali offerte siano effettivamente arrivate e se siano intervenute proroghe; non certificare oggi un unico offerente sulla base delle anticipazioni. L’indicazione di Jindal come solo concorrente per l’intero perimetro precede la chiusura e non documenta né il deposito né le condizioni dell’offerta. Gli estratti non chiariscono cause della fermata o tempi di riavvio.",
+        "proposedFacts": [
+          {
+            "text": "Flacks si è sfilato a poche ore dalla scadenza; fonti vicine al fondo subordinano un aggiornamento dell’offerta a un incontro con Meloni.",
+            "sourceIds": [
+              "1c43c394d49cc1418984"
+            ]
+          },
+          {
+            "text": "Il Fatto Quotidiano colloca il termine delle proposte vincolanti alla mezzanotte dell’8 novembre e descrive gli altoforni spenti.",
+            "sourceIds": [
+              "d5f12a94d0a1c8bbb1ce",
+              "23bdf45550210bbd229d"
+            ]
+          },
+          {
+            "text": "ANSA riferiva il 6 novembre che il tavolo sulla cassa integrazione era stato aggiornato al 10 novembre.",
+            "sourceIds": [
+              "6e048e1ce55abf61c09a"
+            ]
+          },
+          {
+            "text": "Il Sole 24 Ore riferiva il 6 novembre che il giorno precedente era stato disattivato anche l’ultimo altoforno in preriscaldo, il numero 2; gli altoforni 1 e 4 erano già stati spenti nella settimana.",
+            "sourceIds": [
+              "5fe016ad482725101520"
+            ]
+          },
+          {
+            "text": "Prima della scadenza, La Stampa descriveva Jindal come unico concorrente rimasto per l’intero perimetro e la cordata guidata da Federacciai come in allontanamento; indicava 8.622 lavoratori coinvolti e il nodo della decarbonizzazione.",
+            "sourceIds": [
+              "f076d292061e6cbc4914"
+            ]
+          }
+        ]
+      },
+      {
+        "selectionReason": "Posizione attuale su un conflitto internazionale ad alto rischio; le dichiarazioni di Rubio sono contesto distinto, non corroborazione.",
+        "id": "c_82376d35ca7148cb48eebe83",
+        "headline": "Iran, Trump definisce improbabile un nuovo attacco su larga scala",
+        "category": "world",
+        "importance": 86,
+        "sourceIds": [
+          "16cb95bcc1f35f8b8879",
+          "e33b0304fa9e3b679cc3",
+          "a82efa90373a9b239ad3"
+        ],
+        "changedSinceYesterday": "L’8 novembre Trump attenua pubblicamente l’ipotesi di una nuova offensiva; il 7 novembre erano stati riferiti nuovi attacchi statunitensi.",
+        "whyItMatters": "La dichiarazione distingue il rischio di un’offensiva su larga scala dalle operazioni già riferite nel Golfo. Le parole di Rubio sulle richieste iraniane mostrano che la preferenza dichiarata per la diplomazia non equivale a un accordo.",
+        "uncertainty": "È una dichiarazione politica, non una garanzia di cessazione delle operazioni. Da verificare attività militari e stato dei negoziati. Gli estratti non precisano quali richieste iraniane Rubio ritenga inaccettabili né documentano un’intesa o una tregua.",
+        "proposedFacts": [
+          {
+            "text": "Trump definisce improbabile un altro attacco su larga scala e sostiene che Teheran voglia un accordo.",
+            "sourceIds": [
+              "16cb95bcc1f35f8b8879"
+            ]
+          },
+          {
+            "text": "Rubio definisce invece inaccettabili le richieste iraniane, pur affermando che Trump preferisce la soluzione diplomatica.",
+            "sourceIds": [
+              "e33b0304fa9e3b679cc3"
+            ]
+          },
+          {
+            "text": "Euronews aveva riferito il 7 novembre nuovi attacchi aerei statunitensi contro sistemi di difesa iraniani nel Golfo.",
+            "sourceIds": [
+              "a82efa90373a9b239ad3"
+            ]
+          },
+          {
+            "text": "Nel resoconto del 7 novembre Trump aveva definito quei nuovi attacchi «colpi minori», mentre parlava di progressi nei negoziati.",
+            "sourceIds": [
+              "a82efa90373a9b239ad3"
+            ]
+          }
+        ]
+      },
+      {
+        "selectionReason": "Appuntamento multilaterale con conseguenze strutturali; evitare di sostituire il negoziato con la semplice agenda degli eventi italiani.",
+        "id": "c_938672bc276d538a13fd41b6",
+        "headline": "COP31 ad Antalya, l’elettrificazione al centro del negoziato climatico",
+        "category": "world",
+        "importance": 84,
+        "sourceIds": [
+          "02c8518d372fdf841e86",
+          "fbf93f63375123b67156",
+          "145e6ac5579780155dda",
+          "e2233cf2dda66953fb1a"
+        ],
+        "changedSinceYesterday": "Le pubblicazioni del 9 novembre presentano la conferenza in apertura; quella del 7 novembre ne annunciava l’avvio per l’8.",
+        "whyItMatters": "La conferenza punta all’attuazione degli impegni già assunti e a un obiettivo di elettrificazione promosso dalla presidenza turca. Il confronto con la quota italiana del 22,7% mette in evidenza soprattutto il ritardo dei trasporti, mentre l’industria è descritta sopra la media europea.",
+        "uncertainty": "La cronologia di apertura non è uniforme nel catalogo: verificare calendario ufficiale e sessioni effettivamente iniziate. Nessun accordo finale è documentato. Il 35% è un obiettivo della presidenza turca, non un impegno già accettato dai paesi. L’estratto non precisa l’anno di riferimento della quota italiana; i dati climatici mensili non vanno confusi con una soglia climatica di lungo periodo.",
+        "proposedFacts": [
+          {
+            "text": "Rai presenta il 9 novembre la COP31 di Antalya come in apertura, fra divisioni e ritardi.",
+            "sourceIds": [
+              "02c8518d372fdf841e86"
+            ]
+          },
+          {
+            "text": "Domani descrive l’elettrificazione e l’attuazione degli impegni già assunti come obiettivi centrali della conferenza.",
+            "sourceIds": [
+              "fbf93f63375123b67156"
+            ]
+          },
+          {
+            "text": "Il Sole 24 Ore riferisce un obiettivo della presidenza turca del 35% dei consumi finali mondiali elettrificati entro il 2035 e una quota italiana del 22,7%.",
+            "sourceIds": [
+              "145e6ac5579780155dda"
+            ]
+          },
+          {
+            "text": "Domani indica l’Australia come co-presidente della conferenza. Il Sole 24 Ore colloca soprattutto nei trasporti il ritardo italiano nell’elettrificazione e descrive l’industria italiana come sopra la media europea.",
+            "sourceIds": [
+              "fbf93f63375123b67156",
+              "145e6ac5579780155dda"
+            ]
+          },
+          {
+            "text": "Il 6 novembre AGI, citando il bollettino Copernicus, riferisce che ottobre 2026 è stato il più caldo registrato globalmente, con temperatura media dell’aria superficiale di 15,35 °C, superiore di 1,75 °C al riferimento 1850-1900.",
+            "sourceIds": [
+              "e2233cf2dda66953fb1a"
+            ]
+          }
+        ]
+      }
+    ],
+    "collectedAt": "2026-11-09T05:47:50.236Z",
+    "searchCalls": 0,
+    "warnings": [
+      "c_799563d1a96eaa54b38fb91a: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_c5533f2948750bb77d917499: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_34877093d5145d23f5b51e65: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_2b9ef8ebd94657b3989b3541: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_ee92ae844b469ca457d89ee2: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_5f2ec3e4cd3b859859127264: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_f46ed17a20f3b94e2d1ad9c3: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_0c7b92e076bde85259b54544: Serve almeno un secondo originatore indipendente per il naufragio e il bilancio centrale."
+    ]
+  },
+  "writerContext": [
+    {
+      "storyId": "c_2a9a1e94393ac0df296adb28",
+      "brief": "Supported: Piantedosi had already scheduled a meeting for Tuesday, 10 November, at the Interior Ministry, to examine cyber-risk issues tied to the wave of attacks; that future date is consistent across the supplied snapshot and the consulted reporting. ANSA independently corroborates that Europol had called a meeting for the following week so police from the affected countries could bring material, which fits the broader live-update context. Also supported by the supplied evidence but not yet directly verifiable from accessible full text here: reports that the Brenner tunnel operator confirmed intrusions and some data access, that Tajani’s framing distinguishes hostile hackers from a direct Russian-government attack, and that investigators were considering the filorusso Everest group as a lead rather than a proven common regia. Still missing or unresolved from accessible sources: direct confirmation from an opened article that the 10 November committee meeting remained on the calendar after the snapshot, the exact current investigative status of the Brenner intrusion, and whether the cyber incident and the false-bomb email campaign share any common command structure. The live check does not show a contradiction to the future meeting; it only confirms the broader police coordination already underway.",
+      "retrievedAt": "2026-11-09T05:47:55.560Z",
+      "receiptId": "fb9b71ea-908a-4c15-bf24-19c8b0a5a27a",
+      "sources": [
+        {
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/07/attacchi-informatici-e-mail-di-allarme-europol-convoca-riunione_54e848c6-198b-4891-a6f8-1678580cd549.html",
+          "title": "Attacchi informatici e mail di allarme, Europol convoca riunione",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-07T17:40:00+01:00",
+          "independentGroup": "https://www.ansa.it",
+          "evidence": "ROMA, 07 novembre 2026, 17:40\nRedazione ANSA\n\nLa settimana prossima le polizie dei Paesi coinvolti porteranno elementi",
+          "sourceId": "1552c1e556b6a19beb00"
+        }
+      ]
+    },
+    {
+      "storyId": "c_b6074efed4dd2fc100fa3bf6",
+      "brief": "Confermato: il 7-8 novembre 2026 i resoconti accessibili indicano che il presidente israeliano Isaac Herzog ha affidato a Gadi Eisenkot l’incarico di formare un nuovo governo dopo le elezioni del 27 ottobre, e non che il governo sia già stato formato. Il Fatto Quotidiano e ANSA riportano che Eisenkot ha 28 giorni per cercare una maggioranza; Il Fatto specifica anche la possibile proroga fino a 14 giorni prevista dalla Legge fondamentale. Le fonti consultate mostrano inoltre che Netanyahu resta in carica durante i colloqui. Restano aperti i nodi politici: Eisenkot apre al Likud senza Netanyahu, mentre Yisrael Beytenu esclude un governo che dipenda dai partiti arabi e valuta invece interlocuzioni con gli ultraortodossi. Non ho trovato, nelle fonti consultate, prova di una maggioranza già formata o di un accordo definitivo.",
+      "retrievedAt": "2026-11-09T05:47:58.283Z",
+      "receiptId": "05a53ec3-abc6-4477-827e-9d2a41cdf3ee",
+      "sources": [
+        {
+          "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/06/liberman-scombina-le-carte-di-eisenkot-e-apre-agli-ultraortodossi_d69bb583-5682-46a0-8c4a-42d59ff146f4.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-06T18:11:00+01:00",
+          "independentGroup": "ansa",
+          "evidence": "La pagina dice che Liberman apre alla discussione con gli haredim e sbarrava la strada a un governo di minoranza con le fazioni arabe."
+        },
+        {
+          "url": "https://www.ansa.it/amp/sito/notizie/mondo/2026/11/07/herzog-affida-a-eisenkot-lincarico-di-formare-il-governo-in-israele_a23fdf32-f6f2-45a5-ac13-96235962585a.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-07T00:00:00+01:00",
+          "independentGroup": "ansa",
+          "evidence": "La pagina AMP riporta “Redazione Ansa” e dice che “il leader di Yashar Gadi Eisenkot è stato informato e il mandato gli verrà conferito domenica pomeriggio alle 17”."
+        },
+        {
+          "url": "https://www.ilfattoquotidiano.it/2026/11/08/israele-eisenkot-incarico-governo-notizie/8564884/",
+          "title": "Israele, Eisenkot incaricato di formare il governo: 28 giorni per l'esecutivo | Il Fatto Quotidiano.it",
+          "publisher": "Il Fatto Quotidiano",
+          "publishedAt": "2026-11-08T16:42:00+01:00",
+          "independentGroup": "ilfattoquotidiano.it",
+          "evidence": "L’articolo mostra data 8 Novembre 2026 e ultimo aggiornamento 16:42 del 8 Novembre; al testo: “il presidente di Israele, Isaac Herzog, ha affidato ufficialmente al leader di Yashar, Gadi Eisenkot, l’incarico di formare un nuovo governo dopo le elezioni del 27 ottobre. Adesso Eisenkot ha 28 giorni... Qualora fosse necessario più tempo, il presidente potrà concedere una proroga fino a ulteriori 14 giorni”.",
+          "sourceId": "fd7f63594e0ba179e95d"
+        }
+      ]
+    },
+    {
+      "storyId": "c_7ac2ca8ec93baef8b67fdd99",
+      "brief": "Ho verificato i passaggi centrali con tre fonti consultate. L’evidenza già fornita e i testi aperti supportano che, nella notte tra 8 e 9 novembre 2026, i colloqui su Ucraina-Russia ad Abu Dhabi erano annunciati per il giorno seguente, con mediazione statunitense e presenza europea; Domani e Adnkronos confermano anche che Parigi avrebbe partecipato, mentre Adnkronos riporta la frase del ministro francese sugli europei “ben rappresentati”. ([adnkronos.com](https://www.adnkronos.com/internazionale/esteri/ucraina-russia-zelensky-accusa-putin_6eWr6UIYZEvWNEzFA68akU)) ANSA, nella pagina aperta, non ha esposto il corpo dell’articolo nelle righe accessibili; quindi non ho potuto verificare direttamente da quella pagina il contenuto sostanziale oltre al titolo e ai metadati del risultato aperto. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/11/09/rubio-progressi-sullinfrastruttura-di-sicurezza-dopo-la-guerra-in-ucraina_5da65613-14ff-4424-9520-06c11764387b.html)) Rimangono però ancora non dimostrati in modo diretto, con le fonti consultate, l’avvio effettivo dei colloqui il 9 novembre, la composizione precisa della delegazione europea, e l’esito concreto dell’incontro. Le informazioni su blackout diffusi in Ucraina e sui raid russi sono supportate da Adnkronos e Domani come contesto, ma non chiariscono da sole lo stato corrente dei negoziati. ([adnkronos.com](https://www.adnkronos.com/internazionale/esteri/ucraina-russia-zelensky-accusa-putin_6eWr6UIYZEvWNEzFA68akU))",
+      "retrievedAt": "2026-11-09T05:47:58.388Z",
+      "receiptId": "d8489652-b20d-4b59-9f3b-d429d4e5c147",
+      "sources": [
+        {
+          "url": "https://www.adnkronos.com/internazionale/esteri/ucraina-russia-zelensky-accusa-putin_6eWr6UIYZEvWNEzFA68akU",
+          "title": "Ucraina-Russia, Zelensky accusa Putin: \"Ha sfruttato la tregua per schierare soldati\"",
+          "publisher": "Adnkronos",
+          "publishedAt": "2026-11-09T00:02:46+01:00",
+          "independentGroup": "adnkronos",
+          "evidence": "L59-L65: data/ora di pubblicazione e testo: “09 novembre 2026 | 00.02”; “Ci sarà anche l'Europa a Abu Dhabi, dove domani riprende il dialogo tra Ucraina e Russia. Le delegazioni di Kiev e Mosca tornano al tavolo con la mediazione degli Stati Uniti...”",
+          "sourceId": "5cda2247195d7e2486ed"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/09/rubio-progressi-sullinfrastruttura-di-sicurezza-dopo-la-guerra-in-ucraina_5da65613-14ff-4424-9520-06c11764387b.html",
+          "title": "Rubio, 'progressi sull'infrastruttura di sicurezza dopo la guerra in Ucraina' - Ultima ora - Ansa.it",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-08T23:12:00Z",
+          "independentGroup": "ansa",
+          "evidence": "Titolo e metadati del risultato aperto soltanto; il corpo dell’articolo non è leggibile nelle righe accessibili fornite dalla pagina aperta.",
+          "sourceId": "f7f835067eb35af86e18"
+        }
+      ]
+    },
+    {
+      "storyId": "c_4e4eb287499a228a3246b322",
+      "brief": "Supporto verificato: il 8 novembre 2026 Tgcom24 riferisce che almeno cinque persone, tra cui tre bambini e due donne, sono morte dopo il crollo di un cumulo di sabbia su alcune tende in un centro di accoglienza a sud di Deir al-Balah; il pezzo attribuisce l’informazione al portavoce della protezione civile di Gaza e dice che le squadre di soccorso cercano ancora i dispersi. Domani riporta lo stesso contesto di emergenza: 70mila tende allagate in dodici ore di pioggia e appello dell’Anp all’Onu, oltre al richiamo a quasi due milioni di persone nelle tendopoli. ANSA conferma che l’area centrale della Striscia è tra le più colpite dagli allagamenti e che il vento e la pioggia hanno aggravato la situazione; aggiunge che non è chiaro se le pompe arrivate negli ultimi due mesi siano già in uso. Rimangono aperti il bilancio aggiornato degli allagamenti, l’esito della ricerca dei dispersi e l’estensione precisa dell’impatto nelle singole tendopoli. La versione disponibile non consente di confermare se vi sia un aggiornamento successivo che modifichi i cinque morti o la situazione sul terreno.",
+      "retrievedAt": "2026-11-09T05:48:03.383Z",
+      "receiptId": "1704da68-c554-400f-91a0-542f63b94925",
+      "sources": [
+        {
+          "url": "https://www.tgcom24.mediaset.it/2026/video/gaza-crollo-sabbia-tendopoli-morti_118779519-02k.shtml",
+          "title": "Gaza, un cumulo di sabbia crolla sulle tende: muoiono tre bambini e due donne",
+          "publisher": "TGcom24",
+          "publishedAt": "2026-11-08T22:28:00.000Z",
+          "independentGroup": "https://www.mediaset.it/",
+          "evidence": "L0-L52; titolo e testo: “Gaza, un cumulo di sabbia crolla sulle tende: muoiono tre bambini e due donne”; “Cinque persone - tre bambini e due donne - hanno perso la vita…”, “Le squadre di soccorso continuano a cercare i dispersi”.",
+          "sourceId": "77e39fd0c0723a82d3fb"
+        },
+        {
+          "url": "https://www.ansa.it/sito/photogallery/primopiano/2026/11/07/gaza-accampamenti-nel-centro-della-striscia-i-piu-colpiti-dagli-allagamenti_e7497d37-f78b-4fab-b274-f63e5f436a19.html",
+          "title": "Gaza, accampamenti nel centro della Striscia i più colpiti dagli allagamenti",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-08T14:14:00.000Z",
+          "independentGroup": "https://www.ansa.it/",
+          "evidence": "L283-L293; titolo e testo: “i campi di tende degli sfollati completamente allagati”, “l'area centrale di Gaza sembra essere la più colpita”, “il vento e la pioggia hanno aggravato la già catastrofica situazione degli sfollati”, “non è chiaro se l'attrezzatura sia già in uso”.",
+          "sourceId": "abafacc6174dc21774df"
+        }
+      ]
+    },
+    {
+      "storyId": "c_d79e40fe96b9dfbb8ae9c067",
+      "brief": "Esito: la notizia è **non ancora confermata come approvata**. Le fonti consultate concordano sul fatto che, alla vigilia del 9 novembre 2026, il decreto bollette fosse ancora in attesa del passaggio tecnico e del via libera in Consiglio dei ministri. ANSA del 6 novembre dice che il rinvio derivava da verifiche e interlocuzione con l’Ue, e che il testo sarebbe dovuto tornare in Cdm lunedì; ANSA del 7 novembre precisa che non ci sono modifiche sostanziali al nucleo del decreto, ma resta un problema contabile da chiarire. Repubblica, nel pezzo del 9 novembre, riferisce che il meccanismo del tetto al gas è ancora in attesa della bollinatura della Ragioneria e che Pichetto prova a portarlo in Cdm lunedì. Domani aveva già registrato il 5 novembre il rinvio a lunedì delle misure per ridurre il costo dell’energia. Quindi il materiale supporta uno stato **pendente**, non l’avvenuta approvazione. Rimangono però non verificati qui il testo definitivo, l’esito effettivo della riunione del 9 novembre e la bollinatura finale; anche il dettaglio operativo del tetto al gas resta descritto solo in forma preliminare.",
+      "retrievedAt": "2026-11-09T05:48:06.667Z",
+      "receiptId": "4de55e17-dd59-466a-877a-a777786e503a",
+      "sources": [
+        {
+          "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/11/07/il-governo-va-avanti-sul-decreto-bollette-nessuna-modifica-sostanziale_b690280f-b604-45c9-906c-3a070568f47c.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-07T17:19:00+01:00",
+          "independentGroup": "ansa.it",
+          "sourceId": "web_a8fd2307825597d63109b196"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-06T09:13:00+01:00",
+          "independentGroup": "ansa.it",
+          "sourceId": "web_5da25ed9239cd91dcb2030a5"
+        },
+        {
+          "url": "https://videoembed.ansa.it/ansa2030/notizie/energia_energie/2026/11/07/confcommercio-bollette-sempre-piu-pesanti-per-le-imprese-urgente-ridurre-i-costi_e3351cb1-ab4f-4a65-b11c-559401b31c44.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-07T09:36:00+01:00",
+          "independentGroup": "ansa.it",
+          "evidence": "\"Confcommercio valuta positivamente l'ipotesi di introdurre, con il prossimo decreto Bollette bis, un tetto al prezzo del gas di 58,9 euro/Mwh...\""
+        },
+        {
+          "url": "https://www.repubblica.it/economia/2026/11/09/news/decreto_bollette_tetto_gas-425709323/",
+          "title": "Dl Bollette, pagano le imprese energetiche. Sconto ai consumatori",
+          "publisher": "la Repubblica",
+          "publishedAt": "2026-11-09T00:00:00.000Z",
+          "independentGroup": "repubblica.it",
+          "evidence": "Title visible in page header; the visible opening content is a section page and does not expose the article body in the fetched lines, so the article-specific supporting passage could not be recovered from the page open.",
+          "sourceId": "2f845c9e31472bb4d788"
+        }
+      ]
+    },
+    {
+      "storyId": "c_607ad375ec1821291c6d842f",
+      "brief": "Verifica riuscita solo in parte. Le fonti consultate confermano che, l’8 novembre 2026, il termine per le offerte vincolanti dell’ex Ilva era fissato a mezzanotte; nello stesso momento Flacks Group risultava ritirato o comunque subordinava l’aggiornamento dell’offerta a un incontro con la premier Meloni. Rimane invece non documentato, nelle fonti aperte, l’esito effettivo della scadenza: non ho trovato una fonte consultabile che dica se, dopo la mezzanotte, siano arrivate offerte depositate, proroghe o un quadro definitivo dei partecipanti. La cronologia precedente è chiara: ANSA il 6 novembre riportava il tavolo Cigs aggiornato al 10 novembre e il 3 novembre indicava ancora Flacks in corsa. Il Sole 24 Ore e Quotidiano Nazionale collocano il contesto industriale nello spegnimento dell’area a caldo e nel nodo occupazionale, ma non aggiungono l’esito finale della gara. Quindi il fatto centrale resta solo parzialmente verificato: scadenza e posizione di Flacks sì; outcome della gara no.",
+      "retrievedAt": "2026-11-09T05:48:06.834Z",
+      "receiptId": "cb42b046-ecc2-476a-9a22-f9624ed26a4b",
+      "sources": [
+        {
+          "url": "https://www.ansa.it/sito/notizie/economia/2026/11/08/ex-ilva-a-mezzanotte-scade-il-termine-per-le-offerte-vincolanti_99cfe7b4-0b94-4e3b-ae5c-fb43a5163cea.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-08T12:49:00+01:00",
+          "independentGroup": "https://www.ansa.it",
+          "evidence": "ROMA, 08 novembre 2026, 12:49 ... Si chiude oggi a mezzanotte il termine per la presentazione delle offerte vincolanti per l'ex Ilva. ... In questo scenario, al momento, tra chi potrebbe farsi avanti per una possibile offerta c'è Jindal, che guarda all'intero perimetro dell'ex Ilva, e il gruppo americano Flacks, che ha recentemente chiarito di essere ancora in corsa per la gara.",
+          "sourceId": "23bdf45550210bbd229d"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/economia/2026/11/08/fonti-flacks-lofferta-per-lex-ilva-solo-dopo-un-incontro-con_d6889385-e4fe-42af-85c4-a6d6ef0ad901.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-08T19:25:00+01:00",
+          "independentGroup": "https://www.ansa.it",
+          "sourceId": "web_6b425f4d12148085e835441e"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/06/ex-ilva-spenta-larea-a-caldo.-tavolo-sulla-cigs-aggiornato-al-10-novembre_ff5c4603-24e6-416c-9a44-ddcb5ec4c51c.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-11-06T18:44:27+01:00",
+          "independentGroup": "https://www.ansa.it",
+          "sourceId": "6e048e1ce55abf61c09a"
+        }
+      ]
+    },
+    {
+      "storyId": "c_82376d35ca7148cb48eebe83",
+      "brief": "Supported: on 8 November Trump publicly downplayed the likelihood of a new large-scale strike on Iran, saying another attack was “highly improbable” and tying the issue to whether Tehran signs a “very rigorous” agreement. ANSA’s separate item the same evening supports Rubio saying Iran’s demands were “inaccettabili,” while also saying Trump would prefer a diplomatic solution. Relevant chronology: Euronews’ 7 November report documents that U.S. forces had carried out new limited air strikes in southern Iran / on Qeshm, with Trump describing them as a “minor” attack and saying the U.S. was making progress in negotiations. The supplied material therefore supports a shift from active limited strikes on 7 November to Trump’s 8 November de-escalatory framing, but it does not prove any halt in operations or a final agreement. Missing / unresolved: the current military state after 8 November is not independently confirmed here; neither the Adnkronos nor ANSA pages specify the exact Iranian demands Rubio meant beyond the broader claim that they were unacceptable; Euronews shows ongoing negotiations and fresh strikes on 7 November, but not a cessation, ceasefire, or completed deal.",
+      "retrievedAt": "2026-11-09T05:48:11.839Z",
+      "receiptId": "a4c8d7b2-1613-40c0-b6ff-383433abd63c",
+      "sources": [
+        {
+          "url": "https://www.adnkronos.com/internazionale/esteri/iran-usa-trump-nuovo-attacco-news_Dqo369qIxMDBDtHAQ81bG",
+          "title": "Iran, Trump frena: \"Nuovo attacco è improbabile\"",
+          "publisher": "Adnkronos",
+          "publishedAt": "2026-11-09T00:02:00+00:00",
+          "independentGroup": "https://www.adnkronos.com",
+          "evidence": "Title and dek state that Trump “frena” and that a new attack is “improbabile.” The body says: “nuovi raid sono ‘altamente improbabili’” and “Teheran vuole un accordo.”",
+          "sourceId": "16cb95bcc1f35f8b8879"
+        },
+        {
+          "url": "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati",
+          "title": "Gli USA colpiscono obiettivi in Iran meridionale, Trump parla di progressi nei negoziati | Euronews",
+          "publisher": "Euronews Italia",
+          "publishedAt": "2026-11-07T12:36:00+01:00",
+          "independentGroup": "https://www.euronews.com",
+          "evidence": "The byline and timestamp are visible: “Di Peter Barabas … Pubblicato il 7 novembre 2026 - 12:36 CET”. The article says the U.S. carried out new limited air incursions in southern Iran, that Trump called it a “minor” action, and that negotiations were still ongoing.",
+          "sourceId": "a82efa90373a9b239ad3"
+        }
+      ]
+    },
+    {
+      "storyId": "c_938672bc276d538a13fd41b6",
+      "brief": "Supported: Domani’s 8 Nov piece says COP31 begins in Antalya and frames the opening around implementation and an electrification goal of 35% promoted by Turkey’s and Australia’s co-presidency; Rai News’ 9 Nov piece says the conference opens ‘today’ in Antalya and adds that around 200 national delegations are meeting for two weeks, with the US absent. The UN’s COP31 page and UN Indico entries independently fix the official conference window as 9–20 Nov 2026, so the supplied snapshot that said the 7 Nov item announced an 8 Nov start is not supported by the current official schedule. The current state is that COP31 is open on 9 Nov 2026, with sessions scheduled from 10:00 Europe/Paris time in Antalya. Missing/uncertain: no consulted source in this check documents a final agreement, and the 35% electrification figure appears as a proposal/objective, not an accepted commitment by parties. The Il Sole 24 Ore URL could not be fetched in this tool session, so its extra claims about Italy’s 22.7% share and transport/industry breakdown remain only in the supplied excerpt, not independently verified here.",
+      "retrievedAt": "2026-11-09T05:48:15.624Z",
+      "receiptId": "337b909e-8db9-43b6-a23d-dfd916f630ca",
+      "sources": [
+        {
+          "url": "https://www.un.org/en/climatechange/cop31",
+          "publisher": "United Nations",
+          "publishedAt": "",
+          "independentGroup": "un.org",
+          "evidence": "The page states: “The 31st UN Climate Change Conference (COP31) will take place in Antalya, Türkiye, from 9 to 20 November 2026.”"
+        },
+        {
+          "url": "https://indico.un.org/event/1026106/",
+          "publisher": "Indico.UN",
+          "publishedAt": "",
+          "independentGroup": "un.org",
+          "evidence": "The overview states the event “Starts 9 Nov 2026, 10:00” and “Ends 20 Nov 2026, 18:00”, in Antalya, Türkiye."
+        },
+        {
+          "url": "https://www.editorialedomani.it/ambiente/cop31-antalya-negoziare-clima-turchia-australia-elettrificazione-j5xyoj3k",
+          "title": "Il tempo è scaduto: l’elettrificazione è l’obiettivo della Cop31",
+          "publisher": "Domani",
+          "publishedAt": "2026-11-08T20:15:00+01:00",
+          "independentGroup": "editorialedomani.it",
+          "evidence": "L0-L0 title; L69-L76 shows publication time and that “Parte ad Antalya la 31esima conferenza dell’Onu sui cambiamenti climatici…”. L76 says the key is implementation and that Ankara and Canberra have the co-presidency and an objective to convince countries to adopt the number «35».",
+          "sourceId": "fbf93f63375123b67156"
+        }
+      ]
+    }
+  ],
+  "script": {
+    "title": "Conclavia Daily · Italia · 9 novembre 2026",
+    "description": "Le notizie di Conclavia Daily del 9 novembre.\n• Ucraina: annunciata la ripresa dei colloqui ad Abu Dhabi, con mediazione statunitense e presenza europea, mentre i raid russi hanno lasciato centinaia di migliaia di persone senza corrente.\n• Attacchi informatici: Piantedosi convoca per il 10 novembre il Comitato nazionale per l’ordine e la sicurezza pubblica.\n• Israele: Eisenkot riceve l’incarico di formare il governo; Netanyahu resta in carica durante le trattative.\n• Gaza: la protezione civile riferisce cinque morti per un crollo sulle tende dopo le piogge.\n• Bollette: il decreto resta in attesa del via libera, con il tetto al gas ancora al vaglio tecnico.\n• Ex Ilva: prima della scadenza delle offerte, fonti vicine a Flacks chiedono un incontro con Meloni.\n• Iran: Trump giudica improbabile un’altra offensiva su larga scala, dopo i raid statunitensi riferiti il 7 novembre.\n• Clima: si apre ad Antalya la COP31; l’elettrificazione è tra gli obiettivi proposti.",
+    "cards": [
+      {
+        "storyId": "c_7ac2ca8ec93baef8b67fdd99",
+        "context": "I raid russi hanno lasciato centinaia di migliaia di ucraini senza corrente nei resoconti dell’8 novembre.",
+        "change": "È annunciata la ripresa dei colloqui ad Abu Dhabi con mediazione statunitense e presenza europea."
+      },
+      {
+        "storyId": "c_2a9a1e94393ac0df296adb28",
+        "context": "Europol ha convocato una riunione per raccogliere elementi dalle polizie dei Paesi coinvolti.",
+        "change": "Piantedosi ha convocato per il 10 novembre una riunione sui rischi degli attacchi informatici."
+      },
+      {
+        "storyId": "c_b6074efed4dd2fc100fa3bf6",
+        "context": "Netanyahu resta in carica durante le trattative per il nuovo governo.",
+        "change": "Eisenkot ha ricevuto l’incarico e dispone di 28 giorni per trovare una maggioranza."
+      },
+      {
+        "storyId": "c_4e4eb287499a228a3246b322",
+        "context": "Gli accampamenti nella parte centrale di Gaza sono tra i più colpiti dagli allagamenti.",
+        "change": "La protezione civile riferisce cinque morti nel crollo di un cumulo di sabbia sulle tende."
+      },
+      {
+        "storyId": "c_d79e40fe96b9dfbb8ae9c067",
+        "context": "Secondo Repubblica, il tetto al gas attende la verifica contabile della Ragioneria dello Stato.",
+        "change": "Dopo due rinvii, il governo punta a portare il decreto in Consiglio dei ministri il 9 novembre."
+      },
+      {
+        "storyId": "c_607ad375ec1821291c6d842f",
+        "context": "La gara per l’ex Ilva arriva con l’area a caldo spenta.",
+        "change": "Fonti vicine a Flacks subordinano l’aggiornamento dell’offerta a un incontro con Meloni."
+      },
+      {
+        "storyId": "c_82376d35ca7148cb48eebe83",
+        "context": "Il 7 novembre sono stati riferiti nuovi raid statunitensi contro sistemi di difesa iraniani nel Golfo.",
+        "change": "Trump giudica improbabile un’altra offensiva su larga scala."
+      },
+      {
+        "storyId": "c_938672bc276d538a13fd41b6",
+        "context": "Il 35% di elettricità nei consumi finali mondiali entro il 2035 è una proposta, non un impegno accettato.",
+        "change": "Il 9 novembre si apre ad Antalya la conferenza ONU sul clima COP31."
+      }
+    ],
+    "headlines": [
+      {
+        "storyId": "c_7ac2ca8ec93baef8b67fdd99",
+        "title": "Ucraina, annunciati colloqui ad Abu Dhabi con presenza europea"
+      },
+      {
+        "storyId": "c_2a9a1e94393ac0df296adb28",
+        "title": "Attacchi informatici, riunione al Viminale il 10 novembre"
+      },
+      {
+        "storyId": "c_b6074efed4dd2fc100fa3bf6",
+        "title": "Israele, Eisenkot incaricato di formare il governo"
+      },
+      {
+        "storyId": "c_4e4eb287499a228a3246b322",
+        "title": "Gaza, la protezione civile riferisce cinque morti nel crollo sulle tende"
+      },
+      {
+        "storyId": "c_d79e40fe96b9dfbb8ae9c067",
+        "title": "Bollette, decreto ancora in attesa del via libera"
+      },
+      {
+        "storyId": "c_607ad375ec1821291c6d842f",
+        "title": "Ex Ilva, Flacks chiede un incontro con Meloni prima di aggiornare l’offerta"
+      },
+      {
+        "storyId": "c_82376d35ca7148cb48eebe83",
+        "title": "Iran, Trump giudica improbabile un’altra offensiva su larga scala"
+      },
+      {
+        "storyId": "c_938672bc276d538a13fd41b6",
+        "title": "COP31 al via ad Antalya, proposta una spinta all’elettrificazione"
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Ciao, sono Alex.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.5,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      },
+      {
+        "text": "Questo è Conclavia Daily: le notizie del giorno, spiegate per capire cosa succede e perché ci riguarda.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [],
+        "intent": "explain"
+      },
+      {
+        "text": "Oggi è il nove novembre 2026.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      },
+      {
+        "text": "Per l’Ucraina è annunciata la ripresa dei negoziati con la Russia ad Abu Dhabi, negli Emirati Arabi Uniti. Al tavolo, con la mediazione degli Stati Uniti, è prevista anche una presenza europea. Il ministro degli Esteri francese ha dichiarato che gli europei saranno rappresentati e che la Francia parteciperà.",
+        "storyId": "c_7ac2ca8ec93baef8b67fdd99",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.55,
+        "sourceIds": [
+          "5cda2247195d7e2486ed",
+          "1fba947b3650fec40886"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Il confronto diplomatico arriva mentre proseguono gli attacchi russi: nei resoconti dell’8 novembre, centinaia di migliaia di ucraini sono rimasti senza corrente dopo i raid contro le infrastrutture energetiche.",
+        "storyId": "c_7ac2ca8ec93baef8b67fdd99",
+        "speaker": 0,
+        "mood": "empathy",
+        "intensity": 0.5,
+        "sourceIds": [
+          "1fba947b3650fec40886",
+          "72cb30917aca20ba98ee"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Sul futuro assetto di sicurezza dopo la guerra, il segretario di Stato americano Marco Rubio parla di progressi e di possibili ulteriori passi ad Abu Dhabi. È una valutazione americana: i colloqui sono annunciati, ma non c’è ancora un esito da raccontare.",
+        "storyId": "c_7ac2ca8ec93baef8b67fdd99",
+        "speaker": 0,
+        "mood": "doubt",
+        "intensity": 0.45,
+        "sourceIds": [
+          "f7f835067eb35af86e18",
+          "5cda2247195d7e2486ed"
+        ],
+        "intent": "contrast",
+        "voice": {
+          "tone": "thoughtful",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "In Italia, gli attacchi informatici saranno al centro di una riunione al Viminale martedì 10 novembre. Il ministro dell’Interno Matteo Piantedosi ha convocato il Comitato nazionale per l’ordine e la sicurezza pubblica per esaminare i rischi legati alla minaccia informatica.",
+        "storyId": "c_2a9a1e94393ac0df296adb28",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.55,
+        "sourceIds": [
+          "8dd902a168402352b509",
+          "3644d2f3e3ad3189c7fe"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Tra gli episodi riferiti c’è l’intrusione nei sistemi della società che gestisce il tunnel ferroviario del Brennero: secondo Punto Informatico, la società ha confermato anche l’accesso ad alcuni dati. Il ministro degli Esteri Antonio Tajani ha inoltre denunciato la diffusione dei suoi dati personali sul dark web. Parlando delle responsabilità, ha precisato di riferirsi a hacker filorussi, non ad attacchi attribuiti al governo di Mosca.",
+        "storyId": "c_2a9a1e94393ac0df296adb28",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.55,
+        "sourceIds": [
+          "b61c496d9540d09b1eba",
+          "8dd902a168402352b509",
+          "cf9a747e42d9003b5a4c"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Anche Europol ha convocato una riunione per raccogliere gli elementi delle polizie dei Paesi coinvolti. Non è dimostrata una regia comune fra le intrusioni e le false segnalazioni di bombe sugli aerei. Il dirigente della polizia Ivano Gabrielli considera più probabile l’azione di soggetti diversi e invita alla cautela sulle rivendicazioni.",
+        "storyId": "c_2a9a1e94393ac0df296adb28",
+        "speaker": 0,
+        "mood": "doubt",
+        "intensity": 0.45,
+        "sourceIds": [
+          "1552c1e556b6a19beb00",
+          "7c6aced89e1cd4aa1f49"
+        ],
+        "intent": "contrast",
+        "voice": {
+          "tone": "thoughtful",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "In Israele, Gadi Eisenkot ha ricevuto dal presidente Isaac Herzog l’incarico di formare un nuovo governo dopo le elezioni del 27 ottobre. Eisenkot, leader del partito Yashar, ha 28 giorni per trovare una maggioranza e ottenere la fiducia della Knesset, il parlamento israeliano. Nel frattempo Benjamin Netanyahu resta in carica.",
+        "storyId": "c_b6074efed4dd2fc100fa3bf6",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.55,
+        "sourceIds": [
+          "fd7f63594e0ba179e95d",
+          "ac298a1cf67b49dbab52"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "L’incarico non equivale quindi a un governo già formato. Eisenkot apre al Likud senza Netanyahu, ma le trattative incontrano veti anche nel blocco che sostiene il cambiamento. In particolare, il partito Israel Beitenu rifiuta un governo che dipenda dall’appoggio dei partiti arabi, mentre il suo leader Lieberman apre al confronto con gli ultraortodossi. Se servirà più tempo, Herzog potrà concedere fino a 14 giorni aggiuntivi.",
+        "storyId": "c_b6074efed4dd2fc100fa3bf6",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [
+          "fd7f63594e0ba179e95d",
+          "f3de508cb8ab40b4f627",
+          "d4706f9e1d2848b4fa1f",
+          "03908d9113fa0dc3cc62"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "thoughtful",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "A Gaza, le piogge hanno colpito gli accampamenti degli sfollati. La protezione civile della Striscia ha riferito l’8 novembre che tre bambini e due donne sono morti nel crollo di un cumulo di sabbia sulle tende, in un centro di accoglienza a sud di Deir al-Balah. Nel resoconto, il portavoce diceva che i soccorritori stavano ancora cercando dispersi.",
+        "storyId": "c_4e4eb287499a228a3246b322",
+        "speaker": 0,
+        "mood": "empathy",
+        "intensity": 0.65,
+        "sourceIds": [
+          "77e39fd0c0723a82d3fb"
+        ],
+        "intent": "acknowledge",
+        "voice": {
+          "tone": "serious",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Gli accampamenti nella parte centrale della Striscia sono tra i più colpiti dagli allagamenti. Domani riferisce di 70mila tende allagate; l’Autorità nazionale palestinese chiede l’intervento dell’ONU e ricorda che nelle tendopoli vivono quasi due milioni di persone. La protezione civile ha invitato gli sfollati a non montare tende vicino ad accumuli di sabbia o rilievi di terra, per il rischio di altri crolli durante le precipitazioni.",
+        "storyId": "c_4e4eb287499a228a3246b322",
+        "speaker": 0,
+        "mood": "empathy",
+        "intensity": 0.55,
+        "sourceIds": [
+          "abafacc6174dc21774df",
+          "648dc9a9d5add052b2ad",
+          "77e39fd0c0723a82d3fb"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Sul costo dell’energia, il nuovo decreto bollette resta in attesa del via libera. Dopo due rinvii, il governo punta a portarlo in Consiglio dei ministri oggi, 9 novembre. Secondo Repubblica, il meccanismo del tetto al gas attende ancora la verifica contabile della Ragioneria dello Stato.",
+        "storyId": "c_d79e40fe96b9dfbb8ae9c067",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.5,
+        "sourceIds": [
+          "2f845c9e31472bb4d788",
+          "892c1353e2193813364c",
+          "web_a8fd2307825597d63109b196"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Per ora, dunque, non c’è uno sconto già operativo né un risparmio definitivo da indicare. Confcommercio segnala che gli aumenti delle bollette pesano sui costi di gestione e sulla competitività delle imprese del commercio e dei servizi.",
+        "storyId": "c_d79e40fe96b9dfbb8ae9c067",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.45,
+        "sourceIds": [
+          "2f845c9e31472bb4d788",
+          "f3e98970f0cbcc48d291"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "thoughtful",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Per l’ex Ilva, il termine per le offerte vincolanti era fissato alla mezzanotte tra l’8 e il 9 novembre. A poche ore dalla scadenza, fonti vicine a Flacks Group hanno detto che il fondo avrebbe potuto aggiornare l’offerta soltanto dopo un incontro con la presidente del Consiglio Giorgia Meloni. Non è ancora documentato l’esito della scadenza, né quali offerte siano state effettivamente depositate.",
+        "storyId": "c_607ad375ec1821291c6d842f",
+        "speaker": 0,
+        "mood": "doubt",
+        "intensity": 0.5,
+        "sourceIds": [
+          "23bdf45550210bbd229d",
+          "1c43c394d49cc1418984",
+          "web_6b425f4d12148085e835441e"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "La gara arriva con l’area a caldo spenta: il 5 novembre era stato disattivato anche l’ultimo altoforno rimasto in preriscaldo, dopo gli altri due fermati nella stessa settimana. Quotidiano Nazionale indica 8.622 lavoratori coinvolti e il nodo della decarbonizzazione. Il tavolo sulla cassa integrazione è stato aggiornato al 10 novembre.",
+        "storyId": "c_607ad375ec1821291c6d842f",
+        "speaker": 0,
+        "mood": "empathy",
+        "intensity": 0.55,
+        "sourceIds": [
+          "5fe016ad482725101520",
+          "f076d292061e6cbc4914",
+          "6e048e1ce55abf61c09a"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Nei rapporti fra Stati Uniti e Iran, Donald Trump giudica improbabile un’altra offensiva su larga scala e sostiene che Teheran voglia un accordo. Le dichiarazioni arrivano dopo i nuovi attacchi aerei statunitensi contro sistemi di difesa iraniani nel Golfo, riferiti il 7 novembre. Trump li aveva descritti come colpi minori, mentre parlava di progressi nei negoziati.",
+        "storyId": "c_82376d35ca7148cb48eebe83",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.5,
+        "sourceIds": [
+          "16cb95bcc1f35f8b8879",
+          "a82efa90373a9b239ad3"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Il segretario di Stato Rubio, però, definisce inaccettabili le richieste iraniane, pur dicendo che Trump preferirebbe una soluzione diplomatica. Queste dichiarazioni non attestano né una tregua né un accordo concluso.",
+        "storyId": "c_82376d35ca7148cb48eebe83",
+        "speaker": 0,
+        "mood": "doubt",
+        "intensity": 0.45,
+        "sourceIds": [
+          "e33b0304fa9e3b679cc3",
+          "a82efa90373a9b239ad3"
+        ],
+        "intent": "contrast",
+        "voice": {
+          "tone": "thoughtful",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Sul clima, oggi si apre ad Antalya, in Turchia, la COP31, la conferenza delle Nazioni Unite sui cambiamenti climatici. Tra gli obiettivi promossi da Turchia e Australia c’è una maggiore elettrificazione: portare l’elettricità al 35 per cento dei consumi finali mondiali di energia entro il 2035. È una proposta da negoziare, non un impegno già accettato dai Paesi.",
+        "storyId": "c_938672bc276d538a13fd41b6",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.6,
+        "sourceIds": [
+          "02c8518d372fdf841e86",
+          "fbf93f63375123b67156",
+          "145e6ac5579780155dda"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "La conferenza mette al centro anche l’attuazione degli impegni già presi. Si apre dopo un altro record mensile: secondo il bollettino Copernicus pubblicato il 6 novembre, ottobre 2026 è stato il più caldo mai registrato a livello globale, con una temperatura media dell’aria superficiale superiore di 1,75 gradi rispetto al riferimento 1850-1900. Il dato riguarda quel mese, non una media climatica di lungo periodo.",
+        "storyId": "c_938672bc276d538a13fd41b6",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.55,
+        "sourceIds": [
+          "fbf93f63375123b67156",
+          "e2233cf2dda66953fb1a"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Quale notizia vorresti approfondire?",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [],
+        "intent": "question"
+      },
+      {
+        "text": "Scrivicelo nei commenti.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.6,
+        "sourceIds": [],
+        "intent": "point-down",
+        "gestureWord": "commenti"
+      },
+      {
+        "text": "Trovi le fonti su daily.conclavia.me.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "explain"
+      },
+      {
+        "text": "Grazie di essere stato con noi.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      }
+    ]
+  },
+  "audit": {
+    "issues": [],
+    "checks": {
+      "title": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44"
+        ]
+      },
+      "description": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e7",
+          "e13",
+          "e32",
+          "e46",
+          "e44",
+          "e15",
+          "e6",
+          "e50"
+        ]
+      },
+      "headline_0": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e7",
+          "e23"
+        ]
+      },
+      "headline_1": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e13"
+        ]
+      },
+      "headline_2": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e32",
+          "e11"
+        ]
+      },
+      "headline_3": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e46",
+          "e24"
+        ]
+      },
+      "headline_4": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44",
+          "e14"
+        ]
+      },
+      "headline_5": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e17",
+          "e15"
+        ]
+      },
+      "headline_6": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e6",
+          "e2"
+        ]
+      },
+      "headline_7": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e50",
+          "e25"
+        ]
+      },
+      "context_0": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e7"
+        ]
+      },
+      "change_0": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e7"
+        ]
+      },
+      "context_1": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e13"
+        ]
+      },
+      "change_1": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e13"
+        ]
+      },
+      "context_2": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e32"
+        ]
+      },
+      "change_2": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e32"
+        ]
+      },
+      "context_3": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e24"
+        ]
+      },
+      "change_3": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e46"
+        ]
+      },
+      "context_4": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44"
+        ]
+      },
+      "change_4": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44"
+        ]
+      },
+      "context_5": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e15"
+        ]
+      },
+      "change_5": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e17"
+        ]
+      },
+      "context_6": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e2"
+        ]
+      },
+      "change_6": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e6"
+        ]
+      },
+      "context_7": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e25"
+        ]
+      },
+      "change_7": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e50"
+        ]
+      },
+      "sentence_0": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44"
+        ]
+      },
+      "sentence_1": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44"
+        ]
+      },
+      "sentence_2": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44"
+        ]
+      },
+      "sentence_3": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e7",
+          "e23"
+        ]
+      },
+      "sentence_4": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e7",
+          "e4"
+        ]
+      },
+      "sentence_5": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e23",
+          "e7"
+        ]
+      },
+      "sentence_6": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e10",
+          "e33"
+        ]
+      },
+      "sentence_7": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e37",
+          "e10"
+        ]
+      },
+      "sentence_8": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e13",
+          "e26"
+        ]
+      },
+      "sentence_9": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e32",
+          "e28"
+        ]
+      },
+      "sentence_10": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e32",
+          "e19"
+        ]
+      },
+      "sentence_11": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e46"
+        ]
+      },
+      "sentence_12": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e24",
+          "e29"
+        ]
+      },
+      "sentence_13": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44",
+          "e14"
+        ]
+      },
+      "sentence_14": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44",
+          "e34"
+        ]
+      },
+      "sentence_15": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e15",
+          "e17"
+        ]
+      },
+      "sentence_16": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e12",
+          "e36"
+        ]
+      },
+      "sentence_17": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e6",
+          "e2"
+        ]
+      },
+      "sentence_18": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e22",
+          "e2"
+        ]
+      },
+      "sentence_19": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e50",
+          "e25"
+        ]
+      },
+      "sentence_20": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e25",
+          "e9"
+        ]
+      },
+      "sentence_21": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44"
+        ]
+      },
+      "sentence_22": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44"
+        ]
+      },
+      "sentence_23": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44"
+        ]
+      },
+      "sentence_24": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e44"
+        ]
+      }
+    },
+    "freshness": {
+      "checks": {
+        "c_7ac2ca8ec93baef8b67fdd99": {
+          "status": "new",
+          "development": "Nella notte tra l'8 e il 9 novembre sono annunciati per il 9 novembre colloqui ad Abu Dhabi su Ucraina-Russia, con mediazione Usa e presenza europea; non è ancora documentato un esito.",
+          "eventDate": "2026-11-09",
+          "evidence": "Adnkronos scrive che il 9 novembre “riprende il dialogo” ad Abu Dhabi con presenza europea; ANSA riporta Rubio sui “colloqui previsti” ad Abu Dhabi, quindi il punto corrente è l'annuncio/pending, non il risultato.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le verifiche live non mostrano smentite o sviluppi che superino l'annuncio dei colloqui previsti per il 9 novembre.",
+            "webUrls": [
+              "e7",
+              "e23"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "5cda2247195d7e2486ed",
+            "second": "1fba947b3650fec40886"
+          },
+          "sourceIds": [
+            "5cda2247195d7e2486ed",
+            "1fba947b3650fec40886",
+            "72cb30917aca20ba98ee",
+            "f7f835067eb35af86e18"
+          ],
+          "webUrls": [
+            "e7",
+            "e23"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_2a9a1e94393ac0df296adb28": {
+          "status": "new",
+          "development": "L'8 novembre è annunciata per il 10 novembre al Viminale la riunione del Comitato nazionale per l'ordine e la sicurezza pubblica sui rischi cyber.",
+          "eventDate": "2026-11-10",
+          "evidence": "AGI e Il Sole 24 Ore riferiscono la convocazione per martedì 10 novembre; ANSA conferma in parallelo la riunione Europol nella settimana successiva come contesto coordinato.",
+          "latest": {
+            "status": "current",
+            "evidence": "La verifica live conferma la riunione Europol e non mostra smentite sulla convocazione del Comitato per il 10 novembre.",
+            "webUrls": [
+              "e13"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "8dd902a168402352b509",
+            "second": "3644d2f3e3ad3189c7fe"
+          },
+          "sourceIds": [
+            "8dd902a168402352b509",
+            "3644d2f3e3ad3189c7fe",
+            "1552c1e556b6a19beb00"
+          ],
+          "webUrls": [
+            "e13"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_b6074efed4dd2fc100fa3bf6": {
+          "status": "new",
+          "development": "Tra il 7 e l'8 novembre viene conferito a Gadi Eisenkot l'incarico di formare il governo; il governo non risulta ancora formato e Netanyahu resta in carica durante le trattative.",
+          "eventDate": "2026-11-08",
+          "evidence": "Il Fatto e Domani riferiscono l'incarico e i 28 giorni per trovare una maggioranza; ANSA e altre fonti descrivono i veti politici ancora aperti.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le verifiche live confermano l'incarico come fatto recente e l'assenza di una maggioranza già formata o di un esecutivo già insediato.",
+            "webUrls": [
+              "e18",
+              "e11",
+              "e32"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "fd7f63594e0ba179e95d",
+            "second": "ac298a1cf67b49dbab52"
+          },
+          "sourceIds": [
+            "fd7f63594e0ba179e95d",
+            "ac298a1cf67b49dbab52",
+            "03908d9113fa0dc3cc62",
+            "f3de508cb8ab40b4f627",
+            "d4706f9e1d2848b4fa1f"
+          ],
+          "webUrls": [
+            "e18",
+            "e11",
+            "e32"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_4e4eb287499a228a3246b322": {
+          "status": "new",
+          "development": "L'8 novembre la protezione civile di Gaza riferisce cinque morti nel crollo di un cumulo di sabbia sulle tende, nel quadro degli allagamenti negli accampamenti.",
+          "eventDate": "2026-11-08",
+          "evidence": "TGcom24 attribuisce alla protezione civile di Gaza il bilancio di cinque morti; ANSA e Domani confermano il contesto di forti allagamenti nelle tendopoli della Striscia.",
+          "latest": {
+            "status": "current",
+            "evidence": "La verifica live conferma il bilancio riferito e segnala che restano aperti l'esito delle ricerche dei dispersi e l'impatto aggiornato degli allagamenti, senza elementi che smentiscano il fatto riferito.",
+            "webUrls": [
+              "e46",
+              "e24"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "77e39fd0c0723a82d3fb",
+            "second": "648dc9a9d5add052b2ad"
+          },
+          "sourceIds": [
+            "77e39fd0c0723a82d3fb",
+            "abafacc6174dc21774df",
+            "648dc9a9d5add052b2ad"
+          ],
+          "webUrls": [
+            "e46",
+            "e24"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_d79e40fe96b9dfbb8ae9c067": {
+          "status": "new",
+          "development": "La mattina del 9 novembre il decreto bollette è ancora descritto come pendente, con il tetto al gas in attesa di bollinatura e l'obiettivo del governo di portarlo in Consiglio dei ministri in giornata.",
+          "eventDate": "2026-11-09",
+          "evidence": "Repubblica riferisce il 9 novembre che la bollinatura della Ragioneria è ancora attesa; ANSA e altre fonti precedenti confermano i rinvii e l'obiettivo di arrivare al Cdm di lunedì.",
+          "latest": {
+            "status": "current",
+            "evidence": "La verifica live conferma che nelle fonti consultate il decreto non risulta ancora approvato né operativo; lo stato corrente resta quello di misura attesa e tecnicamente non chiusa.",
+            "webUrls": [
+              "e44",
+              "e14",
+              "e21"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "2f845c9e31472bb4d788",
+            "second": "892c1353e2193813364c"
+          },
+          "sourceIds": [
+            "2f845c9e31472bb4d788",
+            "892c1353e2193813364c",
+            "a6ae19feae5bc158982a",
+            "f3e98970f0cbcc48d291",
+            "web_a8fd2307825597d63109b196",
+            "web_5da25ed9239cd91dcb2030a5"
+          ],
+          "webUrls": [
+            "e44",
+            "e14",
+            "e21"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_607ad375ec1821291c6d842f": {
+          "status": "unverifiable",
+          "development": "È verificato che l'8 novembre, prima della scadenza a mezzanotte, fonti vicine a Flacks subordinavano un aggiornamento dell'offerta a un incontro con Meloni; non è però documentato nelle fonti correnti aperte l'esito della scadenza dopo la mezzanotte.",
+          "eventDate": "2026-11-08",
+          "evidence": "ANSA conferma scadenza a mezzanotte e la posizione di Flacks poche ore prima del termine. La verifica live segnala però che non è stato trovato un riscontro consultabile sull'outcome effettivo della gara dopo la scadenza, quindi lo stato corrente della vicenda resta incompleto.",
+          "latest": {
+            "status": "unverifiable",
+            "evidence": "Manca nelle evidenze correnti consultate una fonte che documenti quali offerte siano state effettivamente depositate o l'esito definitivo subito dopo la scadenza.",
+            "webUrls": [
+              "e15",
+              "e17",
+              "e12"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "1c43c394d49cc1418984",
+            "second": "d5f12a94d0a1c8bbb1ce"
+          },
+          "sourceIds": [
+            "1c43c394d49cc1418984",
+            "d5f12a94d0a1c8bbb1ce",
+            "23bdf45550210bbd229d",
+            "6e048e1ce55abf61c09a"
+          ],
+          "webUrls": [
+            "e15",
+            "e17",
+            "e12"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_82376d35ca7148cb48eebe83": {
+          "status": "new",
+          "development": "L'8 novembre Trump definisce improbabile un'altra offensiva su larga scala contro l'Iran, dopo i raid statunitensi riferiti il 7 novembre e mentre proseguono dichiarazioni negoziali contraddittorie.",
+          "eventDate": "2026-11-08",
+          "evidence": "Adnkronos attribuisce a Trump il giudizio di improbabilità di nuovi raid su larga scala; Euronews documenta i raid del 7 novembre e ANSA riporta le parole di Rubio sulle richieste iraniane giudicate inaccettabili.",
+          "latest": {
+            "status": "current",
+            "evidence": "La verifica live conferma il cambio di tono politico dell'8 novembre ma non documenta né tregua né accordo finale, quindi il racconto corrente resta quello di dichiarazioni de-escalatorie senza chiusura del dossier.",
+            "webUrls": [
+              "e6",
+              "e2"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "16cb95bcc1f35f8b8879",
+            "second": "a82efa90373a9b239ad3"
+          },
+          "sourceIds": [
+            "16cb95bcc1f35f8b8879",
+            "e33b0304fa9e3b679cc3",
+            "a82efa90373a9b239ad3"
+          ],
+          "webUrls": [
+            "e6",
+            "e2"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_938672bc276d538a13fd41b6": {
+          "status": "new",
+          "development": "Il 9 novembre si apre ad Antalya la COP31; l'elettrificazione al 35% dei consumi finali mondiali entro il 2035 è presentata come proposta/obiettivo della presidenza, non come accordo già accettato.",
+          "eventDate": "2026-11-09",
+          "evidence": "La pagina ONU e l'evento UN Indico fissano la COP31 dal 9 al 20 novembre 2026 ad Antalya; Domani e Rai News la presentano in apertura il 9 novembre con focus su implementazione ed elettrificazione.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le fonti ufficiali ONU consultate confermano che la conferenza è in corso dal 9 novembre; non emergono accordi finali che superino la formulazione di proposta negoziale sul 35%.",
+            "webUrls": [
+              "e50",
+              "e0",
+              "e25"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "02c8518d372fdf841e86",
+            "second": "fbf93f63375123b67156"
+          },
+          "sourceIds": [
+            "02c8518d372fdf841e86",
+            "fbf93f63375123b67156",
+            "145e6ac5579780155dda",
+            "e2233cf2dda66953fb1a"
+          ],
+          "webUrls": [
+            "e50",
+            "e0",
+            "e25"
+          ],
+          "previousStoryKeys": []
+        }
+      }
+    },
+    "researchRequired": [
+      "c_607ad375ec1821291c6d842f"
+    ]
+  },
+  "evidenceReferences": {
+    "e0": {
+      "url": "https://indico.un.org/event/1026106/",
+      "title": "https://indico.un.org/event/1026106/",
+      "webFor": [
+        "c_938672bc276d538a13fd41b6"
+      ]
+    },
+    "e1": {
+      "url": "https://it.euronews.com/2026/11/07/il-tunnel-del-brennero-sotto-attacco-hacker-sospetti-su-gruppo-filorusso",
+      "title": "Il tunnel del Brennero sotto attacco hacker, sospetti su gruppo filorusso",
+      "webFor": []
+    },
+    "e2": {
+      "url": "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati",
+      "title": "Gli USA colpiscono obiettivi in Iran meridionale, Trump parla di progressi nei negoziati | Euronews",
+      "webFor": [
+        "c_82376d35ca7148cb48eebe83"
+      ]
+    },
+    "e3": {
+      "url": "https://it.euronews.com/2026/11/08/israele-gadi-eisenkot-saro-incaricato-di-formare-il-nuovo-governo",
+      "title": "Israele, Gadi Eisenkot incaricato di formare il nuovo governo",
+      "webFor": []
+    },
+    "e4": {
+      "url": "https://it.euronews.com/2026/11/08/mosca-colpisce-infrastrutture-energetiche-in-ucraina-oltre-850mila-senza-elettricita",
+      "title": "Mosca colpisce infrastrutture energetiche in Ucraina: oltre 850mila senza elettricità",
+      "webFor": []
+    },
+    "e5": {
+      "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/11/07/il-governo-va-avanti-sul-decreto-bollette-nessuna-modifica-sostanziale_b690280f-b604-45c9-906c-3a070568f47c.html",
+      "title": "https://videoembed.ansa.it/sito/notizie/economia/2026/11/07/il-governo-va-avanti-sul-decreto-bollette-nessuna-modifica-sostanziale_b690280f-b604-45c9-906c-3a070568f47c.html",
+      "webFor": []
+    },
+    "e6": {
+      "url": "https://www.adnkronos.com/internazionale/esteri/iran-usa-trump-nuovo-attacco-news_Dqo369qIxMDBDtHAQ81bG",
+      "title": "Iran, Trump frena: \"Nuovo attacco è improbabile\"",
+      "webFor": [
+        "c_82376d35ca7148cb48eebe83"
+      ]
+    },
+    "e7": {
+      "url": "https://www.adnkronos.com/internazionale/esteri/ucraina-russia-zelensky-accusa-putin_6eWr6UIYZEvWNEzFA68akU",
+      "title": "Ucraina-Russia, Zelensky accusa Putin: \"Ha sfruttato la tregua per schierare soldati\"",
+      "webFor": [
+        "c_7ac2ca8ec93baef8b67fdd99"
+      ]
+    },
+    "e8": {
+      "url": "https://www.agi.it/cronaca/news/2026-11-05/allarme-bomba-voli-italia-dirottati-39889129/",
+      "title": "Massima allerta nei cieli: allarmi bomba su 25 voli europei, sei interessano gli scali italiani",
+      "webFor": []
+    },
+    "e9": {
+      "url": "https://www.agi.it/cronaca/news/2026-11-06/copernicus-ottobre-caldo-39910441/",
+      "title": "Ottobre 2026 il più caldo di tutti i tempi",
+      "webFor": []
+    },
+    "e10": {
+      "url": "https://www.agi.it/cronaca/news/2026-11-08/attacchi-hacker-comitato-sicurezza-39935456/",
+      "title": "Attacchi hacker: Piantedosi convoca il Comitato per la sicurezza. Tajani: \"Siamo in grado ...",
+      "webFor": []
+    },
+    "e11": {
+      "url": "https://www.ansa.it/amp/sito/notizie/mondo/2026/11/07/herzog-affida-a-eisenkot-lincarico-di-formare-il-governo-in-israele_a23fdf32-f6f2-45a5-ac13-96235962585a.html",
+      "title": "https://www.ansa.it/amp/sito/notizie/mondo/2026/11/07/herzog-affida-a-eisenkot-lincarico-di-formare-il-governo-in-israele_a23fdf32-f6f2-45a5-ac13-96235962585a.html",
+      "webFor": [
+        "c_b6074efed4dd2fc100fa3bf6"
+      ]
+    },
+    "e12": {
+      "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/06/ex-ilva-spenta-larea-a-caldo.-tavolo-sulla-cigs-aggiornato-al-10-novembre_ff5c4603-24e6-416c-9a44-ddcb5ec4c51c.html",
+      "title": "https://www.ansa.it/sito/notizie/cronaca/2026/11/06/ex-ilva-spenta-larea-a-caldo.-tavolo-sulla-cigs-aggiornato-al-10-novembre_ff5c4603-24e6-416c-9a44-ddcb5ec4c51c.html",
+      "webFor": [
+        "c_607ad375ec1821291c6d842f"
+      ]
+    },
+    "e13": {
+      "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/07/attacchi-informatici-e-mail-di-allarme-europol-convoca-riunione_54e848c6-198b-4891-a6f8-1678580cd549.html",
+      "title": "Attacchi informatici e mail di allarme, Europol convoca riunione",
+      "webFor": [
+        "c_2a9a1e94393ac0df296adb28"
+      ]
+    },
+    "e14": {
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/11/07/il-governo-va-avanti-sul-decreto-bollette-nessuna-modifica-sostanziale_b690280f-b604-45c9-906c-3a070568f47c.html",
+      "title": "https://www.ansa.it/sito/notizie/economia/2026/11/07/il-governo-va-avanti-sul-decreto-bollette-nessuna-modifica-sostanziale_b690280f-b604-45c9-906c-3a070568f47c.html",
+      "webFor": [
+        "c_d79e40fe96b9dfbb8ae9c067"
+      ]
+    },
+    "e15": {
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/11/08/ex-ilva-a-mezzanotte-scade-il-termine-per-le-offerte-vincolanti_99cfe7b4-0b94-4e3b-ae5c-fb43a5163cea.html",
+      "title": "https://www.ansa.it/sito/notizie/economia/2026/11/08/ex-ilva-a-mezzanotte-scade-il-termine-per-le-offerte-vincolanti_99cfe7b4-0b94-4e3b-ae5c-fb43a5163cea.html",
+      "webFor": [
+        "c_607ad375ec1821291c6d842f"
+      ]
+    },
+    "e16": {
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/11/08/ex-ilva-scade-il-termine-per-le-offerte-flacks-si-sfila_d6889385-e4fe-42af-85c4-a6d6ef0ad901.html",
+      "title": "Ex Ilva: scade il termine per le offerte, Flacks si sfila",
+      "webFor": []
+    },
+    "e17": {
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/11/08/fonti-flacks-lofferta-per-lex-ilva-solo-dopo-un-incontro-con_d6889385-e4fe-42af-85c4-a6d6ef0ad901.html",
+      "title": "https://www.ansa.it/sito/notizie/economia/2026/11/08/fonti-flacks-lofferta-per-lex-ilva-solo-dopo-un-incontro-con_d6889385-e4fe-42af-85c4-a6d6ef0ad901.html",
+      "webFor": [
+        "c_607ad375ec1821291c6d842f"
+      ]
+    },
+    "e18": {
+      "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/06/liberman-scombina-le-carte-di-eisenkot-e-apre-agli-ultraortodossi_d69bb583-5682-46a0-8c4a-42d59ff146f4.html",
+      "title": "https://www.ansa.it/sito/notizie/mondo/2026/11/06/liberman-scombina-le-carte-di-eisenkot-e-apre-agli-ultraortodossi_d69bb583-5682-46a0-8c4a-42d59ff146f4.html",
+      "webFor": [
+        "c_b6074efed4dd2fc100fa3bf6"
+      ]
+    },
+    "e19": {
+      "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/08/herzog-affida-a-eisenkot-lincarico-di-formare-il-nuovo-governo_9bce6d47-9f8f-434e-b62a-b429a911d586.html",
+      "title": "Eisenkot ha il mandato per il governo, 'momento fragile per la democrazia'",
+      "webFor": []
+    },
+    "e20": {
+      "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/08/ucraina-europei-e-francia-al-trilaterale-di-abu-dhabi-ma-i-volenterosi-si-esercitano_093f3a23-531b-4851-ab34-fd51d14f1168.html",
+      "title": "Ucraina: Europei e Francia al trilaterale di Abu Dhabi, ma i Volenterosi si esercitano",
+      "webFor": []
+    },
+    "e21": {
+      "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "title": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "webFor": [
+        "c_d79e40fe96b9dfbb8ae9c067"
+      ]
+    },
+    "e22": {
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/08/rubio-le-richieste-delliran-sono-inaccettabili_72014379-02e7-4a54-ac95-879b204c93ed.html",
+      "title": "Rubio, 'le richieste dell'Iran sono inaccettabili'",
+      "webFor": []
+    },
+    "e23": {
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/09/rubio-progressi-sullinfrastruttura-di-sicurezza-dopo-la-guerra-in-ucraina_5da65613-14ff-4424-9520-06c11764387b.html",
+      "title": "Rubio, 'progressi sull'infrastruttura di sicurezza dopo la guerra in Ucraina' - Ultima ora - Ansa.it",
+      "webFor": [
+        "c_7ac2ca8ec93baef8b67fdd99"
+      ]
+    },
+    "e24": {
+      "url": "https://www.ansa.it/sito/photogallery/primopiano/2026/11/07/gaza-accampamenti-nel-centro-della-striscia-i-piu-colpiti-dagli-allagamenti_e7497d37-f78b-4fab-b274-f63e5f436a19.html",
+      "title": "Gaza, accampamenti nel centro della Striscia i più colpiti dagli allagamenti",
+      "webFor": [
+        "c_4e4eb287499a228a3246b322"
+      ]
+    },
+    "e25": {
+      "url": "https://www.editorialedomani.it/ambiente/cop31-antalya-negoziare-clima-turchia-australia-elettrificazione-j5xyoj3k",
+      "title": "Il tempo è scaduto: l’elettrificazione è l’obiettivo della Cop31",
+      "webFor": [
+        "c_938672bc276d538a13fd41b6"
+      ]
+    },
+    "e26": {
+      "url": "https://www.editorialedomani.it/fatti/ivano-gabrielli-veri-hacker-depistatori-ed-emulazione-il-caos-nei-cieli-non-ha-una-regia-unica-lowdb95r",
+      "title": "Ivano Gabrielli: «Veri hacker, depistatori ed emulazione. Il caos nei cieli non ha una regia unica»",
+      "webFor": []
+    },
+    "e27": {
+      "url": "https://www.editorialedomani.it/politica/italia/governo-maggioranza-destra-consiglio-dei-ministri-decreto-bollette-rinviato-ucraina-fine-vita-meloni-authority-drpva3im",
+      "title": "Bollette, Ucraina e fine vita Il centrodestra è nel caos",
+      "webFor": []
+    },
+    "e28": {
+      "url": "https://www.editorialedomani.it/politica/mondo/israele-governo-eisenkot-netanyahu-herzog-maggioranza-partiti-arabi-n88q523r",
+      "title": "Israele, l’incarico a Eisenkot: 28 giorni per il nuovo governo",
+      "webFor": []
+    },
+    "e29": {
+      "url": "https://www.editorialedomani.it/politica/mondo/nubifragio-a-gaza-70mila-tende-allagate-anp-intervenga-lonu-gce2imrp",
+      "title": "Nubifragio a Gaza, 70mila tende allagate. Anp: «Intervenga l’Onu»",
+      "webFor": []
+    },
+    "e30": {
+      "url": "https://www.editorialedomani.it/politica/mondo/russia-bombarda-zelensky-ucraina-sanzioni-francia-colloqui-abu-dhabi-europa-pace-rnkn5923",
+      "title": "La Russia bombarda, Zelensky chiede più sanzioni. Parigi: «Saremo presenti ai negoziati ad Abu Dhabi»",
+      "webFor": []
+    },
+    "e31": {
+      "url": "https://www.ilfattoquotidiano.it/2026/11/08/ex-ilva-gara-offerte-vincolanti-notizie/8565030/",
+      "title": "Ex Ilva, a mezzanotte si chiude la gara per quel che resta dell&#8217;acciaieria. E Flacks si sfila: &#8220;Prima un incontro con Meloni&#8221;",
+      "webFor": []
+    },
+    "e32": {
+      "url": "https://www.ilfattoquotidiano.it/2026/11/08/israele-eisenkot-incarico-governo-notizie/8564884/",
+      "title": "Israele, Eisenkot incaricato di formare il governo: 28 giorni per l'esecutivo | Il Fatto Quotidiano.it",
+      "webFor": [
+        "c_b6074efed4dd2fc100fa3bf6"
+      ]
+    },
+    "e33": {
+      "url": "https://www.ilsole24ore.com/art/attacchi-informatici-piantedosi-convoca-comitato-nazionale-la-sicurezza-AJir8J9B",
+      "title": "Attacchi informatici, Piantedosi convoca il comitato nazionale per la sicurezza",
+      "webFor": []
+    },
+    "e34": {
+      "url": "https://www.ilsole24ore.com/art/caro-energia-confcommercio-bollette-sempre-piu-pesanti-urgente-ridurre-costi-AJ57zM8B",
+      "title": "Caro energia, Confcommercio: bollette sempre più pesanti, urgente ridurre i costi",
+      "webFor": []
+    },
+    "e35": {
+      "url": "https://www.ilsole24ore.com/art/cop31-focus-sull-elettrificazione-ma-l-italia-e-indietro-AJogpa8B",
+      "title": "Cop31, focus sull’elettrificazione ma l’Italia è indietro",
+      "webFor": []
+    },
+    "e36": {
+      "url": "https://www.ilsole24ore.com/art/ex-ilva-spenta-l-area-caldo-slitta-tavolo-la-cigs-AJXAVo7B",
+      "title": "Ex Ilva, spenta l’area a caldo. Slitta il tavolo per la Cigs",
+      "webFor": []
+    },
+    "e37": {
+      "url": "https://www.punto-informatico.it/guerra-ibrida-attacco-tunnel-brennero-smartbox/",
+      "title": "Guerra ibrida: attacco al tunnel del Brennero e Smartbox",
+      "webFor": []
+    },
+    "e38": {
+      "url": "https://www.quotidiano.net/cronaca/la-corsa-contro-il-tempo-2103b4fb",
+      "title": "La corsa contro il tempo per sbloccare il piano anti hacker. Ma saremo a regime tra 10 anni",
+      "webFor": []
+    },
+    "e39": {
+      "url": "https://www.quotidiano.net/economia/ex-ilva-offerte-entro-mezzanotte-la-gara-si-gioca-a-impianti-spenti-dh4phmsc",
+      "title": "Ex Ilva, offerte entro mezzanotte. Flacks Group si sfila dalla gara",
+      "webFor": []
+    },
+    "e40": {
+      "url": "https://www.quotidiano.net/esteri/a-gaza-600mila-sfollati-a-rischio-alluvione-si-scava-intorno-alle-tende-per-deviare-lacqua-video-ul71icxg",
+      "title": "A Gaza 600mila sfollati a rischio alluvione, si scava intorno alle tende per deviare l’acqua. Video",
+      "webFor": []
+    },
+    "e41": {
+      "url": "https://www.quotidiano.net/esteri/governo-israele-netanyahu-eisenkot-setmewxa",
+      "title": "Israele, Eisenkot incaricato di formare il nuovo governo. Liberman: “Un governo di minoranza incoronerà Netanyahu entro 6 mesi”",
+      "webFor": []
+    },
+    "e42": {
+      "url": "https://www.rainews.it/articoli/2026/11/clima-la-cop31-si-apre-fra-divisioni-e-ritardi-il-mondo-brucia-i-governi-sono-distratti-5dbcf4eb-72e5-415f-97ca-5ada6bad1838.html",
+      "title": "Clima, la COP31 si apre fra divisioni e ritardi. Il mondo brucia, i governi sono distratti",
+      "webFor": []
+    },
+    "e43": {
+      "url": "https://www.repubblica.it/economia/2026/11/09/news/decreto_bollette_tetto_gas-425709323/",
+      "title": "Dl Bollette, pagano le imprese energetiche. Sconto ai consumatori",
+      "webFor": []
+    },
+    "e44": {
+      "url": "https://www.repubblica.it/economia/2026/11/09/news/decreto_bollette_tetto_gas-425709323/amp/",
+      "title": "https://www.repubblica.it/economia/2026/11/09/news/decreto_bollette_tetto_gas-425709323/amp/",
+      "webFor": [
+        "c_d79e40fe96b9dfbb8ae9c067"
+      ]
+    },
+    "e45": {
+      "url": "https://www.repubblica.it/esteri/2026/11/09/news/vertice_usa_russia_ucraina_europei_abu_dhabi-425709059/",
+      "title": "Al trilaterale sull’Ucraina presenti anche gli europei. Da Mosca doppia minaccia",
+      "webFor": []
+    },
+    "e46": {
+      "url": "https://www.tgcom24.mediaset.it/2026/video/gaza-crollo-sabbia-tendopoli-morti_118779519-02k.shtml",
+      "title": "Gaza, un cumulo di sabbia crolla sulle tende: muoiono tre bambini e due donne",
+      "webFor": [
+        "c_4e4eb287499a228a3246b322"
+      ]
+    },
+    "e47": {
+      "url": "https://www.tgcom24.mediaset.it/mondo/israele-herzog-eisenkot-nuovo-governo_118749810-202602k.shtml",
+      "title": "Israele, Herzog affida a Eisenkot l'incarico di formare un nuovo governo: \"C'è urgenza per una nuova leadership di cui ci si possa fidare\"",
+      "webFor": []
+    },
+    "e48": {
+      "url": "https://www.today.it/attualita/tajani-cyberattacchi-strategia-est.html",
+      "title": "Tajani e i cyberattacchi: \"C&#039;è una strategia, guardiamo a est. Se serve siamo pronti a reagire\"",
+      "webFor": []
+    },
+    "e49": {
+      "url": "https://www.today.it/economia/decreto-bollette-bis-prezzo-gas-risparmio-sconto.html",
+      "title": "Arriva il nuovo decreto bollette col tetto al prezzo del gas: come funziona e quanto si risparmia",
+      "webFor": []
+    },
+    "e50": {
+      "url": "https://www.un.org/en/climatechange/cop31",
+      "title": "https://www.un.org/en/climatechange/cop31",
+      "webFor": [
+        "c_938672bc276d538a13fd41b6"
+      ]
+    }
+  }
+}

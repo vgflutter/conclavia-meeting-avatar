@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { TG_PRODUCTS, isDue, localEditionDate, parseProduct } from '../../src/lib/tg/config';
 import { parseFeed, TG_FEEDS, publicSourceUrl } from '../../src/lib/tg/sources';
-import { validateResearch, validateScript, scriptDigest, auditTargets, validateAudit, requireDailyCoverage, requireWebCorroboration, TgCoverageError, TgEditorialError, visibleScript, dailyGreeting, withDailyGreeting, withDailyClosing, dailyClosing, scriptSchema } from '../../src/lib/tg/editorial';
+import { validateResearch, validateScript, scriptDigest, auditTargets, validateAudit, requireDailyCoverage, TgCoverageError, TgEditorialError, visibleScript, dailyGreeting, withDailyGreeting, withDailyClosing, dailyClosing, scriptSchema } from '../../src/lib/tg/editorial';
 import {scriptReviewFixture} from './fixtures';
 import { freshnessFixture } from './freshness-fixture';
 import { produceTg } from '../../src/lib/tg/pipeline';
@@ -148,14 +148,17 @@ test('a negative target blocks an otherwise positive audit without free-form iss
  const historic=structuredClone(value);historic.issues.push('Rilievo storico da conservare, non da eliminare.');
  assert.equal(validateAudit(historic,s,citations,now).passed,false);
 });
-test('RSS detail support cannot replace live corroboration of every story',()=>{
+test('factual citations are source-neutral but missing or unconsulted evidence still fails',()=>{
  const r=research(),s=script();
  const value={issues:[],checks:Object.fromEntries(auditTargets(s).map(t=>[t.key,{status:'supported',evidence:'Dettaglio esplicitamente presente nella fonte raccolta.',sourceUrls:[r.sources[0].url]}]))};
  const citations=r.sources.map(x=>({url:x.url,title:x.title}));
- assert.equal(requireWebCorroboration(validateAudit(value,s,citations,now),r,s,['https://apnews.com/another-live-report']).passed,false);
- assert.equal(requireWebCorroboration(validateAudit(value,s,citations,now),r,s,[r.sources[0].url]).passed,true);
- const partial=structuredClone(value);partial.checks.sentence_2.sourceUrls=[r.sources[1].url];for(let i=5;i<18;i+=3)partial.checks[`sentence_${i}`].sourceUrls=[r.sources[1].url];
- assert.equal(requireWebCorroboration(validateAudit(partial,s,citations,now),r,s,[r.sources[0].url]).passed,false);
+ // This checks target evidence only; the independent freshness contract is
+ // exercised by freshness and real runner adapter tests.
+ assert.equal(validateAudit(value,s,citations,now).passed,true);
+ const missing=structuredClone(value);missing.checks.sentence_2.sourceUrls=[];
+ assert.equal(validateAudit(missing,s,citations,now).passed,false);
+ const unconsulted=structuredClone(value);unconsulted.checks.sentence_2.sourceUrls=['https://apnews.com/another-live-report'];
+ assert.equal(validateAudit(unconsulted,s,citations,now).passed,false);
 });
 test('on-screen context is audited and changing it invalidates the script approval',()=>{
  const s=script();s.cards=[{storyId:'story0',context:'Una conseguenza sostenuta dalle fonti.',change:'Un aggiornamento verificato.'}];

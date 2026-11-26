@@ -14,11 +14,16 @@ import {tgSpeechPlan,directedTgPassage,tgSpeechPassages} from './speech-plan';
 import type { TgAsset, TgCue, TgManifest, TgProduct, TgResearch, TgScript } from './types';
 import {directDailyCueMotion} from './performance-direction';
 import {scoredNarration} from './script-review';
-import { assembleAlex2Take, recordAlex2Passages } from './alex2-speech';
+import { assembleAlex2Take, recordAlex2Passages,readDailyBookends,dailyBookendPassage,type DailyBookendAssets } from './alex2-speech';
 import { dailyRenderFps, naturalDailyClock } from './media-contract';
 import { alex2Config, alex2ConfigDigest } from './alex2-config';
 import {wave} from './wave';
+import {DAILY_RENDER_PROFILE,dailyProductionRenderOptions} from './daily-render-profile';
 import {manualTextApprovalIsCurrent} from './text-approval';
+import {assertHistoricalMediaPermit,type HistoricalMediaPermit} from './historical-rehearsal';
+import {DAILY_FIXED_OPENING,DAILY_FIXED_CLOSING,hasDailyFixedBookends} from './narrative-policy';
+import {newsSeparatorsEnabled,newsSeparatorsAreBound} from './news-separator-policy';
+import {dailyStudioStyle,dailyBookendRevision} from './bookend-revision';
 export {wave} from './wave';
 export async function command(file: string, args: string[], signal: AbortSignal) {
   const child = spawn(file, args, { stdio: ['ignore', 'pipe', 'pipe'], signal });
@@ -30,8 +35,38 @@ export async function command(file: string, args: string[], signal: AbortSignal)
   return output;
 }
 export class TgDurationError extends Error { constructor(public ratio: number, public actualSeconds: number) { super('Il parlato richiede una revisione del minutaggio'); } }
-export async function synthesize(id: string, product: TgProduct, date: string, research: TgResearch, script: TgScript, signal: AbortSignal, options:{naturalDuration?:boolean;textApproval?:import('./types').TgJob['textApproval']}={}): Promise<TgManifest> {
-  if(product.textReviewMode==='manual'&&!manualTextApprovalIsCurrent({product,date,script,textApproval:options.textApproval}))throw new Error('Serve l’OK manuale dell’utente sul testo e sullo score prima di creare la voce');
+/** Legacy placement for archived mixes. Future editions use measured acoustic
+ * boundaries in insertNewsSeparators, not this timestamp-gap heuristic. */
+export function dailyStingStarts(pcm:Buffer,cues:TgCue[],seconds=2){
+ const starts:number[]=[];
+ for(let i=1;i<cues.length;i++){
+  const before=cues[i-1],after=cues[i];
+  if(before.storyId===after.storyId||['intro','outro'].includes(before.storyId)||['intro','outro'].includes(after.storyId))continue;
+  const from=Math.max(before.end,after.start-seconds);
+  if(from>=0&&from+seconds<=after.start+1/SPEECH_SAMPLE_RATE&&from+seconds<=pcm.length/(SPEECH_SAMPLE_RATE*2))starts.push(from);
+ }
+ return starts;
+}
+/** Existing local mix, reusable without contacting a speech provider. */
+export async function mixDailyBookends(dir:string,bookends:DailyBookendAssets,receipt:NonNullable<TgManifest['bookends']>,signal:AbortSignal){
+  const length=receipt.closingStart-receipt.openingSeconds,n=receipt.stingStarts.length;
+  // loudnorm/resampler flush PTS can jump despite an intact PCM sample count.
+  // Keep that unchanged sample clock before trimming or joining fixed video.
+  const filter=[`[0:a]atrim=start=${receipt.openingSeconds}:end=${receipt.closingStart},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo,asetpts=N/SR/TB,apad,atrim=duration=${length}[voice]`,
+    '[1:a]aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo[opening]',
+    '[2:a]aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo[closing]'];
+  const separator=receipt.newsSeparators?bookends.newsSeparator:undefined;
+  if(receipt.newsSeparators&&!separator)throw Error('Asset dello stacco approvato mancante');
+  if(n){filter.push(`[3:a]aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo,volume=${separator?.gain??.42},asplit=${n}${receipt.stingStarts.map((_,i)=>`[sting${i}]`).join('')}`);
+    receipt.stingStarts.forEach((at,i)=>filter.push(`[sting${i}]adelay=${Math.round((at-receipt.openingSeconds)*48000)}S:all=1[placed${i}]`));
+    filter.push(`[voice]${receipt.stingStarts.map((_,i)=>`[placed${i}]`).join('')}amix=inputs=${n+1}:normalize=0:duration=first[middle]`);
+  }else filter.push('[voice]anull[middle]');
+  filter.push('[opening][middle][closing]concat=n=3:v=0:a=1[master]');
+  await command('ffmpeg',['-y','-v','error','-i',path.join(dir,'raw.wav'),'-i',path.resolve(bookends.opening.audio),'-i',path.resolve(bookends.closing.audio),...(n?['-i',path.resolve(separator?.file??bookends.sting.file)]:[]),'-filter_complex',filter.join(';'),'-map','[master]','-ar','48000','-ac','2','-c:a','pcm_s24le',path.join(dir,'track.wav')],signal);
+}
+export async function synthesize(id: string, product: TgProduct, date: string, research: TgResearch, script: TgScript, signal: AbortSignal, options:{naturalDuration?:boolean;textApproval?:import('./types').TgJob['textApproval'];historicalRehearsal?:HistoricalMediaPermit}={}): Promise<TgManifest> {
+  const historical=options.historicalRehearsal?assertHistoricalMediaPermit(id,product,date,research,script,options.historicalRehearsal):undefined;
+  if(!historical&&product.textReviewMode==='manual'&&!manualTextApprovalIsCurrent({product,date,script,textApproval:options.textApproval}))throw new Error('Serve l’OK manuale dell’utente sul testo e sullo score prima di creare la voce');
   if (process.env.PODCAST_SPEECH_ENABLED !== 'true') throw new Error('Voci TG non abilitate');
   const narration=scoredNarration(script);
   const speech=tgSpeechPlan(product),cache=path.join(jobDirectory(id),'.speech');
@@ -41,13 +76,20 @@ export async function synthesize(id: string, product: TgProduct, date: string, r
   if (naturalDailyClock(product)) {
     if (product.edition !== 'it' || product.language !== 'it' || product.presenters !== 1) throw new Error('Alex 2 è approvato per Italia con un presentatore; configurare separatamente gli altri cast');
     const voiceConfigSha256=alex2ConfigDigest(alex2Config());
-    const take = assembleAlex2Take(await recordAlex2Passages(id,narration.sentences,signal),date);
+    const separators=newsSeparatorsEnabled(product,date);
+    const bookends=hasDailyFixedBookends(narration.sentences)?await readDailyBookends(date,dailyBookendRevision(date)):undefined;
+    if(separators&&!bookends)throw new Error('Le nuove edizioni Daily richiedono sigle e stacchi approvati prima della voce');
+    if(bookends&&bookends.voiceConfigSha256!==voiceConfigSha256)throw new Error('La configurazione Alex 2 differisce dalle sigle approvate: nessuna sostituzione o nuova sintesi automatica');
+    const passages=await recordAlex2Passages(id,bookends?narration.sentences.slice(DAILY_FIXED_OPENING.length,-DAILY_FIXED_CLOSING.length):narration.sentences,signal,{editionDate:date,...(bookends?{previousText:DAILY_FIXED_OPENING.map(s=>s.text).join(' '),nextText:DAILY_FIXED_CLOSING.map(s=>s.text).join(' ')}:{})});
+    const take = assembleAlex2Take(bookends?[await dailyBookendPassage(bookends,'opening'),...passages,await dailyBookendPassage(bookends,'closing')]:passages,date,{newsSeparators:separators});
     if(take.seconds<minimumDailySeconds(product)||take.seconds>=600)throw new TgDurationError(take.seconds/product.seconds,take.seconds);
     const dir=jobDirectory(id);
     await writeFile(path.join(dir,'raw.wav'),wave(take.pcm),{mode:0o600});
     await writeFile(path.join(dir,'word-timings.json'),JSON.stringify({version:1,sources:take.timingSources,words:take.words}),{mode:0o600});
-    await command('ffmpeg',['-y','-v','error','-i',path.join(dir,'raw.wav'),'-af',`apad=pad_dur=2,atrim=duration=${take.seconds},loudnorm=I=-16:TP=-1.5:LRA=11`,'-ar',String(SPEECH_SAMPLE_RATE),path.join(dir,'track.wav')],signal);
-    return {...editionManifest(product,date,research,script,take.cues,take.seconds),speech,fps:50,voiceConfigSha256,lipSync:'word-anchored-estimate',openingPause:take.openingPause};
+    const receipt=bookends?{revision:bookends.revision,openingSeconds:bookends.opening.seconds,closingStart:Math.round((take.seconds-bookends.closing.seconds)*50)/50,stingStarts:take.newsSeparators?.transitions.map(t=>t.start)??[],...(take.newsSeparators?{newsSeparators:take.newsSeparators}:{})}:undefined;
+    if(bookends&&receipt)await mixDailyBookends(dir,bookends,receipt,signal);
+    else await command('ffmpeg',['-y','-v','error','-i',path.join(dir,'raw.wav'),'-af',`apad=pad_dur=2,atrim=duration=${take.seconds},loudnorm=I=-16:TP=-1.5:LRA=11`,'-ar',String(SPEECH_SAMPLE_RATE),path.join(dir,'track.wav')],signal);
+    return {...editionManifest(product,date,research,script,take.cues,take.seconds),speech,fps:50,voiceConfigSha256,lipSync:'word-anchored-estimate',openingPause:take.openingPause,...(receipt?{bookends:receipt}:{}),...(historical?{demo:true,historicalRehearsal:historical}:{})};
   }
   const chunks: Buffer[] = [], measured:TgCue[]=[]; let offset=0;
   for (const passage of tgSpeechPassages(narration.sentences)) {
@@ -107,12 +149,29 @@ function editionManifest(product:TgProduct,date:string,research:TgResearch,scrip
     .sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)).map(s=>({...s,headline:script.headlines?.find(h=>h.storyId===s.id)?.title??product.name,
       whyItMatters:script.cards?.find(c=>c.storyId===s.id)?.context??'',changedSinceYesterday:script.cards?.find(c=>c.storyId===s.id)?.change??''}))};
 }
-export async function renderMedia(id: string, manifest: TgManifest, signal: AbortSignal): Promise<TgAsset[]> {
+/** Reuse the already encoded fixed video; one complete audio clock, one mux. */
+export async function joinDailyVideo(dir:string,format:'landscape'|'portrait',manifest:TgManifest,bookends:DailyBookendAssets,signal:AbortSignal){
+  const receipt=manifest.bookends!,files=[path.resolve(bookends.opening.videos[format].file),path.join(dir,`dynamic-${format}.mp4`),path.resolve(bookends.closing.videos[format].file)],durations=[bookends.opening.seconds,receipt.closingStart-receipt.openingSeconds,bookends.closing.seconds];
+  const list=path.join(dir,'concat-'+format+'.txt');
+  await writeFile(list,files.map((file,i)=>`file '${file.replace(/'/gu,"'\\''")}'\nduration ${durations[i]}\n`).join(''),{mode:0o600});
+  await command('ffmpeg',['-y','-v','error','-f','concat','-safe','0','-i',list,'-i',path.join(dir,'track.wav'),'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t',String(manifest.seconds),'-movflags','+faststart',path.join(dir,format+'.mp4.partial.mp4')],signal);
+}
+export async function renderMedia(id: string, manifest: TgManifest, signal: AbortSignal, formats:readonly ('landscape'|'portrait')[]=['landscape','portrait'], onVideosReady?:(videos:TgAsset[])=>Promise<void>): Promise<TgAsset[]> {
   const { chromium } = await import('@playwright/test');
   const origin = new URL(process.env.TG_RENDER_ORIGIN || 'http://127.0.0.1:3105');
   if (!['http:', 'https:'].includes(origin.protocol) || origin.username || origin.password || origin.pathname !== '/') throw new Error('Origine renderer TG non valida');
-  const browser = await chromium.launch({ ...(process.env.TG_CHROME_CHANNEL ? { channel: process.env.TG_CHROME_CHANNEL } : {}) });
   const dir = jobDirectory(id); await mkdir(dir, { recursive: true, mode: 0o700 });
+  if(!newsSeparatorsAreBound(manifest))throw new Error('Stacchi Daily non conformi: rendering fermato');
+  const bookends=manifest.bookends?await readDailyBookends(manifest.date,manifest.bookends.revision):undefined;
+  if(bookends&&bookends.revision!==manifest.bookends!.revision)throw new Error('Le sigle del master non corrispondono agli asset approvati');
+  const studio=dailyStudioStyle(bookends?.revision);
+  const renderOptions=naturalDailyClock(manifest.product)?dailyProductionRenderOptions(manifest,JSON.parse(await readFile(path.join(dir,'word-timings.json'),'utf8'))):undefined;
+  const renderReceipt=renderOptions?{version:1,profile:DAILY_RENDER_PROFILE,state:'video-rendered',
+   manifestSha256:createHash('sha256').update(JSON.stringify(manifest)).digest('hex'),
+   wordTimingsSha256:createHash('sha256').update(JSON.stringify(renderOptions.words)).digest('hex'),
+   direction:renderOptions.direction,performance:renderOptions.performance,cardLabels:renderOptions.cardLabels,
+   ...(studio?{styleReference:studio}:{})}:undefined;
+  const browser = await chromium.launch({ ...(process.env.TG_CHROME_CHANNEL ? { channel: process.env.TG_CHROME_CHANNEL } : {}) });
   const assets: TgAsset[] = [];
   const fps=dailyRenderFps(manifest.product);
   try {
@@ -122,21 +181,31 @@ export async function renderMedia(id: string, manifest: TgManifest, signal: Abor
     if(!/^\/[a-zA-Z0-9/_-]+\/?$/u.test(renderPath))throw new Error('Percorso renderer non valido');
     await page.goto(new URL(renderPath, origin).toString());
     await page.waitForFunction(() => Boolean((window as unknown as {conclaviaTgRender?: unknown}).conclaviaTgRender));
-    for (const portrait of [false, true]) {
+    for (const format of formats) {
+      const portrait=format==='portrait';
       signal.throwIfAborted();
-      await page.evaluate(({ manifest, portrait }) => (window as unknown as {conclaviaTgRender: {prepare(m: unknown, p: boolean): void}}).conclaviaTgRender.prepare(manifest, portrait), { manifest, portrait });
+      const prepared=await page.evaluate(({ manifest, portrait, renderOptions }) => (window as unknown as {conclaviaTgRender: {prepare(m: unknown, p: boolean,o?:unknown):{profile?:string;styleReference?:string}|undefined}}).conclaviaTgRender.prepare(manifest, portrait,renderOptions), { manifest, portrait,renderOptions });
+      if(renderOptions&&prepared?.profile!==DAILY_RENDER_PROFILE)throw Error('Renderer non aggiornato al profilo Combinata: nessun ritorno silenzioso alla vecchia regia');
+      if(studio&&prepared?.styleReference!==studio)throw Error('Il renderer non ha caricato lo studio delle sigle selezionate');
       const name = portrait ? 'portrait.mp4' as const : 'landscape.mp4' as const, temporary = path.join(dir, name + '.partial.mp4');
-      const encoder = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-vcodec', 'mjpeg', '-i', 'pipe:0', '-i', path.join(dir, 'track.wav'), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-t', String(manifest.seconds), '-movflags', '+faststart', temporary], { stdio: ['pipe', 'ignore', 'pipe'], signal });
+      const from=manifest.bookends?.openingSeconds??0,to=manifest.bookends?.closingStart??manifest.seconds,length=to-from;
+      if(bookends)await page.evaluate(({from,fps})=>{const api=(window as unknown as {conclaviaTgRender:{frame(t:number,capture?:boolean):string}}).conclaviaTgRender;for(let t=Math.max(0,from-3);t<from-1e-7;t+=1/fps)api.frame(t,false);},{from,fps});
+      const rendered=bookends?path.join(dir,'dynamic-'+name):temporary;
+      const streamOptions=bookends?[
+       ...(!studio?['-vf',`fade=t=in:st=0:d=0.16:color=0xfafbfc,fade=t=out:st=${Math.max(0,length-.16)}:d=0.16:color=0xfafbfc`]:[]),'-an',
+      ]:['-c:a','aac','-b:a','160k'];
+      const encoder = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-vcodec', 'mjpeg', '-i', 'pipe:0',...(bookends?[]:['-i',path.join(dir,'track.wav')]),'-c:v', 'libx264', '-preset', 'veryfast', '-crf',studio?'17':'20','-pix_fmt', 'yuv420p',...streamOptions,'-t', String(length), '-movflags', '+faststart', rendered], { stdio: ['pipe', 'ignore', 'pipe'], signal });
       encoder.stderr.resume(); const closed = once(encoder, 'close');
-      try { for (let frame = 0; frame < Math.round(manifest.seconds * fps); frame+=12) {
+      try { for (let frame = Math.round(from*fps); frame < Math.round(to * fps); frame+=12) {
         signal.throwIfAborted();
         const batch=await page.evaluate(({from,count,fps})=>{
          const api=(window as unknown as {conclaviaTgRender:{frame(t:number):string;sample?():{texts?:{overflow:boolean}[]}}}).conclaviaTgRender;
          const frames:string[]=[];for(let i=0;i<count;i++){frames.push(api.frame((from+i)/fps));if(api.sample?.().texts?.some(t=>t.overflow))throw Error('Testo oltre il layout approvato');}return frames;
-        },{from:frame,count:Math.min(12,Math.round(manifest.seconds*fps)-frame),fps});
+        },{from:frame,count:Math.min(12,Math.round(to*fps)-frame),fps});
         for(const data of batch)if (!encoder.stdin.write(Buffer.from(data, 'base64'))) await Promise.race([once(encoder.stdin, 'drain'),closed.then(()=>{throw new Error('Encoder TG interrotto durante il rendering');})]);
       } encoder.stdin.end(); const [code] = await closed; if (code !== 0) throw new Error('Encoder TG non riuscito'); }
       catch (error) { encoder.kill('SIGTERM'); await closed.catch(() => undefined); throw error; }
+      if(bookends)await joinDailyVideo(dir,portrait?'portrait':'landscape',manifest,bookends,signal);
       const probe = JSON.parse(await command('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=width,height,codec_name,avg_frame_rate', '-of', 'json', temporary], signal));
       const video=probe.streams.find((s:{codec_name:string})=>s.codec_name==='h264'), rate=String(video?.avg_frame_rate).split('/').map(Number);
       if(!Number.isFinite(rate[0]/rate[1])||Math.abs(rate[0]/rate[1]-fps)>.01)throw new Error('Frequenza video TG non conforme');
@@ -145,9 +214,14 @@ export async function renderMedia(id: string, manifest: TgManifest, signal: Abor
       await rename(temporary, path.join(dir, name)); assets.push(await inspectArtifact(id, name, duration));
     }
   } finally { await browser.close(); }
+  const covers=onVideosReady?.([...assets]).catch(error=>{
+    console.warn('Copertine Daily da ritentare:',error instanceof Error?error.message:'errore sconosciuto');
+  });
+  if(renderReceipt)await writeFile(path.join(dir,'render-profile.json'),JSON.stringify(renderReceipt),{mode:0o600});
   await command('ffmpeg', ['-y', '-v', 'error', '-i', path.join(dir, 'track.wav'), '-c:a', 'libmp3lame', '-b:a', '160k', path.join(dir, 'audio.mp3')], signal);
   assets.push(await inspectArtifact(id, 'audio.mp3', manifest.seconds));
-  assets.push(await writeArtifact(id, 'captions.vtt', captionsVtt(manifest)));
+  assets.push(await writeArtifact(id, 'captions.vtt', captionsVtt(manifest,renderOptions?.words)));
   assets.push(await writeArtifact(id, 'manifest.json', JSON.stringify(manifest)));
+  await covers;
   return assets;
 }

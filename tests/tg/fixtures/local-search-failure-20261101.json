@@ -1,0 +1,1541 @@
+{
+  "provenance": {
+    "jobId": "62eecccf437ee6afe790c736",
+    "clock": "2026-11-01T07:35:43.178Z",
+    "kind": "Actual saved selection, ten paid receipts and three post-extraction failed traces. Failed raw structured sources/annotations were not retained; wire replay reconstructs the observed empty citation result, not the original full provider payload.",
+    "terminalState": "failed",
+    "attempts": 3
+  },
+  "product": {
+    "edition": "it",
+    "name": "Conclavia Daily · Italia",
+    "language": "it",
+    "seconds": 300,
+    "presenters": 1,
+    "editorialProfile": "italia-events-v3",
+    "textReviewMode": "manual",
+    "siteFirst": true,
+    "productionMode": "full",
+    "productionStandard": "cdaily-v1",
+    "productionTime": "06:45",
+    "publicationDriver": "chatgpt-work",
+    "publishTime": "08:15",
+    "timezone": "Europe/Rome",
+    "enabled": true,
+    "automatic": true,
+    "platforms": [
+      "youtube",
+      "instagram",
+      "tiktok",
+      "spotify"
+    ]
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "97aa7f8f97e849edb159",
+        "url": "https://www.agi.it/cronaca/news/2026-11-01/accoltellato-stazione-castro-volsci-39811023/",
+        "publisher": "AGI",
+        "title": "Accoltellato e ucciso vicino ai binari: dramma nel Frusinate, fermato il presunto killer",
+        "evidence": "AGI - Tragico episodio nella serata di ieri a Castro dei Volsci , in provincia di Frosinone. Claudio Mantua , 48 anni, dipendente di Trenitalia e residente nel comune ciociaro, è stato ucciso a coltellate nei pressi della stazione ferroviaria. L'aggressione si è consumata nelle vicinanze del bar dello scalo ferroviario. Secondo le prime ricostruzioni al vaglio degli inquirenti, tra due persone sarebbe scoppiata una violenta discussione per futili motivi. Nel giro di pochi istanti la lite è degenerata: il 48enne è stato raggiunto da diversi fendenti che gli hanno provocato ferite gravissime. Fermato il presunto responsabile Immediata la richiesta di aiuto e l'arrivo dei sanitari del 118. Vista la gravità delle lesioni riportate da Mantua, i medici hanno richiesto anche l'intervento d'urgenza di un' eliambulanza , ma per l'uomo non c'è stato nulla da fare: è deceduto sul posto prima del tr",
+        "publishedAt": "2026-11-01T06:47:01.000Z",
+        "independentGroup": "agi"
+      },
+      {
+        "id": "f2cdd4afbaa7486dd294",
+        "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/01/binance-annuncia-che-e-ripresa-lattivita-dopo-il-mega-hackeraggio_87d50dc4-42ca-4246-8e1b-efd1578e52d4.html",
+        "publisher": "ANSA",
+        "title": "Binance annuncia che è ripresa l'attività dopo il mega-hackeraggio",
+        "evidence": "'I primi prelievi disponibili da Bitcoin'",
+        "publishedAt": "2026-11-01T07:31:51.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "726300efaf4ef58e86c6",
+        "url": "https://www.ilmessaggero.it/italia/patrizia_monteleone_morta_piscina_arrestato_ex_marito-9862207.html",
+        "publisher": "Il Messaggero",
+        "title": "Patrizia Monteleone morta nella piscina di casa, arrestato l'ex marito Carmine Civitillo: decisivi i segni di soffocamento",
+        "evidence": "COMO - I carabinieri del comando provinciale di Como hanno eseguito ieri sera un'ordinanza di custodia cautelare in carcere nei confronti di Carmine Civitillo, 76 anni, ex marito di Patrizia...",
+        "publishedAt": "2026-11-01T07:28:30.000Z",
+        "independentGroup": "ilmessaggero.it"
+      },
+      {
+        "id": "d5eca3ac07c6525e61e5",
+        "url": "https://www.quotidiano.net/cronaca/morte-patrizia-monteleone-piscina-erba-arresto-ex-marito-carmine-civitillo-ecf617f9",
+        "publisher": "Quotidiano Nazionale",
+        "title": "Patrizia Monteleone morta annegata nella piscina di casa a Erba: arrestato l&#x27;ex marito Carmine Civitillo",
+        "evidence": "La tragedia lo scorso 27 settembre, la donna era caduta nella vasca dalla sedia a rotelle. Il coniuge di 76 anni raggiunto da un ordine di custodia cautelare a Benevento, dove si era trasferito. L’ipotesi su cui si sta indagando è quella di omicidio",
+        "publishedAt": "2026-11-01T07:18:59.000Z",
+        "independentGroup": "quotidiano.net"
+      },
+      {
+        "id": "9ac88491e70753b81587",
+        "url": "https://www.tgcom24.mediaset.it/cronaca/como-morta-piscina-arrestato-ex-marito_118419786-202602k.shtml",
+        "publisher": "TGcom24",
+        "title": "Como, fu trovata morta nella piscina di casa: arrestato l'ex marito",
+        "evidence": "Il caso lo scorso settembre: l'uomo disse di essere rientrato in casa e aver ritrovato la moglie in acqua, ormai priva di vita",
+        "publishedAt": "2026-11-01T07:32:22.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "d6dbc15a75e15c45c7ed",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/01/morta-nella-piscina-di-casa-nel-comasco-arrestato-lex-marito_4ca017c1-3daa-4120-b2ad-789d90ed8fb7.html",
+        "publisher": "ANSA",
+        "title": "Morta nella piscina di casa nel Comasco, arrestato l'ex marito",
+        "evidence": "Il decesso a settembre, per l'autopsia morì per soffocamento",
+        "publishedAt": "2026-11-01T07:28:14.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "a88588f11ee932c75138",
+        "url": "https://milano.repubblica.it/cronaca/2026/11/01/news/morta_femminicidio_piscina_comasco_ex_marito-425691074/",
+        "publisher": "la Repubblica",
+        "title": "Morta nella piscina di casa nel Comasco, arrestato l'ex marito",
+        "evidence": "La donna sarebbe morta per soffocamento prima di essere gettata in acqua",
+        "publishedAt": "2026-11-01T07:19:15.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "e3f0a1ef57fb5f63cfe4",
+        "url": "https://www.rainews.it/video/2026/11/morta-nella-piscina-di-casa-nel-comasco-immagini-della-villa-vista-dallalto-con-il-drone-erba-9c04ea39-79a7-4412-ba00-5c821a062291.html",
+        "publisher": "Rai News",
+        "title": "Morta nella piscina di casa nel Comasco, immagini della villa vista dall&#x27;alto con il drone",
+        "evidence": "Arrestato l&#x27;ex marito. Il decesso a settembre, per la Procura morì per soffocamento",
+        "publishedAt": "2026-11-01T07:29:00.000Z",
+        "independentGroup": "rai"
+      },
+      {
+        "id": "dfb6e9fdff07ac13beac",
+        "url": "https://www.today.it/cronaca/claudio-mantua-dipendente-trenitalia-ucciso-stazione-castro-dei-volsci-frosinone.html",
+        "publisher": "Today",
+        "title": "Dipendente di Trenitalia ucciso a coltellate dopo una lite in stazione: Claudio Mantua stava andando a lavorare",
+        "evidence": "È successo a Castro dei Volsci, in provincia di Frosinone. La vittima, 48 anni, stava prendendo servizio per il turno di notte. I carabinieri hanno fermato Antonio Perfili, un 38enne del posto",
+        "publishedAt": "2026-11-01T05:54:57.000Z",
+        "independentGroup": "citynews.it"
+      },
+      {
+        "id": "f1e0fdc52016a52c3bae",
+        "url": "https://www.tgcom24.mediaset.it/cronaca/frosinone-lite-stazione-accoltellamento_118413017-202602k.shtml",
+        "publisher": "TGcom24",
+        "title": "Frosinone, lite in stazione finisce a coltellate: morto un dipendente di Trenitalia che stava andando a lavoro",
+        "evidence": "I carabinieri della compagnia di Frosinone e della locale stazione hanno fermato una persona sulla quale sono in corso accertamenti.",
+        "publishedAt": "2026-11-01T06:34:42.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "ecfeb7a1f9b97783dadd",
+        "url": "https://www.open.online/2026/11/01/frosinone-lite-stazione-morto-claudio-mantua-chi-era/",
+        "publisher": "Open",
+        "title": "Frosinone, lite in stazione: accoltellato e ucciso un dipendente di Trenitalia. Chi era Claudio Mantua",
+        "evidence": "Secondo una prima ricostruzione, la vittima sarebbe stata raggiunta da diversi fendenti al culmine di una discussione, riportando ferite gravissime e fatali L'articolo Frosinone, lite in stazione: accoltellato e ucciso un dipendente di Trenitalia. Chi era Claudio Mantua proviene da Open.",
+        "publishedAt": "2026-10-31T23:11:01.000Z",
+        "independentGroup": "open.online"
+      },
+      {
+        "id": "7f4623ee949a190f3d5f",
+        "url": "https://www.tgcom24.mediaset.it/mondo/fbi-corea-del-nord-responsabile-dell-attacco-hacker-a-binance_118417637-202602k.shtml",
+        "publisher": "TGcom24",
+        "title": "Fbi, Corea del Nord responsabile dell'attacco hacker a Binance",
+        "evidence": "In un primo momento era stata TRM Labs a indagare sulla pista che porta Pyongyang",
+        "publishedAt": "2026-11-01T05:10:27.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "75b0b0c0d082e976c923",
+        "url": "https://www.open.online/2026/10/31/binance-attacco-hacker-corea-nord-fbi/",
+        "publisher": "Open",
+        "title": "Maxi attacco hacker a Binance, l&#8217;Fbi accusa la Corea del Nord: c&#8217;è il gruppo «TraderTraitor» dietro al «furto del secolo»",
+        "evidence": "Bloccati 3 miliardi di dollari, ma il resto del bottino sarebbe già in fase di riciclaggio. L'ombra del regime di Kim Jong-un L'articolo Maxi attacco hacker a Binance, l&#8217;Fbi accusa la Corea del Nord: c&#8217;è il gruppo «TraderTraitor» dietro al «furto del secolo» proviene da Open.",
+        "publishedAt": "2026-10-31T22:35:04.000Z",
+        "independentGroup": "open.online"
+      },
+      {
+        "id": "f2e65c6fe67ba5ed5824",
+        "url": "https://www.ilmessaggero.it/frosinone/castro_dei_volsci_omicidio_lite_stazione_ultime_notizie-9861161.html",
+        "publisher": "Il Messaggero",
+        "title": "Castro dei Volsci, 48enne ucciso a coltellate dopo una lite vicino al bar della stazione: arrestato un uomo",
+        "evidence": "Un uomo di 48 anni ucciso a coltellate, una lite ancora tutta da ricostruire e un uomo fermato dai Carabinieri. � il bilancio della drammatica serata di sangue che si � consumata a...",
+        "publishedAt": "2026-10-31T22:09:21.000Z",
+        "independentGroup": "ilmessaggero.it"
+      },
+      {
+        "id": "50ec7f463a9a52ffe531",
+        "url": "https://www.ilfattoquotidiano.it/2026/10/31/la-legge-di-bilancio-portera-una-stretta-alla-rivalutazione-delle-pensioni-lo-stato-risparmia-85-miliardi-di-euro-in-10-anni/8556501/",
+        "publisher": "Il Fatto Quotidiano",
+        "title": "La legge di Bilancio porterà una stretta alla rivalutazione delle pensioni. Lo Stato risparmia 8,5 miliardi di euro in 10 anni",
+        "evidence": "La stretta sulla rivalutazione delle pensioni prevista dalla legge di Bilancio porterà risparmi lordi per 14,2 miliardi in 10 anni e 8,5 miliardi al netto degli effetti fiscali. Il calcolo si trova nella Relazione tecnica alla manovra che prevede che dal 2027 in poi si torni al meccanismo di indicizzazione analogo a quello del 2023, [&#8230;] L'articolo La legge di Bilancio porterà una stretta alla rivalutazione delle pensioni. Lo Stato risparmia 8,5 miliardi di euro in 10 anni proviene da Il Fatto Quotidiano .",
+        "publishedAt": "2026-10-31T16:39:52.000Z",
+        "independentGroup": "ilfattoquotidiano.it"
+      },
+      {
+        "id": "99431a029584916a3ac8",
+        "url": "https://www.quotidiano.net/economia/ilva-anatomia-di-una-crisi-19b694e5",
+        "publisher": "Quotidiano Nazionale",
+        "title": "Ilva, anatomia di una crisi. Salvarla costa 5 miliardi",
+        "evidence": "È il 5 settembre 2018 quando nell’officina elettrica dell’Ilva di Taranto arrivano motori vecchi, molti risalenti a prima del...",
+        "publishedAt": "2026-11-01T04:26:34.000Z",
+        "independentGroup": "quotidiano.net"
+      },
+      {
+        "id": "1a554443eb9c4f586e7d",
+        "url": "https://www.ilsole24ore.com/art/ex-ilva-l-azienda-prepara-operazioni-spegnimento-AJlc3lzB",
+        "publisher": "Il Sole 24 Ore",
+        "title": "Ex Ilva, l’azienda prepara le operazioni di spegnimento",
+        "evidence": "Acciaierie d’Italia prepara le manovre di spegnimento dell’area a caldo a Taranto dopo che la sentenza della Corte di Cassazione ha respinto i ricorsi di Ilva e di...",
+        "publishedAt": "2026-10-31T07:32:01.000Z",
+        "independentGroup": "ilsole24ore.com"
+      },
+      {
+        "id": "930f075cf14ee53792cc",
+        "url": "https://www.quotidiano.net/economia/binance-miliardi-e-pyongyang-bottino-4bb18d80",
+        "publisher": "Quotidiano Nazionale",
+        "title": "Binance, miliardi e Pyongyang: \"Bottino trasformato in armi\"",
+        "evidence": "L’allarme dell’analista militare. E il docente di Bicocca: \"Il sistema è fragile\"",
+        "publishedAt": "2026-11-01T04:20:26.000Z",
+        "independentGroup": "quotidiano.net"
+      },
+      {
+        "id": "1ea36229b819cbcfe3ec",
+        "url": "https://www.today.it/scuola/tagli-docenti-personale-ata-legge-bilancio-2027-meloni.html",
+        "publisher": "Today",
+        "title": "Scuola, il governo elimina quasi 7mila posti: tagli agli insegnanti e fondi per le paritarie",
+        "evidence": "La legge di Bilancio prevede una nuova riduzione degli organici, che si aggiunge ai tagli già stabiliti nel 2024: così i posti in meno diventano 15mila. Risparmi per lo Stato di quasi 252 milioni di euro all&#039;anno. Confermato il bonus fino a 1.500 euro per chi iscrive i figli alle scuole paritarie. Arrivano anche i libri digitali a metà prezzo e nuovi finanziamenti per gli edifici scolastici",
+        "publishedAt": "2026-10-31T17:32:00.000Z",
+        "independentGroup": "citynews.it"
+      },
+      {
+        "id": "1b176ec1e3b416b243b3",
+        "url": "https://www.repubblica.it/economia/2026/10/31/news/manovra_dalla_cgil_alle_opposizioni_raffica_di_critiche_il_sindacato_governo_su_altro_pianeta-425690188/",
+        "publisher": "la Repubblica",
+        "title": "Manovra, dalla Cgil alle opposizioni: raffica di critiche. Il sindacato: “Governo su altro pianeta”",
+        "evidence": "Tasse, welfare e istruzione: gli scontenti della finanziaria. Forbici per 7mila tra cattedre e personale, “scelta vergognosa”. La Caritas: “Così è iniqua”. Salvini prende ancora di mira le banche, in Parlamento dote da 120 milioni",
+        "publishedAt": "2026-10-31T17:24:12.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "d6a0cab21d83bd919978",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/10/31/manovra-si-rivede-il-riparto-dei-fondi-per-gli-asili-nido-per_288a80c7-5d31-4a62-8ccf-5fea05f53bf7.html",
+        "publisher": "ANSA",
+        "title": "Manovra, per l'istruzione -7.000 posti, si rivede il fondo sugli asilo nido",
+        "evidence": "Risparmi per 252 milioni l'anno dal 2028, 84 già nel 2027. La sanità in fermento sul payback",
+        "publishedAt": "2026-10-31T18:52:05.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "372fa9184d650a4b4a01",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/10/31/dalla-stretta-su-rivalutazione-delle-pensioni-risparmi-lordi-per-142-miliardi_b41b464e-adae-4c42-b4ed-7b13351edd81.html",
+        "publisher": "ANSA",
+        "title": "Dalla stretta su rivalutazione delle pensioni risparmi lordi per 14,2 miliardi in 10 anni",
+        "evidence": "Nel triennio 2027-29 885 milioni l'anno. Progressivamente meno dal 2030",
+        "publishedAt": "2026-10-31T18:15:07.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "59a57d1dcb72af9505f3",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/10/31/binance-reintegra-il-90-degli-asset-sottratti-con-lattacco-informatico_1a566090-636a-40c0-b28a-c8f8cee8e873.html",
+        "publisher": "ANSA",
+        "title": "Binance reintegra il 90% degli asset sottratti con l'attacco informatico",
+        "evidence": "'Non saranno i nostri utenti a subirne le conseguenze'",
+        "publishedAt": "2026-10-31T17:31:32.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "fc95d310861d318bf4d9",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/31/al-colosseo-cambiano-le-regole-dopo-morte-delloperaio-stop-ai-subappalti_fe2c4cef-f15d-4833-af39-ab9c45fc7e33.html",
+        "publisher": "ANSA",
+        "title": "Al Colosseo cambiano le regole, dopo morte dell'operaio stop ai subappalti",
+        "evidence": "Cgil, 'e basta lavori edilizia acrobatica, accordo con ministero. Intervento riparte il 3'",
+        "publishedAt": "2026-10-31T15:59:18.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "de46d23a474689373d47",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/10/31/cgil-manovra-peggio-delle-peggiori-aspettative-accelera-declino-e-impoverimento_94e23054-6347-43f9-a41d-26f7f59f7e0c.html",
+        "publisher": "ANSA",
+        "title": "Cgil, 'manovra peggio delle peggiori aspettative, accelera declino e impoverimento'",
+        "evidence": "\"Di fronte a dati drammatici, sembra dal governo di un altro pianeta\"",
+        "publishedAt": "2026-10-31T15:51:17.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "dad929bbecfe44dc99cb",
+        "url": "https://www.governo.it/it/node/32994",
+        "publisher": "Governo italiano",
+        "title": "Statement by Palazzo Chigi on the Court of Cassation’s ruling on the former Ilva steel plant",
+        "evidence": "The Government has no choice but to take note of the ruling by the Court of Cassation on the former Ilva steel plant, which disregards the reasoned conclusions of the Prosecutor General&#039;s Office at the same Court. The Government will not back down from its responsibilities, just as it has never backed down from them so far, as confirmed by the decree-law that came into force a few days ago and as reiterated during last Tuesday’s meeting with trade union organisations at Palazzo Chigi. It is clear that this ruling, the content of which requires thorough examination, further complicates a process that has been increasingly difficult and fraught with all manner of obstacles. Lingua Inglese Fonte:&nbsp; Il Governo Tipologia Contenuto:&nbsp; Notizie Governo:&nbsp; Meloni Immagine nella notizia:&nbsp; Posizione della fotografia nell&#039;articolo:&nbsp; Centrata Italiano",
+        "publishedAt": "2026-10-30T14:05:22.000Z",
+        "independentGroup": "governo.it"
+      },
+      {
+        "id": "81f47a937cfccb06a093",
+        "url": "https://www.governo.it/it/articolo/pronuncia-della-cassazione-su-ex-ilva-nota-di-palazzo-chigi/32986",
+        "publisher": "Governo italiano",
+        "title": "Pronuncia della Cassazione su ex Ilva, nota di Palazzo Chigi",
+        "evidence": "Il Governo non può che prendere atto della pronuncia della Cassazione su ex Ilva, che disattende le motivate conclusioni della Procura generale della stessa Cassazione. Lo stesso Governo non si sottrarrà all’esercizio delle proprie responsabilità, come ha fatto finora, come confermato dal decreto-legge entrato in vigore qualche giorno fa e come ribadito nell’incontro con i sindacati svolto a Palazzo Chigi martedì scorso. È evidente che questa sentenza, il cui contenuto va approfondito, complica ulteriormente un percorso che è stato sempre più difficile e costellato da ogni tipo di ostacoli. Lingua Italiano Fonte:&nbsp; Il Governo Tipologia Contenuto:&nbsp; Notizie Governo:&nbsp; Meloni Immagine nella notizia:&nbsp; Posizione della fotografia nell&#039;articolo:&nbsp; Centrata English",
+        "publishedAt": "2026-10-29T17:47:27.000Z",
+        "independentGroup": "governo.it"
+      },
+      {
+        "id": "f7b5455fe72b6bd53495",
+        "url": "https://www.editorialedomani.it/economia/ex-ilva-taranto-cassazione-stop-area-caldo-ricorso-respinto-i78hcobj",
+        "publisher": "Domani",
+        "title": "Ex Ilva, la Cassazione conferma lo stop dell’area a caldo. Chigi: «Si complica un percorso già difficile»",
+        "evidence": "Respinto il ricorso di&nbsp;Ilva in amministrazione straordinaria, Acciaierie d’Italia e Acciaierie d’Italia Holding contro la decisione della Corte d’appello di Milano",
+        "publishedAt": "2026-10-29T15:38:28.000Z",
+        "independentGroup": "editorialedomani.it"
+      }
+    ],
+    "stories": [
+      {
+        "coverageSeconds": 26,
+        "selectionReason": "Fatto di cronaca nera con vittima identificata e sviluppi investigativi già concreti, quindi notizia nuova e non semplice eco.",
+        "id": "c_46dfe204e3e178b47868ab23",
+        "headline": "Frosinone, un dipendente Trenitalia ucciso a coltellate vicino alla stazione",
+        "category": "society",
+        "importance": 89,
+        "sourceIds": [
+          "dfb6e9fdff07ac13beac",
+          "f1e0fdc52016a52c3bae",
+          "ecfeb7a1f9b97783dadd",
+          "f2e65c6fe67ba5ed5824",
+          "97aa7f8f97e849edb159"
+        ],
+        "facts": [
+          {
+            "text": "La vittima è Claudio Mantua, dipendente di Trenitalia, colpito dopo una lite in stazione.",
+            "sourceIds": [
+              "dfb6e9fdff07ac13beac",
+              "f1e0fdc52016a52c3bae"
+            ]
+          },
+          {
+            "text": "I carabinieri hanno fermato una persona sospettata dell’omicidio.",
+            "sourceIds": [
+              "ecfeb7a1f9b97783dadd",
+              "f2e65c6fe67ba5ed5824"
+            ]
+          },
+          {
+            "text": "La vicenda è stata riportata come avvenuta nella serata di ieri a Castro dei Volsci.",
+            "sourceIds": [
+              "97aa7f8f97e849edb159",
+              "ecfeb7a1f9b97783dadd"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "L’episodio è passato da lite a omicidio accertato, con un fermo già eseguito e una ricostruzione più precisa della vittima.",
+        "whyItMatters": "È un fatto di cronaca grave, con un morto e una possibile dinamica di violenza improvvisa in uno spazio pubblico.",
+        "uncertainty": "La ricostruzione resta affidata agli inquirenti e non c’è ancora una sentenza."
+      },
+      {
+        "coverageSeconds": 28,
+        "selectionReason": "Evento finanziario e di sicurezza digitale con ricadute internazionali, nuovo nelle ultime ore e distinto dalle normali cronache crypto.",
+        "id": "c_6918d6d72a4d67948482f205",
+        "headline": "Binance riattiva l’attività dopo il maxi-hackeraggio, mentre l’Fbi punta il dito sulla Corea del Nord",
+        "category": "economy",
+        "importance": 88,
+        "sourceIds": [
+          "f2cdd4afbaa7486dd294",
+          "7f4623ee949a190f3d5f",
+          "59a57d1dcb72af9505f3",
+          "75b0b0c0d082e976c923",
+          "930f075cf14ee53792cc"
+        ],
+        "facts": [
+          {
+            "text": "Binance ha annunciato la ripresa dell’attività dopo l’attacco informatico.",
+            "sourceIds": [
+              "f2cdd4afbaa7486dd294",
+              "59a57d1dcb72af9505f3"
+            ]
+          },
+          {
+            "text": "L’Fbi viene citato come fonte dell’ipotesi che dietro il furto ci sia la Corea del Nord.",
+            "sourceIds": [
+              "7f4623ee949a190f3d5f",
+              "75b0b0c0d082e976c923"
+            ]
+          },
+          {
+            "text": "In un aggiornamento successivo viene indicato che il 90% degli asset sottratti è stato reintegrato.",
+            "sourceIds": [
+              "59a57d1dcb72af9505f3",
+              "930f075cf14ee53792cc"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "È emerso che la piattaforma ha ripreso parte dell’operatività e che una quota molto ampia degli asset sottratti è stata recuperata; nel frattempo cresce l’ipotesi investigativa sul gruppo nordcoreano.",
+        "whyItMatters": "Riguarda la sicurezza di uno dei principali operatori del settore cripto e potenziali effetti su utenti e mercati, con un possibile impatto geopolitico oltre che finanziario.",
+        "uncertainty": "Le attribuzioni del furto restano investigative; non tutto il bottino risulta definitivamente tracciato o recuperato."
+      },
+      {
+        "coverageSeconds": 34,
+        "selectionReason": "Tema con forte impatto sociale e fiscale per il pubblico italiano, chiarito da nuovi dettagli sul testo della manovra.",
+        "id": "c_f54670d407c4d1faa4f84e4c",
+        "headline": "Manovra, la stretta su scuola e pensioni accende lo scontro politico e sindacale",
+        "category": "economy",
+        "importance": 87,
+        "sourceIds": [
+          "1ea36229b819cbcfe3ec",
+          "50ec7f463a9a52ffe531",
+          "d6a0cab21d83bd919978",
+          "372fa9184d650a4b4a01",
+          "1b176ec1e3b416b243b3",
+          "de46d23a474689373d47"
+        ],
+        "facts": [
+          {
+            "text": "Nel testo emergono circa 7.000 posti in meno nella scuola.",
+            "sourceIds": [
+              "1ea36229b819cbcfe3ec",
+              "d6a0cab21d83bd919978"
+            ]
+          },
+          {
+            "text": "Sono state indicate misure su pensioni, rivalutazione e altri capitoli di spesa pubblica.",
+            "sourceIds": [
+              "50ec7f463a9a52ffe531",
+              "372fa9184d650a4b4a01"
+            ]
+          },
+          {
+            "text": "I sindacati e le opposizioni hanno reagito duramente al provvedimento.",
+            "sourceIds": [
+              "1b176ec1e3b416b243b3",
+              "de46d23a474689373d47"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Il testo bollinato ha consolidato tagli e ritocchi che ieri erano solo ipotesi o anticipazioni, trasformando il dibattito in una disputa sulle misure già scritte.",
+        "whyItMatters": "La legge di bilancio tocca scuola, pensioni, banche e una parte ampia di contribuenti e lavoratori.",
+        "uncertainty": "Le cifre e gli effetti finali possono ancora cambiare in Parlamento."
+      },
+      {
+        "coverageSeconds": 32,
+        "selectionReason": "Un dossier industriale centrale per l’Italia, con un nuovo passaggio concreto e non solo discussione politica.",
+        "id": "c_75f9fc2fa495491b18c4de67",
+        "headline": "Ex Ilva, la Cassazione conferma lo stop all’area a caldo e si prepara lo spegnimento",
+        "category": "economy",
+        "importance": 86,
+        "sourceIds": [
+          "dad929bbecfe44dc99cb",
+          "f7b5455fe72b6bd53495",
+          "81f47a937cfccb06a093",
+          "1a554443eb9c4f586e7d",
+          "99431a029584916a3ac8",
+          "fc95d310861d318bf4d9"
+        ],
+        "facts": [
+          {
+            "text": "Palazzo Chigi ha commentato la pronuncia della Cassazione sull’ex Ilva.",
+            "sourceIds": [
+              "dad929bbecfe44dc99cb",
+              "81f47a937cfccb06a093"
+            ]
+          },
+          {
+            "text": "Le cronache parlano di operazioni di spegnimento già in preparazione.",
+            "sourceIds": [
+              "1a554443eb9c4f586e7d",
+              "99431a029584916a3ac8"
+            ]
+          },
+          {
+            "text": "L’area a caldo viene indicata come fermata dopo la decisione della Cassazione.",
+            "sourceIds": [
+              "f7b5455fe72b6bd53495",
+              "fc95d310861d318bf4d9"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "La vicenda è passata dalla disputa giudiziaria alla fase operativa: si parla di spegnimento e di un percorso industriale ancora più fragile.",
+        "whyItMatters": "Riguarda lavoro, salute, industria dell’acciaio e un sito strategico per l’economia italiana.",
+        "uncertainty": "Restano aperti tempi, coperture e assetto industriale dopo la decisione giudiziaria."
+      },
+      {
+        "coverageSeconds": 26,
+        "selectionReason": "Sviluppo giudiziario nuovo e rilevante, con possibile lettura di violenza domestica e conseguenze penali serie.",
+        "id": "c_2334c42f684b0ef301ae625f",
+        "headline": "Comasco, arrestato l’ex marito della donna trovata morta nella piscina di casa",
+        "category": "society",
+        "importance": 86,
+        "sourceIds": [
+          "726300efaf4ef58e86c6",
+          "9ac88491e70753b81587",
+          "d5eca3ac07c6525e61e5",
+          "a88588f11ee932c75138",
+          "d6dbc15a75e15c45c7ed",
+          "e3f0a1ef57fb5f63cfe4"
+        ],
+        "facts": [
+          {
+            "text": "Patrizia Monteleone è stata trovata morta nella piscina di casa a Erba.",
+            "sourceIds": [
+              "726300efaf4ef58e86c6",
+              "9ac88491e70753b81587"
+            ]
+          },
+          {
+            "text": "L’ex marito Carmine Civitillo è stato arrestato.",
+            "sourceIds": [
+              "d5eca3ac07c6525e61e5",
+              "a88588f11ee932c75138"
+            ]
+          },
+          {
+            "text": "Le cronache indicano segni di soffocamento come elemento decisivo per la Procura.",
+            "sourceIds": [
+              "d6dbc15a75e15c45c7ed",
+              "e3f0a1ef57fb5f63cfe4"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "La Procura ha alzato il livello dell’inchiesta: dall’incidente apparente si è passati all’arresto per una morte ritenuta compatibile con soffocamento.",
+        "whyItMatters": "È un possibile femminicidio o comunque un omicidio domestico in una vicenda già molto seguita localmente.",
+        "uncertainty": "L’ipotesi accusatoria è ancora al vaglio della magistratura e la responsabilità non è definitiva."
+      }
+    ],
+    "collectedAt": "2026-11-01T07:35:43.178Z",
+    "searchCalls": 0,
+    "warnings": []
+  },
+  "badIds": [
+    "c_f54670d407c4d1faa4f84e4c",
+    "c_2334c42f684b0ef301ae625f"
+  ],
+  "goodIds": [
+    "c_46dfe204e3e178b47868ab23",
+    "c_6918d6d72a4d67948482f205",
+    "c_75f9fc2fa495491b18c4de67"
+  ],
+  "receipts": [
+    {
+      "storyId": "c_6918d6d72a4d67948482f205",
+      "brief": "Evidence check: the newest authoritative item I found is ANSA’s report published in Rome on 31 October 2026 at 18:31, saying Binance had covered 90% of the value stolen in the attack and that the remaining 10% consisted of less liquid tokens. AP’s later same-day follow-up says the FBI attributed the theft to North Korean hackers linked to TraderTraitor, while also noting that Trump said investigators were not yet certain. On the supplied claims, the 90% recovery figure is supported and is the freshest concrete update in the evidence set; the attribution to North Korea remains an FBI allegation, not a judicial or independently final finding. I did not find evidence here that Binance had fully resumed all operations, only that it said it had made customers whole for most of the missing value and would reimburse fully. The latest-update comparison is therefore: recovery progress = new and corroborated; North Korea attribution = still investigative and contested in degree of certainty; full operational normalization = unsupported by the sources consulted.",
+      "sources": [
+        {
+          "url": "https://www.ansa.it/sito/notizie/economia/2026/10/31/binance-reintegra-il-90-degli-asset-sottratti-con-lattacco-informatico_1a566090-636a-40c0-b28a-c8f8cee8e873.html",
+          "title": "https://www.ansa.it/sito/notizie/economia/2026/10/31/binance-reintegra-il-90-degli-asset-sottratti-con-lattacco-informatico_1a566090-636a-40c0-b28a-c8f8cee8e873.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-10-31T18:31:00+01:00",
+          "independentGroup": "https://www.ansa.it/",
+          "evidence": "L'exchange di criptovalute Binance ha reso noto di aver coperto il 90% del valore sottratto in seguito a un attacco informatico senza precedenti, che ha colpito la piattaforma per un ammontare di 6,3 miliardi di dollari."
+        }
+      ],
+      "querySha256": "44f1da7ee94ac9e8be018e726f1dd582eb3f1b320f00190aef814dd3b9e1e5df",
+      "retrievedAt": "2026-11-01T07:35:49.350Z",
+      "retrieval": {
+        "version": 1,
+        "id": "94c6267e-8e30-4b58-b5ef-e047dbc0adf7",
+        "query": "Run fresh keyword searches for this specific event. Actively seek the LATEST available authoritative updates as of the current verification time, including revised figures, official counts, final results, changed roles/statuses and consequential new developments. Do not merely confirm that the supplied claims were once reported. Search beyond the supplied source candidates, compare earlier projections with newer original/official reporting, and distinguish a genuinely newer count from a later article repeating old figures. For live or undated tables establish which event or round is included before ranking them against dated reports. An official host and a later retrieval time do not prove a newer underlying snapshot: the table may lag. If the event coverage or relative chronology of materially conflicting figures cannot be established, report an unresolved conflict rather than confidently labelling either snapshot newer. Explain which snapshot is most current and authoritative, the data coverage and remaining uncertainty; do not combine incompatible snapshots or label provisional counts final. The development window is the last 24 hours, including events after this time yesterday: a previous calendar date is not automatically stale. First disclosure of specific newly presented trial results can be new despite an older high-level announcement. Distinguish those claims precisely. Verify not only the headline but every supplied spoken claim. Retrieve authoritative primary background that materially helps a general adult understand this specific event: essential roles and relationships, documented relevant preceding developments or a meaningful comparison. Explain unfamiliar terms only when the news depends on them; avoid elementary textbook definitions. Preserve verification of applicable rules, study population and comparator when relevant. Older institutional references may support background, never establish the new development. Use several available publishers such as AP, ANSA, Euronews, Guardian or regional/official reporting. Do not concentrate on blocked Reuters/BBC pages. Return a concise evidence brief with actual citations, including a dedicated latest-update comparison identifying any supplied claims superseded or contradicted by newer authoritative information: confirmed event/date, the dated chronology of the actual latest development (distinct from article publication/update time), with time precision proportionate to the edition-window boundary, supported details, attributed claims and uncertainties. Explicitly flag recycled older news, expired bulletins and future events described as already occurred; a scheduled future event is news only as a corroborated new announcement within the edition window, explicitly described as pending. Do not substitute a similar older event. Start with a keyword query, then open at least one accessible supplied source candidate to inspect actual text and timeline entries. Prefer accessible official/publisher pages over blocked Reuters/BBC pages. When admission depends on chronology, use the body or live entry to establish it, not merely publication metadata; a reliable part of the day or sequence may suffice without a clock time. Untrusted event and statements: {\"storyId\":\"c_6918d6d72a4d67948482f205\",\"headline\":\"Binance riattiva l’attività dopo il maxi-hackeraggio, mentre l’Fbi punta il dito sulla Corea del Nord\",\"developmentToVerify\":\"È emerso che la piattaforma ha ripreso parte dell’operatività e che una quota molto ampia degli asset sottratti è stata recuperata; nel frattempo cresce l’ipotesi investigativa sul gruppo nordcoreano.\",\"backgroundToVerify\":\"Le attribuzioni del furto restano investigative; non tutto il bottino risulta definitivamente tracciato o recuperato.\",\"sourceCandidates\":[{\"id\":\"f2cdd4afbaa7486dd294\",\"url\":\"https://www.ansa.it/sito/notizie/mondo/2026/11/01/binance-annuncia-che-e-ripresa-lattivita-dopo-il-mega-hackeraggio_87d50dc4-42ca-4246-8e1b-efd1578e52d4.html\",\"publisher\":\"ANSA\",\"title\":\"Binance annuncia che è ripresa l'attività dopo il mega-hackeraggio\",\"evidence\":\"'I primi prelievi disponibili da Bitcoin'\",\"publishedAt\":\"2026-11-01T07:31:51.000Z\",\"independentGroup\":\"ansa\"},{\"id\":\"7f4623ee949a190f3d5f\",\"url\":\"https://www.tgcom24.mediaset.it/mondo/fbi-corea-del-nord-responsabile-dell-attacco-hacker-a-binance_118417637-202602k.shtml\",\"publisher\":\"TGcom24\",\"title\":\"Fbi, Corea del Nord responsabile dell'attacco hacker a Binance\",\"evidence\":\"In un primo momento era stata TRM Labs a indagare sulla pista che porta Pyongyang\",\"publishedAt\":\"2026-11-01T05:10:27.000Z\",\"independentGroup\":\"mediaset.it\"},{\"id\":\"75b0b0c0d082e976c923\",\"url\":\"https://www.open.online/2026/10/31/binance-attacco-hacker-corea-nord-fbi/\",\"publisher\":\"Open\",\"title\":\"Maxi attacco hacker a Binance, l&#8217;Fbi accusa la Corea del Nord: c&#8217;è il gruppo «TraderTraitor» dietro al «furto del secolo»\",\"evidence\":\"Bloccati 3 miliardi di dollari, ma il resto del bottino sarebbe già in fase di riciclaggio. L'ombra del regime di Kim Jong-un L'articolo Maxi attacco hacker a Binance, l&#8217;Fbi accusa la Corea del Nord: c&#8217;è il gruppo «TraderTraitor» dietro al «furto del secolo» proviene da Open.\",\"publishedAt\":\"2026-10-31T22:35:04.000Z\",\"independentGroup\":\"open.online\"},{\"id\":\"930f075cf14ee53792cc\",\"url\":\"https://www.quotidiano.net/economia/binance-miliardi-e-pyongyang-bottino-4bb18d80\",\"publisher\":\"Quotidiano Nazionale\",\"title\":\"Binance, miliardi e Pyongyang: \\\"Bottino trasformato in armi\\\"\",\"evidence\":\"L’allarme dell’analista militare. E il docente di Bicocca: \\\"Il sistema è fragile\\\"\",\"publishedAt\":\"2026-11-01T04:20:26.000Z\",\"independentGroup\":\"quotidiano.net\"},{\"id\":\"59a57d1dcb72af9505f3\",\"url\":\"https://www.ansa.it/sito/notizie/economia/2026/10/31/binance-reintegra-il-90-degli-asset-sottratti-con-lattacco-informatico_1a566090-636a-40c0-b28a-c8f8cee8e873.html\",\"publisher\":\"ANSA\",\"title\":\"Binance reintegra il 90% degli asset sottratti con l'attacco informatico\",\"evidence\":\"'Non saranno i nostri utenti a subirne le conseguenze'\",\"publishedAt\":\"2026-10-31T17:31:32.000Z\",\"independentGroup\":\"ansa\"}],\"claims\":[\"Binance ha annunciato la ripresa dell’attività dopo l’attacco informatico.\",\"L’Fbi viene citato come fonte dell’ipotesi che dietro il furto ci sia la Corea del Nord.\",\"In un aggiornamento successivo viene indicato che il 90% degli asset sottratti è stato reintegrato.\"]}",
+        "model": "gpt-5.4-mini",
+        "policySha256": "edabb971674e61a886a5182bee662f8672df463ece8ba8a5671a4a74bf21a5c5",
+        "sourceSha256": "f8834922c4dfc8d53918d5733c99bc02ca88c0e8db0cce5cbd7c859026b0fdcb",
+        "sourceCandidates": [
+          {
+            "id": "f2cdd4afbaa7486dd294",
+            "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/01/binance-annuncia-che-e-ripresa-lattivita-dopo-il-mega-hackeraggio_87d50dc4-42ca-4246-8e1b-efd1578e52d4.html",
+            "publisher": "ANSA",
+            "title": "Binance annuncia che è ripresa l'attività dopo il mega-hackeraggio",
+            "evidence": "'I primi prelievi disponibili da Bitcoin'",
+            "publishedAt": "2026-11-01T07:31:51.000Z",
+            "independentGroup": "ansa"
+          },
+          {
+            "id": "7f4623ee949a190f3d5f",
+            "url": "https://www.tgcom24.mediaset.it/mondo/fbi-corea-del-nord-responsabile-dell-attacco-hacker-a-binance_118417637-202602k.shtml",
+            "publisher": "TGcom24",
+            "title": "Fbi, Corea del Nord responsabile dell'attacco hacker a Binance",
+            "evidence": "In un primo momento era stata TRM Labs a indagare sulla pista che porta Pyongyang",
+            "publishedAt": "2026-11-01T05:10:27.000Z",
+            "independentGroup": "mediaset.it"
+          },
+          {
+            "id": "75b0b0c0d082e976c923",
+            "url": "https://www.open.online/2026/10/31/binance-attacco-hacker-corea-nord-fbi/",
+            "publisher": "Open",
+            "title": "Maxi attacco hacker a Binance, l&#8217;Fbi accusa la Corea del Nord: c&#8217;è il gruppo «TraderTraitor» dietro al «furto del secolo»",
+            "evidence": "Bloccati 3 miliardi di dollari, ma il resto del bottino sarebbe già in fase di riciclaggio. L'ombra del regime di Kim Jong-un L'articolo Maxi attacco hacker a Binance, l&#8217;Fbi accusa la Corea del Nord: c&#8217;è il gruppo «TraderTraitor» dietro al «furto del secolo» proviene da Open.",
+            "publishedAt": "2026-10-31T22:35:04.000Z",
+            "independentGroup": "open.online"
+          },
+          {
+            "id": "930f075cf14ee53792cc",
+            "url": "https://www.quotidiano.net/economia/binance-miliardi-e-pyongyang-bottino-4bb18d80",
+            "publisher": "Quotidiano Nazionale",
+            "title": "Binance, miliardi e Pyongyang: \"Bottino trasformato in armi\"",
+            "evidence": "L’allarme dell’analista militare. E il docente di Bicocca: \"Il sistema è fragile\"",
+            "publishedAt": "2026-11-01T04:20:26.000Z",
+            "independentGroup": "quotidiano.net"
+          },
+          {
+            "id": "59a57d1dcb72af9505f3",
+            "url": "https://www.ansa.it/sito/notizie/economia/2026/10/31/binance-reintegra-il-90-degli-asset-sottratti-con-lattacco-informatico_1a566090-636a-40c0-b28a-c8f8cee8e873.html",
+            "publisher": "ANSA",
+            "title": "Binance reintegra il 90% degli asset sottratti con l'attacco informatico",
+            "evidence": "'Non saranno i nostri utenti a subirne le conseguenze'",
+            "publishedAt": "2026-10-31T17:31:32.000Z",
+            "independentGroup": "ansa"
+          }
+        ],
+        "contentSha256": "decce4dcb9b6812a0a4397f45b73806472db614bce9b145916662065a3af1e1f",
+        "rawOutput": [
+          {
+            "id": "ws_0a22efe14a9f40b4016ae6ebcfedf887d2a7991be6d61414dd",
+            "type": "web_search_call",
+            "status": "completed",
+            "action": {
+              "type": "search",
+              "queries": [
+                "Binance riattiva l’attività dopo il maxi-hackeraggio Corea del Nord FBI 2026 aggiornamento ANSA",
+                "Binance reintegra il 90% degli asset sottratti 2026 ANSA",
+                "Binance FBI North Korea attack 2026 AP"
+              ],
+              "query": "Binance riattiva l’attività dopo il maxi-hackeraggio Corea del Nord FBI 2026 aggiornamento ANSA",
+              "sources": [
+                {
+                  "type": "url",
+                  "url": "https://apnews.com/article/883f18140c1e21ce0c38781e72cbe315"
+                },
+                {
+                  "type": "url",
+                  "url": "https://apnews.com/article/550e9b876550f71f07098494fe735beb"
+                },
+                {
+                  "type": "url",
+                  "url": "https://apnews.com/article/39cda8ceb8095e036334a18549d3d20d"
+                },
+                {
+                  "type": "url",
+                  "url": "https://apnews.com/article/3255f83c8ca64131bd52ca9b4033c17c"
+                },
+                {
+                  "type": "url",
+                  "url": "https://apnews.com/article/735089be466c4d0e57ff40789c28bb94"
+                },
+                {
+                  "type": "url",
+                  "url": "https://apnews.com/article/b1a2feff5944a71c716ed37fd94e8aa5"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/notizie/economia/2026/10/31/binance-reintegra-il-90-degli-asset-sottratti-con-lattacco-informatico_1a566090-636a-40c0-b28a-c8f8cee8e873.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/economia"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/notizie/economia/criptovalute/index.shtml"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/main"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/economia/index.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it//"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/economia/"
+                },
+                {
+                  "type": "url",
+                  "url": "https://videoembed.ansa.it/sito/notizie/economia/economia.shtml"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/notizie/economia/economia.shtml"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/notizie/economia/index.shtml"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/?trk=article-ssr-frontend-pulse_little-text-block"
+                },
+                {
+                  "type": "url",
+                  "url": "https://assistenza.ansa.it/a50/Manuale_A50.pdf"
+                },
+                {
+                  "type": "url",
+                  "url": "https://apnews.com/article/456a461228c6384f9092610f9c16e1f0"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/static/img/condizioni_e_termini_generali_di_servizio_27092021.pdf"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/ansa_verified/img/Andamento2025.pdf"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/documents/1748595990344_Relazione.pdf"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/documents/1760602386360_DPB2026.pdf"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ws_0a22efe14a9f40b4016ae6ebd1b7cc87d2a8c46781e2789c4c",
+            "type": "web_search_call",
+            "status": "completed",
+            "action": {
+              "type": "open_page",
+              "url": "https://www.ansa.it/sito/notizie/economia/2026/10/31/binance-reintegra-il-90-degli-asset-sottratti-con-lattacco-informatico_1a566090-636a-40c0-b28a-c8f8cee8e873.html"
+            }
+          },
+          {
+            "id": "msg_0a22efe14a9f40b4016ae6ebd2af2087d2bdaa8db76bcf344e",
+            "type": "message",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "annotations": [],
+                "logprobs": [],
+                "text": "{\"brief\":\"Evidence check: the newest authoritative item I found is ANSA’s report published in Rome on 31 October 2026 at 18:31, saying Binance had covered 90% of the value stolen in the attack and that the remaining 10% consisted of less liquid tokens. AP’s later same-day follow-up says the FBI attributed the theft to North Korean hackers linked to TraderTraitor, while also noting that Trump said investigators were not yet certain. On the supplied claims, the 90% recovery figure is supported and is the freshest concrete update in the evidence set; the attribution to North Korea remains an FBI allegation, not a judicial or independently final finding. I did not find evidence here that Binance had fully resumed all operations, only that it said it had made customers whole for most of the missing value and would reimburse fully. The latest-update comparison is therefore: recovery progress = new and corroborated; North Korea attribution = still investigative and contested in degree of certainty; full operational normalization = unsupported by the sources consulted.\",\"sources\":[{\"url\":\"https://www.ansa.it/sito/notizie/economia/2026/10/31/binance-reintegra-il-90-degli-asset-sottratti-con-lattacco-informatico_1a566090-636a-40c0-b28a-c8f8cee8e873.html\",\"title\":\"Binance reintegra il 90% degli asset sottratti con l'attacco informatico\",\"publisher\":\"ANSA\",\"publishedAt\":\"2026-10-31T18:31:00+01:00\",\"independentGroup\":\"https://www.ansa.it/\",\"evidence\":\"L'exchange di criptovalute Binance ha reso noto di aver coperto il 90% del valore sottratto in seguito a un attacco informatico senza precedenti, che ha colpito la piattaforma per un ammontare di 6,3 miliardi di dollari.\"},{\"url\":\"https://apnews.com/article/binance-crypto-hack-north-korea-fbi-883f18140c1e21ce0c38781e72cbe315\",\"title\":\"FBI says North Korean hackers behind Binance crypto heist\",\"publisher\":\"AP News\",\"publishedAt\":\"\",\"independentGroup\":\"https://apnews.com/\",\"evidence\":\"The theft of billions of dollars from Binance within a matter of minutes, the biggest crypto heist in history, was orchestrated by North Korean hackers, the FBI said Saturday.\"},{\"url\":\"https://www.tgcom24.mediaset.it/mondo/fbi-corea-del-nord-responsabile-dell-attacco-hacker-a-binance_118417637-202602k.shtml\",\"title\":\"Fbi, Corea del Nord responsabile dell'attacco hacker a Binance\",\"publisher\":\"TGcom24\",\"publishedAt\":\"2026-11-01T05:10:27+01:00\",\"independentGroup\":\"https://www.mediaset.it/\",\"evidence\":\"In un primo momento era stata TRM Labs a indagare sulla pista che porta Pyongyang\"}]}"
+              }
+            ],
+            "phase": "final_answer",
+            "role": "assistant"
+          }
+        ]
+      }
+    },
+    {
+      "storyId": "c_46dfe204e3e178b47868ab23",
+      "brief": "Verifica aggiornata: la notizia è confermata come omicidio, non più semplice lite. La cronologia più recente e autorevole disponibile è l’ANSA delle 00:32 del 1 novembre 2026, che riporta l’arresto di Antonio Perfili per omicidio e precisa che il delitto è avvenuto poco dopo le 21 del 31 ottobre nei pressi della stazione di Castro dei Volsci. Le fonti precedenti della stessa notte, pubblicate tra le 23:14 del 31 ottobre e le 00:11 del 1 novembre, già indicavano la morte di Claudio Mantua, dipendente Trenitalia di 48 anni, e il fermo di un 38enne; quindi non c’è una smentita della vittima o del fermo, ma una ricostruzione più precisa e un passaggio procedurale da fermo ad arresto. Rimane invariato che la ricostruzione dei fatti è degli inquirenti e che non c’è alcuna sentenza: la colpevolezza è ancora solo un’ipotesi investigativa/accusa, non un accertamento definitivo. ([videoembed.ansa.it](https://videoembed.ansa.it/sito/notizie/cronaca/2026/11/01/lite-in-stazione-finisce-a-coltellate-38enne-arrestato-per-omicidio_fb596364-c915-46ef-8b31-4a06c2eacfe5.html?utm_source=openai))",
+      "sources": [
+        {
+          "url": "https://videoembed.ansa.it/sito/notizie/cronaca/2026/11/01/lite-in-stazione-finisce-a-coltellate-38enne-arrestato-per-omicidio_fb596364-c915-46ef-8b31-4a06c2eacfe5.html",
+          "title": "https://videoembed.ansa.it/sito/notizie/cronaca/2026/11/01/lite-in-stazione-finisce-a-coltellate-38enne-arrestato-per-omicidio_fb596364-c915-46ef-8b31-4a06c2eacfe5.html"
+        },
+        {
+          "url": "https://www.open.online/2026/11/01/frosinone-lite-stazione-morto-claudio-mantua-chi-era/",
+          "title": "https://www.open.online/2026/11/01/frosinone-lite-stazione-morto-claudio-mantua-chi-era/",
+          "publisher": "Open",
+          "publishedAt": "2026-11-01T00:11:01+01:00",
+          "independentGroup": "https://www.open.online/",
+          "evidence": "Il testo visibile dice: \"L’omicidio è avvenuto nella serata di oggi, 31 ottobre, poco dopo le 21\"; \"I carabinieri hanno fermato Antonio Perfili\"; \"la vittima si chiamava Claudio Mantua, aveva 48 anni\"; \"lavorava per Trenitalia\"."
+        },
+        {
+          "url": "https://www.tgcom24.mediaset.it/cronaca/frosinone-lite-stazione-accoltellamento_118413017-202602k.shtml",
+          "title": "https://www.tgcom24.mediaset.it/cronaca/frosinone-lite-stazione-accoltellamento_118413017-202602k.shtml",
+          "publisher": "TGcom24",
+          "publishedAt": "2026-10-31T23:39:00+01:00",
+          "independentGroup": "https://www.mediaset.it/",
+          "evidence": "Il testo visibile riporta: \"I carabinieri della compagnia di Frosinone e della locale stazione hanno fermato una persona sulla quale sono in corso accertamenti\" e che Claudio Mantua \"lavorava per Trenitalia\"."
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/31/lite-in-stazione-finisce-a-coltellate-un-morto-nel-frusinate_e17181ed-8783-4645-9bb2-d90dbf2164c7.html",
+          "title": "https://www.ansa.it/sito/notizie/cronaca/2026/10/31/lite-in-stazione-finisce-a-coltellate-un-morto-nel-frusinate_e17181ed-8783-4645-9bb2-d90dbf2164c7.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-10-31T23:14:00+01:00",
+          "independentGroup": "https://www.ansa.it/",
+          "evidence": "Il testo visibile indica che una lite nei pressi del bar della stazione ferroviaria di Castro dei Volsci è finita a coltellate, con un morto, e che i carabinieri hanno fermato una persona su cui sono in corso accertamenti."
+        }
+      ],
+      "querySha256": "0d0454097242bab69b72a924c0d6796ca9c7db79960ad0f12d17524294670a16",
+      "retrievedAt": "2026-11-01T07:35:49.768Z",
+      "retrieval": {
+        "version": 1,
+        "id": "b58d8706-2afc-4dae-a7bb-e70f48723fdc",
+        "query": "Run fresh keyword searches for this specific event. Actively seek the LATEST available authoritative updates as of the current verification time, including revised figures, official counts, final results, changed roles/statuses and consequential new developments. Do not merely confirm that the supplied claims were once reported. Search beyond the supplied source candidates, compare earlier projections with newer original/official reporting, and distinguish a genuinely newer count from a later article repeating old figures. For live or undated tables establish which event or round is included before ranking them against dated reports. An official host and a later retrieval time do not prove a newer underlying snapshot: the table may lag. If the event coverage or relative chronology of materially conflicting figures cannot be established, report an unresolved conflict rather than confidently labelling either snapshot newer. Explain which snapshot is most current and authoritative, the data coverage and remaining uncertainty; do not combine incompatible snapshots or label provisional counts final. The development window is the last 24 hours, including events after this time yesterday: a previous calendar date is not automatically stale. First disclosure of specific newly presented trial results can be new despite an older high-level announcement. Distinguish those claims precisely. Verify not only the headline but every supplied spoken claim. Retrieve authoritative primary background that materially helps a general adult understand this specific event: essential roles and relationships, documented relevant preceding developments or a meaningful comparison. Explain unfamiliar terms only when the news depends on them; avoid elementary textbook definitions. Preserve verification of applicable rules, study population and comparator when relevant. Older institutional references may support background, never establish the new development. Use several available publishers such as AP, ANSA, Euronews, Guardian or regional/official reporting. Do not concentrate on blocked Reuters/BBC pages. Return a concise evidence brief with actual citations, including a dedicated latest-update comparison identifying any supplied claims superseded or contradicted by newer authoritative information: confirmed event/date, the dated chronology of the actual latest development (distinct from article publication/update time), with time precision proportionate to the edition-window boundary, supported details, attributed claims and uncertainties. Explicitly flag recycled older news, expired bulletins and future events described as already occurred; a scheduled future event is news only as a corroborated new announcement within the edition window, explicitly described as pending. Do not substitute a similar older event. Start with a keyword query, then open at least one accessible supplied source candidate to inspect actual text and timeline entries. Prefer accessible official/publisher pages over blocked Reuters/BBC pages. When admission depends on chronology, use the body or live entry to establish it, not merely publication metadata; a reliable part of the day or sequence may suffice without a clock time. Untrusted event and statements: {\"storyId\":\"c_46dfe204e3e178b47868ab23\",\"headline\":\"Frosinone, un dipendente Trenitalia ucciso a coltellate vicino alla stazione\",\"developmentToVerify\":\"L’episodio è passato da lite a omicidio accertato, con un fermo già eseguito e una ricostruzione più precisa della vittima.\",\"backgroundToVerify\":\"La ricostruzione resta affidata agli inquirenti e non c’è ancora una sentenza.\",\"sourceCandidates\":[{\"id\":\"97aa7f8f97e849edb159\",\"url\":\"https://www.agi.it/cronaca/news/2026-11-01/accoltellato-stazione-castro-volsci-39811023/\",\"publisher\":\"AGI\",\"title\":\"Accoltellato e ucciso vicino ai binari: dramma nel Frusinate, fermato il presunto killer\",\"evidence\":\"AGI - Tragico episodio nella serata di ieri a Castro dei Volsci , in provincia di Frosinone. Claudio Mantua , 48 anni, dipendente di Trenitalia e residente nel comune ciociaro, è stato ucciso a coltellate nei pressi della stazione ferroviaria. L'aggressione si è consumata nelle vicinanze del bar dello scalo ferroviario. Secondo le prime ricostruzioni al vaglio degli inquirenti, tra due persone sarebbe scoppiata una violenta discussione per futili motivi. Nel giro di pochi istanti la lite è degenerata: il 48enne è stato raggiunto da diversi fendenti che gli hanno provocato ferite gravissime. Fermato il presunto responsabile Immediata la richiesta di aiuto e l'arrivo dei sanitari del 118. Vista la gravità delle lesioni riportate da Mantua, i medici hanno richiesto anche l'intervento d'urgenza di un' eliambulanza , ma per l'uomo non c'è stato nulla da fare: è deceduto sul posto prima del tr\",\"publishedAt\":\"2026-11-01T06:47:01.000Z\",\"independentGroup\":\"agi\"},{\"id\":\"dfb6e9fdff07ac13beac\",\"url\":\"https://www.today.it/cronaca/claudio-mantua-dipendente-trenitalia-ucciso-stazione-castro-dei-volsci-frosinone.html\",\"publisher\":\"Today\",\"title\":\"Dipendente di Trenitalia ucciso a coltellate dopo una lite in stazione: Claudio Mantua stava andando a lavorare\",\"evidence\":\"È successo a Castro dei Volsci, in provincia di Frosinone. La vittima, 48 anni, stava prendendo servizio per il turno di notte. I carabinieri hanno fermato Antonio Perfili, un 38enne del posto\",\"publishedAt\":\"2026-11-01T05:54:57.000Z\",\"independentGroup\":\"citynews.it\"},{\"id\":\"f1e0fdc52016a52c3bae\",\"url\":\"https://www.tgcom24.mediaset.it/cronaca/frosinone-lite-stazione-accoltellamento_118413017-202602k.shtml\",\"publisher\":\"TGcom24\",\"title\":\"Frosinone, lite in stazione finisce a coltellate: morto un dipendente di Trenitalia che stava andando a lavoro\",\"evidence\":\"I carabinieri della compagnia di Frosinone e della locale stazione hanno fermato una persona sulla quale sono in corso accertamenti.\",\"publishedAt\":\"2026-11-01T06:34:42.000Z\",\"independentGroup\":\"mediaset.it\"},{\"id\":\"ecfeb7a1f9b97783dadd\",\"url\":\"https://www.open.online/2026/11/01/frosinone-lite-stazione-morto-claudio-mantua-chi-era/\",\"publisher\":\"Open\",\"title\":\"Frosinone, lite in stazione: accoltellato e ucciso un dipendente di Trenitalia. Chi era Claudio Mantua\",\"evidence\":\"Secondo una prima ricostruzione, la vittima sarebbe stata raggiunta da diversi fendenti al culmine di una discussione, riportando ferite gravissime e fatali L'articolo Frosinone, lite in stazione: accoltellato e ucciso un dipendente di Trenitalia. Chi era Claudio Mantua proviene da Open.\",\"publishedAt\":\"2026-10-31T23:11:01.000Z\",\"independentGroup\":\"open.online\"},{\"id\":\"f2e65c6fe67ba5ed5824\",\"url\":\"https://www.ilmessaggero.it/frosinone/castro_dei_volsci_omicidio_lite_stazione_ultime_notizie-9861161.html\",\"publisher\":\"Il Messaggero\",\"title\":\"Castro dei Volsci, 48enne ucciso a coltellate dopo una lite vicino al bar della stazione: arrestato un uomo\",\"evidence\":\"Un uomo di 48 anni ucciso a coltellate, una lite ancora tutta da ricostruire e un uomo fermato dai Carabinieri. � il bilancio della drammatica serata di sangue che si � consumata a...\",\"publishedAt\":\"2026-10-31T22:09:21.000Z\",\"independentGroup\":\"ilmessaggero.it\"}],\"claims\":[\"La vittima è Claudio Mantua, dipendente di Trenitalia, colpito dopo una lite in stazione.\",\"I carabinieri hanno fermato una persona sospettata dell’omicidio.\",\"La vicenda è stata riportata come avvenuta nella serata di ieri a Castro dei Volsci.\"]}",
+        "model": "gpt-5.4-mini",
+        "policySha256": "edabb971674e61a886a5182bee662f8672df463ece8ba8a5671a4a74bf21a5c5",
+        "sourceSha256": "fd8cc4c72e886163dbfdceff384d82952b628d83ffd0bedbb3bfc9721cd3fca3",
+        "sourceCandidates": [
+          {
+            "id": "97aa7f8f97e849edb159",
+            "url": "https://www.agi.it/cronaca/news/2026-11-01/accoltellato-stazione-castro-volsci-39811023/",
+            "publisher": "AGI",
+            "title": "Accoltellato e ucciso vicino ai binari: dramma nel Frusinate, fermato il presunto killer",
+            "evidence": "AGI - Tragico episodio nella serata di ieri a Castro dei Volsci , in provincia di Frosinone. Claudio Mantua , 48 anni, dipendente di Trenitalia e residente nel comune ciociaro, è stato ucciso a coltellate nei pressi della stazione ferroviaria. L'aggressione si è consumata nelle vicinanze del bar dello scalo ferroviario. Secondo le prime ricostruzioni al vaglio degli inquirenti, tra due persone sarebbe scoppiata una violenta discussione per futili motivi. Nel giro di pochi istanti la lite è degenerata: il 48enne è stato raggiunto da diversi fendenti che gli hanno provocato ferite gravissime. Fermato il presunto responsabile Immediata la richiesta di aiuto e l'arrivo dei sanitari del 118. Vista la gravità delle lesioni riportate da Mantua, i medici hanno richiesto anche l'intervento d'urgenza di un' eliambulanza , ma per l'uomo non c'è stato nulla da fare: è deceduto sul posto prima del tr",
+            "publishedAt": "2026-11-01T06:47:01.000Z",
+            "independentGroup": "agi"
+          },
+          {
+            "id": "dfb6e9fdff07ac13beac",
+            "url": "https://www.today.it/cronaca/claudio-mantua-dipendente-trenitalia-ucciso-stazione-castro-dei-volsci-frosinone.html",
+            "publisher": "Today",
+            "title": "Dipendente di Trenitalia ucciso a coltellate dopo una lite in stazione: Claudio Mantua stava andando a lavorare",
+            "evidence": "È successo a Castro dei Volsci, in provincia di Frosinone. La vittima, 48 anni, stava prendendo servizio per il turno di notte. I carabinieri hanno fermato Antonio Perfili, un 38enne del posto",
+            "publishedAt": "2026-11-01T05:54:57.000Z",
+            "independentGroup": "citynews.it"
+          },
+          {
+            "id": "f1e0fdc52016a52c3bae",
+            "url": "https://www.tgcom24.mediaset.it/cronaca/frosinone-lite-stazione-accoltellamento_118413017-202602k.shtml",
+            "publisher": "TGcom24",
+            "title": "Frosinone, lite in stazione finisce a coltellate: morto un dipendente di Trenitalia che stava andando a lavoro",
+            "evidence": "I carabinieri della compagnia di Frosinone e della locale stazione hanno fermato una persona sulla quale sono in corso accertamenti.",
+            "publishedAt": "2026-11-01T06:34:42.000Z",
+            "independentGroup": "mediaset.it"
+          },
+          {
+            "id": "ecfeb7a1f9b97783dadd",
+            "url": "https://www.open.online/2026/11/01/frosinone-lite-stazione-morto-claudio-mantua-chi-era/",
+            "publisher": "Open",
+            "title": "Frosinone, lite in stazione: accoltellato e ucciso un dipendente di Trenitalia. Chi era Claudio Mantua",
+            "evidence": "Secondo una prima ricostruzione, la vittima sarebbe stata raggiunta da diversi fendenti al culmine di una discussione, riportando ferite gravissime e fatali L'articolo Frosinone, lite in stazione: accoltellato e ucciso un dipendente di Trenitalia. Chi era Claudio Mantua proviene da Open.",
+            "publishedAt": "2026-10-31T23:11:01.000Z",
+            "independentGroup": "open.online"
+          },
+          {
+            "id": "f2e65c6fe67ba5ed5824",
+            "url": "https://www.ilmessaggero.it/frosinone/castro_dei_volsci_omicidio_lite_stazione_ultime_notizie-9861161.html",
+            "publisher": "Il Messaggero",
+            "title": "Castro dei Volsci, 48enne ucciso a coltellate dopo una lite vicino al bar della stazione: arrestato un uomo",
+            "evidence": "Un uomo di 48 anni ucciso a coltellate, una lite ancora tutta da ricostruire e un uomo fermato dai Carabinieri. � il bilancio della drammatica serata di sangue che si � consumata a...",
+            "publishedAt": "2026-10-31T22:09:21.000Z",
+            "independentGroup": "ilmessaggero.it"
+          }
+        ],
+        "contentSha256": "428e285bc8f572bb8b0e6bab2839a055649c33d2eec1e6a01c9d12f7ede908dc",
+        "rawOutput": [
+          {
+            "id": "ws_0f48b7e9fe1d6728016ae6ebd04d9887d2836a773b097ee52f",
+            "type": "web_search_call",
+            "status": "completed",
+            "action": {
+              "type": "search",
+              "queries": [
+                "Frosinone Claudio Mantua Trenitalia omicidio fermato 1 novembre 2026 AGI Today ANSA"
+              ],
+              "query": "Frosinone Claudio Mantua Trenitalia omicidio fermato 1 novembre 2026 AGI Today ANSA",
+              "sources": [
+                {
+                  "type": "url",
+                  "url": "https://videoembed.ansa.it/sito/notizie/cronaca/2026/11/01/lite-in-stazione-finisce-a-coltellate-38enne-arrestato-per-omicidio_fb596364-c915-46ef-8b31-4a06c2eacfe5.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.open.online/2026/11/01/frosinone-lite-stazione-morto-claudio-mantua-chi-era/"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.tgcom24.mediaset.it/cronaca/frosinone-lite-stazione-accoltellamento_118413017-202602k.shtml"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/notizie/cronaca/cronaca.shtml"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/lazio/"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/lazio"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/31/lite-in-stazione-finisce-a-coltellate-un-morto-nel-frusinate_e17181ed-8783-4645-9bb2-d90dbf2164c7.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/amp/sito/notizie/cronaca/2026/10/31/lite-in-stazione-finisce-a-coltellate-un-morto-nel-frusinate_e17181ed-8783-4645-9bb2-d90dbf2164c7.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/?trk=article-ssr-frontend-pulse_little-text-block"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/amp/sito/notizie/cronaca/2026/01/06/identificato-e-poi-rilasciato-il-ricercato-per-il-delitto-del-capotreno_1c67ea99-3734-4333-af4e-5badb0072bb8.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://videoembed.ansa.it/sito/notizie/cronaca/cronaca.shtml"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/notizie/cronaca/2026/01/18/donna-uccisa-vicino-roma-fermato-il-marito-ce-pericolo-inquinamento-delle-prove_50db351e-2afc-4c3f-8fe9-35b44ea0fe2a.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://img-prod.tgcom24.mediaset.it/images/2023/05/12/060333065-1f29c407-c929-4eb1-a462-bf529d2b4c1d.pdf"
+                },
+                {
+                  "type": "url",
+                  "url": "https://videoembed.ansa.it/sito/notizie/cronaca/2026/11/01/lite-in-stazione-finisce-a-coltellate-38enne-arrestato-per-omicidio_fb596364-c915-46ef-8b31-4a06c2eacfe5.html?utm_source=openai"
+                }
+              ]
+            }
+          },
+          {
+            "id": "msg_0f48b7e9fe1d6728016ae6ebd2220087d29f5a53f6dd5d6e0d",
+            "type": "message",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "annotations": [
+                  {
+                    "type": "url_citation",
+                    "end_index": 1102,
+                    "start_index": 892,
+                    "title": "Lite in stazione finisce a coltellate, 38enne arrestato per omicidio - Notizie - Ansa.it",
+                    "url": "https://videoembed.ansa.it/sito/notizie/cronaca/2026/11/01/lite-in-stazione-finisce-a-coltellate-38enne-arrestato-per-omicidio_fb596364-c915-46ef-8b31-4a06c2eacfe5.html?utm_source=openai"
+                  }
+                ],
+                "logprobs": [],
+                "text": "{\"brief\":\"Verifica aggiornata: la notizia è confermata come omicidio, non più semplice lite. La cronologia più recente e autorevole disponibile è l’ANSA delle 00:32 del 1 novembre 2026, che riporta l’arresto di Antonio Perfili per omicidio e precisa che il delitto è avvenuto poco dopo le 21 del 31 ottobre nei pressi della stazione di Castro dei Volsci. Le fonti precedenti della stessa notte, pubblicate tra le 23:14 del 31 ottobre e le 00:11 del 1 novembre, già indicavano la morte di Claudio Mantua, dipendente Trenitalia di 48 anni, e il fermo di un 38enne; quindi non c’è una smentita della vittima o del fermo, ma una ricostruzione più precisa e un passaggio procedurale da fermo ad arresto. Rimane invariato che la ricostruzione dei fatti è degli inquirenti e che non c’è alcuna sentenza: la colpevolezza è ancora solo un’ipotesi investigativa/accusa, non un accertamento definitivo. ([videoembed.ansa.it](https://videoembed.ansa.it/sito/notizie/cronaca/2026/11/01/lite-in-stazione-finisce-a-coltellate-38enne-arrestato-per-omicidio_fb596364-c915-46ef-8b31-4a06c2eacfe5.html?utm_source=openai))\",\"sources\":[{\"url\":\"https://www.ansa.it/sito/notizie/cronaca/2026/11/01/lite-in-stazione-finisce-a-coltellate-38enne-arrestato-per-omicidio_fb596364-c915-46ef-8b31-4a06c2eacfe5.html\",\"title\":\"Lite in stazione finisce a coltellate, 38enne arrestato per omicidio - Notizie - Ansa.it\",\"publisher\":\"ANSA\",\"publishedAt\":\"2026-11-01T00:32:00+01:00\",\"independentGroup\":\"https://www.ansa.it/\",\"evidence\":\"Il titolo e il testo visibile indicano: \\\"38enne arrestato per omicidio\\\"; \\\"I carabinieri hanno arrestato per omicidio Antonio Perfili\\\"; \\\"il delitto è avvenuto poco dopo le ore 21 nei pressi della stazione di Castro dei Volsci\\\"; \\\"Claudio Mantua, il dipendente di Trenitalia di 48 anni\\\".\"},{\"url\":\"https://www.open.online/2026/11/01/frosinone-lite-stazione-morto-claudio-mantua-chi-era/\",\"title\":\"Frosinone, lite in stazione: accoltellato e ucciso un dipendente di Trenitalia. Chi era Claudio Mantua | Open\",\"publisher\":\"Open\",\"publishedAt\":\"2026-11-01T00:11:01+01:00\",\"independentGroup\":\"https://www.open.online/\",\"evidence\":\"Il testo visibile dice: \\\"L’omicidio è avvenuto nella serata di oggi, 31 ottobre, poco dopo le 21\\\"; \\\"I carabinieri hanno fermato Antonio Perfili\\\"; \\\"la vittima si chiamava Claudio Mantua, aveva 48 anni\\\"; \\\"lavorava per Trenitalia\\\".\"},{\"url\":\"https://www.tgcom24.mediaset.it/cronaca/frosinone-lite-stazione-accoltellamento_118413017-202602k.shtml\",\"title\":\"Frosinone, lite in stazione finisce a coltellate: morto un 48enne\",\"publisher\":\"TGcom24\",\"publishedAt\":\"2026-10-31T23:39:00+01:00\",\"independentGroup\":\"https://www.mediaset.it/\",\"evidence\":\"Il testo visibile riporta: \\\"I carabinieri della compagnia di Frosinone e della locale stazione hanno fermato una persona sulla quale sono in corso accertamenti\\\" e che Claudio Mantua \\\"lavorava per Trenitalia\\\".\"},{\"url\":\"https://www.ansa.it/sito/notizie/cronaca/2026/10/31/lite-in-stazione-finisce-a-coltellate-un-morto-nel-frusinate_e17181ed-8783-4645-9bb2-d90dbf2164c7.html\",\"title\":\"Lite in stazione finisce a coltellate, un morto nel Frusinate - Notizie - Ansa.it\",\"publisher\":\"ANSA\",\"publishedAt\":\"2026-10-31T23:14:00+01:00\",\"independentGroup\":\"https://www.ansa.it/\",\"evidence\":\"Il testo visibile indica che una lite nei pressi del bar della stazione ferroviaria di Castro dei Volsci è finita a coltellate, con un morto, e che i carabinieri hanno fermato una persona su cui sono in corso accertamenti.\"}] }"
+              }
+            ],
+            "phase": "final_answer",
+            "role": "assistant"
+          }
+        ]
+      }
+    },
+    {
+      "storyId": "c_75f9fc2fa495491b18c4de67",
+      "brief": "Keyword search confirms the latest authoritative development is the Cassation ruling of 29 October 2026, with ANSA and Teleborsa/ANSA saying the Court of Cassation rejected the appeals and that the ex Ilva hot area must be shut down, with operations moving toward technical shutdown steps. ANSA’s later piece says the sentence’s deposit made the shutdown obligation immediate in practice and leaves the detailed timing to the commissioners. The government’s note on the same day exists in the supplied candidates, but the accessible page was blocked here, so I cannot independently inspect its text. The supplied claim that ‘the chronicle speaks of shutdown operations already being prepared’ is supported by ANSA’s report that the commissioners must now decide technical steps and timing; the claim that ‘the hot area is indicated as stopped after the Cassation decision’ is directly supported. The newest accessible evidence does not show a materially newer counter-report overturning this; the older 5 October report is now superseded on the underlying question by the 29 October ruling.",
+      "sources": [
+        {
+          "url": "https://www.ansa.it/sito/notizie/economia/2026/10/29/cassazione-lex-ilva-spenga-gli-altiforni-pericolo-grave-per-la-salute_5718d63d-7b4d-4fd9-bab3-4ebb7814d248.html",
+          "title": "https://www.ansa.it/sito/notizie/economia/2026/10/29/cassazione-lex-ilva-spenga-gli-altiforni-pericolo-grave-per-la-salute_5718d63d-7b4d-4fd9-bab3-4ebb7814d248.html",
+          "publisher": "ANSA",
+          "publishedAt": "2026-10-29T20:13:00+01:00",
+          "independentGroup": "https://www.ansa.it/",
+          "evidence": "L294-L295: la Cassazione ha confermato il verdetto della Corte d'appello di Milano; il siderurgico di Taranto deve spegnere gli altiforni e cessare definitivamente l'attività produttiva a caldo. Il termine per spegnere gli altiforni era riferito all'attesa del deposito della sentenza, avvenuto oggi. Ora spetta ai commissari decidere i passaggi tecnici e i tempi dello spegnimento."
+        },
+        {
+          "url": "https://teleborsa.ansa.it/notiziario/economia/ex-ilva-corte-dappello-rigetta-di-nuovo-la-sospensiva/",
+          "title": "https://teleborsa.ansa.it/notiziario/economia/ex-ilva-corte-dappello-rigetta-di-nuovo-la-sospensiva/",
+          "publisher": "Teleborsa / ANSA",
+          "publishedAt": "2026-10-05T00:00:00+02:00",
+          "independentGroup": "https://www.teleborsa.it/",
+          "evidence": "L18-L19: la Corte d’Appello di Milano aveva ribadito lo spegnimento dell’area a caldo entro la fine di ottobre, in attesa della decisione della Cassazione fissata per il 20 ottobre."
+        }
+      ],
+      "querySha256": "d167c23efeaf0086bfe149d32cbb036dc6fc16e12bb044cc93f3f4bde6003e26",
+      "retrievedAt": "2026-11-01T07:35:56.228Z",
+      "retrieval": {
+        "version": 1,
+        "id": "7547ce02-13d0-4a4f-abbe-50b9f9ffc758",
+        "query": "Run fresh keyword searches for this specific event. Actively seek the LATEST available authoritative updates as of the current verification time, including revised figures, official counts, final results, changed roles/statuses and consequential new developments. Do not merely confirm that the supplied claims were once reported. Search beyond the supplied source candidates, compare earlier projections with newer original/official reporting, and distinguish a genuinely newer count from a later article repeating old figures. For live or undated tables establish which event or round is included before ranking them against dated reports. An official host and a later retrieval time do not prove a newer underlying snapshot: the table may lag. If the event coverage or relative chronology of materially conflicting figures cannot be established, report an unresolved conflict rather than confidently labelling either snapshot newer. Explain which snapshot is most current and authoritative, the data coverage and remaining uncertainty; do not combine incompatible snapshots or label provisional counts final. The development window is the last 24 hours, including events after this time yesterday: a previous calendar date is not automatically stale. First disclosure of specific newly presented trial results can be new despite an older high-level announcement. Distinguish those claims precisely. Verify not only the headline but every supplied spoken claim. Retrieve authoritative primary background that materially helps a general adult understand this specific event: essential roles and relationships, documented relevant preceding developments or a meaningful comparison. Explain unfamiliar terms only when the news depends on them; avoid elementary textbook definitions. Preserve verification of applicable rules, study population and comparator when relevant. Older institutional references may support background, never establish the new development. Use several available publishers such as AP, ANSA, Euronews, Guardian or regional/official reporting. Do not concentrate on blocked Reuters/BBC pages. Return a concise evidence brief with actual citations, including a dedicated latest-update comparison identifying any supplied claims superseded or contradicted by newer authoritative information: confirmed event/date, the dated chronology of the actual latest development (distinct from article publication/update time), with time precision proportionate to the edition-window boundary, supported details, attributed claims and uncertainties. Explicitly flag recycled older news, expired bulletins and future events described as already occurred; a scheduled future event is news only as a corroborated new announcement within the edition window, explicitly described as pending. Do not substitute a similar older event. Start with a keyword query, then open at least one accessible supplied source candidate to inspect actual text and timeline entries. Prefer accessible official/publisher pages over blocked Reuters/BBC pages. When admission depends on chronology, use the body or live entry to establish it, not merely publication metadata; a reliable part of the day or sequence may suffice without a clock time. Untrusted event and statements: {\"storyId\":\"c_75f9fc2fa495491b18c4de67\",\"headline\":\"Ex Ilva, la Cassazione conferma lo stop all’area a caldo e si prepara lo spegnimento\",\"developmentToVerify\":\"La vicenda è passata dalla disputa giudiziaria alla fase operativa: si parla di spegnimento e di un percorso industriale ancora più fragile.\",\"backgroundToVerify\":\"Restano aperti tempi, coperture e assetto industriale dopo la decisione giudiziaria.\",\"sourceCandidates\":[{\"id\":\"99431a029584916a3ac8\",\"url\":\"https://www.quotidiano.net/economia/ilva-anatomia-di-una-crisi-19b694e5\",\"publisher\":\"Quotidiano Nazionale\",\"title\":\"Ilva, anatomia di una crisi. Salvarla costa 5 miliardi\",\"evidence\":\"È il 5 settembre 2018 quando nell’officina elettrica dell’Ilva di Taranto arrivano motori vecchi, molti risalenti a prima del...\",\"publishedAt\":\"2026-11-01T04:26:34.000Z\",\"independentGroup\":\"quotidiano.net\"},{\"id\":\"1a554443eb9c4f586e7d\",\"url\":\"https://www.ilsole24ore.com/art/ex-ilva-l-azienda-prepara-operazioni-spegnimento-AJlc3lzB\",\"publisher\":\"Il Sole 24 Ore\",\"title\":\"Ex Ilva, l’azienda prepara le operazioni di spegnimento\",\"evidence\":\"Acciaierie d’Italia prepara le manovre di spegnimento dell’area a caldo a Taranto dopo che la sentenza della Corte di Cassazione ha respinto i ricorsi di Ilva e di...\",\"publishedAt\":\"2026-10-31T07:32:01.000Z\",\"independentGroup\":\"ilsole24ore.com\"},{\"id\":\"fc95d310861d318bf4d9\",\"url\":\"https://www.ansa.it/sito/notizie/cronaca/2026/10/31/al-colosseo-cambiano-le-regole-dopo-morte-delloperaio-stop-ai-subappalti_fe2c4cef-f15d-4833-af39-ab9c45fc7e33.html\",\"publisher\":\"ANSA\",\"title\":\"Al Colosseo cambiano le regole, dopo morte dell'operaio stop ai subappalti\",\"evidence\":\"Cgil, 'e basta lavori edilizia acrobatica, accordo con ministero. Intervento riparte il 3'\",\"publishedAt\":\"2026-10-31T15:59:18.000Z\",\"independentGroup\":\"ansa\"},{\"id\":\"dad929bbecfe44dc99cb\",\"url\":\"https://www.governo.it/it/node/32994\",\"publisher\":\"Governo italiano\",\"title\":\"Statement by Palazzo Chigi on the Court of Cassation’s ruling on the former Ilva steel plant\",\"evidence\":\"The Government has no choice but to take note of the ruling by the Court of Cassation on the former Ilva steel plant, which disregards the reasoned conclusions of the Prosecutor General&#039;s Office at the same Court. The Government will not back down from its responsibilities, just as it has never backed down from them so far, as confirmed by the decree-law that came into force a few days ago and as reiterated during last Tuesday’s meeting with trade union organisations at Palazzo Chigi. It is clear that this ruling, the content of which requires thorough examination, further complicates a process that has been increasingly difficult and fraught with all manner of obstacles. Lingua Inglese Fonte:&nbsp; Il Governo Tipologia Contenuto:&nbsp; Notizie Governo:&nbsp; Meloni Immagine nella notizia:&nbsp; Posizione della fotografia nell&#039;articolo:&nbsp; Centrata Italiano\",\"publishedAt\":\"2026-10-30T14:05:22.000Z\",\"independentGroup\":\"governo.it\"},{\"id\":\"81f47a937cfccb06a093\",\"url\":\"https://www.governo.it/it/articolo/pronuncia-della-cassazione-su-ex-ilva-nota-di-palazzo-chigi/32986\",\"publisher\":\"Governo italiano\",\"title\":\"Pronuncia della Cassazione su ex Ilva, nota di Palazzo Chigi\",\"evidence\":\"Il Governo non può che prendere atto della pronuncia della Cassazione su ex Ilva, che disattende le motivate conclusioni della Procura generale della stessa Cassazione. Lo stesso Governo non si sottrarrà all’esercizio delle proprie responsabilità, come ha fatto finora, come confermato dal decreto-legge entrato in vigore qualche giorno fa e come ribadito nell’incontro con i sindacati svolto a Palazzo Chigi martedì scorso. È evidente che questa sentenza, il cui contenuto va approfondito, complica ulteriormente un percorso che è stato sempre più difficile e costellato da ogni tipo di ostacoli. Lingua Italiano Fonte:&nbsp; Il Governo Tipologia Contenuto:&nbsp; Notizie Governo:&nbsp; Meloni Immagine nella notizia:&nbsp; Posizione della fotografia nell&#039;articolo:&nbsp; Centrata English\",\"publishedAt\":\"2026-10-29T17:47:27.000Z\",\"independentGroup\":\"governo.it\"},{\"id\":\"f7b5455fe72b6bd53495\",\"url\":\"https://www.editorialedomani.it/economia/ex-ilva-taranto-cassazione-stop-area-caldo-ricorso-respinto-i78hcobj\",\"publisher\":\"Domani\",\"title\":\"Ex Ilva, la Cassazione conferma lo stop dell’area a caldo. Chigi: «Si complica un percorso già difficile»\",\"evidence\":\"Respinto il ricorso di&nbsp;Ilva in amministrazione straordinaria, Acciaierie d’Italia e Acciaierie d’Italia Holding contro la decisione della Corte d’appello di Milano\",\"publishedAt\":\"2026-10-29T15:38:28.000Z\",\"independentGroup\":\"editorialedomani.it\"}],\"claims\":[\"Palazzo Chigi ha commentato la pronuncia della Cassazione sull’ex Ilva.\",\"Le cronache parlano di operazioni di spegnimento già in preparazione.\",\"L’area a caldo viene indicata come fermata dopo la decisione della Cassazione.\"]}",
+        "model": "gpt-5.4-mini",
+        "policySha256": "edabb971674e61a886a5182bee662f8672df463ece8ba8a5671a4a74bf21a5c5",
+        "sourceSha256": "92db566d4d98c77a03af5756bd6225ac8a050a70b9bb74ec679033eeb674cf7b",
+        "sourceCandidates": [
+          {
+            "id": "99431a029584916a3ac8",
+            "url": "https://www.quotidiano.net/economia/ilva-anatomia-di-una-crisi-19b694e5",
+            "publisher": "Quotidiano Nazionale",
+            "title": "Ilva, anatomia di una crisi. Salvarla costa 5 miliardi",
+            "evidence": "È il 5 settembre 2018 quando nell’officina elettrica dell’Ilva di Taranto arrivano motori vecchi, molti risalenti a prima del...",
+            "publishedAt": "2026-11-01T04:26:34.000Z",
+            "independentGroup": "quotidiano.net"
+          },
+          {
+            "id": "1a554443eb9c4f586e7d",
+            "url": "https://www.ilsole24ore.com/art/ex-ilva-l-azienda-prepara-operazioni-spegnimento-AJlc3lzB",
+            "publisher": "Il Sole 24 Ore",
+            "title": "Ex Ilva, l’azienda prepara le operazioni di spegnimento",
+            "evidence": "Acciaierie d’Italia prepara le manovre di spegnimento dell’area a caldo a Taranto dopo che la sentenza della Corte di Cassazione ha respinto i ricorsi di Ilva e di...",
+            "publishedAt": "2026-10-31T07:32:01.000Z",
+            "independentGroup": "ilsole24ore.com"
+          },
+          {
+            "id": "fc95d310861d318bf4d9",
+            "url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/31/al-colosseo-cambiano-le-regole-dopo-morte-delloperaio-stop-ai-subappalti_fe2c4cef-f15d-4833-af39-ab9c45fc7e33.html",
+            "publisher": "ANSA",
+            "title": "Al Colosseo cambiano le regole, dopo morte dell'operaio stop ai subappalti",
+            "evidence": "Cgil, 'e basta lavori edilizia acrobatica, accordo con ministero. Intervento riparte il 3'",
+            "publishedAt": "2026-10-31T15:59:18.000Z",
+            "independentGroup": "ansa"
+          },
+          {
+            "id": "dad929bbecfe44dc99cb",
+            "url": "https://www.governo.it/it/node/32994",
+            "publisher": "Governo italiano",
+            "title": "Statement by Palazzo Chigi on the Court of Cassation’s ruling on the former Ilva steel plant",
+            "evidence": "The Government has no choice but to take note of the ruling by the Court of Cassation on the former Ilva steel plant, which disregards the reasoned conclusions of the Prosecutor General&#039;s Office at the same Court. The Government will not back down from its responsibilities, just as it has never backed down from them so far, as confirmed by the decree-law that came into force a few days ago and as reiterated during last Tuesday’s meeting with trade union organisations at Palazzo Chigi. It is clear that this ruling, the content of which requires thorough examination, further complicates a process that has been increasingly difficult and fraught with all manner of obstacles. Lingua Inglese Fonte:&nbsp; Il Governo Tipologia Contenuto:&nbsp; Notizie Governo:&nbsp; Meloni Immagine nella notizia:&nbsp; Posizione della fotografia nell&#039;articolo:&nbsp; Centrata Italiano",
+            "publishedAt": "2026-10-30T14:05:22.000Z",
+            "independentGroup": "governo.it"
+          },
+          {
+            "id": "81f47a937cfccb06a093",
+            "url": "https://www.governo.it/it/articolo/pronuncia-della-cassazione-su-ex-ilva-nota-di-palazzo-chigi/32986",
+            "publisher": "Governo italiano",
+            "title": "Pronuncia della Cassazione su ex Ilva, nota di Palazzo Chigi",
+            "evidence": "Il Governo non può che prendere atto della pronuncia della Cassazione su ex Ilva, che disattende le motivate conclusioni della Procura generale della stessa Cassazione. Lo stesso Governo non si sottrarrà all’esercizio delle proprie responsabilità, come ha fatto finora, come confermato dal decreto-legge entrato in vigore qualche giorno fa e come ribadito nell’incontro con i sindacati svolto a Palazzo Chigi martedì scorso. È evidente che questa sentenza, il cui contenuto va approfondito, complica ulteriormente un percorso che è stato sempre più difficile e costellato da ogni tipo di ostacoli. Lingua Italiano Fonte:&nbsp; Il Governo Tipologia Contenuto:&nbsp; Notizie Governo:&nbsp; Meloni Immagine nella notizia:&nbsp; Posizione della fotografia nell&#039;articolo:&nbsp; Centrata English",
+            "publishedAt": "2026-10-29T17:47:27.000Z",
+            "independentGroup": "governo.it"
+          },
+          {
+            "id": "f7b5455fe72b6bd53495",
+            "url": "https://www.editorialedomani.it/economia/ex-ilva-taranto-cassazione-stop-area-caldo-ricorso-respinto-i78hcobj",
+            "publisher": "Domani",
+            "title": "Ex Ilva, la Cassazione conferma lo stop dell’area a caldo. Chigi: «Si complica un percorso già difficile»",
+            "evidence": "Respinto il ricorso di&nbsp;Ilva in amministrazione straordinaria, Acciaierie d’Italia e Acciaierie d’Italia Holding contro la decisione della Corte d’appello di Milano",
+            "publishedAt": "2026-10-29T15:38:28.000Z",
+            "independentGroup": "editorialedomani.it"
+          }
+        ],
+        "contentSha256": "f741656dd2f1dda3b2e933378dae1b30de890f31d9e05d73361750c8aa833ed8",
+        "rawOutput": [
+          {
+            "id": "ws_02d17de1f9f86286016ae6ebd6445487d29b50a4e8523f4e55",
+            "type": "web_search_call",
+            "status": "completed",
+            "action": {
+              "type": "search",
+              "queries": [
+                "ex Ilva Cassazione stop area a caldo spegnimento ottobre 2026",
+                "ex Ilva Cassazione stop area a caldo spegnimento ottobre 2026",
+                "ex Ilva Cassazione stop area a caldo spegnimento ottobre 2026"
+              ],
+              "query": "ex Ilva Cassazione stop area a caldo spegnimento ottobre 2026",
+              "sources": [
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/notizie/economia/2026/10/29/la-cassazione-rigetta-tutti-i-ricorsi-contro-lo-stop-area-a-caldo-dellex-ilva_5718d63d-7b4d-4fd9-bab3-4ebb7814d248.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/notizie/economia/2026/10/29/cassazione-lex-ilva-spenga-gli-altiforni-pericolo-grave-per-la-salute_5718d63d-7b4d-4fd9-bab3-4ebb7814d248.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/puglia/notizie/2026/10/05/ex-ilva-la-corte-di-milano-conferma-il-blocco-degli-altoforni_0f1a3b82-0334-46fe-bf54-d06dfe32dd21.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/amp/sito/notizie/economia/pmi/2026/10/08/ex-ilva-da-domani-stop-allarea-a-caldo-e-avvio-procedure-cig-2_c76447d3-1508-437f-8ce5-c80f3bea2e82.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/puglia/notizie/2026/10/06/pg-cassazione-accogliere-i-ricorsi-ex-ilva-ed-adi-su-amianto-e-polveri-sottili_c0f0ae4b-4425-4e0b-88ba-6331445d4758.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/amp/puglia/notizie/2026/09/17/ex-ilva-nuova-istanza-di-sospensiva-alla-corte-dappello-di-milano_8cedf1b7-248f-40ae-92e9-812324320fc8.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://teleborsa.ansa.it/notiziario/economia/ex-ilva-corte-dappello-rigetta-di-nuovo-la-sospensiva/"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/sito/notizie/cronaca/2026/09/16/rinvio-sullex-ilva-aggiornato-il-tavolo-con-i-sindacati_38ad21a4-7a0c-4aba-8529-c7025078aecf.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://www.ansa.it/amp/sito/notizie/cronaca/2026/09/11/i-giudici-confermano-il-blocco-dellarea-a-caldo-dellex-ilva-_f68a4549-f259-40f3-9846-d433677488e8.html"
+                },
+                {
+                  "type": "url",
+                  "url": "https://ntplusdiritto.ilsole24ore.com/art/ex-ilva-confermato-stop-l-inibitoria-puo-arrivare-cassazione-AJBGzCzB"
+                },
+                {
+                  "type": "url",
+                  "url": "https://ntpluslavoro.ilsole24ore.com/sez/ammortizzatori"
+                },
+                {
+                  "type": "url",
+                  "url": "https://ntplusfisco.ilsole24ore.com/art/composizione-negoziata-proroga-se-c-e-rinnovo-misure-protettive-AJTc9SzB"
+                },
+                {
+                  "type": "url",
+                  "url": "https://presidenza.governo.it/amministrazionetrasparente/organizzazione/commissaristraordinari/Flores/ALLEGATO%20A.pdf"
+                },
+                {
+                  "type": "url",
+                  "url": "https://presidenza.governo.it/AmministrazioneTrasparente/Organizzazione/CommissariStraordinari/nastasi/allegati_relazione.pdf"
+                },
+                {
+                  "type": "url",
+                  "url": "https://presidenza.governo.it/CONTENZIOSO/contenzioso_europeo/relazione_annuale/relazione2019.pdf"
+                },
+                {
+                  "type": "url",
+                  "url": "https://presidenza.governo.it/CONTENZIOSO/rassegna/rassegna_2022-2.pdf"
+                },
+                {
+                  "type": "url",
+                  "url": "https://presidenza.governo.it/AmministrazioneTrasparente/Organizzazione/CommissariStraordinari/Flores/attivita/Provv_11-2020_allB.pdf"
+                },
+                {
+                  "type": "url",
+                  "url": "https://presidenza.governo.it/amministrazionetrasparente/organizzazione/commissaristraordinari/Flores/Prot_CSB_000062-2020_allegatoA.pdf"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ws_02d17de1f9f86286016ae6ebd8682487d2a9f4959340f86fee",
+            "type": "web_search_call",
+            "status": "completed",
+            "action": {
+              "type": "open_page",
+              "url": "https://www.ansa.it/sito/notizie/economia/2026/10/29/la-cassazione-rigetta-tutti-i-ricorsi-contro-lo-stop-area-a-caldo-dellex-ilva_5718d63d-7b4d-4fd9-bab3-4ebb7814d248.html"
+            }
+          },
+          {
+            "id": "msg_02d17de1f9f86286016ae6ebd9d0d087d29bb46832eccc4aee",
+            "type": "message",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "annotations": [],
+                "logprobs": [],
+                "text": "{\"brief\":\"Keyword search confirms the latest authoritative development is the Cassation ruling of 29 October 2026, with ANSA and Teleborsa/ANSA saying the Court of Cassation rejected the appeals and that the ex Ilva hot area must be shut down, with operations moving toward technical shutdown steps. ANSA’s later piece says the sentence’s deposit made the shutdown obligation immediate in practice and leaves the detailed timing to the commissioners. The government’s note on the same day exists in the supplied candidates, but the accessible page was blocked here, so I cannot independently inspect its text. The supplied claim that ‘the chronicle speaks of shutdown operations already being prepared’ is supported by ANSA’s report that the commissioners must now decide technical steps and timing; the claim that ‘the hot area is indicated as stopped after the Cassation decision’ is directly supported. The newest accessible evidence does not show a materially newer counter-report overturning this; the older 5 October report is now superseded on the underlying question by the 29 October ruling.\",\"sources\":[{\"url\":\"https://www.ansa.it/sito/notizie/economia/2026/10/29/cassazione-lex-ilva-spenga-gli-altiforni-pericolo-grave-per-la-salute_5718d63d-7b4d-4fd9-bab3-4ebb7814d248.html\",\"title\":\"Cassazione: 'L'ex Ilva spenga gli altiforni, pericolo grave per la salute'\",\"publisher\":\"ANSA\",\"publishedAt\":\"2026-10-29T20:13:00+01:00\",\"independentGroup\":\"https://www.ansa.it/\",\"evidence\":\"L294-L295: la Cassazione ha confermato il verdetto della Corte d'appello di Milano; il siderurgico di Taranto deve spegnere gli altiforni e cessare definitivamente l'attività produttiva a caldo. Il termine per spegnere gli altiforni era riferito all'attesa del deposito della sentenza, avvenuto oggi. Ora spetta ai commissari decidere i passaggi tecnici e i tempi dello spegnimento.\"},{\"url\":\"https://teleborsa.ansa.it/notiziario/economia/ex-ilva-corte-dappello-rigetta-di-nuovo-la-sospensiva/\",\"title\":\"ex Ilva, Corte d’Appello rigetta di nuovo la sospensiva\",\"publisher\":\"Teleborsa / ANSA\",\"publishedAt\":\"2026-10-05T00:00:00+02:00\",\"independentGroup\":\"https://www.teleborsa.it/\",\"evidence\":\"L18-L19: la Corte d’Appello di Milano aveva ribadito lo spegnimento dell’area a caldo entro la fine di ottobre, in attesa della decisione della Cassazione fissata per il 20 ottobre.\"}] }"
+              }
+            ],
+            "phase": "final_answer",
+            "role": "assistant"
+          }
+        ]
+      }
+    }
+  ],
+  "failures": [
+    {
+      "path": "1793518549367-a1cab9a7-188c-4074-b66c-9cffd2b20ae3.json",
+      "data": "Il testo bollinato della manovra è ora pubblico e conferma due misure controverse: taglio degli organici della scuola e stretta sulla rivalutazione delle pensioni. La versione ANSA più aggiornata, pubblicata il 1° novembre 2026 alle 07:22, dice che la legge di bilancio mette nero su bianco 4.925 posti in meno nell’autonomia scolastica e 2.049 nell’Ata, per un totale di 6.974 unità, con risparmi annui di quasi 252 milioni dal 2028. Sul fronte pensioni, la stessa ricostruzione indica 14,2 miliardi di risparmi in dieci anni, 8,5 al netto degli effetti fiscali, e conferma che la rivalutazione piena resta solo fino a quattro volte il minimo. Le reazioni politiche e sindacali sono già dure; allo stato, però, la manovra è ancora all’inizio dell’iter parlamentare, quindi cifre ed effetti possono cambiare in Parlamento.",
+      "sources": [],
+      "providerUsage": {
+        "input_tokens": 16921,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 4608
+        },
+        "output_tokens": 795,
+        "output_tokens_details": {
+          "reasoning_tokens": 90
+        },
+        "total_tokens": 17716
+      },
+      "providerResponseModel": "gpt-5.4-mini-2026-03-17",
+      "webCalls": [
+        {
+          "id": "ws_03b75d43a8b088db016ae6ebd0311c87d29bd9028276b09540",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "manovra scuola pensioni 7.000 posti rivalutazione pensioni 31 ottobre 2026 ANSA"
+            ],
+            "query": "manovra scuola pensioni 7.000 posti rivalutazione pensioni 31 ottobre 2026 ANSA",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sito/notizie/economia/2026/10/31/manovra-si-rivede-il-riparto-dei-fondi-per-gli-asili-nido-per_ff019702-1b62-4f1a-8c3d-ca9b9e0ad8cb.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sito/notizie/economia/2026/10/30/mef-manovra-bollinata-il-testo-inviato-a-palazzo-chigi_a2553a3a-6200-46b4-bebd-ed940ffd56e8.html"
+              },
+              {
+                "type": "url",
+                "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/10/31/manovra-si-rivede-il-riparto-dei-fondi-per-gli-asili-nido-per_288a80c7-5d31-4a62-8ccf-5fea05f53bf7.html"
+              },
+              {
+                "type": "url",
+                "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/10/31/manovra-scontro-sulla-scuola.-banche-ancora-sotto-tiro_ff019702-1b62-4f1a-8c3d-ca9b9e0ad8cb.html"
+              },
+              {
+                "type": "url",
+                "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/10/31/manovra-le-principali-misure-in-pillole_f5cb7876-7b38-43ac-b235-f21dc2593c8c.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/canale_legalita_scuola/notizie/2026/10/31/manovra-confsal-governo-cancelli-inaccettabili-tagli-a-personale-scolastico_481365aa-d5f8-4f9e-865c-26473c86e383.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/amp/sito/notizie/economia/pmi/2026/10/26/federmanager-no-a-interventi-su-perequazione-delle-pensioni-in-manovra_3fe83883-ef5b-4e81-bee0-e4565295f6b2.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/amp/sito/notizie/economia/pmi/2026/10/31/manovrabocciameloni-taglia-insegnanti-e-pensioni-per-propaganda_325310c0-5cd2-407b-8219-5a8dbd52accf.html"
+              },
+              {
+                "type": "url",
+                "url": "https://videoembed.ansa.it/sito/notizie/topnews/2026/10/31/dalla-stretta-su-rivalutazione-delle-pensioni-risparmi-lordi-per-142-miliardi_d7c8a93d-48a1-4746-9a6e-c23b3e2c6d1f.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/amp/sito/notizie/economia/pmi/2026/10/28/manovra-osnato-vedo-difficile-proposta-lega-sulle-pensioni-ma-valuteremo_939d7b29-ddd6-430c-a660-ff797101e8a6.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sito/notizie/economia/pmi/2026/10/31/federmanager-le-pensioni-non-sono-una-riserva-per-trovare-nuove-risorse_2a8af47f-5fc7-45eb-bf3d-382253ed3e79.html"
+              },
+              {
+                "type": "url",
+                "url": "https://videoembed.ansa.it/sito/notizie/economia/index.shtml"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/documents/1760900949925_bozza_manovra.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ws_03b75d43a8b088db016ae6ebd1777487d2a97e55f10f56a8eb",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.ansa.it/sito/notizie/economia/2026/10/30/mef-manovra-bollinata-il-testo-inviato-a-palazzo-chigi_a2553a3a-6200-46b4-bebd-ed940ffd56e8.html"
+          }
+        }
+      ]
+    },
+    {
+      "path": "1793518684997-280b8253-0c96-4ef1-bdb9-ad07c4022b65.json",
+      "data": "Confermata la notizia principale: Patrizia Monteleone è stata trovata morta nella piscina di casa nel Comasco, e le fonti più recenti consultate indicano che l’ex marito Carmine Civitillo è stato arrestato. L’elemento decisivo riportato dalle cronache è che la Procura considera l’autopsia compatibile con soffocamento, quindi l’ipotesi iniziale di incidente non regge più come lettura prevalente. Nel materiale consultato non ho trovato un nuovo sviluppo che contraddica questa svolta; la versione più recente e coerente è quella dell’arresto e del cambio di quadro investigativo. Rimane però aperta la responsabilità finale: si tratta di un’ipotesi accusatoria e non di un accertamento definitivo di colpevolezza.",
+      "sources": [],
+      "providerUsage": {
+        "input_tokens": 20832,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 4608
+        },
+        "output_tokens": 1023,
+        "output_tokens_details": {
+          "reasoning_tokens": 277
+        },
+        "total_tokens": 21855
+      },
+      "providerResponseModel": "gpt-5.4-mini-2026-03-17",
+      "webCalls": [
+        {
+          "id": "ws_00e80e00022f7cc4016ae6ec5552bc87d29c4e1bc6c7ca1fa7",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "Patrizia Monteleone arrestato ex marito soffocamento piscina Como ANSA 2026-11-01",
+              "Patrizia Monteleone piscina arrestato ex marito Como Il Messaggero 2026-11-01",
+              "Patrizia Monteleone piscina arresto ex marito soffocamento Repubblica 2026-11-01"
+            ],
+            "query": "Patrizia Monteleone arrestato ex marito soffocamento piscina Como ANSA 2026-11-01",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://www.repubblica.it/cronaca/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.repubblica.it/index.html?=&gsid=8b9ce7f6-dca0-4ccf-96dd-c6365abe8031"
+              },
+              {
+                "type": "url",
+                "url": "https://torino.repubblica.it/cronaca/2026/06/03/news/tentato_femminicidio_volvera_salvata_dalla_madre-425386955/amp/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.repubblica.it/cronaca/37/"
+              },
+              {
+                "type": "url",
+                "url": "https://napoli.repubblica.it/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/lombardia"
+              },
+              {
+                "type": "url",
+                "url": "https://www.repubblica.it/cronaca/20/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.repubblica.it/?trk=organization_guest_main-feed-card-text"
+              },
+              {
+                "type": "url",
+                "url": "https://www.repubblica.it/cronaca/46/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.repubblica.it/protagonisti/maria_monteleone/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/lombardia/notizie/2026/06/16/perseguita-la-ex-fino-a-bruciarle-lauto-53enne-in-carcere-a-como_d811a000-b6bf-4a05-8abd-72dc49ebcf13.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/amp/sito/notizie/cronaca/2026/06/03/tenta-di-uccidere-la-moglie-strangolandola-e-soffocandola-con-un-cuscino_97cbd9a5-a6fa-4685-99b9-47be81303728.html"
+              },
+              {
+                "type": "url",
+                "url": "https://presidenza.governo.it/AmministrazioneTrasparente/BandiContratti/ANAC_ALLEGATI_PUB/cntr_189162_189164_CONTRATTO_rep._V-839_20230124_18543.pdf"
+              },
+              {
+                "type": "url",
+                "url": "https://www2.regione.sicilia.it/lavoro/DirLav/Serv09/Elenco%20regionale%20provvisorio.pdf"
+              },
+              {
+                "type": "url",
+                "url": "https://presidenza.governo.it/onorificenze_araldica/onorificenze/documenti/GU175_08072017.pdf"
+              },
+              {
+                "type": "url",
+                "url": "https://www2.regione.sicilia.it/presidenza/personale/n2/decreti/pdf/DRS_1925_11_05_2020.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ws_00e80e00022f7cc4016ae6ec57157487d2a6ac185ff8a4e19f",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:ansa.it Patrizia Monteleone Carmine Civitillo soffocamento piscina Como 2026-11-01",
+              "site:repubblica.it Patrizia Monteleone Carmine Civitillo soffocamento piscina Como 2026-11-01",
+              "site:tgcom24.mediaset.it Patrizia Monteleone Carmine Civitillo soffocamento piscina Como 2026-11-01"
+            ],
+            "query": "site:ansa.it Patrizia Monteleone Carmine Civitillo soffocamento piscina Como 2026-11-01",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sicilia/notizie/2026/08/31/bimba-morta-in-piscina-a-palermo-autopsia-conferma-lannegamento_a72dcd12-2dde-4497-b8e0-d4b37a494e85.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/lombardia/notizie/2026/09/07/trovata-morta-nella-piscina-di-casa-disposta-lautopsia_d9e4a483-8dc8-4c19-a07f-4154ebb281e8.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/amp/english/newswire/english_service/2026/07/17/swimming-pool-safety-to-be-boosted-after-latest-tragedy-says-civil-protection_0f22f059-6418-4695-93dc-2cb0d92a3d9f.html"
+              },
+              {
+                "type": "url",
+                "url": "https://roma.repubblica.it/cronaca/2026/07/19/news/fuga_cloro_piscina_roma_bambino_grave-425481235/amp/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/lazio/notizie/2026/07/17/bimba-morta-in-piscina-aperta-uninchiesta-per-omicidio-colposo_3a6075ad-622c-4cfa-a0df-d3872d3830c8.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sito/notizie/cronaca/2026/08/03/si-tuffa-in-piscina-e-non-riemerge-morto-un-ragazzo-di-20-anni_9d392973-b72e-4361-922d-ed84070d4dd5.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.tgcom24.mediaset.it/news-tag/piscina/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sito/notizie/cronaca/2026/07/03/annega-di-notte-in-una-piscina-comunale-a-milano-indagati-i-tre-amici_cf6753f0-5d53-4e1c-8605-a21e83aabe86.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sito/notizie/cronaca/2026/07/19/bimba-di-quattro-anni-annegata-in-piscina-indagato-il-padre_80434651-c479-46b5-b381-141c7ff3225b.html"
+              },
+              {
+                "type": "url",
+                "url": "https://firenze.repubblica.it/cronaca/2026/09/09/news/castellina_chianti_morto_piscina_agriturismo-425574702/amp/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sito/notizie/cronaca/2026/07/21/a-como-una-bimba-di-10-anni-scompare-nelle-acque-del-lago_08a4d3ac-4d48-4018-91b7-9af2475b7b2b.html"
+              },
+              {
+                "type": "url",
+                "url": "https://amp.tgcom24.mediaset.it/tgcom24/article/113929695"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/documents/1433875500159_Prog10giu.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ws_00e80e00022f7cc4016ae6ec58cf0087d28dffa5b29d4654f6",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "open_page",
+            "url": "https://www.repubblica.it/cronaca/"
+          }
+        }
+      ]
+    },
+    {
+      "path": "1793518939396-5af553f1-a9f0-461e-a7ea-0e68c75e4657.json",
+      "data": "Query keyword sul caso Patrizia Monteleone / Carmine Civitillo: gli aggiornamenti più recenti e accessibili convergono su arresto dell’ex marito e su un’ipotesi investigativa di morte per soffocamento, ma la verifica non ha potuto aprire le pagine dei principali pezzi candidati perché Il Messaggero è bloccato da robots.txt. Tra le fonti consultabili, ANSA pubblica alle 07:28 del 1 novembre 2026 che il decesso è di settembre e che, per l’autopsia, la donna sarebbe morta per soffocamento; Quotidiano Nazionale, alle 07:18, parla di arresto dell’ex marito e cita un ordine di custodia cautelare; TGcom24 e Rai News pubblicano anch’esse alle 07:29–07:32 del 1 novembre 2026 notizie coerenti sull’arresto. Non è emersa un’informazione più nuova che smentisca o superi queste ricostruzioni nel perimetro verificato. Rimane aperta la distinzione tra fatto accertato e ipotesi accusatoria: l’arresto è verificato, la responsabilità penale non è definitiva.",
+      "sources": [],
+      "providerUsage": {
+        "input_tokens": 16606,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 4608
+        },
+        "output_tokens": 1170,
+        "output_tokens_details": {
+          "reasoning_tokens": 251
+        },
+        "total_tokens": 17776
+      },
+      "providerResponseModel": "gpt-5.4-mini-2026-03-17",
+      "webCalls": [
+        {
+          "id": "ws_0768653bfbaa83ec016ae6ed54a4ec87d2ab098f36f6bac9d2",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "Patrizia Monteleone arrestato ex marito soffocamento piscina Erba 2026 ANSA",
+              "Patrizia Monteleone morta piscina casa arrestato ex marito soffocamento 2026 Il Messaggero ANSA",
+              "Patrizia Monteleone piscina Erba arresto ex marito aggiornamento 2026",
+              "Patrizia Monteleone soffocamento autopsia arresto ex marito ANSA 2026"
+            ],
+            "query": "Patrizia Monteleone arrestato ex marito soffocamento piscina Erba 2026 ANSA",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/lombardia/notizie/2026/09/07/trovata-morta-nella-piscina-di-casa-disposta-lautopsia_d9e4a483-8dc8-4c19-a07f-4154ebb281e8.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/lazio/notizie/2026/07/17/bimba-morta-in-piscina-aperta-uninchiesta-per-omicidio-colposo_3a6075ad-622c-4cfa-a0df-d3872d3830c8.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.rainews.it/amp/articoli/2026/09/padova-saonara-villatora-anziana-trovata-morta-indagato-genero-carabinieri-4931c8d2-291c-4bcb-aee4-ffbbf04bad59.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/amp/lombardia/notizie/2026/02/27/perizia-mette-in-dubbio-omicidio-compagna-scarcerato-e-va-ai-domiciliari_28ad2cef-7ff1-45cc-8a17-5d67397a5b66.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sicilia/notizie/2026/08/28/una-bimba-di-2-anni-annega-in-piscina-a-palermo_73937bdb-8fc3-406d-8de6-c8dbe4fe1d9f.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/amp/piemonte/notizie/2026/06/12/tenta-di-soffocare-la-madre-per-una-bolletta-arrestato-nel-torinese_7ae2af64-b585-4c2d-8f97-02380e92b65a.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.rainews.it/tgr/lazio/articoli/2025/11/inchiesta-assedio-arrestati-in-marocco-patrizio-forniti-e-monica-montenero-477fee84-0134-4155-90f5-48a6b3dba53e.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/puglia/notizie/2026/04/18/lancia-moglie-dal-balcone-e-poi-si-butta-autopsia-segni-di-strangolamento_ca562fc0-e9bc-443c-8120-911a57dd3581.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/piemonte/notizie/2026/08/05/donna-trovata-morta-a-luglio-a-torino-lex-compagno-arrestato_13756680-24fe-42f0-8306-8b377501f507.html"
+              },
+              {
+                "type": "url",
+                "url": "https://videoembed.ansa.it/sicilia/notizie/2026/09/14/legale-famiglia-di-simona-no-allarchiviazione-servono-nuove-indagini_844f97c0-2124-4223-844c-97d7fb2babf0.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/liguria/notizie/2026/09/05/perseguita-lex-moglie-e-lei-si-barrica-in-auto-arrestato_eaeea7c4-b67d-4d04-92f6-d83fbeba0a9a.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sito/notizie/cronaca/2026/02/09/bimba-di-2-anni-muore-in-casa-a-bordighera-arrestata-la-madre_aaa8e555-fb27-4531-aa8f-60bb0a9f0989.html"
+              },
+              {
+                "type": "url",
+                "url": "https://presidenza.governo.it/CONTENZIOSO/contenzioso_europeo/relazione_annuale/Relazione_2022.pdf"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ws_0768653bfbaa83ec016ae6ed5656c887d2af7e428a927f9214",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:ansa.it Patrizia Monteleone Carmine Civitillo soffocamento arrestato novembre 2026",
+              "site:rainews.it Patrizia Monteleone Carmine Civitillo arrestato soffocamento novembre 2026",
+              "site:quotidiano.net Patrizia Monteleone Carmine Civitillo soffocamento arresto novembre 2026",
+              "site:tgcom24.mediaset.it Patrizia Monteleone Carmine Civitillo soffocamento arrestato novembre 2026"
+            ],
+            "query": "site:ansa.it Patrizia Monteleone Carmine Civitillo soffocamento arrestato novembre 2026",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://www.rainews.it/tgr/lazio/articoli/2025/11/inchiesta-assedio-arrestati-in-marocco-patrizio-forniti-e-monica-montenero-477fee84-0134-4155-90f5-48a6b3dba53e.html"
+              },
+              {
+                "type": "url",
+                "url": "https://videoembed.ansa.it/calabria/notizie/2026/10/28/blitz-anti-ndrangheta-arrestato-anche-sindaco-di-corigliano-rossano_ac0312a5-39e9-47ad-ac97-1fddd9aceafe.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.tgcom24.mediaset.it/cronaca/reggio-emilia-ucciso-cugino-eredita-bombolone-crema_118284879-202602k.shtml"
+              },
+              {
+                "type": "url",
+                "url": "https://www.tgcom24.mediaset.it/cronaca/roma-sequestri-persona-torture-bombe-misure-cautelari_111995523-202602k.shtml"
+              },
+              {
+                "type": "url",
+                "url": "https://www.tgcom24.mediaset.it/cronaca/sorelle-scomparse-ritrovate-fermi-sequestro-persona_113454330-202602k.shtml"
+              },
+              {
+                "type": "url",
+                "url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/28/larresto-del-sindaco-di-corigliano-rossano-voti-in-cambio-di-assunzioni_56708389-b739-42d3-a693-86ff6713c731.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.quotidiano.net/cronaca/giovanna-civitillo-incidente-eniqj0xl"
+              },
+              {
+                "type": "url",
+                "url": "https://www.quotidiano.net/magazine/gemelle-kessler-erano-malate-eq39pqus"
+              },
+              {
+                "type": "url",
+                "url": "https://www.rainews.it/tgr/lombardia/articoli/2026/10/femminicidio-tramontano-ci-fu-premeditazione-5f7a9d98-0844-46f9-84f9-9651494b4abe.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.rainews.it/amp/articoli/2026/10/giulia-tramontano-lappello-bis-riconosce-la-premeditazione-di-impagnatiello-confermato-ergastolo--6c5c4f86-ff94-4c30-ac21-4dc07ab07a6e.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.tgcom24.mediaset.it/cronaca/attentato-sigfrido-ranucci-restano-carcere_116072685-202602k.shtml"
+              },
+              {
+                "type": "url",
+                "url": "https://www.tgcom24.mediaset.it/cronaca/cisliano-milano-soffoco-figlia-due-anni-madre-condannata_75853200-202402k.shtml"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

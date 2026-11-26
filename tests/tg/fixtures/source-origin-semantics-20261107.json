@@ -1,0 +1,141 @@
+{
+  "provenance": {
+    "jobId": "dc047176a29d99951e846554",
+    "originalEvidenceRefs": [
+      7,
+      8,
+      9
+    ],
+    "note": "Focused original records. Internal reference indices are rebuilt from these original URLs, never treated as proof of independence."
+  },
+  "research": {
+    "stories": [
+      {
+        "selectionReason": "Rilevanza nazionale e transfrontaliera per la sicurezza dei trasporti; mantenere distinto questo filone dagli altri episodi informatici.",
+        "id": "c_f40e8b8a4989e4e4bdc162bf",
+        "headline": "Allarmi bomba sui voli europei, indagini sulla possibile pista russa",
+        "category": "society",
+        "importance": 91,
+        "sourceIds": [
+          "7230af1593410af3cb29",
+          "6bde25e91ccd81754fc3",
+          "6eedf817a98f18f459cb"
+        ],
+        "facts": [
+          {
+            "text": "ANSA riporta il 7 novembre, citando il Financial Times, che i servizi europei indagano sulla pista russa degli allarmi bomba.",
+            "sourceIds": [
+              "7230af1593410af3cb29"
+            ]
+          },
+          {
+            "text": "Mediaset precisa che l'attribuzione concreta delle responsabilità resta incerta.",
+            "sourceIds": [
+              "6bde25e91ccd81754fc3"
+            ]
+          },
+          {
+            "text": "Il 6 novembre ANSA riferiva indagini della Procura nazionale Antimafia e Antiterrorismo sugli allarmi.",
+            "sourceIds": [
+              "6eedf817a98f18f459cb"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Dopo i disagi del 6 novembre, le fonti del 7 riferiscono indagini dei servizi europei sulla possibile matrice delle minacce. Non si tratta di un'attribuzione conclusiva.",
+        "whyItMatters": "La sequenza di minacce coinvolge trasporti civili e aeroporti italiani ed europei.",
+        "uncertainty": "Le fonti attuali potrebbero dipendere dalla stessa ricostruzione del Financial Times. Da verificare indipendentemente la pista investigativa e lo stato operativo degli aeroporti; non riproporre come attivi allarmi già rientrati."
+      }
+    ],
+    "sources": [
+      {
+        "id": "6bde25e91ccd81754fc3",
+        "url": "https://www.tgcom24.mediaset.it/cronaca/cyberattacchi-servizi-indagano-pista-russa_118692632-202602k.shtml",
+        "publisher": "TGcom24",
+        "title": "Cyberattacchi, i servizi europei indagano sulla pista russa degli allarmi bomba | Incursione informatica contro la società della Galleria del Brennero",
+        "evidence": "I funzionari europei avvertono tuttavia che la strada verso un'attribuzione concreta delle responsabilità sui falsi allarmi bomba è ancora lunga",
+        "publishedAt": "2026-11-07T12:09:26.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "7230af1593410af3cb29",
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/07/ft-i-servizi-europei-indagano-sulla-pista-russa-degli-allarmi-bomba_a5180dac-6aab-4e65-80d9-fc54896b09a5.html",
+        "publisher": "ANSA",
+        "title": "Ft, i servizi europei indagano sulla pista russa degli allarmi bomba",
+        "evidence": "Tra le ipotesi attivisti filo-Cremlino o hacker",
+        "publishedAt": "2026-11-07T07:24:30.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "6eedf817a98f18f459cb",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/06/procura-nazionale-antimafia-e-antiterrorismo-indaga-sugli-allarmi-bomba_e60b5ffa-14c8-4e05-bd59-b81d4585cfb5.html",
+        "publisher": "ANSA",
+        "title": "Procura nazionale Antimafia e Antiterrorismo indaga sugli allarmi bomba",
+        "evidence": "Agenzia cyber nazionale ha inviato informative sui vari casi",
+        "publishedAt": "2026-11-06T16:21:36.000Z",
+        "independentGroup": "ansa"
+      }
+    ],
+    "collectedAt": "2026-11-07T12:53:39.031Z",
+    "searchCalls": 0,
+    "warnings": [],
+    "dossier": [
+      {
+        "storyId": "c_f40e8b8a4989e4e4bdc162bf",
+        "brief": "Verified: the supplied snapshot is supported on the narrow points that on 7 November ANSA and TGcom24 reported an ongoing European investigation into whether the coordinated bomb threats against flights had a Russian origin, while both sources stop short of a conclusive attribution. ANSA’s 6 November item independently supports that Italy’s National Anti-Mafia and Anti-Terrorism Prosecutor was already investigating the bomb threats the previous day. What remains unresolved from the supplied material is the operational status of the affected airports/vols after the 6 November disruptions, and whether the Russian piste is corroborated by an independent primary report beyond the FT-cited reconstruction. The latest consulted reporting still frames attribution as provisional, not confirmed.",
+        "sources": [
+          {
+            "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/07/ft-i-servizi-europei-indagano-sulla-pista-russa-degli-allarmi-bomba_a5180dac-6aab-4e65-80d9-fc54896b09a5.html",
+            "title": "Ft, i servizi europei indagano sulla pista russa degli allarmi bomba - Ultima ora - Ansa.it",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-07T07:24:30.000Z",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "The page title identifies the item and the opening lines indicate the article is by ANSA; the supplied visible text from the opened page is not accessible beyond the page frame/cookie layer in the excerpt returned here."
+          }
+        ],
+        "retrievedAt": "2026-11-07T12:53:52.378Z",
+        "querySha256": "bdbc2c57cb05d1b23f1f028f2ef322d23c8f415916e59502116ddc10e37134a4"
+      }
+    ]
+  },
+  "evidence": {
+    "data": [
+      {
+        "storyId": "c_f40e8b8a4989e4e4bdc162bf",
+        "brief": "Verified: the supplied snapshot is supported on the narrow points that on 7 November ANSA and TGcom24 reported an ongoing European investigation into whether the coordinated bomb threats against flights had a Russian origin, while both sources stop short of a conclusive attribution. ANSA’s 6 November item independently supports that Italy’s National Anti-Mafia and Anti-Terrorism Prosecutor was already investigating the bomb threats the previous day. What remains unresolved from the supplied material is the operational status of the affected airports/vols after the 6 November disruptions, and whether the Russian piste is corroborated by an independent primary report beyond the FT-cited reconstruction. The latest consulted reporting still frames attribution as provisional, not confirmed.",
+        "sources": [
+          {
+            "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/07/ft-i-servizi-europei-indagano-sulla-pista-russa-degli-allarmi-bomba_a5180dac-6aab-4e65-80d9-fc54896b09a5.html",
+            "title": "Ft, i servizi europei indagano sulla pista russa degli allarmi bomba - Ultima ora - Ansa.it",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-07T07:24:30.000Z",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "The page title identifies the item and the opening lines indicate the article is by ANSA; the supplied visible text from the opened page is not accessible beyond the page frame/cookie layer in the excerpt returned here."
+          }
+        ],
+        "retrievedAt": "2026-11-07T12:53:52.378Z",
+        "querySha256": "bdbc2c57cb05d1b23f1f028f2ef322d23c8f415916e59502116ddc10e37134a4"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/07/ft-i-servizi-europei-indagano-sulla-pista-russa-degli-allarmi-bomba_a5180dac-6aab-4e65-80d9-fc54896b09a5.html",
+        "title": "Ft, i servizi europei indagano sulla pista russa degli allarmi bomba - Ultima ora - Ansa.it",
+        "publisher": "ANSA",
+        "publishedAt": "2026-11-07T07:24:30.000Z",
+        "independentGroup": "https://www.ansa.it",
+        "evidence": "The page title identifies the item and the opening lines indicate the article is by ANSA; the supplied visible text from the opened page is not accessible beyond the page frame/cookie layer in the excerpt returned here."
+      }
+    ],
+    "webByStory": {}
+  },
+  "rawDecision": {
+    "decision": "admit",
+    "scope": "major-world",
+    "reason": "Indagine europea sulla possibile pista russa negli allarmi bomba corroborata da origini indipendenti; l’attribuzione resta provvisoria.",
+    "evidenceRefs": [
+      7,
+      8,
+      9
+    ]
+  }
+}

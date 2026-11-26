@@ -1,0 +1,92 @@
+{
+  "research": {
+    "dossier": [],
+    "sources": [
+      {
+        "id": "3c29c18f1c04e69afa35",
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/12/palazzo-chigi-allarmi-bomba-in-3.788-scuole-solo-77-evacuate_729bfd9b-5d6f-40b5-bde5-f3fe26c6e741.html",
+        "publisher": "ANSA",
+        "title": "Palazzo Chigi, allarmi bomba in 3.788 scuole, solo 77 evacuate",
+        "evidence": "36 hanno subito ripreso. 'Le indicazioni a prefetti e presidi hanno funzionato'",
+        "publishedAt": "2026-11-12T16:57:26.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "0e4e23489082f62bb6b0",
+        "url": "https://www.governo.it/it/articolo/riunione-del-comitato-interministeriale-la-sicurezza-della-repubblica/33098",
+        "publisher": "Governo italiano",
+        "title": "Riunione del Comitato interministeriale per la sicurezza della Repubblica",
+        "evidence": "Si è riunito questo pomeriggio, a Palazzo Chigi, il Comitato interministeriale per la sicurezza della Repubblica (CISR) in sede tecnica, alla presenza del Sottosegretario alla Presidenza del Consiglio e Autorità delegata per la sicurezza della Repubblica, Alfredo Mantovano, del Ministro dell’interno Matteo Piantedosi, del Ministro dell’istruzione e del merito Giuseppe Valditara e dei componenti tecnici. La riunione è stata convocata dopo l’invio massivo di e-mail con minacce di bomba avvenuto ieri e oggi verso le scuole di tutto il territorio nazionale. L’obiettivo è impedire che minacce infondate blocchino servizi essenziali e garantire la sicurezza di studenti, insegnanti, operatori scolastici e famiglie, e più in generale dell’intera comunità nazionale. Oggi le scuole raggiunte da minacce via e-mail sono state 3.778, secondo i dati provvisori. Le evacuazioni sono state 77, e in 36 di ",
+        "publishedAt": "2026-11-12T16:39:47.000Z",
+        "independentGroup": "governo.it"
+      }
+    ],
+    "stories": [
+      {
+        "selectionReason": "Priorità nazionale per l'estensione dei disagi e il cambiamento concreto nella gestione della sicurezza; il confronto politico resta contesto, non una notizia separata.",
+        "id": "c_0858e1e1307065fd228d7895",
+        "headline": "Allarmi bomba nelle scuole: niente evacuazioni automatiche senza elementi concreti di pericolo",
+        "category": "society",
+        "importance": 95,
+        "sourceIds": [
+          "3c29c18f1c04e69afa35",
+          "0e4e23489082f62bb6b0"
+        ],
+        "facts": [
+          {
+            "text": "Palazzo Chigi ha riferito di 3.788 istituti raggiunti dalle minacce e 77 evacuati nella nuova ondata.",
+            "sourceIds": [
+              "3c29c18f1c04e69afa35"
+            ]
+          },
+          {
+            "text": "Secondo Palazzo Chigi, 36 dei 77 istituti evacuati avevano subito ripreso l'attività.",
+            "sourceIds": [
+              "3c29c18f1c04e69afa35"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Il 12 novembre sono state diffuse indicazioni operative dopo una seconda ondata di minacce; i riferimenti del 13 novembre descrivono protocolli e tavoli tecnici ancora in definizione.",
+        "whyItMatters": "Le indicazioni cercano di evitare che messaggi massivi blocchino i servizi essenziali senza rinunciare alla valutazione del pericolo. I presidi chiedono filtri sulle email e un canale centralizzato di allerta per applicarle.",
+        "uncertainty": "Da verificare il testo operativo vigente il 13 novembre. I conteggi delle diverse ondate non sono sovrapponibili. Autori e matrice delle minacce non sono accertati; gli account utilizzati non dimostrano la provenienza degli attacchi. Il ledger non chiarisce compiutamente la ripartizione delle responsabilità tra prefetti e dirigenti, sulla quale riporta anche posizioni divergenti."
+      }
+    ],
+    "collectedAt": "2026-11-13T05:49:00.798Z",
+    "searchCalls": 0,
+    "warnings": [
+      "Feed Libero non disponibile",
+      "c_edcce7f4d6d9a1a46d3f2b4b: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_7ec97f93efe0bedeb2ea36a9: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_bb7fee98577078c72ea81790: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_6dcf10000c15a0304cca1cba: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "c_914efeb3466e9043f03fb5d4: Manca una seconda origine indipendente che corrobori la stessa decisione aziendale.",
+      "c_973ae00e4311d12af666264a: C’è una sola origine indipendente per il dato di prezzo centrale.",
+      "c_fba92244556dc36d605279fa: Lo sblocco non risulta corroborato da due origini indipendenti per la stessa decisione della Commissione.",
+      "c_6cc822c9b8af4df0d0baa479: Manca una seconda origine indipendente sul decreto e sulla misura da 1 miliardo."
+    ]
+  },
+  "product": {
+    "edition": "it",
+    "name": "Conclavia Daily · Italia",
+    "language": "it",
+    "seconds": 300,
+    "presenters": 1,
+    "editorialProfile": "italia-events-v3",
+    "textReviewMode": "ai",
+    "siteFirst": true,
+    "productionMode": "full",
+    "productionStandard": "cdaily-v1",
+    "productionTime": "06:45",
+    "publicationDriver": "chatgpt-work",
+    "publishTime": "08:15",
+    "timezone": "Europe/Rome",
+    "enabled": true,
+    "automatic": true,
+    "platforms": [
+      "youtube",
+      "instagram",
+      "tiktok",
+      "spotify"
+    ]
+  }
+}

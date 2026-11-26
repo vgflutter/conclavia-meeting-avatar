@@ -3,14 +3,16 @@ import {test} from 'node:test';
 import {reviewFixture,scriptReviewFixture} from './fixtures';
 import {freshnessFixture} from './freshness-fixture';
 import {dailyClosing,dailyGreeting,scriptDigest} from '../../src/lib/tg/editorial';
-import {produceTg} from '../../src/lib/tg/pipeline';
+import {produceTg,type TgProductionPorts} from '../../src/lib/tg/pipeline';
 import {tgSpeechPlan} from '../../src/lib/tg/speech-plan';
-import type {TgJob,TgManifest,TgState} from '../../src/lib/tg/types';
+import {finalReviewInputDigest} from '../../src/lib/tg/final-review-policy';
+import {macProductionStage} from '../../src/lib/tg/mac-production-stage';
+import type {TgJob,TgManifest,TgState,TgAudit,TgScript} from '../../src/lib/tg/types';
 
 const now=new Date('2026-10-24T06:40:00Z');
-function candidate(){
+function candidate(storyCount=5){
   const job=reviewFixture(now);job.product={...job.product,productionStandard:'cdaily-v1',automatic:false};
-  job.research!.stories.push(...[3,4].map(i=>({...job.research!.stories[0],id:`story-${i}`})));
+  job.research!.stories.push(...Array.from({length:storyCount-3},(_,i)=>({...job.research!.stories[0],id:`story-${i+3}`})));
   const source=job.script!.sentences[0];
   job.script!.sentences=[{...source,text:dailyGreeting('it',job.date),storyId:'intro',intent:'acknowledge'},
     ...job.research!.stories.flatMap(s=>Array.from({length:4},()=>({...source,storyId:s.id,sourceIds:s.sourceIds,intent:'explain' as const,
@@ -49,12 +51,90 @@ test('a resumed master with changed private voice configuration is not silently 
   assert.equal(recordings,1);
 });
 
-test('the broader edition enforces 4:30 on the measured master and binds its editorial profile',async()=>{
+test('the broader edition accepts shorter complete audio without padding on the measured master and binds its editorial profile',async()=>{
  const {validMasterClock}=await import('../../src/lib/tg/media-contract');
  const job=candidate(),legacy=timeline(job),product={...job.product,editorialProfile:'italia-morning-v2' as const};
  assert.equal(validMasterClock(job.product,legacy),true);
  assert.equal(validMasterClock(product,legacy),false);
- const manifest={...legacy,product,seconds:269.99};assert.equal(validMasterClock(product,manifest),false);
- manifest.seconds=270;assert.equal(validMasterClock(product,manifest),true);
+ const manifest={...legacy,product,seconds:59.99};assert.equal(validMasterClock(product,manifest),false);
+ manifest.seconds=200;assert.equal(validMasterClock(product,manifest),true);
  manifest.seconds=600;assert.equal(validMasterClock(product,manifest),false);
 });
+
+for(const scenario of ['correctable','no effective correction','unscoped','exhausted'] as const){
+ test(`release recovery handles a ${scenario} finding with the ordinary Daily worker`,async()=>{
+  const job=candidate(6);
+  job.product={...job.product,automatic:true,siteFirst:true,textReviewMode:'ai',productionTime:'06:00',publishTime:'06:30'};
+  job.attempts=scenario==='exhausted'?3:1;
+  const original=structuredClone(job.script!),storyId=original.sentences[1].storyId;
+  const correction=' La verifica circoscritta conserva il contesto utile.';
+  const reportAt=(script:TgScript,at:Date):TgAudit=>({
+   ...job.audit!,passed:true,issues:[],checks:[],researchRequired:[],checkedAt:at.toISOString(),scriptSha256:scriptDigest(script),
+   freshness:{...freshnessFixture(job.research!,script,at),evidenceRetrievedAt:Object.fromEntries(job.research!.stories.map(s=>[s.id,at.toISOString()]))},
+  });
+  job.audit=reportAt(original,now);
+  job.scriptReview=scriptReviewFixture(job.product,job.date,job.research!,original,now);
+  let clock=now,patches=0,voices=0,checks=0;
+  const assets=job.assets.map(a=>a.name.endsWith('.mp4')?{...a,duration:200}:a);
+  const forbidden=async()=>assert.fail('No new collection or edition rewrite');
+  const ports:TgProductionPorts={
+   editorialRecovery:true,now:()=>clock,research:forbidden,write:forbidden,
+   audit:async(_r,s)=>{
+    checks++;
+    const report=reportAt(s,clock);
+    if(scriptDigest(s)!==scriptDigest(original))return report;
+    const targets=scenario==='unscoped'?['title','sentence_1']:['description','sentence_1'];
+    report.passed=false;report.researchRequired=[storyId];
+    report.checks=targets.map(key=>({key,status:'unsupported',sourceUrls:[],evidence:'Il deposito non è attestato. La decisione precedente è documentata.'}));
+    report.issues=report.checks.map(c=>`${c.key}: ${c.evidence}`);
+    report.freshness!.passed=false;
+    report.freshness!.checks[0].status='unverifiable';
+    report.freshness!.checks[0].latest!.status='unverifiable';
+    report.freshness!.checks[0].status='stale';
+    Object.assign(report.freshness!.checks[0].latest!,{status:'superseded',supersededText:s.sentences[1].text,replacementText:'La decisione successiva modifica il dato precedente.'});
+    report.freshness!.issues=[`${storyId}: sviluppo documentato`];
+    return report;
+   },
+   reviewScript:forbidden,
+   verifyPair:async(r,s)=>({audit:reportAt(s,clock),scriptReview:scriptReviewFixture(job.product,job.date,r,s,clock)}),
+   patch:async(_r,s,issues)=>{
+    patches++;
+    assert.ok(issues.some(i=>i.startsWith('description:')));
+    assert.ok(issues.some(i=>i.startsWith('sentence_1:')));
+    if(scenario==='correctable'){
+     s.sentences[1].text+=correction;
+     s.description+=' Confermata la decisione precedente.';
+    }
+    return s;
+   },
+   voice:async(_r,s)=>{voices++;return timeline({...job,script:s});},voiceConfigurationSha256:()=>'c'.repeat(64),
+   render:async()=>{clock=new Date(clock.getTime()+6*60000);return assets;},
+   finalReview:async j=>({version:1,checkedAt:clock.toISOString(),inputSha256:finalReviewInputDigest(j),model:'synthetic',passed:true,issues:[],summary:'Synthetic review',
+    checks:{visual:true,headlines:true,captions:true,emotion:true,publication:true},
+    media:(['landscape','portrait'] as const).map(format=>({format,width:format==='landscape'?1920:1080,height:format==='landscape'?1080:1920,fps:50,seconds:200,rms:.1,peak:.8,clippedRatio:0,leadingSilence:0,trailingSilence:0})),
+    samples:(['landscape','portrait'] as const).flatMap(format=>[2,50,190].map(at=>({format,at}))),
+   }),
+   checkpoint:async(state,data)=>{Object.assign(job,structuredClone(data),{state});},
+  };
+  await produceTg(job,'[]',ports);
+  assert.equal(job.releaseFreshness?.status,'changed');
+  assert.deepEqual(job.releaseFreshness?.previous?.assets,assets);
+  assert.equal(job.approvedAt,undefined);
+  if(scenario==='unscoped'||scenario==='exhausted'){
+   assert.equal(job.state,'blocked');
+   assert.equal(patches,0);
+   return;
+  }
+  assert.equal(job.state,'queued');
+  assert.equal(macProductionStage(job.product,job,clock),'media');
+  job.attempts++;
+  await produceTg(job,'[]',ports);
+  assert.equal(job.state,'ready');
+  assert.equal(checks,2);
+  assert.equal(job.releaseFreshness?.status,'passed');
+  assert.equal(voices,2);
+  assert.equal(patches,scenario==='correctable'?1:2);
+  assert.equal(job.research!.stories.some(s=>s.id===storyId),scenario==='correctable');
+  assert.deepEqual(job.script!.sentences.filter(s=>s.storyId!==storyId),original.sentences.filter(s=>s.storyId!==storyId));
+ });
+}

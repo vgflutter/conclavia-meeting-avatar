@@ -1,0 +1,57 @@
+{
+  "sourceJob": "6aed69843a80c1de325ac3c0",
+  "sentences": [
+    {
+      "text": "Le Borse asiatiche aprono in forte calo dopo la caduta di Wall Street del 5 novembre. A Tokyo il Nikkei ha perso oltre il sei per cento in apertura. A Seul un ribasso dell’otto e mezzo per cento ha fatto scattare una sospensione automatica degli scambi per venti minuti. Sono dati dell’avvio della seduta, non il risultato finale della giornata.",
+      "storyId": "c_1cae67233a49a33d2d76884a",
+      "speaker": 0,
+      "mood": "attention",
+      "intensity": 0.55,
+      "sourceIds": [
+        "c6806b6303775b305cb9"
+      ],
+      "intent": "explain"
+    },
+    {
+      "text": "Negli Stati Uniti il Nasdaq aveva chiuso in perdita di circa il cinque e mezzo per cento. Le cronache finanziarie collegano le vendite ai timori per gli investimenti nell’intelligenza artificiale dopo le elezioni di metà mandato americane: è una lettura del movimento dei mercati, non una causa unica accertata. In Europa Milano aveva perso l’uno per cento, facendo peggio delle altre principali piazze, mentre salivano il differenziale di rendimento tra titoli italiani e tedeschi, il gas e il petrolio.",
+      "storyId": "c_1cae67233a49a33d2d76884a",
+      "speaker": 0,
+      "mood": "attention",
+      "intensity": 0.45,
+      "sourceIds": [
+        "638a662e5f6e1f65650e",
+        "f55e0c3a945440f91778"
+      ],
+      "intent": "explain"
+    },
+    {
+      "text": "Nei cieli europei, il 5 novembre, un’ondata di allarmi bomba ha provocato deviazioni, scorte militari e controlli sugli aerei, coinvolgendo anche rotte italiane. Il volo Helsinki-Roma è stato accompagnato dai caccia italiani fino a Fiumicino, dove è atterrato regolarmente ed è stato controllato dagli artificieri. Un Milano-Varsavia è stato invece dirottato in Austria.",
+      "storyId": "c_80763c523ab516f1e156e249",
+      "speaker": 0,
+      "mood": "attention",
+      "intensity": 0.5,
+      "sourceIds": [
+        "78af13c126bd54879208",
+        "9ffd1824cd7570cbdae5"
+      ],
+      "intent": "explain"
+    }
+  ],
+  "previousTags": [
+    {
+      "offset": 0,
+      "tag": "engaged, conversational, natural emphasis, direct phrasing, varied intonation"
+    },
+    {
+      "offset": 346,
+      "tag": "engaged, conversational, natural emphasis, flowing explanation, varied intonation"
+    },
+    {
+      "offset": 851,
+      "tag": "engaged, conversational, natural emphasis, direct phrasing, varied intonation"
+    }
+  ],
+  "previousText": "Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. Oggi è il sei novembre.",
+  "nextText": "In Israele, dopo le elezioni del 27 ottobre, Gadi Eisenkot è avanti nelle indicazioni per formare il governo. Alle consultazioni concluse il 5 novembre lo hanno indicato sei liste, che rappresentano 67 dei 120 seggi del Parlamento. I partiti arabi hanno indicato Eisenkot, mentre quelli ultraortodossi non hanno espresso un candidato premier. Il presidente Isaac Herzog annuncerà domenica a chi conferirà il mandato: il sostegno raccolto nelle consultazioni non è ancora un incarico né un governo formato. Sul fine vita, il governo ha deciso il 5 novembre di impugnare la legge del Veneto approvata il 2 settembre. La norma regionale regola procedure e tempi per accedere al suicidio medicalmente assistito. Si apre quindi un esame di costituzionalità, non siamo davanti a una sentenza che abbia già bocciato la legge. Luca Zaia difende la scelta regionale; Antonio Tajani chiede una normativa nazionale. Cambiano infine le regole sanitarie nei centri di permanenza per il rimpatrio, i Cpr. Il ministro dell’Interno Matteo Piantedosi ha annunciato che il parere medico non sarà più vincolante per evitare il trattenimento. Secondo Domani, la direttiva modificata il 3 novembre sposta l’oggetto della visita: non più l’idoneità psicofisica della persona a essere trattenuta, ma la possibilità che il gestore del centro o il servizio sanitario assicurino l’assistenza di cui ha bisogno.",
+  "configSha256": "63e1675323e6c16e32d016164ec600c6071aabe37a68d69993241f7734673d90"
+}

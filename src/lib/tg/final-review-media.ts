@@ -2,11 +2,15 @@ import 'server-only';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import { jobDirectory, inspectArtifact } from './artifacts';
-import { mediaCheckIssues } from './final-review-policy';
-import { captionsVtt } from './timeline';
-import type { TgJob, TgMediaCheck } from './types';
+import { captionEvidenceIsBound,mediaCheckIssues } from './final-review-policy';
+import { captionsVtt,inspectCaptionText } from './timeline';
+import {dailyEditorialQualityEnabled} from './narrative-policy';
+import type { TgCaptionEvidence,TgJob, TgMediaCheck } from './types';
 import { masterSeconds, naturalDailyClock } from './media-contract';
+import {NEWS_SEPARATOR,newsSeparatorsEnabled,newsSeparatorsAreBound} from './news-separator-policy';
+import {assertNewsSeparatorAudio} from './news-separators';
 
 /** Bounded binary output; no shell, URLs, or provider calls. */
 export function mediaCommand(file: string, args: string[], signal: AbortSignal, maxBytes = 24_000_000): Promise<Buffer> {
@@ -40,6 +44,14 @@ export function reviewSampleTimes(job: TgJob) {
   return [...new Set(times.filter(t => Number.isFinite(t) && t >= 0 && t < masterSeconds(job)).map(t => Math.round(t * 100) / 100))].sort((a, b) => a - b);
 }
 export async function inspectFinalMedia(job: TgJob, signal: AbortSignal, options={bundle:true}) {
+  const current=dailyEditorialQualityEnabled(job.product,job.date);
+  let separatorReference:Buffer|undefined;
+  if(newsSeparatorsEnabled(job.product,job.date)){
+    if(!job.manifest||!newsSeparatorsAreBound(job.manifest))throw Error('Stacchi fra notizie mancanti o non conformi: revisione finale fermata');
+    if(createHash('sha256').update(await readFile(path.resolve(NEWS_SEPARATOR.file))).digest('hex')!==NEWS_SEPARATOR.sha256)throw Error('Suono approvato mancante o alterato');
+    separatorReference=await mediaCommand('ffmpeg',['-v','error','-i',path.resolve(NEWS_SEPARATOR.file),'-ar','16000','-ac','1','-f','s16le','pipe:1'],signal,100000);
+  }
+  let captions:TgCaptionEvidence|undefined;
   for (const asset of job.assets) {
     const actual = await inspectArtifact(job.id, asset.name);
     if (actual.bytes !== asset.bytes || actual.sha256 !== asset.sha256) throw new Error('Media cambiati prima della revisione finale');
@@ -47,21 +59,33 @@ export async function inspectFinalMedia(job: TgJob, signal: AbortSignal, options
   if(options.bundle){
     if(!job.manifest||!['landscape.mp4','portrait.mp4','audio.mp3','captions.vtt','manifest.json'].every(name=>job.assets.some(a=>a.name===name)))throw new Error('Pacchetto finale incompleto');
     const vtt=await readFile(path.join(jobDirectory(job.id),'captions.vtt'),'utf8');
-    if(vtt!==captionsVtt(job.manifest))throw new Error('Sottotitoli non corrispondenti alla timeline');
+    if(current){
+      const receipt=await readFile(path.join(jobDirectory(job.id),'word-timings.json'),'utf8'),timing=JSON.parse(receipt);
+      if(timing.version!==1||!Array.isArray(timing.words)||!Array.isArray(timing.sources))throw Error('Provenienza dei tempi dei sottotitoli non verificabile');
+      captions={...inspectCaptionText(job.manifest,timing.words,vtt),timingSources:timing.sources,timingSha256:createHash('sha256').update(receipt).digest('hex'),vttSha256:createHash('sha256').update(vtt).digest('hex')};
+      if(!captionEvidenceIsBound(job,captions))throw Error('Prova dei sottotitoli incompleta o non corrispondente al pacchetto');
+    }else if(vtt!==captionsVtt(job.manifest))throw new Error('Sottotitoli non corrispondenti alla timeline');
     const manifest=await readFile(path.join(jobDirectory(job.id),'manifest.json'),'utf8');
     if(JSON.stringify(JSON.parse(manifest))!==JSON.stringify(job.manifest))throw new Error('Manifest del pacchetto non corrispondente alla timeline');
   }
   const media: TgMediaCheck[] = [], frames: { format: 'landscape' | 'portrait'; at: number; data: string }[] = [];
+  if(separatorReference&&options.bundle){
+    const mp3=await mediaCommand('ffmpeg',['-v','error','-xerror','-i',path.join(jobDirectory(job.id),'audio.mp3'),'-ac','1','-ar','16000','-f','s16le','pipe:1'],signal);
+    assertNewsSeparatorAudio(mp3,separatorReference,16000,job.manifest!);
+  }
   for (const format of ['landscape', 'portrait'] as const) {
     const file = path.join(jobDirectory(job.id), `${format}.mp4`);
     const probe = JSON.parse((await mediaCommand('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file], signal, 200000)).toString());
     const video = probe.streams?.find((s: { codec_type: string }) => s.codec_type === 'video');
     if (!video || !probe.streams?.some((s: { codec_type: string }) => s.codec_type === 'audio')) throw new Error(`Video o audio ${format} mancanti`);
     const pcm = await mediaCommand('ffmpeg', ['-v', 'error', '-xerror', '-i', file, '-map', '0:a:0', '-ac', '1', '-ar', '16000', '-f', 's16le', 'pipe:1'], signal);
+    if(separatorReference)assertNewsSeparatorAudio(pcm,separatorReference,16000,job.manifest!);
     if (Math.abs(pcm.length / 32000 - masterSeconds(job)) > .2) throw new Error(`Traccia audio ${format} incompleta`);
     await mediaCommand('ffmpeg', ['-v', 'error', '-xerror', '-i', file, '-map', '0:v:0', '-an', '-f', 'null', '-'], signal, 1000);
     const rate=String(video.avg_frame_rate).split('/').map(Number);
-    media.push({ format, width: Number(video.width), height: Number(video.height), seconds: Number(probe.format?.duration), fps:rate[0]/rate[1], ...measurePcm(pcm) });
+    const audioSha256=createHash('sha256').update(pcm).digest('hex');
+    if(current&&media[0]?.audioSha256&&media[0].audioSha256!==audioSha256)throw Error('Le due versioni video contengono tracce vocali diverse');
+    media.push({ format, width: Number(video.width), height: Number(video.height), seconds: Number(probe.format?.duration), fps:rate[0]/rate[1], ...measurePcm(pcm),...(current?{audioSha256}:{}) });
     for (const at of reviewSampleTimes(job)) {
       const data = await mediaCommand('ffmpeg', ['-v', 'error', '-xerror', '-ss', String(at), '-i', file, '-frames:v', '1', '-vf', 'scale=640:-2', '-f', 'image2pipe', '-vcodec', 'mjpeg', 'pipe:1'], signal, 1200000);
       if (data.length < 1000) throw new Error('Fotogramma finale non disponibile');
@@ -70,5 +94,5 @@ export async function inspectFinalMedia(job: TgJob, signal: AbortSignal, options
   }
   const issues = mediaCheckIssues(media, masterSeconds(job),naturalDailyClock(job.product));
   if (issues.length) throw new Error(issues.join('; '));
-  return { media, frames };
+  return { media, frames,...(captions?{captions}:{}) };
 }

@@ -1,0 +1,127 @@
+{
+  "name": "evaluation-final-synthetic-20261029",
+  "date": "2026-10-29",
+  "split": "evaluation",
+  "synthetic": true,
+  "categories": [
+    "services",
+    "science",
+    "sport"
+  ],
+  "articles": [
+    {
+      "id": "z1",
+      "publisher": "Testata Gamma",
+      "independentGroup": "Testata Gamma",
+      "url": "https://example.invalid/final/z1",
+      "title": "Delibera 408/2026 proposta",
+      "evidence": "Comune di Savona. La proposta è in discussione.",
+      "publishedAt": "2026-10-29T07:00:00Z"
+    },
+    {
+      "id": "z2",
+      "publisher": "Testata Gamma",
+      "independentGroup": "Testata Gamma",
+      "url": "https://example.invalid/final/z2",
+      "title": "Delibera 408/2026 approvata",
+      "evidence": "Comune di Savona. La decisione è stata adottata.",
+      "publishedAt": "2026-10-29T07:00:00Z"
+    },
+    {
+      "id": "z3",
+      "publisher": "Testata Gamma",
+      "independentGroup": "Testata Gamma",
+      "url": "https://example.invalid/final/z3",
+      "title": "Delibera 408/2026 approvata",
+      "evidence": "Comune di Udine. Decisione distinta.",
+      "publishedAt": "2026-10-29T07:00:00Z"
+    },
+    {
+      "id": "z4",
+      "publisher": "Testata Gamma",
+      "independentGroup": "Testata Gamma",
+      "url": "https://example.invalid/final/z4",
+      "title": "Studio AURORA-Z86: pubblicato il dato",
+      "evidence": "Il trial AURORA-Z86 pubblica un dato preliminare. Non si tratta di un trattamento approvato.",
+      "publishedAt": "2026-10-29T07:00:00Z"
+    },
+    {
+      "id": "z5",
+      "publisher": "Testata Delta",
+      "independentGroup": "Testata Delta",
+      "url": "https://example.invalid/final/z5",
+      "title": "Studio AURORA-Z86: pubblicato il dato",
+      "evidence": "Il trial AURORA-Z86 pubblica un dato preliminare. Non si tratta di un trattamento approvato.",
+      "publishedAt": "2026-10-29T07:00:00Z"
+    },
+    {
+      "id": "z6",
+      "publisher": "Testata Gamma",
+      "independentGroup": "Testata Gamma",
+      "url": "https://example.invalid/final/z6",
+      "title": "Studio AURORA-Z87: pubblicato il dato",
+      "evidence": "Un trial distinto riguarda un diverso confronto.",
+      "publishedAt": "2026-10-29T07:00:00Z"
+    },
+    {
+      "id": "z7",
+      "publisher": "Testata Gamma",
+      "independentGroup": "Testata Gamma",
+      "url": "https://example.invalid/final/z7",
+      "title": "Genoa-Empoli: orario partita del 2026-10-29",
+      "evidence": "Calcio: la partita è prevista oggi.",
+      "publishedAt": "2026-10-29T07:00:00Z"
+    },
+    {
+      "id": "z8",
+      "publisher": "Testata Gamma",
+      "independentGroup": "Testata Gamma",
+      "url": "https://example.invalid/final/z8",
+      "title": "Genoa-Empoli: vince Genoa il 2026-10-29",
+      "evidence": "Calcio: la squadra di casa ha vinto.",
+      "publishedAt": "2026-10-29T07:00:00Z"
+    },
+    {
+      "id": "z9",
+      "publisher": "Testata Gamma",
+      "independentGroup": "Testata Gamma",
+      "url": "https://example.invalid/final/z9",
+      "title": "Venezia-Empoli: orario partita del 2026-10-29",
+      "evidence": "Calcio: avversario differente.",
+      "publishedAt": "2026-10-29T07:00:00Z"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "z1",
+      "b": "z2",
+      "expected": "new-development"
+    },
+    {
+      "a": "z2",
+      "b": "z3",
+      "expected": "different-event"
+    },
+    {
+      "a": "z4",
+      "b": "z5",
+      "expected": "same-development"
+    },
+    {
+      "a": "z4",
+      "b": "z6",
+      "expected": "thematically-related"
+    },
+    {
+      "a": "z7",
+      "b": "z8",
+      "expected": "new-development"
+    },
+    {
+      "a": "z7",
+      "b": "z9",
+      "expected": "different-event"
+    }
+  ],
+  "provenance": "Final invented holdout after casing fix, before execution; no tuning afterwards. Not real news."
+}

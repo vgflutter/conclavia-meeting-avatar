@@ -216,3 +216,35 @@ test('a bound AI release exposes only approved media and changing its timeline i
  await TgRunModel.updateOne({_id:id},{$set:{'manifest.cues.0.start':1}});
  expect((await request.get(`/api/tg-media/${record.mediaCapability}/landscape.mp4`)).status()).toBe(404);
 });
+
+async function websiteConfirmationFixture(){
+ const record=await fixture(),job=reviewFixture(),id=record._id.toString(),stored=await TgRunModel.findById(id).lean();
+ job.id=id;job.assets=stored!.assets;job.product={...job.product,automatic:true,siteFirst:true,productionMode:'full',productionTime:'00:00',publishTime:new Date().toISOString().slice(11,16)};
+ job.scriptReview=scriptReviewFixture(job.product,job.date,job.research!,job.script!);
+ job.manifest={version:1,product:job.product,date:job.date,seconds:180,stories:[],sources:job.research!.sources,cues:job.script!.sentences.map((s,i)=>({...s,start:i*10,end:i*10+9}))};
+ const {finalReviewInputDigest}=await import('../../src/lib/tg/final-review-policy');
+ job.finalReview={version:1,checkedAt:new Date().toISOString(),model:'fixture-only',inputSha256:finalReviewInputDigest(job),passed:true,checks:{visual:true,headlines:true,captions:true,emotion:true,publication:true},issues:[],summary:'Synthetic media review; no provider called.',media:([{format:'landscape',width:1920,height:1080},{format:'portrait',width:1080,height:1920}] as const).map(m=>({...m,seconds:180,rms:.1,peak:.8,clippedRatio:0,leadingSilence:.2,trailingSilence:2})),samples:(['landscape','portrait'] as const).flatMap(format=>[1,90,177].map(at=>({format,at})))};
+ await TgRunModel.updateOne({_id:id},{$set:{...job,state:'needs_review'}});return job;
+}
+test('manual website confirmation requires the operator, preserves AI checks and exposes external captions',async({page,request})=>{
+ const job=await websiteConfirmationFixture();
+ await page.goto(`/podcast/tg/redazione?job=${job.id}`);
+ const gate=page.getByTestId('tg-ai-media-confirmation'),button=gate.getByRole('button',{name:'Conferma video per il sito'}),checkbox=gate.getByRole('checkbox');
+ await expect(gate).toBeVisible();await expect(button).toBeDisabled();
+ await expect(page.locator('video track[kind="captions"]')).toHaveAttribute('src',`/api/tg/editions/${job.id}/assets?name=captions.vtt`);
+ await gate.getByLabel('Revisore dei video').fill('Redattore sintetico');await expect(button).toBeDisabled();await checkbox.check();await expect(button).toBeEnabled();
+ await TgRunModel.updateOne({_id:job.id},{$inc:{revision:1}});await expect(checkbox).not.toBeChecked();await expect(button).toBeDisabled();await checkbox.check();await expect(button).toBeEnabled();
+ await button.click();await expect(page.getByRole('heading',{name:'Piano approvato'})).toBeVisible();
+ const saved=await TgRunModel.findById(job.id).lean().orFail();expect(saved.state).toBe('ready');expect(saved.review?.mode).toBe('ai');expect(saved.review?.scope).toBe('website');expect(saved.review?.note).toContain('Conferma manuale di Redattore sintetico');expect(saved.publicationPlan?.platforms).toEqual([]);expect(await TgDeliveryModel.countDocuments({jobId:job.id})).toBe(0);
+ expect((await request.post(`/api/tg/editions/${job.id}`,{data:{action:'approve-ai-media',revision:0,confirmed:true,reviewer:'Stale request'}})).status()).toBe(409);
+});
+test('manual website confirmation cannot override a negative AI review or changed physical files',async({page,request})=>{
+ const job=await websiteConfirmationFixture(),body={action:'approve-ai-media',revision:0,confirmed:true,reviewer:'Redattore sintetico',scriptSha256:job.audit!.scriptSha256,finalReviewInputSha256:job.finalReview!.inputSha256};
+ await TgRunModel.updateOne({_id:job.id},{$set:{'finalReview.passed':false,'finalReview.issues':['Synthetic blocking finding']}});
+ await page.goto(`/podcast/tg/redazione?job=${job.id}`);const gate=page.getByTestId('tg-ai-media-confirmation');await gate.getByLabel('Revisore dei video').fill('Redattore sintetico');await gate.getByRole('checkbox').check();await expect(gate.getByRole('button',{name:'Conferma video per il sito'})).toBeDisabled();
+ expect((await request.post(`/api/tg/editions/${job.id}`,{data:body})).status()).toBe(409);
+ await TgRunModel.updateOne({_id:job.id},{$set:{finalReview:job.finalReview}});
+ await writeFile(path.join(process.env.TG_ARTIFACT_DIR!,job.id,'landscape.mp4'),Buffer.alloc(job.assets.find(a=>a.name==='landscape.mp4')!.bytes,120));
+ const changed=await request.post(`/api/tg/editions/${job.id}`,{data:body});expect(changed.status()).toBe(409);expect((await changed.json()).error).toContain('file video è cambiato');
+ const saved=await TgRunModel.findById(job.id).lean().orFail();expect(saved.state).toBe('needs_review');expect(saved.approvedAt).toBeUndefined();expect(await TgDeliveryModel.countDocuments({jobId:job.id})).toBe(0);
+});

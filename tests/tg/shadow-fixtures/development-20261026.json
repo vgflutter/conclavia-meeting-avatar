@@ -1,0 +1,173 @@
+{
+  "name": "development-synthetic-20261026",
+  "date": "2026-10-26",
+  "split": "development",
+  "synthetic": true,
+  "categories": [
+    "justice",
+    "sport",
+    "health",
+    "weather",
+    "politics"
+  ],
+  "articles": [
+    {
+      "id": "c1",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/c1",
+      "title": "Procedimento 71/2026: chiesti domiciliari",
+      "evidence": "Tribunale di Ferrara. La procura presenta una richiesta di arresti domiciliari; il giudice non si è ancora pronunciato.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "c2",
+      "publisher": "Fonte B",
+      "independentGroup": "fonte-b",
+      "url": "https://example.invalid/news/c2",
+      "title": "Procedimento 71/2026: chiesti domiciliari",
+      "evidence": "Tribunale di Ferrara. La procura presenta una richiesta di arresti domiciliari; il giudice non si è ancora pronunciato.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "c3",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/c3",
+      "title": "Procedimento 71/2026: disposti gli arresti domiciliari",
+      "evidence": "Tribunale di Ferrara. Il giudice dispone la misura; resta distinto il periodo della precedente richiesta.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "c4",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/c4",
+      "title": "Procedimento 71/2026: chiesti domiciliari",
+      "evidence": "Tribunale di Parma. Una procura diversa valuta un procedimento con numero uguale.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "s1",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/s1",
+      "title": "Torino-Lecce, probabili formazioni del 2026-10-26",
+      "evidence": "Calcio: la partita è prevista oggi, orario e modalità di accesso.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "s2",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/s2",
+      "title": "Verona-Monza, probabili formazioni del 2026-10-26",
+      "evidence": "Calcio: la partita è prevista oggi, orario e modalità di accesso.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "t1",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/t1",
+      "title": "Studio NOVA-314: pubblicato il risultato",
+      "evidence": "Il trial NOVA-314 comunica risultati preliminari, non costituiscono approvazione di una terapia.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "t2",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/t2",
+      "title": "Studio NOVA-315: pubblicato il risultato",
+      "evidence": "Il trial NOVA-315 riguarda un diverso gruppo di pazienti e un diverso risultato.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "w1",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/w1",
+      "title": "Meteo del 26 ottobre: previsioni",
+      "evidence": "La pioggia prevista riguarda le condizioni atmosferiche.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "w2",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/w2",
+      "title": "Oroscopo del 26 ottobre: previsioni",
+      "evidence": "Il pezzo riguarda i segni zodiacali.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "n1",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/n1",
+      "title": "Lucia Monti incontra gli studenti",
+      "evidence": "La sindaca Lucia Monti incontra gli studenti presso il centro civico.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    },
+    {
+      "id": "n2",
+      "publisher": "Fonte A",
+      "independentGroup": "fonte-a",
+      "url": "https://example.invalid/news/n2",
+      "title": "Lucia Monti interviene sulle imprese",
+      "evidence": "Lucia Monti parla alle imprese del credito e degli investimenti.",
+      "publishedAt": "2026-10-26T07:00:00Z",
+      "feedId": "fixture-only"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "c1",
+      "b": "c2",
+      "expected": "same-development"
+    },
+    {
+      "a": "c1",
+      "b": "c3",
+      "expected": "new-development"
+    },
+    {
+      "a": "c1",
+      "b": "c4",
+      "expected": "different-event"
+    },
+    {
+      "a": "s1",
+      "b": "s2",
+      "expected": "thematically-related"
+    },
+    {
+      "a": "t1",
+      "b": "t2",
+      "expected": "thematically-related"
+    },
+    {
+      "a": "w1",
+      "b": "w2",
+      "expected": "different-event"
+    },
+    {
+      "a": "n1",
+      "b": "n2",
+      "expected": "uncertain"
+    }
+  ],
+  "provenance": "Invented regression data, never a news edition. Used to develop generic identity and safety rules."
+}

@@ -4,7 +4,7 @@ import { auditSchema, auditTargets, dailySummaryIssues, scriptDigest, validateAu
 import { publicationCopy } from '../../src/lib/tg/presentation';
 import { auditIsCurrent } from '../../src/lib/tg/review';
 import { freshnessFixture } from './freshness-fixture';
-import { reviewFixture } from './fixtures';
+import { reviewFixture,scriptReviewFixture } from './fixtures';
 
 const now = new Date('2026-10-21T07:00:00Z');
 test('the full reviewed summary precedes credits and survives every channel caption budget in both languages', () => {
@@ -30,8 +30,8 @@ test('the full reviewed summary precedes credits and survives every channel capt
   }
 });
 
-test('missing or oversized summaries cannot reuse a positive matching audit', () => {
-  for (const description of ['', '   ', 'x'.repeat(1101)]) {
+test('missing summaries cannot reuse a positive matching audit', () => {
+  for (const description of ['', '   ']) {
     const job = reviewFixture(now); job.script!.description = description;
     job.audit!.scriptSha256 = scriptDigest(job.script!);
     job.audit!.freshness = freshnessFixture(job.research!, job.script!, now);
@@ -53,4 +53,15 @@ test('the social summary is factual public copy: a provider pass without consult
   const schema = auditSchema(script, citations.map(c => c.url));
   const fields = schema.properties as { checks: { properties: { description: { properties: { sourceUrls: { maxItems: number } } } } } };
   assert.ok(fields.checks.properties.description.properties.sourceUrls.maxItems >= 4);
+});
+
+test('summary length is advisory, without a mandatory minimum or a 130-word gate',()=>{
+ for(const words of [12,100,150,152,179,180,190]){
+  const summary='fatto '.repeat(words).trim();
+  assert.deepEqual(dailySummaryIssues({description:summary}),[]);
+  const job=reviewFixture(now);job.script!.description=summary;
+  job.audit!.scriptSha256=scriptDigest(job.script!);job.audit!.freshness=freshnessFixture(job.research!,job.script!,now);
+  job.scriptReview=scriptReviewFixture(job.product,job.date,job.research!,job.script!,now);
+  assert.equal(auditIsCurrent(job,now),true);
+ }
 });

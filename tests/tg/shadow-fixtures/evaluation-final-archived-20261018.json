@@ -1,0 +1,198 @@
+{
+  "name": "evaluation-final-archived-20261018",
+  "date": "2026-10-18",
+  "split": "evaluation",
+  "synthetic": false,
+  "categories": [
+    "politics",
+    "justice",
+    "world",
+    "sport",
+    "crime"
+  ],
+  "articles": [
+    {
+      "id": "5ef9e9cb787d97cd941a",
+      "publisher": "ANSA",
+      "independentGroup": "ansa",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/10/18/scontri-di-piazza-meloni-convoca-per-domani-un-vertice-sullordine-pubblico_07e68c7a-0f02-4c2e-a75e-76c6a35445cf.html",
+      "title": "Scontri di piazza, Meloni convoca per domani un vertice sull'ordine pubblico",
+      "evidence": "La decisione della premier dopo i disordini di questi giorni nelle manifestazioni",
+      "publishedAt": "2026-10-18T15:00:03.000Z"
+    },
+    {
+      "id": "1ec91a8a51d37d1b8128",
+      "publisher": "ANSA",
+      "independentGroup": "ansa",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/10/18/fonti-chigi-meloni-non-firma-il-dpcm-per-aumenti-da-1-miliardo-ai-magistrati_da33d6ee-8073-427f-b456-ce244b8cf55e.html",
+      "title": "Fonti Chigi, Meloni non firma il Dpcm per aumenti da 1 miliardo ai magistrati",
+      "evidence": "\"Dieci volte tanto quello che serve per l'autotrasporto, pronta ad ascoltare l'Anm\"",
+      "publishedAt": "2026-10-18T14:58:36.000Z"
+    },
+    {
+      "id": "d264ffd47313acb71956",
+      "publisher": "Rai News",
+      "independentGroup": "rai",
+      "url": "https://www.rainews.it/video/2026/10/milano-le-immagini-dellassalto-al-carrefour-di-via-torino-video-879bb9db-7f17-435d-a4fb-05a1635434cf.html",
+      "title": "Milano, le immagini dell&#x27;assalto al Carrefour di via Torino",
+      "evidence": "Proteste contro il caro vita, nuove tensioni in centro a Milano, negozi assaltati",
+      "publishedAt": "2026-10-18T15:59:00.000Z"
+    },
+    {
+      "id": "2aadc7ad909666fbe79d",
+      "publisher": "Rai News",
+      "independentGroup": "rai",
+      "url": "https://www.rainews.it/articoli/2026/10/fonti-chigi-meloni-non-firma-il-dpcm-per-aumenti-da-1-miliardo-ai-magistrati-942854cf-4d92-4e0c-abe2-3e4846e05e2f.html",
+      "title": "Aumenti da 1 miliardo ai magistrati: Giorgia Meloni non firma il Dpcm",
+      "evidence": "\"Dieci volte tanto quello che serve per l&#x27;autotrasporto, pronta ad ascoltare l&#x27;Anm\" convinta che \"la gran parte dei magistrati comprenda la situazione e le priorità del momento\". Perché i magistrati chiedono l&#x27;aumento",
+      "publishedAt": "2026-10-18T15:30:00.000Z"
+    },
+    {
+      "id": "e3a7b53da28d2efe2c16",
+      "publisher": "Rai News",
+      "independentGroup": "rai",
+      "url": "https://www.rainews.it/articoli/2026/10/spara-alla-moglie-malata-terminale-e-si-uccide-omicidio-suicidio-a-roma-8bfbb4f2-6bea-4870-a966-fdec77dbdba6.html",
+      "title": "Spara alla moglie malata terminale e si uccide: omicidio-suicidio a Roma",
+      "evidence": "A fare fuoco un uomo di 88 anni, la donna ne aveva 87. L&#x27;allarme è stato dato dal figlio. Il dramma nella zona sud-ovest della Capitale",
+      "publishedAt": "2026-10-18T13:17:00.000Z"
+    },
+    {
+      "id": "e6c207e38d741d8215d9",
+      "publisher": "Rai News",
+      "independentGroup": "rai",
+      "url": "https://www.rainews.it/video/2026/10/terrificante-racconto-di-una-giovane-ucraina-denuncia-una-violenza-di-gruppo-curata-al-cardarelli-7736141c-9fd4-41c4-ba04-254525fe77ef.html",
+      "title": "Terrificante racconto di una giovane ucraina: denuncia una violenza di gruppo, curata al Cardarelli",
+      "evidence": "Indagini della polizia sulla triste vicenda che sarebbe capitata a una 18enne: ha raccontato di essere stata sequestrata, drogata e abusata da otto uomini nella notte tra venerdì e sabato",
+      "publishedAt": "2026-10-18T12:39:00.000Z"
+    },
+    {
+      "id": "58eb14374513ff10b6a8",
+      "publisher": "Rai News",
+      "independentGroup": "rai",
+      "url": "https://www.rainews.it/video/2026/10/sabato-e-notte-di-guerriglia-in-tutta-parigi-saccheggi-in-gioiellerie-supermercati-farmacie-2efdc6f4-6e32-4d16-abb5-7aaaf1db0727.html",
+      "title": "Sabato e notte di guerriglia in tutta Parigi: saccheggi in gioiellerie, supermercati, farmacie",
+      "evidence": "Centinaia di arresti, decine di feriti, anche tra i poliziotti. Si fa il conto dei danni, in Francia, dopo una giornata di manifestazioni, in alcuni casi pacifiche. Ma a Limoges è crollato il campanile della cattedrale, dato alle fiamme",
+      "publishedAt": "2026-10-18T12:12:00.000Z"
+    },
+    {
+      "id": "b43128268853d6f8bef2",
+      "publisher": "Rai News",
+      "independentGroup": "rai",
+      "url": "https://www.rainews.it/articoli/2026/10/donna-muore-nello-scontro-con-lauto-dellex-laccusa-per-luomo-e-di-femminicidio-2eda69f7-f6c5-4a4e-b00c-cb3dbd2bf199.html",
+      "title": "Donna muore in scontro con l&#x27;auto dell&#x27;ex, l&#x27;accusa per l&#x27;uomo è femminicidio e omicidio volontario",
+      "evidence": "Oltre al femminicidio, la Procura di Busto Arsizio (Varese) ha contestato anche l&#x27;omicidio volontario aggravato dai futili motivi",
+      "publishedAt": "2026-10-18T12:02:00.000Z"
+    },
+    {
+      "id": "c60f704a1cc1d2e84451",
+      "publisher": "Rai News",
+      "independentGroup": "rai",
+      "url": "https://www.rainews.it/video/2026/10/donna-morta-in-incidente-allex-oltre-al-femminicidio-contestato-anche-omicidio-volontario-e41f6a77-03a2-4c43-a5a1-3227cc15fc9d.html",
+      "title": "Donna morta in incidente, all&#x27;ex oltre al femminicidio contestato anche omicidio volontario",
+      "evidence": "La Jaguar usata come arma dopo averla lanciata a 140 chilometri all&#x27;ora",
+      "publishedAt": "2026-10-18T11:54:00.000Z"
+    },
+    {
+      "id": "a1232259a14ee4fe31b7",
+      "publisher": "Euronews Italia",
+      "independentGroup": "euronews",
+      "url": "https://it.euronews.com/video/2026/10/18/russia-fiamme-e-fumo-su-san-pietroburgo-dopo-attacchi-con-droni",
+      "title": "Russia: fiamme e fumo su San Pietroburgo dopo attacchi con droni",
+      "evidence": "Domenica 18 ottobre dense colonne di fumo nero si sono alzate su San Pietroburgo dopo un massiccio attacco di droni ucraini che ha provocato incendi in siti industrialiali e logistici. Le autorità russe parlano di 126 droni intercettati nella regione.",
+      "publishedAt": "2026-10-18T14:46:28.000Z"
+    },
+    {
+      "id": "2204ff6d176626bbd87d",
+      "publisher": "Euronews Italia",
+      "independentGroup": "euronews",
+      "url": "https://it.euronews.com/2026/10/18/droni-colpiscono-terminal-petrolifero-e-data-center-a-san-pietroburgo-e-nella-regione-di-l",
+      "title": "Droni colpiscono terminal petrolifero e data center a San Pietroburgo e nella regione di Leningrado",
+      "evidence": "Una persona è rimasta uccisa e 15 sono rimaste ferite negli attacchi di droni ucraini contro San Pietroburgo e la regione di Leningrado, hanno riferito le autorità. Colpiti anche il marketplace di Ozon e alcuni edifici",
+      "publishedAt": "2026-10-18T12:45:21.000Z"
+    },
+    {
+      "id": "9d6a4c5ddbf22285093e",
+      "publisher": "Adnkronos",
+      "independentGroup": "adnkronos",
+      "url": "https://www.adnkronos.com/sport/milan-atalanta-var-gol-rigore_38lD30rQD8gb0ybIICIZZj",
+      "title": "Milan-Atalanta, Var protagonista prima annulla gol ai rossoneri e poi assegna un rigore",
+      "evidence": "(Adnkronos) - Rossoneri contro i bergamaschi a San Siro nella settima giornata di Serie A",
+      "publishedAt": "2026-10-18T16:35:39.000Z"
+    },
+    {
+      "id": "ce190c59909bbe5ae80f",
+      "publisher": "Adnkronos",
+      "independentGroup": "adnkronos",
+      "url": "https://www.adnkronos.com/sport/serie-a-oggi-milan-atalanta-diretta_1QMG3JWtQdBKiCnAW3r6cR",
+      "title": "Serie A, oggi Milan-Atalanta 2-0 - Diretta",
+      "evidence": "(Adnkronos) - I rossoneri ospitano la squadra di Sarri nella settima giornata di campionato",
+      "publishedAt": "2026-10-18T15:16:00.000Z"
+    },
+    {
+      "id": "143915d1f93f61f53bed",
+      "publisher": "Adnkronos",
+      "independentGroup": "adnkronos",
+      "url": "https://www.adnkronos.com/cronaca/18enne-ucraina-rapita-violentata-napoli_50egFKVqQUMALdFofiyXNC",
+      "title": "Napoli, 18enne ucraina denuncia: \"Io sequestrata e violentata\"",
+      "evidence": "(Adnkronos) - Il racconto della giovane agli investigatori: ore di paura e violenza. La procura ha avviato gli accertamenti per verificare ogni dettaglio della denuncia",
+      "publishedAt": "2026-10-18T15:00:43.000Z"
+    },
+    {
+      "id": "4721eb86ee067e0ab1de",
+      "publisher": "Adnkronos",
+      "independentGroup": "adnkronos",
+      "url": "https://www.adnkronos.com/sport/gol-annullato-var-pongracic-fiorentina-como_4AnKf2bsfsZJqHJwlNXgmx",
+      "title": "Serie A, Fiorentina-Como 1-2, annullato il gol del pareggio di Pongracic. Cosa è successo",
+      "evidence": "(Adnkronos) - La squadra di Fabregas tira un sospiro di sollievo e chiude in vantaggio il primo tempo della sfida del Franchi",
+      "publishedAt": "2026-10-18T14:06:38.000Z"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "1ec91a8a51d37d1b8128",
+      "b": "2aadc7ad909666fbe79d",
+      "expected": "same-development"
+    },
+    {
+      "a": "b43128268853d6f8bef2",
+      "b": "c60f704a1cc1d2e84451",
+      "expected": "same-development"
+    },
+    {
+      "a": "e6c207e38d741d8215d9",
+      "b": "143915d1f93f61f53bed",
+      "expected": "same-event"
+    },
+    {
+      "a": "a1232259a14ee4fe31b7",
+      "b": "2204ff6d176626bbd87d",
+      "expected": "same-event"
+    },
+    {
+      "a": "9d6a4c5ddbf22285093e",
+      "b": "ce190c59909bbe5ae80f",
+      "expected": "same-event"
+    },
+    {
+      "a": "ce190c59909bbe5ae80f",
+      "b": "4721eb86ee067e0ab1de",
+      "expected": "different-event"
+    },
+    {
+      "a": "d264ffd47313acb71956",
+      "b": "58eb14374513ff10b6a8",
+      "expected": "thematically-related"
+    },
+    {
+      "a": "e3a7b53da28d2efe2c16",
+      "b": "c60f704a1cc1d2e84451",
+      "expected": "different-event"
+    },
+    {
+      "a": "5ef9e9cb787d97cd941a",
+      "b": "d264ffd47313acb71956",
+      "expected": "thematically-related"
+    }
+  ],
+  "provenance": ".tg-artifacts/.italian-native-trace/1792344203962-catalog-it.json; SHA256 fc002d68a900f48faa5a44eee0a03e7e9a02ec43ca4629e00192b70759768bbd; source indices [7, 8, 13, 16, 20, 23, 24, 27, 30, 39, 44, 54, 57, 59, 64]. Final holdout after parser fix; matching rules were not retuned on these labels. Archived excerpt annotations, not fact certification."
+}

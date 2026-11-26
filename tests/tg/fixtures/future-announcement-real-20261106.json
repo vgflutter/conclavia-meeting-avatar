@@ -1,0 +1,1993 @@
+{
+  "provenance": {
+    "jobId": "307bd4c795d7009369b18cdf",
+    "request": "api-records/0049-request.json",
+    "audit": "provider-trace/1793958722130-audit-it.json",
+    "checkedAt": "2026-11-06T09:51:25.403Z",
+    "kind": "Original first A/B, copy and evidence; no new verdict or historical job update"
+  },
+  "product": {
+    "edition": "it",
+    "name": "Conclavia Daily · Italia",
+    "language": "it",
+    "seconds": 300,
+    "presenters": 1,
+    "editorialProfile": "italia-events-v3",
+    "textReviewMode": "ai",
+    "siteFirst": true,
+    "productionMode": "full",
+    "productionStandard": "cdaily-v1",
+    "productionTime": "10:48",
+    "publicationDriver": "chatgpt-work",
+    "publishTime": "12:18",
+    "timezone": "Europe/Rome",
+    "enabled": false,
+    "automatic": true,
+    "platforms": [
+      "youtube",
+      "instagram",
+      "tiktok",
+      "spotify"
+    ]
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "c2def7aca2437af287aa",
+        "url": "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+        "publisher": "Adnkronos",
+        "title": "Ucraina, Trump annuncia un grande accordo: vertice con Russia ad Abu Dhabi. Zelensky apre al voto online",
+        "evidence": "(Adnkronos) - Kushner: \"A Bruxelles colloqui produttivi con Kiev, Nato e partner europei\"",
+        "publishedAt": "2026-11-06T09:19:23.000Z",
+        "independentGroup": "adnkronos"
+      },
+      {
+        "id": "2bedf877126d1fdc7f08",
+        "url": "https://it.euronews.com/2026/11/06/crollo-globale-dei-titoli-ai-e-chip-nikkei-225-giu-fino-al-7-dopo-sell-off-usa",
+        "publisher": "Euronews Italia",
+        "title": "Crollo globale dei titoli AI e chip, Nikkei 225 giù fino al 7% dopo sell-off USA",
+        "evidence": "Le società dell'S&P 500 hanno perso giovedì 2,9 trilioni di dollari (2,6 trilioni di euro) di valore di mercato. Venerdì i titoli tech asiatici sono scesi per timori di regole USA più dure sui data center per l'IA dopo il successo dei Democratici.",
+        "publishedAt": "2026-11-06T07:13:54.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "9fd6d118546eaef75614",
+        "url": "https://www.ilsole24ore.com/art/dl-bollette-slitta-ancora-via-libera-pochi-margini-altri-correttivi-AJdt0v6B",
+        "publisher": "Il Sole 24 Ore",
+        "title": "Dl bollette, slitta ancora il via libera. Pochi margini per altri correttivi",
+        "evidence": "Pichetto Fratin ha illustrato il testo: delegato all’Arera il compito di decidere come ridurre il costo per i produttori. La premier Meloni ha chiesto un parere dell’Autorità e la garanzia che i correttivi siano in linea con i dettami di Bruxelles",
+        "publishedAt": "2026-11-06T07:50:00.000Z",
+        "independentGroup": "ilsole24ore.com"
+      },
+      {
+        "id": "463a00012e26ac4a0ec8",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html",
+        "publisher": "ANSA",
+        "title": "Piazza Affari apre in forte calo, Tokyo e Seul in picchiata sulla scia di Wall Street",
+        "evidence": "Le Borse asiatiche cedono intorno al 6%, Nikkei per la prima volta da maggio sotto 60mila. Pesa l'incubo regole IA",
+        "publishedAt": "2026-11-06T09:10:39.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "3999e54f4592467c4600",
+        "url": "https://it.euronews.com/2026/11/05/paraguay-il-presidente-santiago-pena-si-dimette-per-lo-scandalo-ueno-bank",
+        "publisher": "Euronews Italia",
+        "title": "Paraguay, il presidente Santiago Peña si dimette per lo scandalo Ueno Bank",
+        "evidence": "Santiago Peña lascia la presidenza del Paraguay dopo il collasso di Ueno Bank e l'avvio della procedura di impeachment sostenuta anche dal suo partito",
+        "publishedAt": "2026-11-05T17:29:04.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "2a3fee3b5b1088ec58f0",
+        "url": "https://ilmanifesto.it/i-partiti-arabi-indicano-eisenkot-come-premier-il-male-minore",
+        "publisher": "il manifesto",
+        "title": "I partiti arabi indicano Eisenkot come premier, «il male minore»",
+        "evidence": "I partiti palestinesi, usciti dalle votazioni israeliane con uno storico risultato, hanno scelto Gadi Eisenkot come capo del prossimo governo. Ufficialmente non ci sono stati negoziati tra la Lista comune [&#8230;] The post I partiti arabi indicano Eisenkot come premier, «il male minore» first appeared on il manifesto .",
+        "publishedAt": "2026-11-05T23:02:28.000Z",
+        "independentGroup": "ilmanifesto.it"
+      },
+      {
+        "id": "5f6e12b46cb98640ef09",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/borsa-milano-negativa-1-con-leuropa-deboli-le-banche_1f0ef520-ca9f-4bca-8db1-3f06fa9f460f.html",
+        "publisher": "ANSA",
+        "title": "Borsa: Milano negativa (-1%) con l'Europa, deboli le banche",
+        "evidence": "Spread in tenuta, euro (-0,2%) fiacco contro il dollaro. Mps calma dopo i conti",
+        "publishedAt": "2026-11-06T08:55:13.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "7f600e2aa0110c460043",
+        "url": "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml",
+        "publisher": "TGcom24",
+        "title": "Israele, Herzog a fine consultazioni: \"Domenica comunicherò a chi conferirò il mandato\"",
+        "evidence": "Netanyahu sempre più defilato: ultraortodossi non esprimono candidato premier, partiti arabi indicano Eisenkot",
+        "publishedAt": "2026-11-05T20:33:25.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "74d0648b11a801eb43c8",
+        "url": "https://www.quotidiano.net/esteri/eisenkot-in-pole-per-guidare-israele-grazie-agli-arabi-afunqjgn",
+        "publisher": "Quotidiano Nazionale",
+        "title": "Eisenkot in pole per guidare Israele grazie agli arabi",
+        "evidence": "Dopo le consultazioni del presidente Herzog, il leader di Yashar! risulta il più sostenuto dai partiti della Knesset, con 67 deputati dalla sua. Per Netanyahu solo 46 raccomandazioni",
+        "publishedAt": "2026-11-06T07:58:19.000Z",
+        "independentGroup": "quotidiano.net"
+      },
+      {
+        "id": "cb8dc6d5fb13a2b5dc1e",
+        "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+        "publisher": "ANSA",
+        "title": "Paraguay nel caos con i conti in banca bloccati, si dimette Pena",
+        "evidence": "Da oggi i rimborsi ai correntisti di Ueno Bank",
+        "publishedAt": "2026-11-06T08:23:03.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "5da25ed9239cd91dcb20",
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "publisher": "ANSA",
+        "title": "Il decreto Bollette slitta ancora, polemiche sulle nomine a Consob e Anac",
+        "evidence": "Giallo in Cdm sul rinvio. Le opposizioni contro le scelte dei leghisti Centemero e Altieri",
+        "publishedAt": "2026-11-06T08:13:29.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "a7d3695388a91e91bfd0",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/-borsa-milano-apre-in-forte-calo-ftse-mib-168-_798de1f5-adf4-4d33-9386-9ebcdf27cccc.html",
+        "publisher": "ANSA",
+        "title": "Borsa: Milano apre in forte calo, Ftse Mib -1,68%",
+        "evidence": "In ribasso anche l'indice Ftse All share, -1,63%",
+        "publishedAt": "2026-11-06T08:06:50.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "810d6f47aaa1d8d710f7",
+        "url": "https://www.editorialedomani.it/fatti/cpr-medici-idoneita-ostacoli-politiche-securitarie-governo-viminale-cambia-regole-pikvklcn",
+        "publisher": "Domani",
+        "title": "Il Viminale cambia le regole nei Cpr per limitare la valutazione dei medici",
+        "evidence": "L’intervento del ministro dell’Interno era atteso, per ridurre l’impatto della valutazione medica, dettata da principi come indipendenza e responsabilità. La visita non avrà più il compito di valutare se la persona, dal punto di vista psico-fisico,&nbsp;sia o meno idonea a essere reclusa in un centro per il rimpatrio. Ma se&nbsp;«eventuali bisogni di assistenza» possano essere assicurati dal gestore o dall’azienda sanitaria",
+        "publishedAt": "2026-11-05T17:21:04.000Z",
+        "independentGroup": "editorialedomani.it"
+      },
+      {
+        "id": "7eb43eb68ecd8e5e7416",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/paraguay-dal-6-novembre-i-rimborsi-ai-correntisti-di-ueno-bank_0aa3a05d-0ed3-4c18-a3f9-b7960f8c1a09.html",
+        "publisher": "ANSA",
+        "title": "Paraguay, dal 6 novembre i rimborsi ai correntisti di Ueno Bank",
+        "evidence": "Prima tranche fino a 10 milioni di guaraní, pagamenti entro cinque giorni lavorativi",
+        "publishedAt": "2026-11-06T01:08:48.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "e563258160afbfbc8bda",
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/meloni-a-costa-su-kiev-una-voce-sola.-lui-apre-con-prudenza_702bc9dd-8958-4fb3-bb3e-581d4888fdcf.html",
+        "publisher": "ANSA",
+        "title": "Meloni a Costa: 'Su Kiev una voce sola'. Lui apre con prudenza: 'Ne parleremo'",
+        "evidence": "Missiva della premier, che contesta il format E3. Primo confronto a Dublino",
+        "publishedAt": "2026-11-05T21:16:35.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "7d870b42fc053e8f8925",
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+        "publisher": "ANSA",
+        "title": "Impugnata la legge del Veneto sul fine vita, il governo si divide",
+        "evidence": "Salvini non vota, Calderoli contrario. Zaia difende scelta. Tajani: 'Ora una normativa nazionale'",
+        "publishedAt": "2026-11-05T20:05:07.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "ae2a6dcbaaa9d540670d",
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+        "publisher": "ANSA",
+        "title": "Migranti, il parere medico non sarà più vincolante per evitare il Cpr",
+        "evidence": "Piantedosi interviene dopo l'inchiesta di Ravenna. Fnomceo: \"Positivo distinguere\"",
+        "publishedAt": "2026-11-05T19:57:57.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "0fec213949d17e7b29cb",
+        "url": "https://www.quotidianosanita.it/governo-e-parlamento/fine-vita-il-governo-impugna-la-legge-del-veneto-imbarazzo-nella-lega-salvini-non-vota-calderoli-contrario/",
+        "publisher": "Quotidiano Sanità",
+        "title": "Fine vita. Il Governo impugna la legge del Veneto. Imbarazzo nella Lega: Salvini non vota, Calderoli contrario",
+        "evidence": "Palazzo Chigi ricorre contro il provvedimento approvato il 2 settembre, quando la Lega vot&#242; insieme all'opposizione, contro Fratelli d'Italia e Futuro Nazionale. Zaia rivendica la scelta: \"L'ho sostenuta e votata\". Stefani: \"&#200; diversa dalle altre leggi regionali, superer&#224; il vaglio della Consulta\". The post Fine vita. Il Governo impugna la legge del Veneto. Imbarazzo nella Lega: Salvini non vota, Calderoli contrario appeared first on Quotidiano Sanità .",
+        "publishedAt": "2026-11-05T18:48:00.000Z",
+        "independentGroup": "quotidianosanita.it"
+      },
+      {
+        "id": "5c878c033fff58eeb459",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html",
+        "publisher": "ANSA",
+        "title": "Piantedosi, parere medico non sarà vincolante per evitare il Cpr",
+        "evidence": "'Nuova direttiva evita valutazioni influenzate solo da pregiudizi ideologici'",
+        "publishedAt": "2026-11-05T17:47:28.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "web_fade73d1265c5a2cc8dca589",
+        "url": "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+        "title": "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+        "publisher": "AP News",
+        "publishedAt": "2026-11-05T11:27:25Z",
+        "evidence": "“The Brussels meetings are taking place days before negotiators from Russia, Ukraine and the United States are due to meet in Abu Dhabi, United Arab Emirates, for talks aimed at trying to end the war.” This corroborates that the talks were due to happen, not that an accord had been reached.",
+        "independentGroup": "apnews.com"
+      }
+    ],
+    "stories": [
+      {
+        "coverageSeconds": 30,
+        "selectionReason": "Conseguenza economica ampia; privilegiare andamento e dimensioni rispetto a spiegazioni speculative.",
+        "id": "c_40fbc27ca5559bf36cdc8cd0",
+        "headline": "Borse in forte calo: le vendite sui titoli tecnologici raggiungono Asia ed Europa",
+        "category": "economy",
+        "importance": 91,
+        "sourceIds": [
+          "463a00012e26ac4a0ec8",
+          "2bedf877126d1fdc7f08",
+          "5f6e12b46cb98640ef09",
+          "a7d3695388a91e91bfd0"
+        ],
+        "changedSinceYesterday": "Il 6 novembre le piazze asiatiche e l'apertura europea seguono il ribasso americano del 5 novembre; le quotazioni restano intragiornaliere.",
+        "whyItMatters": "La correzione interessa contemporaneamente grandi mercati internazionali e Piazza Affari.",
+        "uncertainty": "Aggiornare gli indici all'orario di scrittura. Le interpretazioni sul voto americano e sulle future regole per l'IA non dimostrano una causa unica.",
+        "facts": [
+          {
+            "text": "ANSA riferisce il 6 novembre una forte apertura negativa a Milano e ribassi intorno al 6% nelle Borse asiatiche.",
+            "sourceIds": [
+              "463a00012e26ac4a0ec8"
+            ]
+          },
+          {
+            "text": "Euronews descrive vendite sui titoli dell'IA e dei semiconduttori dopo il ribasso statunitense del giorno precedente.",
+            "sourceIds": [
+              "2bedf877126d1fdc7f08"
+            ]
+          },
+          {
+            "text": "Alle 08:55 UTC ANSA indicava Milano in calo dell'1%, dopo un'apertura a -1,68%.",
+            "sourceIds": [
+              "5f6e12b46cb98640ef09",
+              "a7d3695388a91e91bfd0"
+            ]
+          }
+        ]
+      },
+      {
+        "coverageSeconds": 30,
+        "selectionReason": "Annuncio potenzialmente decisivo, mantenuto nonostante la corroborazione ancora irrisolta; separato dagli attacchi alla rete.",
+        "id": "c_fe443efbb932d6fdbbc41ee4",
+        "headline": "Ucraina, Trump annuncia un vertice con la Russia ad Abu Dhabi",
+        "category": "world",
+        "importance": 88,
+        "sourceIds": [
+          "c2def7aca2437af287aa",
+          "e563258160afbfbc8bda",
+          "web_fade73d1265c5a2cc8dca589"
+        ],
+        "changedSinceYesterday": "Il 6 novembre Adnkronos riferisce l'annuncio di Trump. Il catalogo non stabilisce data, partecipanti completi o accordi conclusi.",
+        "whyItMatters": "L'annuncio riguarda il percorso negoziale della guerra e il ruolo degli europei, sul quale Meloni ha chiesto una posizione comune.",
+        "uncertainty": "Un annuncio americano non equivale alla conferma russa del vertice o a un accordo di pace. Il nucleo ha una sola origine disponibile.",
+        "facts": [
+          {
+            "text": "Adnkronos riferisce che Trump annuncia un grande accordo e un vertice con la Russia ad Abu Dhabi.",
+            "sourceIds": [
+              "c2def7aca2437af287aa"
+            ]
+          },
+          {
+            "text": "La stessa fonte attribuisce a Kushner una valutazione positiva dei colloqui a Bruxelles con Kiev, Nato e partner europei.",
+            "sourceIds": [
+              "c2def7aca2437af287aa"
+            ]
+          },
+          {
+            "text": "Il 5 novembre ANSA riferiva la richiesta di Meloni a Costa di una sola voce europea sull'Ucraina e una risposta prudente del presidente del Consiglio europeo.",
+            "sourceIds": [
+              "e563258160afbfbc8bda"
+            ]
+          }
+        ]
+      },
+      {
+        "coverageSeconds": 30,
+        "selectionReason": "Crisi istituzionale e finanziaria di rilievo autonomo, non subordinata alla vicinanza geografica all'Italia.",
+        "id": "c_0e2cc090f00688aa93c5330c",
+        "headline": "Paraguay, dimissioni di Peña nella crisi Ueno Bank: rimborsi annunciati dal 6 novembre",
+        "category": "world",
+        "importance": 86,
+        "sourceIds": [
+          "cb8dc6d5fb13a2b5dc1e",
+          "3999e54f4592467c4600",
+          "7eb43eb68ecd8e5e7416"
+        ],
+        "changedSinceYesterday": "Le dimissioni sono riferite già il 5 novembre; il nuovo elemento datato riguarda l'avvio previsto dei rimborsi il 6 novembre.",
+        "whyItMatters": "Una crisi bancaria si intreccia con una crisi della presidenza e con l'accesso dei cittadini ai depositi.",
+        "uncertainty": "Verificare formalizzazione delle dimissioni, successione istituzionale e pagamenti effettivamente eseguiti. Non equiparare annuncio dei rimborsi e accrediti.",
+        "facts": [
+          {
+            "text": "ANSA riferisce il 6 novembre conti bancari bloccati e dimissioni del presidente Peña.",
+            "sourceIds": [
+              "cb8dc6d5fb13a2b5dc1e"
+            ]
+          },
+          {
+            "text": "Euronews riferiva il 5 novembre le dimissioni di Santiago Peña nel contesto dello scandalo Ueno Bank.",
+            "sourceIds": [
+              "3999e54f4592467c4600"
+            ]
+          },
+          {
+            "text": "ANSA indica il 6 novembre come data di partenza dei rimborsi ai correntisti della banca.",
+            "sourceIds": [
+              "7eb43eb68ecd8e5e7416"
+            ]
+          }
+        ]
+      },
+      {
+        "coverageSeconds": 25,
+        "selectionReason": "Elevata utilità pubblica; raccontare il mancato varo senza anticipare benefici non approvati.",
+        "id": "c_65761f1618a19246ff7fb32e",
+        "headline": "Decreto bollette, nuovo rinvio del via libera",
+        "category": "economy",
+        "importance": 84,
+        "sourceIds": [
+          "9fd6d118546eaef75614",
+          "5da25ed9239cd91dcb20"
+        ],
+        "changedSinceYesterday": "Il rinvio è riferito il 5 novembre e confermato nelle pubblicazioni del 6 novembre. Le misure non risultano approvate.",
+        "whyItMatters": "Resta pendente un intervento sui costi energetici, con ricadute potenziali per utenti e imprese.",
+        "uncertainty": "Il catalogo non offre il testo definitivo né una nuova data certa. Va verificato quali sconti siano effettivamente previsti e per quali destinatari.",
+        "facts": [
+          {
+            "text": "Il Sole 24 Ore riferisce il 6 novembre un ulteriore slittamento del via libera al decreto bollette.",
+            "sourceIds": [
+              "9fd6d118546eaef75614"
+            ]
+          },
+          {
+            "text": "ANSA conferma il rinvio nella pubblicazione del 6 novembre.",
+            "sourceIds": [
+              "5da25ed9239cd91dcb20"
+            ]
+          },
+          {
+            "text": "Secondo Il Sole 24 Ore, Pichetto Fratin ha illustrato un testo che affida ad Arera decisioni sulla riduzione dei costi.",
+            "sourceIds": [
+              "9fd6d118546eaef75614"
+            ]
+          }
+        ]
+      },
+      {
+        "coverageSeconds": 25,
+        "selectionReason": "Modifica rilevante delle garanzie sanitarie e amministrative; i due titoli ANSA non costituiscono due origini.",
+        "id": "c_43bd5afcdbd349443cbfc217",
+        "headline": "Cpr, il parere medico non sarà più vincolante per evitare il trattenimento",
+        "category": "society",
+        "importance": 83,
+        "sourceIds": [
+          "ae2a6dcbaaa9d540670d",
+          "810d6f47aaa1d8d710f7",
+          "5c878c033fff58eeb459"
+        ],
+        "changedSinceYesterday": "Le fonti del 5 novembre riferiscono la modifica e la posizione di Piantedosi; non precisano qui entrata in vigore e modalità applicative.",
+        "whyItMatters": "La valutazione sanitaria incide sulle garanzie delle persone destinate ai centri di permanenza per il rimpatrio.",
+        "uncertainty": "Occorre acquisire il provvedimento e distinguere dichiarazione ministeriale, disciplina adottata e applicazione concreta.",
+        "facts": [
+          {
+            "text": "ANSA riferisce che il parere medico non sarà più vincolante per evitare il Cpr.",
+            "sourceIds": [
+              "ae2a6dcbaaa9d540670d"
+            ]
+          },
+          {
+            "text": "Un altro titolo ANSA attribuisce questa posizione al ministro Piantedosi.",
+            "sourceIds": [
+              "5c878c033fff58eeb459"
+            ]
+          },
+          {
+            "text": "Domani descrive nuove regole del Viminale che limitano il ruolo della valutazione medica nei Cpr.",
+            "sourceIds": [
+              "810d6f47aaa1d8d710f7"
+            ]
+          }
+        ]
+      },
+      {
+        "coverageSeconds": 25,
+        "selectionReason": "Conseguenza giuridica e sanitaria maggiore della sola divisione politica interna alla maggioranza.",
+        "id": "c_6fce79530a8b3dbf9e37b111",
+        "headline": "Fine vita, il governo impugna la legge del Veneto",
+        "category": "society",
+        "importance": 82,
+        "sourceIds": [
+          "7d870b42fc053e8f8925",
+          "0fec213949d17e7b29cb"
+        ],
+        "changedSinceYesterday": "La decisione del governo è riferita il 5 novembre. Si tratta di un'impugnazione, non di una pronuncia della Corte costituzionale.",
+        "whyItMatters": "Il ricorso investe le regole regionali sui percorsi di fine vita e il rapporto tra competenze statali e regionali.",
+        "uncertainty": "Da verificare motivi del ricorso, disposizioni contestate ed effetti giuridici attuali; nessuna decisione della Corte è documentata.",
+        "facts": [
+          {
+            "text": "ANSA riferisce che il governo ha impugnato la legge veneta sul fine vita.",
+            "sourceIds": [
+              "7d870b42fc053e8f8925"
+            ]
+          },
+          {
+            "text": "Quotidiano Sanità precisa che la legge regionale era stata approvata il 2 settembre.",
+            "sourceIds": [
+              "0fec213949d17e7b29cb"
+            ]
+          },
+          {
+            "text": "Quotidiano Sanità riferisce che Salvini non ha votato e Calderoli si è espresso contro l'impugnazione.",
+            "sourceIds": [
+              "0fec213949d17e7b29cb"
+            ]
+          }
+        ]
+      },
+      {
+        "coverageSeconds": 25,
+        "selectionReason": "Passaggio istituzionale internazionale rilevante, mantenendo distinta la previsione dall'incarico.",
+        "id": "c_b20e67d30edb69181b4eae34",
+        "headline": "Israele, Herzog annuncerà domenica a chi affidare il mandato di governo",
+        "category": "world",
+        "importance": 81,
+        "sourceIds": [
+          "7f600e2aa0110c460043",
+          "74d0648b11a801eb43c8",
+          "2a3fee3b5b1088ec58f0"
+        ],
+        "changedSinceYesterday": "Le consultazioni risultano concluse il 5 novembre; la comunicazione sul mandato è attesa domenica. Eisenkot non risulta ancora incaricato.",
+        "whyItMatters": "È un passaggio della formazione del governo israeliano, con un ruolo politicamente significativo delle liste arabe.",
+        "uncertainty": "Verificare dichiarazione presidenziale e sostegni parlamentari effettivi. Appoggio a un candidato non equivale a coalizione conclusa.",
+        "facts": [
+          {
+            "text": "Mediaset riferisce che Herzog, concluse le consultazioni, comunicherà domenica a chi conferire il mandato.",
+            "sourceIds": [
+              "7f600e2aa0110c460043"
+            ]
+          },
+          {
+            "text": "Quotidiano Nazionale indica Eisenkot come favorito grazie al sostegno arabo.",
+            "sourceIds": [
+              "74d0648b11a801eb43c8"
+            ]
+          },
+          {
+            "text": "Il Manifesto riferisce che i partiti arabi indicano Eisenkot come candidato premier.",
+            "sourceIds": [
+              "2a3fee3b5b1088ec58f0"
+            ]
+          }
+        ]
+      }
+    ],
+    "collectedAt": "2026-11-06T09:49:48.935Z",
+    "searchCalls": 0,
+    "warnings": [
+      "c_7cd5d72cc3a3e8bcf877f6a8: La proposta nucleare risulta solo da una singola origine per questo specifico fatto; le minacce citate sono un elemento distinto e non bastano a corroborare lo stesso evento centrale.",
+      "c_b625f0cf8a20157b5cb31488: È corroborato il rientro a Roma dei passeggeri, ma la parte sugli allarmi su 25 voli e sui sei scali italiani non è sostenuta qui da due origini per lo stesso evento centrale.",
+      "c_d401ec151a6d1b79d0b24194: L’attacco specifico a Kiev e Mykolaiv è sostenuto da una sola origine; l’altra fonte conferma solo il contesto generale della pressione sulla rete elettrica ucraina.",
+      "c_c562314708b6da8e0a6d4e97: Ammissione non validabile: 1 origini citate con pubblicazione verificabile (euronews), 2 disponibili. Citazioni insufficienti, non prova di falsità; nessuna fonte aggiunta automaticamente.",
+      "c_219ce456eac614503335f26c: riserva corroborata non inclusa dal writer nel racconto; non è uno scarto fattuale",
+      "c_1406463bef648271a88e7569: riserva corroborata non inclusa dal writer nel racconto; non è uno scarto fattuale",
+      "c_a9e42cd015e165a54684032e: riserva corroborata non inclusa dal writer nel racconto; non è uno scarto fattuale"
+    ]
+  },
+  "script": {
+    "title": "Conclavia Daily · 6 novembre 2026: mercati, Ucraina e decisioni del governo",
+    "description": "L'edizione del 6 novembre, tra mercati, diplomazia e decisioni sui diritti.\n• Borse in calo dopo Wall Street: Milano riduce le perdite iniziali; in Asia ribassi vicini al 6%. I timori sulle regole per l'IA sono una delle spiegazioni riportate.\n• Ucraina: colloqui previsti ad Abu Dhabi il 10 e 11 novembre, non un accordo di pace concluso.\n• Paraguay: Peña ha annunciato le dimissioni nella crisi Ueno Bank; parte la procedura dei rimborsi, senza conferma degli accrediti già eseguiti.\n• Decreto bollette ancora rinviato: il governo lavora per un possibile via libera il 9 novembre.\n• Cpr: resta la visita medica, ma il parere negativo non sarà più vincolante per impedire l'accesso.\n• Fine vita: il governo ricorre contro la legge veneta, con una divisione nella Lega.\n• Israele: Herzog annuncerà domenica la scelta sul mandato; Eisenkot è avanti nelle indicazioni parlamentari.",
+    "cards": [
+      {
+        "storyId": "c_40fbc27ca5559bf36cdc8cd0",
+        "context": "Le vendite colpiscono i titoli legati all'intelligenza artificiale e ai semiconduttori.",
+        "change": "Milano apre a -1,68%, poi riduce il calo a circa l'1% nei primi scambi."
+      },
+      {
+        "storyId": "c_fe443efbb932d6fdbbc41ee4",
+        "context": "I colloqui previsti ad Abu Dhabi riguardano negoziatori americani, ucraini e russi.",
+        "change": "Gli incontri sono previsti per il 10 e l'11 novembre, non c'è un accordo di pace concluso."
+      },
+      {
+        "storyId": "c_0e2cc090f00688aa93c5330c",
+        "context": "La crisi di Ueno Bank ha investito la presidenza del Paraguay.",
+        "change": "Santiago Peña ha annunciato le dimissioni il 5 novembre."
+      },
+      {
+        "storyId": "c_65761f1618a19246ff7fb32e",
+        "context": "Le misure del decreto bollette non sono ancora approvate.",
+        "change": "Il governo lavora per un possibile via libera lunedì 9 novembre."
+      },
+      {
+        "storyId": "c_43bd5afcdbd349443cbfc217",
+        "context": "La visita medica resta prevista prima dell'accesso ai centri di permanenza per il rimpatrio.",
+        "change": "Il parere medico negativo non sarà più vincolante per impedire l'ingresso."
+      },
+      {
+        "storyId": "c_6fce79530a8b3dbf9e37b111",
+        "context": "La legge veneta sul fine vita è stata approvata il 2 settembre.",
+        "change": "Il governo ha deciso il 5 novembre di impugnarla davanti alla Corte costituzionale."
+      },
+      {
+        "storyId": "c_b20e67d30edb69181b4eae34",
+        "context": "Secondo Quotidiano Nazionale, Eisenkot ha ricevuto le indicazioni di 67 deputati, Netanyahu di 46.",
+        "change": "Herzog annuncerà domenica a chi affidare il mandato per formare il governo."
+      }
+    ],
+    "headlines": [
+      {
+        "storyId": "c_40fbc27ca5559bf36cdc8cd0",
+        "title": "Borse in calo: Milano riduce le perdite iniziali, Asia vicina al -6%"
+      },
+      {
+        "storyId": "c_fe443efbb932d6fdbbc41ee4",
+        "title": "Ucraina, colloqui previsti ad Abu Dhabi il 10 e 11 novembre"
+      },
+      {
+        "storyId": "c_0e2cc090f00688aa93c5330c",
+        "title": "Paraguay, Peña annuncia le dimissioni nella crisi Ueno Bank"
+      },
+      {
+        "storyId": "c_65761f1618a19246ff7fb32e",
+        "title": "Decreto bollette ancora rinviato: si lavora per il 9 novembre"
+      },
+      {
+        "storyId": "c_43bd5afcdbd349443cbfc217",
+        "title": "Cpr, il parere medico negativo non sarà più vincolante per l'accesso"
+      },
+      {
+        "storyId": "c_6fce79530a8b3dbf9e37b111",
+        "title": "Fine vita, il governo impugna la legge del Veneto"
+      },
+      {
+        "storyId": "c_b20e67d30edb69181b4eae34",
+        "title": "Israele, domenica l'annuncio di Herzog sul mandato di governo"
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. Oggi è il sei novembre.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      },
+      {
+        "text": "Le Borse europee aprono in calo dopo le vendite a Wall Street del 5 novembre e una seduta molto pesante in Asia. A Milano l'indice principale, il Ftse Mib, parte con una perdita dell'1,68%, poi nei primi scambi riduce il ribasso a circa l'1%. Sono quotazioni della mattinata, non risultati di chiusura. Tokyo e Seul registrano intanto flessioni vicine al 6%.",
+        "storyId": "c_40fbc27ca5559bf36cdc8cd0",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.55,
+        "sourceIds": [
+          "463a00012e26ac4a0ec8",
+          "a7d3695388a91e91bfd0"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Le vendite colpiscono i titoli legati all'intelligenza artificiale e ai semiconduttori. Secondo Euronews, giovedì le società dell'indice americano S&P 500 hanno perso complessivamente 2.900 miliardi di dollari di valore di mercato. ANSA ed Euronews collegano il nervosismo anche ai timori di regole americane più severe sull'IA: è una spiegazione dell'andamento dei mercati, non una causa unica dimostrata.",
+        "storyId": "c_40fbc27ca5559bf36cdc8cd0",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.45,
+        "sourceIds": [
+          "2bedf877126d1fdc7f08",
+          "463a00012e26ac4a0ec8"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Sull'Ucraina, sono previsti colloqui tra negoziatori americani, ucraini e russi ad Abu Dhabi, negli Emirati Arabi Uniti. Le date indicate sono il 10 e l'11 novembre. Trump parla di un prossimo «grande accordo», ma gli incontri sono ancora in preparazione: non c'è un accordo di pace concluso da annunciare.",
+        "storyId": "c_fe443efbb932d6fdbbc41ee4",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.55,
+        "sourceIds": [
+          "c2def7aca2437af287aa",
+          "web_fade73d1265c5a2cc8dca589"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Il passaggio arriva dopo riunioni a Bruxelles con Kiev, NATO e partner europei, che Jared Kushner ha definito produttive e sostanziali. Sul ruolo europeo, il 5 novembre Giorgia Meloni ha chiesto al presidente del Consiglio europeo António Costa una voce sola sull'Ucraina. Costa ha risposto con prudenza: «Ne parleremo». Restano da chiarire i partecipanti precisi al tavolo di Abu Dhabi e manca una conferma russa autonoma del programma.",
+        "storyId": "c_fe443efbb932d6fdbbc41ee4",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.4,
+        "sourceIds": [
+          "c2def7aca2437af287aa",
+          "e563258160afbfbc8bda",
+          "web_fade73d1265c5a2cc8dca589"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "In Paraguay, la crisi di Ueno Bank ha investito la presidenza della Repubblica. Santiago Peña ha annunciato le dimissioni il 5 novembre, dopo il collasso della banca. Anche il suo partito gli aveva ritirato il sostegno, mentre il Parlamento discuteva la sua messa in stato d'accusa.",
+        "storyId": "c_0e2cc090f00688aa93c5330c",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.5,
+        "sourceIds": [
+          "3999e54f4592467c4600",
+          "cb8dc6d5fb13a2b5dc1e"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Per i correntisti, il 6 novembre è la data prevista per l'avvio della prima fase dei rimborsi: una tranche fino a dieci milioni di guaraní, con la procedura da concludere entro cinque giorni lavorativi. L'avvio non significa che gli accrediti siano già stati eseguiti.",
+        "storyId": "c_0e2cc090f00688aa93c5330c",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.4,
+        "sourceIds": [
+          "7eb43eb68ecd8e5e7416",
+          "cb8dc6d5fb13a2b5dc1e"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "In Italia, nuovo rinvio per il decreto bollette. Il Consiglio dei ministri del 5 novembre ha rimandato l'esame del provvedimento e il governo lavora per un possibile via libera lunedì 9. Secondo ANSA, restano passaggi legati all'autorità dell'energia e verifiche europee e del ministero dell'Economia. Il testo definitivo non è disponibile: le misure non sono ancora approvate e non ci sono quindi sconti definitivi da indicare ai destinatari.",
+        "storyId": "c_65761f1618a19246ff7fb32e",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.45,
+        "sourceIds": [
+          "5da25ed9239cd91dcb20",
+          "9fd6d118546eaef75614"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Cambiano anche le regole sanitarie per l'accesso ai centri di permanenza per il rimpatrio, i Cpr. Il ministro dell'Interno Matteo Piantedosi ha annunciato che la visita medica resta prevista, ma il parere negativo dei medici non sarà più vincolante per impedire l'ingresso.",
+        "storyId": "c_43bd5afcdbd349443cbfc217",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.5,
+        "sourceIds": [
+          "5c878c033fff58eeb459"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Domani descrive così il cambiamento: la valutazione non riguarderà più l'idoneità psicofisica al trattenimento, ma la possibilità che il gestore o l'azienda sanitaria assicurino gli eventuali bisogni di assistenza. Non sono ancora chiarite tutte le modalità applicative della nuova disciplina.",
+        "storyId": "c_43bd5afcdbd349443cbfc217",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.4,
+        "sourceIds": [
+          "810d6f47aaa1d8d710f7",
+          "5c878c033fff58eeb459"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Sul fine vita, il governo ha deciso il 5 novembre di impugnare davanti alla Corte costituzionale la legge del Veneto, approvata il 2 settembre. È un ricorso, non una bocciatura della Corte. La decisione divide la Lega: il ministro Roberto Calderoli si è espresso contro l'impugnazione, mentre Matteo Salvini non ha partecipato al voto. Luca Zaia difende la legge regionale; Antonio Tajani chiede una normativa nazionale.",
+        "storyId": "c_6fce79530a8b3dbf9e37b111",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.45,
+        "sourceIds": [
+          "7d870b42fc053e8f8925",
+          "0fec213949d17e7b29cb"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "In Israele, concluse le consultazioni con i partiti, il presidente Isaac Herzog annuncerà domenica a chi affidare il mandato per formare il governo. Secondo Quotidiano Nazionale, Gadi Eisenkot ha ricevuto le indicazioni di 67 deputati, contro le 46 per Benjamin Netanyahu. A sostenerlo ci sono anche i partiti arabi. Sono indicazioni al presidente: Eisenkot non è ancora incaricato e quei sostegni non equivalgono a una coalizione già conclusa.",
+        "storyId": "c_b20e67d30edb69181b4eae34",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.45,
+        "sourceIds": [
+          "7f600e2aa0110c460043",
+          "74d0648b11a801eb43c8"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Fonti e approfondimenti su daily.conclavia.me.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.35,
+        "sourceIds": [],
+        "intent": "explain"
+      },
+      {
+        "text": "Scrivici nei commenti cosa vuoi approfondire:",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.64,
+        "sourceIds": [],
+        "intent": "point-down",
+        "gestureWord": "commenti"
+      },
+      {
+        "text": "partiamo dalle tue domande.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.55,
+        "sourceIds": [],
+        "intent": "invite"
+      },
+      {
+        "text": "Segui Conclavia Daily. Ciao a tutti, a domani!",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.44,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      }
+    ]
+  },
+  "audit": {
+    "scriptSha256": "a6c1339606ea16080d0529653d79c403ac3f45e77ab015e33bc231b676b74e04",
+    "passed": false,
+    "issues": [
+      "c_fe443efbb932d6fdbbc41ee4: data del fatto futura o non verificabile",
+      "c_b20e67d30edb69181b4eae34: data del fatto futura o non verificabile"
+    ],
+    "checkedFacts": 11,
+    "checkedAt": "2026-11-06T09:51:25.403Z",
+    "evidence": "title: Controllata nel dossier, senza rilievi fattuali sostanziali.\ndescription: Controllata nel dossier, senza rilievi fattuali sostanziali.\nheadline_0: Controllata nel dossier, senza rilievi fattuali sostanziali.\nheadline_1: Controllata nel dossier, senza rilievi fattuali sostanziali.\nheadline_2: Controllata nel dossier, senza rilievi fattuali sostanziali.\nheadline_3: Controllata nel dossier, senza rilievi fattuali sostanziali.\nheadline_4: Controllata nel dossier, senza rilievi fattuali sostanziali.\nheadline_5: Controllata nel dossier, senza rilievi fattuali sostanziali.\nheadline_6: Controllata nel dossier, senza rilievi fattuali sostanziali.\ncontext_0: Controllata nel dossier, senza rilievi fattuali sostanziali.\nchange_0: Controllata nel dossier, senza rilievi fattuali sostanziali.\ncontext_1: Controllata nel dossier, senza rilievi fattuali sostanziali.\nchange_1: Controllata nel dossier, senza rilievi fattuali sostanziali.\ncontext_2: Controllata nel dossier, senza rilievi fattuali sostanziali.\nchange_2: Controllata nel dossier, senza rilievi fattuali sostanziali.\ncontext_3: Controllata nel dossier, senza rilievi fattuali sostanziali.\nchange_3: Controllata nel dossier, senza rilievi fattuali sostanziali.\ncontext_4: Controllata nel dossier, senza rilievi fattuali sostanziali.\nchange_4: Controllata nel dossier, senza rilievi fattuali sostanziali.\ncontext_5: Controllata nel dossier, senza rilievi fattuali sostanziali.\nchange_5: Controllata nel dossier, senza rilievi fattuali sostanziali.\ncontext_6: Controllata nel dossier, senza rilievi fattuali sostanziali.\nchange_6: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_0: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_1: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_2: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_3: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_4: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_5: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_6: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_7: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_8: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_9: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_10: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_11: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_12: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_13: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_14: Controllata nel dossier, senza rilievi fattuali sostanziali.\nsentence_15: Controllata nel dossier, senza rilievi fattuali sostanziali.",
+    "checks": [
+      {
+        "key": "title",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html",
+          "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538"
+        ]
+      },
+      {
+        "key": "description",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html",
+          "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+          "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+          "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html",
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+          "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml"
+        ]
+      },
+      {
+        "key": "headline_0",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html"
+        ]
+      },
+      {
+        "key": "headline_1",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+          "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538"
+        ]
+      },
+      {
+        "key": "headline_2",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+          "https://it.euronews.com/2026/11/05/paraguay-il-presidente-santiago-pena-si-dimette-per-lo-scandalo-ueno-bank"
+        ]
+      },
+      {
+        "key": "headline_3",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+          "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+        ]
+      },
+      {
+        "key": "headline_4",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+          "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html"
+        ]
+      },
+      {
+        "key": "headline_5",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+          "https://www.quotidianosanita.it/governo-e-parlamento/fine-vita-il-governo-impugna-la-legge-del-veneto-imbarazzo-nella-lega-salvini-non-vota-calderoli-contrario/"
+        ]
+      },
+      {
+        "key": "headline_6",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml",
+          "https://www.quotidiano.net/esteri/eisenkot-in-pole-per-guidare-israele-grazie-agli-arabi-afunqjgn"
+        ]
+      },
+      {
+        "key": "context_0",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://it.euronews.com/2026/11/06/crollo-globale-dei-titoli-ai-e-chip-nikkei-225-giu-fino-al-7-dopo-sell-off-usa",
+          "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html"
+        ]
+      },
+      {
+        "key": "change_0",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html",
+          "https://www.ansa.it/sito/notizie/economia/2026/11/06/borsa-milano-negativa-1-con-leuropa-deboli-le-banche_1f0ef520-ca9f-4bca-8db1-3f06fa9f460f.html"
+        ]
+      },
+      {
+        "key": "context_1",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+          "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538"
+        ]
+      },
+      {
+        "key": "change_1",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+          "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538"
+        ]
+      },
+      {
+        "key": "context_2",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+          "https://it.euronews.com/2026/11/05/paraguay-il-presidente-santiago-pena-si-dimette-per-lo-scandalo-ueno-bank"
+        ]
+      },
+      {
+        "key": "change_2",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+          "https://it.euronews.com/2026/11/05/paraguay-il-presidente-santiago-pena-si-dimette-per-lo-scandalo-ueno-bank"
+        ]
+      },
+      {
+        "key": "context_3",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+          "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+        ]
+      },
+      {
+        "key": "change_3",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+          "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+        ]
+      },
+      {
+        "key": "context_4",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+          "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html"
+        ]
+      },
+      {
+        "key": "change_4",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+          "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html"
+        ]
+      },
+      {
+        "key": "context_5",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+          "https://www.quotidianosanita.it/governo-e-parlamento/fine-vita-il-governo-impugna-la-legge-del-veneto-imbarazzo-nella-lega-salvini-non-vota-calderoli-contrario/"
+        ]
+      },
+      {
+        "key": "change_5",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+          "https://www.quotidianosanita.it/governo-e-parlamento/fine-vita-il-governo-impugna-la-legge-del-veneto-imbarazzo-nella-lega-salvini-non-vota-calderoli-contrario/"
+        ]
+      },
+      {
+        "key": "context_6",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml",
+          "https://www.quotidiano.net/esteri/eisenkot-in-pole-per-guidare-israele-grazie-agli-arabi-afunqjgn"
+        ]
+      },
+      {
+        "key": "change_6",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml",
+          "https://www.quotidiano.net/esteri/eisenkot-in-pole-per-guidare-israele-grazie-agli-arabi-afunqjgn"
+        ]
+      },
+      {
+        "key": "sentence_0",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+        ]
+      },
+      {
+        "key": "sentence_1",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html",
+          "https://www.ansa.it/sito/notizie/economia/2026/11/06/borsa-milano-negativa-1-con-leuropa-deboli-le-banche_1f0ef520-ca9f-4bca-8db1-3f06fa9f460f.html"
+        ]
+      },
+      {
+        "key": "sentence_2",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://it.euronews.com/2026/11/06/crollo-globale-dei-titoli-ai-e-chip-nikkei-225-giu-fino-al-7-dopo-sell-off-usa",
+          "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html"
+        ]
+      },
+      {
+        "key": "sentence_3",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+          "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538"
+        ]
+      },
+      {
+        "key": "sentence_4",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/meloni-a-costa-su-kiev-una-voce-sola.-lui-apre-con-prudenza_702bc9dd-8958-4fb3-bb3e-581d4888fdcf.html"
+        ]
+      },
+      {
+        "key": "sentence_5",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+          "https://it.euronews.com/2026/11/05/paraguay-il-presidente-santiago-pena-si-dimette-per-lo-scandalo-ueno-bank"
+        ]
+      },
+      {
+        "key": "sentence_6",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/economia/2026/11/06/paraguay-dal-6-novembre-i-rimborsi-ai-correntisti-di-ueno-bank_0aa3a05d-0ed3-4c18-a3f9-b7960f8c1a09.html",
+          "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html"
+        ]
+      },
+      {
+        "key": "sentence_7",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+          "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+        ]
+      },
+      {
+        "key": "sentence_8",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html",
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html"
+        ]
+      },
+      {
+        "key": "sentence_9",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.editorialedomani.it/fatti/cpr-medici-idoneita-ostacoli-politiche-securitarie-governo-viminale-cambia-regole-pikvklcn",
+          "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html"
+        ]
+      },
+      {
+        "key": "sentence_10",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+          "https://www.quotidianosanita.it/governo-e-parlamento/fine-vita-il-governo-impugna-la-legge-del-veneto-imbarazzo-nella-lega-salvini-non-vota-calderoli-contrario/"
+        ]
+      },
+      {
+        "key": "sentence_11",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml",
+          "https://www.quotidiano.net/esteri/eisenkot-in-pole-per-guidare-israele-grazie-agli-arabi-afunqjgn"
+        ]
+      },
+      {
+        "key": "sentence_12",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+        ]
+      },
+      {
+        "key": "sentence_13",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+        ]
+      },
+      {
+        "key": "sentence_14",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+        ]
+      },
+      {
+        "key": "sentence_15",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html",
+        "title": "Piazza Affari apre in forte calo, Tokyo e Seul in picchiata sulla scia di Wall Street"
+      },
+      {
+        "url": "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+        "title": "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538"
+      },
+      {
+        "url": "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+        "title": "Ucraina, Trump annuncia un grande accordo: vertice con Russia ad Abu Dhabi. Zelensky apre al voto online"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+        "title": "Paraguay nel caos con i conti in banca bloccati, si dimette Pena"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "title": "Il decreto Bollette slitta ancora, polemiche sulle nomine a Consob e Anac"
+      },
+      {
+        "url": "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "title": "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "publisher": "ANSA",
+        "publishedAt": "2026-11-05T17:38:00.000Z",
+        "independentGroup": "https://www.ansa.it",
+        "evidence": "Headline states the approval “slitta ancora”; body says the Council of Ministers “ha infatti rinviato l'esame del provvedimento” and that the text “sarà votato nel prossimo Cdm, lunedì 9.”"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+        "title": "Migranti, il parere medico non sarà più vincolante per evitare il Cpr"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html",
+        "title": "Piantedosi, parere medico non sarà vincolante per evitare il Cpr"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+        "title": "Impugnata la legge del Veneto sul fine vita, il governo si divide"
+      },
+      {
+        "url": "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml",
+        "title": "Israele, Herzog a fine consultazioni: \"Domenica comunicherò a chi conferirò il mandato\""
+      },
+      {
+        "url": "https://it.euronews.com/2026/11/06/crollo-globale-dei-titoli-ai-e-chip-nikkei-225-giu-fino-al-7-dopo-sell-off-usa",
+        "title": "Crollo globale dei titoli AI e chip, Nikkei 225 giù fino al 7% dopo sell-off USA"
+      },
+      {
+        "url": "https://it.euronews.com/2026/11/05/paraguay-il-presidente-santiago-pena-si-dimette-per-lo-scandalo-ueno-bank",
+        "title": "Paraguay, il presidente Santiago Peña si dimette per lo scandalo Ueno Bank"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/borsa-milano-negativa-1-con-leuropa-deboli-le-banche_1f0ef520-ca9f-4bca-8db1-3f06fa9f460f.html",
+        "title": "Borsa: Milano negativa (-1%) con l'Europa, deboli le banche"
+      },
+      {
+        "url": "https://www.quotidiano.net/esteri/eisenkot-in-pole-per-guidare-israele-grazie-agli-arabi-afunqjgn",
+        "title": "Eisenkot in pole per guidare Israele grazie agli arabi"
+      },
+      {
+        "url": "https://www.editorialedomani.it/fatti/cpr-medici-idoneita-ostacoli-politiche-securitarie-governo-viminale-cambia-regole-pikvklcn",
+        "title": "Il Viminale cambia le regole nei Cpr per limitare la valutazione dei medici"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/paraguay-dal-6-novembre-i-rimborsi-ai-correntisti-di-ueno-bank_0aa3a05d-0ed3-4c18-a3f9-b7960f8c1a09.html",
+        "title": "Paraguay, dal 6 novembre i rimborsi ai correntisti di Ueno Bank"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/meloni-a-costa-su-kiev-una-voce-sola.-lui-apre-con-prudenza_702bc9dd-8958-4fb3-bb3e-581d4888fdcf.html",
+        "title": "Meloni a Costa: 'Su Kiev una voce sola'. Lui apre con prudenza: 'Ne parleremo'"
+      },
+      {
+        "url": "https://www.quotidianosanita.it/governo-e-parlamento/fine-vita-il-governo-impugna-la-legge-del-veneto-imbarazzo-nella-lega-salvini-non-vota-calderoli-contrario/",
+        "title": "Fine vita. Il Governo impugna la legge del Veneto. Imbarazzo nella Lega: Salvini non vota, Calderoli contrario"
+      }
+    ],
+    "freshness": {
+      "version": 1,
+      "checkedAt": "2026-11-06T09:51:25.403Z",
+      "evidenceCheckedAt": "2026-11-06T09:49:58.942Z",
+      "evidenceRetrievedAt": {
+        "c_40fbc27ca5559bf36cdc8cd0": "2026-11-06T09:49:58.942Z",
+        "c_fe443efbb932d6fdbbc41ee4": "2026-11-06T09:50:07.693Z",
+        "c_0e2cc090f00688aa93c5330c": "2026-11-06T09:50:08.727Z",
+        "c_65761f1618a19246ff7fb32e": "2026-11-06T09:50:16.205Z",
+        "c_43bd5afcdbd349443cbfc217": "2026-11-06T09:50:17.367Z",
+        "c_6fce79530a8b3dbf9e37b111": "2026-11-06T09:50:22.198Z",
+        "c_b20e67d30edb69181b4eae34": "2026-11-06T09:50:22.209Z"
+      },
+      "researchSha256": "d1d775d082aed65ff2e78e491c4bb9e9be408f1a1808660e7971835ed99cb620",
+      "scriptSha256": "a6c1339606ea16080d0529653d79c403ac3f45e77ab015e33bc231b676b74e04",
+      "historySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "windowStart": "2026-11-05T09:51:25.403Z",
+      "previousStoryKeys": [],
+      "checks": [
+        {
+          "status": "update",
+          "development": "Le fonti del 6 novembre confermano un forte calo iniziale a Milano e ribassi asiatici intorno al 6%, con recupero intraday di Milano verso -1%.",
+          "eventDate": "2026-11-06",
+          "evidence": "ANSA 6 novembre descrive apertura Ftse Mib a -1,68%, poi riduzione del calo a circa -1%, e borse asiatiche intorno al -6%.",
+          "latest": {
+            "status": "current",
+            "evidence": "La verifica live ANSA del 6 novembre conferma che il racconto usa quotazioni intraday aggiornate e non presenta chiusure superate.",
+            "webUrls": [
+              "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "463a00012e26ac4a0ec8",
+            "second": "2bedf877126d1fdc7f08"
+          },
+          "sourceIds": [
+            "463a00012e26ac4a0ec8",
+            "2bedf877126d1fdc7f08",
+            "5f6e12b46cb98640ef09",
+            "a7d3695388a91e91bfd0"
+          ],
+          "webUrls": [
+            "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_40fbc27ca5559bf36cdc8cd0"
+        },
+        {
+          "status": "new",
+          "development": "Sono riportati colloqui previsti ad Abu Dhabi il 10-11 novembre tra negoziatori di Usa, Ucraina e Russia; non risulta alcun accordo concluso.",
+          "eventDate": "2026-11-10",
+          "evidence": "Adnkronos e AP parlano di colloqui previsti/due to meet ad Abu Dhabi, non di accordo già raggiunto.",
+          "latest": {
+            "status": "current",
+            "evidence": "L'ultimo materiale consultato continua a descrivere i colloqui come pianificati per la settimana successiva, senza conferma di un'intesa finale.",
+            "webUrls": [
+              "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+              "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "c2def7aca2437af287aa",
+            "second": "web_fade73d1265c5a2cc8dca589"
+          },
+          "sourceIds": [
+            "c2def7aca2437af287aa",
+            "web_fade73d1265c5a2cc8dca589",
+            "e563258160afbfbc8bda"
+          ],
+          "webUrls": [
+            "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+            "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_fe443efbb932d6fdbbc41ee4"
+        },
+        {
+          "status": "update",
+          "development": "Dopo le dimissioni annunciate il 5 novembre, il 6 novembre è indicato come avvio della prima fase dei rimborsi ai correntisti di Ueno Bank.",
+          "eventDate": "2026-11-06",
+          "evidence": "ANSA 6 novembre conferma dimissioni di Peña nel contesto della crisi e l'avvio previsto dei rimborsi; Euronews colloca l'annuncio delle dimissioni al 5 novembre.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le fonti più recenti mantengono valido che i rimborsi partano il 6 novembre e che non vi sia prova di accrediti già completati.",
+            "webUrls": [
+              "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "cb8dc6d5fb13a2b5dc1e",
+            "second": "3999e54f4592467c4600"
+          },
+          "sourceIds": [
+            "cb8dc6d5fb13a2b5dc1e",
+            "3999e54f4592467c4600",
+            "7eb43eb68ecd8e5e7416"
+          ],
+          "webUrls": [
+            "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_0e2cc090f00688aa93c5330c"
+        },
+        {
+          "status": "update",
+          "development": "Il decreto bollette non è stato approvato nel Cdm del 5 novembre; le fonti parlano di possibile via libera il 9 novembre.",
+          "eventDate": "2026-11-05",
+          "evidence": "ANSA e la verifica live indicano nuovo rinvio dell'esame e lavoro in corso verso il prossimo Cdm di lunedì 9 novembre.",
+          "latest": {
+            "status": "current",
+            "evidence": "Non emerge alcun via libera successivo nelle evidenze consultate; il racconto come rinvio ancora aperto resta attuale.",
+            "webUrls": [
+              "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+              "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+              "https://www.ansa.it/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "9fd6d118546eaef75614",
+            "second": "5da25ed9239cd91dcb20"
+          },
+          "sourceIds": [
+            "9fd6d118546eaef75614",
+            "5da25ed9239cd91dcb20"
+          ],
+          "webUrls": [
+            "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+            "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+            "https://www.ansa.it/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_65761f1618a19246ff7fb32e"
+        },
+        {
+          "status": "new",
+          "development": "Il 5 novembre viene riportata la nuova disciplina per i Cpr: visita medica ancora prevista, ma parere negativo non più vincolante per impedire l'accesso.",
+          "eventDate": "2026-11-05",
+          "evidence": "ANSA e Domani convergono sulla modifica annunciata/descritta dal Viminale e sul ridimensionamento del giudizio di idoneità psicofisica.",
+          "latest": {
+            "status": "current",
+            "evidence": "Non risultano smentite o atti successivi che superino il quadro; restano solo non chiarite le modalità applicative complete.",
+            "webUrls": [
+              "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+              "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "ae2a6dcbaaa9d540670d",
+            "second": "810d6f47aaa1d8d710f7"
+          },
+          "sourceIds": [
+            "ae2a6dcbaaa9d540670d",
+            "810d6f47aaa1d8d710f7",
+            "5c878c033fff58eeb459"
+          ],
+          "webUrls": [
+            "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+            "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_43bd5afcdbd349443cbfc217"
+        },
+        {
+          "status": "new",
+          "development": "Il governo il 5 novembre ha deciso di impugnare davanti alla Consulta la legge veneta sul fine vita.",
+          "eventDate": "2026-11-05",
+          "evidence": "ANSA e Quotidiano Sanità concordano sull'impugnazione e sulla divisione nella Lega; la legge regionale è datata 2 settembre.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le ultime evidenze disponibili mostrano un ricorso deciso dal governo, non una decisione già presa dalla Corte costituzionale.",
+            "webUrls": [
+              "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "7d870b42fc053e8f8925",
+            "second": "0fec213949d17e7b29cb"
+          },
+          "sourceIds": [
+            "7d870b42fc053e8f8925",
+            "0fec213949d17e7b29cb"
+          ],
+          "webUrls": [
+            "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_6fce79530a8b3dbf9e37b111"
+        },
+        {
+          "status": "new",
+          "development": "Conclusa la consultazione dei partiti, Herzog ha indicato che comunicherà domenica a chi affidare il mandato; Eisenkot risulta avanti nelle raccomandazioni parlamentari.",
+          "eventDate": "2026-11-08",
+          "evidence": "TGcom24 riporta l'annuncio presidenziale per domenica, QN il vantaggio 67 a 46 per Eisenkot rispetto a Netanyahu.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le fonti consultate non mostrano un incarico già conferito; il quadro resta quello di una scelta attesa e non ancora formalizzata.",
+            "webUrls": [
+              "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "7f600e2aa0110c460043",
+            "second": "74d0648b11a801eb43c8"
+          },
+          "sourceIds": [
+            "7f600e2aa0110c460043",
+            "74d0648b11a801eb43c8",
+            "2a3fee3b5b1088ec58f0"
+          ],
+          "webUrls": [
+            "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_b20e67d30edb69181b4eae34"
+        }
+      ],
+      "issues": [
+        "c_fe443efbb932d6fdbbc41ee4: data del fatto futura o non verificabile",
+        "c_b20e67d30edb69181b4eae34: data del fatto futura o non verificabile"
+      ],
+      "passed": false
+    },
+    "researchRequired": [],
+    "webSourceUrls": [
+      "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html",
+      "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+      "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+      "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+      "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+      "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html",
+      "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+      "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml"
+    ]
+  },
+  "scriptReview": {
+    "version": 1,
+    "inputSha256": "7946bce0722509947aaa0a1cbd9556fde4d8a819a33b628060b97fe3388c3dbf",
+    "scriptSha256": "a6c1339606ea16080d0529653d79c403ac3f45e77ab015e33bc231b676b74e04",
+    "checkedAt": "2026-11-06T09:51:25.430Z",
+    "model": "gpt-6.1-sol",
+    "passed": false,
+    "issues": [
+      "sentence_10: Si raccontano il ricorso e le divisioni politiche senza spiegare che cosa preveda la legge contestata. «Sul fine vita» identifica soltanto un ambito: l'ascoltatore non può capire quale decisione regionale il governo intenda contrastare. Occorre aggiungere il contenuto essenziale della legge e il motivo documentato dell'impugnazione, senza ricostruirli per supposizione."
+    ],
+    "scoreMarkup": "<mood:agreement intensity=\"0.45\" intent=\"acknowledge\">Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. Oggi è il sei novembre.</mood>\n<mood:attention intensity=\"0.55\" intent=\"explain\">Le Borse europee aprono in calo dopo le vendite a Wall Street del 5 novembre e una seduta molto pesante in Asia. A Milano l'indice principale, il Ftse Mib, parte con una perdita dell'1,68%, poi nei primi scambi riduce il ribasso a circa l'1%. Sono quotazioni della mattinata, non risultati di chiusura. Tokyo e Seul registrano intanto flessioni vicine al 6%.</mood>\n<mood:attention intensity=\"0.45\" intent=\"explain\">Le vendite colpiscono i titoli legati all'intelligenza artificiale e ai semiconduttori. Secondo Euronews, giovedì le società dell'indice americano S&amp;P 500 hanno perso complessivamente 2.900 miliardi di dollari di valore di mercato. ANSA ed Euronews collegano il nervosismo anche ai timori di regole americane più severe sull'IA: è una spiegazione dell'andamento dei mercati, non una causa unica dimostrata.</mood>\n<mood:attention intensity=\"0.55\" intent=\"explain\">Sull'Ucraina, sono previsti colloqui tra negoziatori americani, ucraini e russi ad Abu Dhabi, negli Emirati Arabi Uniti. Le date indicate sono il 10 e l'11 novembre. Trump parla di un prossimo «grande accordo», ma gli incontri sono ancora in preparazione: non c'è un accordo di pace concluso da annunciare.</mood>\n<mood:attention intensity=\"0.4\" intent=\"explain\">Il passaggio arriva dopo riunioni a Bruxelles con Kiev, NATO e partner europei, che Jared Kushner ha definito produttive e sostanziali. Sul ruolo europeo, il 5 novembre Giorgia Meloni ha chiesto al presidente del Consiglio europeo António Costa una voce sola sull'Ucraina. Costa ha risposto con prudenza: «Ne parleremo». Restano da chiarire i partecipanti precisi al tavolo di Abu Dhabi e manca una conferma russa autonoma del programma.</mood>\n<mood:attention intensity=\"0.5\" intent=\"explain\">In Paraguay, la crisi di Ueno Bank ha investito la presidenza della Repubblica. Santiago Peña ha annunciato le dimissioni il 5 novembre, dopo il collasso della banca. Anche il suo partito gli aveva ritirato il sostegno, mentre il Parlamento discuteva la sua messa in stato d'accusa.</mood>\n<mood:attention intensity=\"0.4\" intent=\"explain\">Per i correntisti, il 6 novembre è la data prevista per l'avvio della prima fase dei rimborsi: una tranche fino a dieci milioni di guaraní, con la procedura da concludere entro cinque giorni lavorativi. L'avvio non significa che gli accrediti siano già stati eseguiti.</mood>\n<mood:attention intensity=\"0.45\" intent=\"explain\">In Italia, nuovo rinvio per il decreto bollette. Il Consiglio dei ministri del 5 novembre ha rimandato l'esame del provvedimento e il governo lavora per un possibile via libera lunedì 9. Secondo ANSA, restano passaggi legati all'autorità dell'energia e verifiche europee e del ministero dell'Economia. Il testo definitivo non è disponibile: le misure non sono ancora approvate e non ci sono quindi sconti definitivi da indicare ai destinatari.</mood>\n<mood:attention intensity=\"0.5\" intent=\"explain\">Cambiano anche le regole sanitarie per l'accesso ai centri di permanenza per il rimpatrio, i Cpr. Il ministro dell'Interno Matteo Piantedosi ha annunciato che la visita medica resta prevista, ma il parere negativo dei medici non sarà più vincolante per impedire l'ingresso.</mood>\n<mood:attention intensity=\"0.4\" intent=\"explain\">Domani descrive così il cambiamento: la valutazione non riguarderà più l'idoneità psicofisica al trattenimento, ma la possibilità che il gestore o l'azienda sanitaria assicurino gli eventuali bisogni di assistenza. Non sono ancora chiarite tutte le modalità applicative della nuova disciplina.</mood>\n<mood:attention intensity=\"0.45\" intent=\"explain\">Sul fine vita, il governo ha deciso il 5 novembre di impugnare davanti alla Corte costituzionale la legge del Veneto, approvata il 2 settembre. È un ricorso, non una bocciatura della Corte. La decisione divide la Lega: il ministro Roberto Calderoli si è espresso contro l'impugnazione, mentre Matteo Salvini non ha partecipato al voto. Luca Zaia difende la legge regionale; Antonio Tajani chiede una normativa nazionale.</mood>\n<mood:attention intensity=\"0.45\" intent=\"explain\">In Israele, concluse le consultazioni con i partiti, il presidente Isaac Herzog annuncerà domenica a chi affidare il mandato per formare il governo. Secondo Quotidiano Nazionale, Gadi Eisenkot ha ricevuto le indicazioni di 67 deputati, contro le 46 per Benjamin Netanyahu. A sostenerlo ci sono anche i partiti arabi. Sono indicazioni al presidente: Eisenkot non è ancora incaricato e quei sostegni non equivalgono a una coalizione già conclusa.</mood>\n<mood:attention intensity=\"0.35\" intent=\"explain\">Fonti e approfondimenti su daily.conclavia.me.</mood>\n<mood:curiosity intensity=\"0.64\" intent=\"point-down\">Scrivici nei commenti cosa vuoi approfondire:</mood>\n<mood:agreement intensity=\"0.55\" intent=\"invite\">partiamo dalle tue domande.</mood>\n<mood:agreement intensity=\"0.44\" intent=\"acknowledge\">Segui Conclavia Daily. Ciao a tutti, a domani!</mood>",
+    "narrationText": "Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. Oggi è il sei novembre.\n\nLe Borse europee aprono in calo dopo le vendite a Wall Street del 5 novembre e una seduta molto pesante in Asia. A Milano l'indice principale, il Ftse Mib, parte con una perdita dell'1,68%, poi nei primi scambi riduce il ribasso a circa l'1%. Sono quotazioni della mattinata, non risultati di chiusura. Tokyo e Seul registrano intanto flessioni vicine al 6%.\n\nLe vendite colpiscono i titoli legati all'intelligenza artificiale e ai semiconduttori. Secondo Euronews, giovedì le società dell'indice americano S&P 500 hanno perso complessivamente 2.900 miliardi di dollari di valore di mercato. ANSA ed Euronews collegano il nervosismo anche ai timori di regole americane più severe sull'IA: è una spiegazione dell'andamento dei mercati, non una causa unica dimostrata.\n\nSull'Ucraina, sono previsti colloqui tra negoziatori americani, ucraini e russi ad Abu Dhabi, negli Emirati Arabi Uniti. Le date indicate sono il 10 e l'11 novembre. Trump parla di un prossimo «grande accordo», ma gli incontri sono ancora in preparazione: non c'è un accordo di pace concluso da annunciare.\n\nIl passaggio arriva dopo riunioni a Bruxelles con Kiev, NATO e partner europei, che Jared Kushner ha definito produttive e sostanziali. Sul ruolo europeo, il 5 novembre Giorgia Meloni ha chiesto al presidente del Consiglio europeo António Costa una voce sola sull'Ucraina. Costa ha risposto con prudenza: «Ne parleremo». Restano da chiarire i partecipanti precisi al tavolo di Abu Dhabi e manca una conferma russa autonoma del programma.\n\nIn Paraguay, la crisi di Ueno Bank ha investito la presidenza della Repubblica. Santiago Peña ha annunciato le dimissioni il 5 novembre, dopo il collasso della banca. Anche il suo partito gli aveva ritirato il sostegno, mentre il Parlamento discuteva la sua messa in stato d'accusa.\n\nPer i correntisti, il 6 novembre è la data prevista per l'avvio della prima fase dei rimborsi: una tranche fino a dieci milioni di guaraní, con la procedura da concludere entro cinque giorni lavorativi. L'avvio non significa che gli accrediti siano già stati eseguiti.\n\nIn Italia, nuovo rinvio per il decreto bollette. Il Consiglio dei ministri del 5 novembre ha rimandato l'esame del provvedimento e il governo lavora per un possibile via libera lunedì 9. Secondo ANSA, restano passaggi legati all'autorità dell'energia e verifiche europee e del ministero dell'Economia. Il testo definitivo non è disponibile: le misure non sono ancora approvate e non ci sono quindi sconti definitivi da indicare ai destinatari.\n\nCambiano anche le regole sanitarie per l'accesso ai centri di permanenza per il rimpatrio, i Cpr. Il ministro dell'Interno Matteo Piantedosi ha annunciato che la visita medica resta prevista, ma il parere negativo dei medici non sarà più vincolante per impedire l'ingresso.\n\nDomani descrive così il cambiamento: la valutazione non riguarderà più l'idoneità psicofisica al trattenimento, ma la possibilità che il gestore o l'azienda sanitaria assicurino gli eventuali bisogni di assistenza. Non sono ancora chiarite tutte le modalità applicative della nuova disciplina.\n\nSul fine vita, il governo ha deciso il 5 novembre di impugnare davanti alla Corte costituzionale la legge del Veneto, approvata il 2 settembre. È un ricorso, non una bocciatura della Corte. La decisione divide la Lega: il ministro Roberto Calderoli si è espresso contro l'impugnazione, mentre Matteo Salvini non ha partecipato al voto. Luca Zaia difende la legge regionale; Antonio Tajani chiede una normativa nazionale.\n\nIn Israele, concluse le consultazioni con i partiti, il presidente Isaac Herzog annuncerà domenica a chi affidare il mandato per formare il governo. Secondo Quotidiano Nazionale, Gadi Eisenkot ha ricevuto le indicazioni di 67 deputati, contro le 46 per Benjamin Netanyahu. A sostenerlo ci sono anche i partiti arabi. Sono indicazioni al presidente: Eisenkot non è ancora incaricato e quei sostegni non equivalgono a una coalizione già conclusa.\n\nFonti e approfondimenti su daily.conclavia.me. Scrivici nei commenti cosa vuoi approfondire: partiamo dalle tue domande. Segui Conclavia Daily. Ciao a tutti, a domani!",
+    "checks": {
+      "coherence": false,
+      "impartiality": true,
+      "opening": true,
+      "closing": true,
+      "coverage": false
+    },
+    "clauses": [
+      {
+        "index": 0,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 1,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 2,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 3,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 4,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 5,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 6,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 7,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 8,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 9,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 10,
+        "content": false,
+        "form": true,
+        "delivery": true,
+        "reason": "Si raccontano il ricorso e le divisioni politiche senza spiegare che cosa preveda la legge contestata. «Sul fine vita» identifica soltanto un ambito: l'ascoltatore non può capire quale decisione regionale il governo intenda contrastare. Occorre aggiungere il contenuto essenziale della legge e il motivo documentato dell'impugnazione, senza ricostruirli per supposizione."
+      },
+      {
+        "index": 11,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 12,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 13,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 14,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      },
+      {
+        "index": 15,
+        "content": true,
+        "form": true,
+        "delivery": true,
+        "reason": "Inclusa nella lettura narrativa integrale, senza rilievi sostanziali."
+      }
+    ],
+    "quality": {
+      "naturalness": {
+        "passed": true,
+        "reason": "Ho letto tutte le 16 unità fornite. Il racconto è comprensibile, ma sul fine vita manca l'oggetto concreto della controversia; utile anche chiarire il legame tra la banca e il presidente paraguaiano.",
+        "clauseIndices": []
+      },
+      "nonRedundancy": {
+        "passed": true,
+        "reason": "Ho letto tutte le 16 unità fornite. Il racconto è comprensibile, ma sul fine vita manca l'oggetto concreto della controversia; utile anche chiarire il legame tra la banca e il presidente paraguaiano.",
+        "clauseIndices": []
+      },
+      "contextRelevance": {
+        "passed": false,
+        "reason": "Ho letto tutte le 16 unità fornite. Il racconto è comprensibile, ma sul fine vita manca l'oggetto concreto della controversia; utile anche chiarire il legame tra la banca e il presidente paraguaiano.",
+        "clauseIndices": [
+          10
+        ]
+      },
+      "informationValue": {
+        "passed": true,
+        "reason": "Ho letto tutte le 16 unità fornite. Il racconto è comprensibile, ma sul fine vita manca l'oggetto concreto della controversia; utile anche chiarire il legame tra la banca e il presidente paraguaiano.",
+        "clauseIndices": []
+      }
+    },
+    "summary": "Ho letto tutte le 16 unità fornite. Il racconto è comprensibile, ma sul fine vita manca l'oggetto concreto della controversia; utile anche chiarire il legame tra la banca e il presidente paraguaiano.",
+    "advisories": [
+      "La successione temporale è chiara, ma resta poco illuminato il nesso politico tra il collasso bancario e le dimissioni. Se documentato, aggiungere il rapporto rilevante tra Peña e la banca oppure la contestazione all'origine della crisi presidenziale: darebbe contesto specifico senza insinuare responsabilità non stabilite."
+    ]
+  },
+  "webByStory": {
+    "c_40fbc27ca5559bf36cdc8cd0": [
+      "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html"
+    ],
+    "c_fe443efbb932d6fdbbc41ee4": [
+      "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+      "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk"
+    ],
+    "c_0e2cc090f00688aa93c5330c": [
+      "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html"
+    ],
+    "c_65761f1618a19246ff7fb32e": [
+      "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "https://www.ansa.it/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+    ],
+    "c_43bd5afcdbd349443cbfc217": [
+      "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+      "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html"
+    ],
+    "c_6fce79530a8b3dbf9e37b111": [
+      "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html"
+    ],
+    "c_b20e67d30edb69181b4eae34": [
+      "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml"
+    ]
+  },
+  "providerResponse": {
+    "status": "completed",
+    "model": "gpt-5.4-2026-03-05",
+    "usage": {
+      "input_tokens": 27663,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+      },
+      "output_tokens": 2898,
+      "output_tokens_details": {
+        "reasoning_tokens": 244
+      },
+      "total_tokens": 30561
+    },
+    "output": [
+      {
+        "id": "msg_0d80289398f88462016aeda3237d7c87d2945f3a57284386ea",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\"issues\":[],\"checks\":{\"title\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e10\",\"e0\"]},\"description\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e10\",\"e4\",\"e11\",\"e12\",\"e6\",\"e13\",\"e21\"]},\"headline_0\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e10\"]},\"headline_1\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e4\",\"e0\"]},\"headline_2\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e11\",\"e2\"]},\"headline_3\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e12\",\"e5\"]},\"headline_4\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e16\",\"e6\"]},\"headline_5\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e13\",\"e20\"]},\"headline_6\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e21\",\"e19\"]},\"context_0\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e3\",\"e10\"]},\"change_0\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e10\",\"e8\"]},\"context_1\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e4\",\"e0\"]},\"change_1\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e4\",\"e0\"]},\"context_2\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e11\",\"e2\"]},\"change_2\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e11\",\"e2\"]},\"context_3\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e12\",\"e5\"]},\"change_3\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e12\",\"e5\"]},\"context_4\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e16\",\"e6\"]},\"change_4\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e16\",\"e6\"]},\"context_5\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e13\",\"e20\"]},\"change_5\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e13\",\"e20\"]},\"context_6\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e21\",\"e19\"]},\"change_6\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e21\",\"e19\"]},\"sentence_0\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e12\"]},\"sentence_1\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e10\",\"e8\"]},\"sentence_2\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e3\",\"e10\"]},\"sentence_3\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e4\",\"e0\"]},\"sentence_4\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e4\",\"e15\"]},\"sentence_5\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e11\",\"e2\"]},\"sentence_6\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e9\",\"e11\"]},\"sentence_7\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e12\",\"e5\"]},\"sentence_8\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e6\",\"e16\"]},\"sentence_9\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e17\",\"e6\"]},\"sentence_10\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e13\",\"e20\"]},\"sentence_11\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e21\",\"e19\"]},\"sentence_12\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e12\"]},\"sentence_13\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e12\"]},\"sentence_14\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e12\"]},\"sentence_15\":{\"status\":\"supported\",\"evidence\":\"\",\"evidenceIds\":[\"e12\"]}},\"freshness\":{\"checks\":{\"c_40fbc27ca5559bf36cdc8cd0\":{\"status\":\"update\",\"development\":\"Le fonti del 6 novembre confermano un forte calo iniziale a Milano e ribassi asiatici intorno al 6%, con recupero intraday di Milano verso -1%.\",\"eventDate\":\"2026-11-06\",\"evidence\":\"ANSA 6 novembre descrive apertura Ftse Mib a -1,68%, poi riduzione del calo a circa -1%, e borse asiatiche intorno al -6%.\",\"latest\":{\"status\":\"current\",\"evidence\":\"La verifica live ANSA del 6 novembre conferma che il racconto usa quotazioni intraday aggiornate e non presenta chiusure superate.\",\"webUrls\":[\"e10\"],\"supersededText\":\"\",\"replacementText\":\"\"},\"sourcePair\":{\"first\":\"463a00012e26ac4a0ec8\",\"second\":\"2bedf877126d1fdc7f08\"},\"sourceIds\":[\"463a00012e26ac4a0ec8\",\"2bedf877126d1fdc7f08\",\"5f6e12b46cb98640ef09\",\"a7d3695388a91e91bfd0\"],\"webUrls\":[\"e10\"],\"previousStoryKeys\":[]},\"c_fe443efbb932d6fdbbc41ee4\":{\"status\":\"new\",\"development\":\"Sono riportati colloqui previsti ad Abu Dhabi il 10-11 novembre tra negoziatori di Usa, Ucraina e Russia; non risulta alcun accordo concluso.\",\"eventDate\":\"2026-11-10\",\"evidence\":\"Adnkronos e AP parlano di colloqui previsti/due to meet ad Abu Dhabi, non di accordo già raggiunto.\",\"latest\":{\"status\":\"current\",\"evidence\":\"L'ultimo materiale consultato continua a descrivere i colloqui come pianificati per la settimana successiva, senza conferma di un'intesa finale.\",\"webUrls\":[\"e0\",\"e4\"],\"supersededText\":\"\",\"replacementText\":\"\"},\"sourcePair\":{\"first\":\"c2def7aca2437af287aa\",\"second\":\"web_fade73d1265c5a2cc8dca589\"},\"sourceIds\":[\"c2def7aca2437af287aa\",\"e563258160afbfbc8bda\",\"web_fade73d1265c5a2cc8dca589\"],\"webUrls\":[\"e0\",\"e4\"],\"previousStoryKeys\":[]},\"c_0e2cc090f00688aa93c5330c\":{\"status\":\"update\",\"development\":\"Dopo le dimissioni annunciate il 5 novembre, il 6 novembre è indicato come avvio della prima fase dei rimborsi ai correntisti di Ueno Bank.\",\"eventDate\":\"2026-11-06\",\"evidence\":\"ANSA 6 novembre conferma dimissioni di Peña nel contesto della crisi e l'avvio previsto dei rimborsi; Euronews colloca l'annuncio delle dimissioni al 5 novembre.\",\"latest\":{\"status\":\"current\",\"evidence\":\"Le fonti più recenti mantengono valido che i rimborsi partano il 6 novembre e che non vi sia prova di accrediti già completati.\",\"webUrls\":[\"e11\"],\"supersededText\":\"\",\"replacementText\":\"\"},\"sourcePair\":{\"first\":\"cb8dc6d5fb13a2b5dc1e\",\"second\":\"3999e54f4592467c4600\"},\"sourceIds\":[\"cb8dc6d5fb13a2b5dc1e\",\"3999e54f4592467c4600\",\"7eb43eb68ecd8e5e7416\"],\"webUrls\":[\"e11\"],\"previousStoryKeys\":[]},\"c_65761f1618a19246ff7fb32e\":{\"status\":\"update\",\"development\":\"Il decreto bollette non è stato approvato nel Cdm del 5 novembre; le fonti parlano di possibile via libera il 9 novembre.\",\"eventDate\":\"2026-11-05\",\"evidence\":\"ANSA e la verifica live indicano nuovo rinvio dell'esame e lavoro in corso verso il prossimo Cdm di lunedì 9 novembre.\",\"latest\":{\"status\":\"current\",\"evidence\":\"Non emerge alcun via libera successivo nelle evidenze consultate; il racconto come rinvio ancora aperto resta attuale.\",\"webUrls\":[\"e12\",\"e5\",\"e14\"],\"supersededText\":\"\",\"replacementText\":\"\"},\"sourcePair\":{\"first\":\"9fd6d118546eaef75614\",\"second\":\"5da25ed9239cd91dcb20\"},\"sourceIds\":[\"9fd6d118546eaef75614\",\"5da25ed9239cd91dcb20\"],\"webUrls\":[\"e12\",\"e5\",\"e14\"],\"previousStoryKeys\":[]},\"c_43bd5afcdbd349443cbfc217\":{\"status\":\"new\",\"development\":\"Il 5 novembre viene riportata la nuova disciplina per i Cpr: visita medica ancora prevista, ma parere negativo non più vincolante per impedire l'accesso.\",\"eventDate\":\"2026-11-05\",\"evidence\":\"ANSA e Domani convergono sulla modifica annunciata/descritta dal Viminale e sul ridimensionamento del giudizio di idoneità psicofisica.\",\"latest\":{\"status\":\"current\",\"evidence\":\"Non risultano smentite o atti successivi che superino il quadro; restano solo non chiarite le modalità applicative complete.\",\"webUrls\":[\"e16\",\"e6\"],\"supersededText\":\"\",\"replacementText\":\"\"},\"sourcePair\":{\"first\":\"ae2a6dcbaaa9d540670d\",\"second\":\"810d6f47aaa1d8d710f7\"},\"sourceIds\":[\"ae2a6dcbaaa9d540670d\",\"810d6f47aaa1d8d710f7\",\"5c878c033fff58eeb459\"],\"webUrls\":[\"e16\",\"e6\"],\"previousStoryKeys\":[]},\"c_6fce79530a8b3dbf9e37b111\":{\"status\":\"new\",\"development\":\"Il governo il 5 novembre ha deciso di impugnare davanti alla Consulta la legge veneta sul fine vita.\",\"eventDate\":\"2026-11-05\",\"evidence\":\"ANSA e Quotidiano Sanità concordano sull'impugnazione e sulla divisione nella Lega; la legge regionale è datata 2 settembre.\",\"latest\":{\"status\":\"current\",\"evidence\":\"Le ultime evidenze disponibili mostrano un ricorso deciso dal governo, non una decisione già presa dalla Corte costituzionale.\",\"webUrls\":[\"e13\"],\"supersededText\":\"\",\"replacementText\":\"\"},\"sourcePair\":{\"first\":\"7d870b42fc053e8f8925\",\"second\":\"0fec213949d17e7b29cb\"},\"sourceIds\":[\"7d870b42fc053e8f8925\",\"0fec213949d17e7b29cb\"],\"webUrls\":[\"e13\"],\"previousStoryKeys\":[]},\"c_b20e67d30edb69181b4eae34\":{\"status\":\"new\",\"development\":\"Conclusa la consultazione dei partiti, Herzog ha indicato che comunicherà domenica a chi affidare il mandato; Eisenkot risulta avanti nelle raccomandazioni parlamentari.\",\"eventDate\":\"2026-11-08\",\"evidence\":\"TGcom24 riporta l'annuncio presidenziale per domenica, QN il vantaggio 67 a 46 per Eisenkot rispetto a Netanyahu.\",\"latest\":{\"status\":\"current\",\"evidence\":\"Le fonti consultate non mostrano un incarico già conferito; il quadro resta quello di una scelta attesa e non ancora formalizzata.\",\"webUrls\":[\"e21\"],\"supersededText\":\"\",\"replacementText\":\"\"},\"sourcePair\":{\"first\":\"7f600e2aa0110c460043\",\"second\":\"74d0648b11a801eb43c8\"},\"sourceIds\":[\"7f600e2aa0110c460043\",\"74d0648b11a801eb43c8\",\"2a3fee3b5b1088ec58f0\"],\"webUrls\":[\"e21\"],\"previousStoryKeys\":[]}}},\"researchRequired\":[]}"
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ]
+  },
+  "evidence": {
+    "data": [
+      {
+        "storyId": "c_40fbc27ca5559bf36cdc8cd0",
+        "brief": "Le evidenze consultate confermano la parte centrale del quadro: ANSA pubblica il 6 novembre 2026 un’apertura molto debole a Milano, con Ftse Mib a -1,68% alle 09:06 CET, e un successivo aggiornamento alle 09:48 CET che indica Milano ancora negativa ma ridotta a circa -1%, in linea con altre piazze europee deboli. ANSA descrive anche un crollo iniziale delle borse asiatiche, con Seul a -6% e Tokyo a -5,9%; nel pezzo di apertura viene riportato anche Nikkei a -5,96% e sotto quota 60mila. L’evidenza supporta inoltre il nesso narrativo con lo scivolone di Wall Street del giorno precedente e con i timori sulle regole IA, ma questa resta un’interpretazione giornalistica, non una causalità unica dimostrata. Resta non verificata con questa tornata una vera citazione dell’aggiornamento alle 08:55 UTC: la pagina ANSA consultata mostra invece una linea temporale pubblicata in ora locale (CET) e il contenuto aggiornato alle 09:48, quindi la corrispondenza esatta con l’orario UTC richiesto non è documentata direttamente. Una seconda ANSA URL fornita non è risultata accessibile nel tool.",
+        "sources": [
+          {
+            "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html",
+            "title": "Piazza Affari apre in forte calo, Tokyo e Seul in picchiata sulla scia di Wall Street",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-06T09:10:39.000Z",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "L227-L229: titolo della pagina; L289-L291: “TOKYO, 06 novembre 2026, 10:10” e “Redazione ANSA”; L295-L303: “Avvio ampiamente negativo per la Borsa di Milano: … Ftse Mib segna un ribasso dell'1,68% …” e “Piazza Affari nei primi scambi riduce … il Ftse Mib cede l'1% …”"
+          }
+        ],
+        "retrievedAt": "2026-11-06T09:49:58.942Z"
+      },
+      {
+        "storyId": "c_fe443efbb932d6fdbbc41ee4",
+        "brief": "Supported: the supplied Adnkronos article does verify that, on 6 November 2026, Trump publicly described a coming Russia-related deal as a “great” agreement and said a trilateral round of talks with Ukraine and Russia was planned in Abu Dhabi for 10-11 November; it also attributes to Kushner that the Brussels meetings with Kyiv, NATO and European partners were “productive” and “substantial.” The article does not itself prove any finalized peace agreement, nor does it independently confirm Russian participation beyond the reporting’s reliance on U.S.-side statements and Kushner’s post. The supplied ANSA item is background only: it shows that on 5 November 2026 Meloni pressed for a single EU line on Ukraine and Costa answered cautiously, but it does not verify the Abu Dhabi summit. Latest-check comparison: AP coverage from 5 November 2026 independently matches the existence and timing of U.S.-mediated Abu Dhabi talks next week, but it still frames them as planned talks, not a concluded accord. Remaining gaps: exact participants, Russian confirmation, venue certainty beyond the plan, and any actual agreement terms.",
+        "sources": [
+          {
+            "url": "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+            "title": "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+            "publisher": "AP News",
+            "publishedAt": "2026-11-05T11:27:25Z",
+            "independentGroup": "https://apnews.com",
+            "evidence": "“The Brussels meetings are taking place days before negotiators from Russia, Ukraine and the United States are due to meet in Abu Dhabi, United Arab Emirates, for talks aimed at trying to end the war.” This corroborates that the talks were due to happen, not that an accord had been reached."
+          },
+          {
+            "url": "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+            "title": "Ucraina, Trump annuncia un grande accordo: vertice con Russia ad Abu Dhabi. Zelensky apre al voto online",
+            "publisher": "Adnkronos",
+            "publishedAt": "2026-11-06T10:19:23+00:00",
+            "independentGroup": "https://www.adnkronos.com",
+            "evidence": "L51-L53 headline/subheadline; L59-L61 publication/byline; L64-L69 states a possible peace accord, planned trilateral talks in Abu Dhabi on 10-11 November, and Kushner’s account of “productive and substantial” Brussels meetings."
+          }
+        ],
+        "retrievedAt": "2026-11-06T09:50:07.693Z"
+      },
+      {
+        "storyId": "c_0e2cc090f00688aa93c5330c",
+        "brief": "Emerge con buona solidità che il 5 novembre 2026 Santiago Peña ha annunciato le dimissioni per la crisi Ueno Bank; Euronews lo riporta con video-messaggio e riferisce anche che il suo partito aveva ritirato il sostegno e che il Parlamento stava discutendo l’impeachment. Sul fronte economico, ANSA conferma che il 6 novembre è l’avvio della prima fase dei rimborsi ai correntisti di Ueno Bank, con tranche fino a 10 milioni di guaraní e conclusione della procedura entro cinque giorni lavorativi. Resta però un punto non pienamente verificato dai testi accessibili: non ho trovato nelle pagine consultate la formalizzazione istituzionale effettiva delle dimissioni né prova diretta che i pagamenti siano già stati eseguiti; i testi parlano di avvio/notifiche e di accrediti previsti entro 24 ore dalla comunicazione, non di accrediti completati. La frase “conti in banca bloccati” è supportata solo in modo generico dal contesto della crisi, non da una conferma tecnica autonoma nelle righe aperte.",
+        "sources": [
+          {
+            "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+            "title": "Paraguay nel caos con i conti in banca bloccati, si dimette Pena",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-06T09:23:00+01:00",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "“Da oggi i rimborsi ai correntisti di Ueno Bank” / “La crisi per la clamorosa bancarotta del Ueno Bank in Paraguay è precipitata… portando… alle clamorose dimissioni del presidente Santiago Peña”"
+          }
+        ],
+        "retrievedAt": "2026-11-06T09:50:08.727Z"
+      },
+      {
+        "storyId": "c_65761f1618a19246ff7fb32e",
+        "brief": "Verified support is partial but sufficient for the central development: ANSA’s 6 November 2026 report says the decree bollette was delayed again, and the 17:38/21:04 ANSA updates on 5 November also describe a renewed postponement of the Cdm exam rather than approval. The latest ANSA text says the government was still working toward a possible Monday 9 November vote and that the delay was linked first to Arera-related steps and then to further EU/MEF checks. That directly supports the claim that the measure was not approved as of the latest published update. What remains uncertain from the supplied material is the exact definitive text of the measures, the final timing, and whether the contents described by Il Sole 24 Ore match the government’s final draft; the Il Sole URL could not be opened here, so its attribution about Pichetto Fratin and Arera stays unverified from the article page itself. A live cross-check within the allowed sources did not surface a contradictory approval notice.",
+        "sources": [
+          {
+            "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+            "title": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-06T08:13:29.000Z",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "Headline and body state: “Il decreto Bollette slitta ancora” and “A distanza di una settimana, slitta ancora il nuovo decreto Bollette ... Si lavora per il via libera lunedì ... non tutto è pronto.” The visible update time is ROMA, 06 novembre 2026, 09:13."
+          },
+          {
+            "url": "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+            "title": "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-05T17:38:00.000Z",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "Headline states the approval “slitta ancora”; body says the Council of Ministers “ha infatti rinviato l'esame del provvedimento” and that the text “sarà votato nel prossimo Cdm, lunedì 9.”"
+          },
+          {
+            "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+            "title": "https://www.ansa.it/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-05T21:04:00.000Z",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "Search snippet says: “Il governo ha impugnato ...” and “Non ci sono problemi di copertura legati al nuovo rinvio del decreto bollette.” It also says there were Arera steps needed to make the measures operative."
+          }
+        ],
+        "retrievedAt": "2026-11-06T09:50:16.205Z"
+      },
+      {
+        "storyId": "c_43bd5afcdbd349443cbfc217",
+        "brief": "Verifica conclusa con due fonti originali consultate e una convergenza sostanziale sul fatto centrale: il 5 novembre 2026 ANSA e Domani riferiscono che il Viminale ha cambiato la disciplina per i Cpr, così che la visita medica resta prevista ma il parere negativo non è più vincolante per impedire il trattenimento. ANSA attribuisce esplicitamente la posizione a Matteo Piantedosi in una dichiarazione su X; Domani parla di modifica ministeriale del 3 novembre alla direttiva Lamorgese. Resta però un punto non verificato pienamente nei materiali accessibili: l’entrata in vigore concreta, le modalità applicative operative e se esistano ulteriori atti attuativi o chiarimenti successivi al 5 novembre. Non emergono contraddizioni tra le fonti consultate; la differenza è di taglio e attribuzione, non di sostanza.",
+        "sources": [
+          {
+            "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+            "title": "Migranti, il parere medico non sarà più vincolante per evitare il Cpr",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-05T19:57:57+01:00",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "Titolo accessibile; pagina piena non leggibile per paywall, ma il risultato aperto conferma il titolo e la data di pubblicazione visibile nella scheda. Non usata come supporto principale perché il testo completo non era accessibile."
+          },
+          {
+            "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html",
+            "title": "Piantedosi, parere medico non sarà vincolante per evitare il Cpr",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-05T20:57:00+01:00",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "Titolo e corpo accessibili: “I migranti continueranno ad essere visitati prima di accedere ad un Cpr, ma il parere dei medici non sarà più vincolante per l'accesso ai centri. Lo prevede la nuova direttiva del ministro dell'Interno Matteo Piantedosi” (ANSA, 5 novembre 2026, 20:57)."
+          }
+        ],
+        "retrievedAt": "2026-11-06T09:50:17.367Z"
+      },
+      {
+        "storyId": "c_6fce79530a8b3dbf9e37b111",
+        "brief": "Supported: ANSA and Quotidiano Sanità both report that the government decided on November 5, 2026 to impugn the Veneto regional law on end-of-life procedures before the Constitutional Court, so the event is an appeal and not a court ruling. Quotidiano Sanità also supports that the regional law had been approved on September 2, 2026. Both sources support the reported internal split in the League: Roberto Calderoli opposed the appeal and Matteo Salvini did not take part in the vote. Missing/uncertain: the specific legal grounds of the appeal are not stated in the consulted passages, and no contrary update or later change beyond the November 5 reporting was found in the supplied sources.",
+        "sources": [
+          {
+            "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+            "title": "Impugnata la legge del Veneto sul fine vita, il governo si divide",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-05T21:05:00+01:00",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "“Il Consiglio dei ministri ... ha deciso di impugnare la legge della Regione Veneto sul fine vita ...” and “Il ministro ... Roberto Calderoli ... si è espresso contro il ricorso. Il vicepremier ... Matteo Salvini non ha infatti partecipato alla votazione”."
+          }
+        ],
+        "retrievedAt": "2026-11-06T09:50:22.198Z"
+      },
+      {
+        "storyId": "c_b20e67d30edb69181b4eae34",
+        "brief": "Supported: TGcom24 and Quotidiano Nazionale both confirm that, after Herzog’s consultations, a Sunday announcement on the mandate is expected/declared; QN also reports Eisenkot ahead on parliamentary recommendations with 67 versus Netanyahu’s 46. Missing or uncertain: the supplied il manifesto URL could not be accessed directly (403), so its exact wording and byline cannot be independently verified from the page; the current evidence still supports that Arab parties are backing Eisenkot, but I could not confirm the full article text or whether it adds materially different attribution. On the specific verification point, the latest consulted reporting is consistent with the claim that consultations were completed on 5 November and that Eisenkot was not yet formally tasked at the time of publication; no consulted source shows an actual assignment already made.",
+        "sources": [
+          {
+            "url": "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml",
+            "title": "Israele, Herzog a fine consultazioni: \"Domenica comunicherò a chi conferirò il mandato\"",
+            "publisher": "Tgcom24",
+            "publishedAt": "2026-11-05T21:33:00+01:00",
+            "independentGroup": "mediaset.it",
+            "evidence": "L52-L56: \"Il presidente Isaac Herzog, a conclusione delle consultazioni con tutti i partiti, ha annunciato che conferirà l'incarico di primo ministro domenica...\""
+          }
+        ],
+        "retrievedAt": "2026-11-06T09:50:22.209Z"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html",
+        "title": "Piazza Affari apre in forte calo, Tokyo e Seul in picchiata sulla scia di Wall Street"
+      },
+      {
+        "url": "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+        "title": "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538"
+      },
+      {
+        "url": "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+        "title": "Ucraina, Trump annuncia un grande accordo: vertice con Russia ad Abu Dhabi. Zelensky apre al voto online"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+        "title": "Paraguay nel caos con i conti in banca bloccati, si dimette Pena"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "title": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+      },
+      {
+        "url": "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "title": "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "title": "https://www.ansa.it/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+        "title": "Migranti, il parere medico non sarà più vincolante per evitare il Cpr"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html",
+        "title": "Piantedosi, parere medico non sarà vincolante per evitare il Cpr"
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+        "title": "Impugnata la legge del Veneto sul fine vita, il governo si divide"
+      },
+      {
+        "url": "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml",
+        "title": "Israele, Herzog a fine consultazioni: \"Domenica comunicherò a chi conferirò il mandato\""
+      }
+    ],
+    "webByStory": {
+      "c_40fbc27ca5559bf36cdc8cd0": [
+        "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html"
+      ],
+      "c_fe443efbb932d6fdbbc41ee4": [
+        "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+        "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk"
+      ],
+      "c_0e2cc090f00688aa93c5330c": [
+        "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html"
+      ],
+      "c_65761f1618a19246ff7fb32e": [
+        "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+        "https://www.ansa.it/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+      ],
+      "c_43bd5afcdbd349443cbfc217": [
+        "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html",
+        "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html"
+      ],
+      "c_6fce79530a8b3dbf9e37b111": [
+        "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html"
+      ],
+      "c_b20e67d30edb69181b4eae34": [
+        "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml"
+      ]
+    }
+  },
+  "evidenceReferences": {
+    "e0": {
+      "url": "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+      "title": "https://apnews.com/article/0b975a30f862731346e7e1d098a8d538",
+      "webFor": [
+        "c_fe443efbb932d6fdbbc41ee4"
+      ]
+    },
+    "e1": {
+      "url": "https://ilmanifesto.it/i-partiti-arabi-indicano-eisenkot-come-premier-il-male-minore",
+      "title": "I partiti arabi indicano Eisenkot come premier, «il male minore»",
+      "webFor": []
+    },
+    "e2": {
+      "url": "https://it.euronews.com/2026/11/05/paraguay-il-presidente-santiago-pena-si-dimette-per-lo-scandalo-ueno-bank",
+      "title": "Paraguay, il presidente Santiago Peña si dimette per lo scandalo Ueno Bank",
+      "webFor": []
+    },
+    "e3": {
+      "url": "https://it.euronews.com/2026/11/06/crollo-globale-dei-titoli-ai-e-chip-nikkei-225-giu-fino-al-7-dopo-sell-off-usa",
+      "title": "Crollo globale dei titoli AI e chip, Nikkei 225 giù fino al 7% dopo sell-off USA",
+      "webFor": []
+    },
+    "e4": {
+      "url": "https://www.adnkronos.com/internazionale/esteri/guerra-ucraina-russia-trump-zelensky-putin-accordo_27QyC4mosGPquuAPRpLDLk",
+      "title": "Ucraina, Trump annuncia un grande accordo: vertice con Russia ad Abu Dhabi. Zelensky apre al voto online",
+      "webFor": [
+        "c_fe443efbb932d6fdbbc41ee4"
+      ]
+    },
+    "e5": {
+      "url": "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "title": "https://www.ansa.it/amp/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "webFor": [
+        "c_65761f1618a19246ff7fb32e"
+      ]
+    },
+    "e6": {
+      "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/05/piantedosi-parere-medico-non-sara-vincolante-per-evitare-il-cpr_68217227-d787-43e0-a316-4ed15d009c49.html",
+      "title": "Piantedosi, parere medico non sarà vincolante per evitare il Cpr",
+      "webFor": [
+        "c_43bd5afcdbd349443cbfc217"
+      ]
+    },
+    "e7": {
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/-borsa-milano-apre-in-forte-calo-ftse-mib-168-_798de1f5-adf4-4d33-9386-9ebcdf27cccc.html",
+      "title": "Borsa: Milano apre in forte calo, Ftse Mib -1,68%",
+      "webFor": []
+    },
+    "e8": {
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/borsa-milano-negativa-1-con-leuropa-deboli-le-banche_1f0ef520-ca9f-4bca-8db1-3f06fa9f460f.html",
+      "title": "Borsa: Milano negativa (-1%) con l'Europa, deboli le banche",
+      "webFor": []
+    },
+    "e9": {
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/paraguay-dal-6-novembre-i-rimborsi-ai-correntisti-di-ueno-bank_0aa3a05d-0ed3-4c18-a3f9-b7960f8c1a09.html",
+      "title": "Paraguay, dal 6 novembre i rimborsi ai correntisti di Ueno Bank",
+      "webFor": []
+    },
+    "e10": {
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/11/06/piazza-affari-apre-in-forte-calo-tokyo-e-seul-in-picchiata-sulla-scia_e7ff7704-62a6-4166-aa2f-f36a2acf4c5d.html",
+      "title": "Piazza Affari apre in forte calo, Tokyo e Seul in picchiata sulla scia di Wall Street",
+      "webFor": [
+        "c_40fbc27ca5559bf36cdc8cd0"
+      ]
+    },
+    "e11": {
+      "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/06/paraguay-nel-caos-con-i-conti-in-banca-bloccati-si-dimette-pena_77185d4b-03d6-4cfb-8b27-276b2aba3123.html",
+      "title": "Paraguay nel caos con i conti in banca bloccati, si dimette Pena",
+      "webFor": [
+        "c_0e2cc090f00688aa93c5330c"
+      ]
+    },
+    "e12": {
+      "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "title": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "webFor": [
+        "c_65761f1618a19246ff7fb32e"
+      ]
+    },
+    "e13": {
+      "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/impugnata-la-legge-del-veneto-sul-fine-vita-il-governo-si-divide_badb3bdd-7f4e-4d5b-8044-97dc33da5bb2.html",
+      "title": "Impugnata la legge del Veneto sul fine vita, il governo si divide",
+      "webFor": [
+        "c_6fce79530a8b3dbf9e37b111"
+      ]
+    },
+    "e14": {
+      "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "title": "https://www.ansa.it/sito/notizie/politica/2026/11/05/in-cdm-slitta-ancora-lapprovazione-del-decreto-bollette_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html",
+      "webFor": [
+        "c_65761f1618a19246ff7fb32e"
+      ]
+    },
+    "e15": {
+      "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/meloni-a-costa-su-kiev-una-voce-sola.-lui-apre-con-prudenza_702bc9dd-8958-4fb3-bb3e-581d4888fdcf.html",
+      "title": "Meloni a Costa: 'Su Kiev una voce sola'. Lui apre con prudenza: 'Ne parleremo'",
+      "webFor": []
+    },
+    "e16": {
+      "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+      "title": "Migranti, il parere medico non sarà più vincolante per evitare il Cpr",
+      "webFor": [
+        "c_43bd5afcdbd349443cbfc217"
+      ]
+    },
+    "e17": {
+      "url": "https://www.editorialedomani.it/fatti/cpr-medici-idoneita-ostacoli-politiche-securitarie-governo-viminale-cambia-regole-pikvklcn",
+      "title": "Il Viminale cambia le regole nei Cpr per limitare la valutazione dei medici",
+      "webFor": []
+    },
+    "e18": {
+      "url": "https://www.ilsole24ore.com/art/dl-bollette-slitta-ancora-via-libera-pochi-margini-altri-correttivi-AJdt0v6B",
+      "title": "Dl bollette, slitta ancora il via libera. Pochi margini per altri correttivi",
+      "webFor": []
+    },
+    "e19": {
+      "url": "https://www.quotidiano.net/esteri/eisenkot-in-pole-per-guidare-israele-grazie-agli-arabi-afunqjgn",
+      "title": "Eisenkot in pole per guidare Israele grazie agli arabi",
+      "webFor": []
+    },
+    "e20": {
+      "url": "https://www.quotidianosanita.it/governo-e-parlamento/fine-vita-il-governo-impugna-la-legge-del-veneto-imbarazzo-nella-lega-salvini-non-vota-calderoli-contrario/",
+      "title": "Fine vita. Il Governo impugna la legge del Veneto. Imbarazzo nella Lega: Salvini non vota, Calderoli contrario",
+      "webFor": []
+    },
+    "e21": {
+      "url": "https://www.tgcom24.mediaset.it/mondo/israele-governo-consultazioni-netanyahu-eisenkot_118610982-202602k.shtml",
+      "title": "Israele, Herzog a fine consultazioni: \"Domenica comunicherò a chi conferirò il mandato\"",
+      "webFor": [
+        "c_b20e67d30edb69181b4eae34"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2591 @@
+{
+  "sourceDate": "2026-11-05",
+  "recordedAt": "2026-11-06",
+  "texts": [
+    "Secondo Associated Press, pochi minuti dopo l’annuncio la Camera bassa ha votato all’unanimità per metterlo in stato d’accusa. L’agenzia indica il vicepresidente Pedro Alliana come destinato a sostituirlo. Il blocco dell’accesso ai conti è documentato; non è invece accertato quanto i depositanti abbiano eventualmente perso in via definitiva.",
+    "In Italia, il ministro dell’Interno Matteo Piantedosi ha annunciato una nuova direttiva per i Centri di permanenza per il rimpatrio, i Cpr. Secondo il ministro, i migranti continueranno a essere visitati dai medici delle aziende sanitarie locali, ma un eventuale parere negativo non sarà più vincolante per impedirne il trattenimento.",
+    "Piantedosi presenta la misura come un modo per tutelare la salute senza ostacolare i rimpatri con valutazioni che definisce ideologiche. Restano da chiarire, nel testo integrale della direttiva, decorrenza, limiti ed eventuali eccezioni.",
+    "Il governo ha inoltre deciso di impugnare la legge del Veneto, che disciplina procedure e tempi per l’assistenza sanitaria regionale al suicidio medicalmente assistito, approvata dal Consiglio regionale a settembre. Nella maggioranza emergono posizioni diverse: Salvini non ha partecipato al voto in Consiglio dei ministri e il ministro per gli Affari regionali Calderoli si è espresso contro l’impugnazione.",
+    "Infine, i dati Istat pubblicati oggi fotografano le vendite al dettaglio di settembre. Rispetto ad agosto, il valore è salito dello 0,1 per cento, mentre le quantità sono rimaste stabili. Rispetto a settembre 2025, il valore è aumentato dell’1,6 per cento, ma i volumi sono diminuiti sia negli alimentari sia nei prodotti non alimentari. L’aumento degli incassi, quindi, non corrisponde a un aumento delle quantità vendute."
+  ],
+  "pcmBytes": 4919040,
+  "nativePrefix": [
+    {
+      "text": "Secondo",
+      "start": 0.092,
+      "end": 0.452
+    },
+    {
+      "text": "Associated",
+      "start": 0.492,
+      "end": 1.052
+    },
+    {
+      "text": "Press,",
+      "start": 1.132,
+      "end": 1.612
+    },
+    {
+      "text": "pochi",
+      "start": 1.772,
+      "end": 1.972
+    },
+    {
+      "text": "minuti",
+      "start": 2.012,
+      "end": 2.252
+    },
+    {
+      "text": "dopo",
+      "start": 2.292,
+      "end": 2.412
+    },
+    {
+      "text": "l’annuncio",
+      "start": 2.492,
+      "end": 3.052
+    },
+    {
+      "text": "la",
+      "start": 3.132,
+      "end": 3.212
+    },
+    {
+      "text": "Camera",
+      "start": 3.332,
+      "end": 3.452
+    },
+    {
+      "text": "bassa",
+      "start": 3.532,
+      "end": 3.932
+    },
+    {
+      "text": "ha",
+      "start": 3.972,
+      "end": 4.012
+    },
+    {
+      "text": "votato",
+      "start": 4.092,
+      "end": 4.412
+    },
+    {
+      "text": "all’unanimità",
+      "start": 4.492,
+      "end": 5.212
+    },
+    {
+      "text": "per",
+      "start": 5.292,
+      "end": 5.372
+    },
+    {
+      "text": "metterlo",
+      "start": 5.452,
+      "end": 5.692
+    },
+    {
+      "text": "in",
+      "start": 5.772,
+      "end": 5.852
+    },
+    {
+      "text": "stato",
+      "start": 5.892,
+      "end": 6.092
+    },
+    {
+      "text": "d’accusa.",
+      "start": 6.199,
+      "end": 6.852
+    },
+    {
+      "text": "L’agenzia",
+      "start": 7.222,
+      "end": 7.942
+    },
+    {
+      "text": "indica",
+      "start": 8.022,
+      "end": 8.262
+    },
+    {
+      "text": "il",
+      "start": 8.342,
+      "end": 8.422
+    },
+    {
+      "text": "vicepresidente",
+      "start": 8.542,
+      "end": 9.222
+    },
+    {
+      "text": "Pedro",
+      "start": 9.302,
+      "end": 9.502
+    },
+    {
+      "text": "Alliana",
+      "start": 9.542,
+      "end": 10.022
+    },
+    {
+      "text": "come",
+      "start": 10.102,
+      "end": 10.262
+    },
+    {
+      "text": "destinato",
+      "start": 10.382,
+      "end": 10.662
+    },
+    {
+      "text": "a",
+      "start": 10.742,
+      "end": 10.822
+    },
+    {
+      "text": "sostituirlo.",
+      "start": 10.875,
+      "end": 12.142
+    },
+    {
+      "text": "Il",
+      "start": 12.182,
+      "end": 12.262
+    },
+    {
+      "text": "blocco",
+      "start": 12.342,
+      "end": 12.502
+    },
+    {
+      "text": "dell’accesso",
+      "start": 12.542,
+      "end": 13.035
+    },
+    {
+      "text": "ai",
+      "start": 13.089,
+      "end": 13.142
+    },
+    {
+      "text": "conti",
+      "start": 13.302,
+      "end": 13.462
+    },
+    {
+      "text": "è",
+      "start": 13.622,
+      "end": 13.809
+    },
+    {
+      "text": "documentato;",
+      "start": 13.995,
+      "end": 14.875
+    },
+    {
+      "text": "non",
+      "start": 14.929,
+      "end": 14.982
+    },
+    {
+      "text": "è",
+      "start": 15.009,
+      "end": 15.035
+    },
+    {
+      "text": "invece",
+      "start": 15.062,
+      "end": 15.302
+    },
+    {
+      "text": "accertato",
+      "start": 15.382,
+      "end": 15.942
+    },
+    {
+      "text": "quanto",
+      "start": 16.022,
+      "end": 16.182
+    },
+    {
+      "text": "i",
+      "start": 16.222,
+      "end": 16.262
+    },
+    {
+      "text": "depositanti",
+      "start": 16.462,
+      "end": 16.902
+    },
+    {
+      "text": "abbiano",
+      "start": 16.982,
+      "end": 17.142
+    },
+    {
+      "text": "eventualmente",
+      "start": 17.222,
+      "end": 17.862
+    },
+    {
+      "text": "perso",
+      "start": 17.982,
+      "end": 18.142
+    },
+    {
+      "text": "in",
+      "start": 18.182,
+      "end": 18.262
+    },
+    {
+      "text": "via",
+      "start": 18.342,
+      "end": 18.422
+    },
+    {
+      "text": "definitiva.",
+      "start": 18.502,
+      "end": 19.466
+    },
+    {
+      "text": "In",
+      "start": 19.607,
+      "end": 19.634
+    },
+    {
+      "text": "Italia,",
+      "start": 19.714,
+      "end": 20.301
+    },
+    {
+      "text": "il",
+      "start": 20.327,
+      "end": 20.354
+    },
+    {
+      "text": "ministro",
+      "start": 20.434,
+      "end": 20.754
+    },
+    {
+      "text": "dell’Interno",
+      "start": 20.834,
+      "end": 21.314
+    },
+    {
+      "text": "Matteo",
+      "start": 21.394,
+      "end": 21.674
+    },
+    {
+      "text": "Piantedosi",
+      "start": 21.714,
+      "end": 22.434
+    },
+    {
+      "text": "ha",
+      "start": 22.474,
+      "end": 22.514
+    },
+    {
+      "text": "annunciato",
+      "start": 22.594,
+      "end": 22.994
+    },
+    {
+      "text": "una",
+      "start": 23.074,
+      "end": 23.234
+    },
+    {
+      "text": "nuova",
+      "start": 23.274,
+      "end": 23.474
+    },
+    {
+      "text": "direttiva",
+      "start": 23.594,
+      "end": 24.034
+    },
+    {
+      "text": "per",
+      "start": 24.074,
+      "end": 24.114
+    },
+    {
+      "text": "i",
+      "start": 24.154,
+      "end": 24.194
+    },
+    {
+      "text": "Centri",
+      "start": 24.274,
+      "end": 24.594
+    },
+    {
+      "text": "di",
+      "start": 24.634,
+      "end": 24.674
+    },
+    {
+      "text": "permanenza",
+      "start": 24.754,
+      "end": 25.234
+    },
+    {
+      "text": "per",
+      "start": 25.274,
+      "end": 25.314
+    },
+    {
+      "text": "il",
+      "start": 25.394,
+      "end": 25.474
+    },
+    {
+      "text": "rimpatrio,",
+      "start": 25.634,
+      "end": 26.314
+    },
+    {
+      "text": "i",
+      "start": 26.354,
+      "end": 26.434
+    },
+    {
+      "text": "Cpr.",
+      "start": 26.514,
+      "end": 27.501
+    },
+    {
+      "text": "Secondo",
+      "start": 27.804,
+      "end": 28.071
+    },
+    {
+      "text": "il",
+      "start": 28.097,
+      "end": 28.124
+    },
+    {
+      "text": "ministro,",
+      "start": 28.204,
+      "end": 28.964
+    },
+    {
+      "text": "i",
+      "start": 29.004,
+      "end": 29.044
+    },
+    {
+      "text": "migranti",
+      "start": 29.084,
+      "end": 29.564
+    },
+    {
+      "text": "continueranno",
+      "start": 29.684,
+      "end": 30.124
+    },
+    {
+      "text": "a",
+      "start": 30.164,
+      "end": 30.204
+    },
+    {
+      "text": "essere",
+      "start": 30.284,
+      "end": 30.524
+    },
+    {
+      "text": "visitati",
+      "start": 30.684,
+      "end": 31.004
+    },
+    {
+      "text": "dai",
+      "start": 31.044,
+      "end": 31.164
+    },
+    {
+      "text": "medici",
+      "start": 31.284,
+      "end": 31.564
+    },
+    {
+      "text": "delle",
+      "start": 31.604,
+      "end": 31.724
+    },
+    {
+      "text": "aziende",
+      "start": 31.804,
+      "end": 32.124
+    },
+    {
+      "text": "sanitarie",
+      "start": 32.204,
+      "end": 32.604
+    },
+    {
+      "text": "locali,",
+      "start": 32.804,
+      "end": 33.444
+    },
+    {
+      "text": "ma",
+      "start": 33.484,
+      "end": 33.524
+    },
+    {
+      "text": "un",
+      "start": 33.564,
+      "end": 33.604
+    },
+    {
+      "text": "eventuale",
+      "start": 33.644,
+      "end": 34.124
+    },
+    {
+      "text": "parere",
+      "start": 34.204,
+      "end": 34.364
+    },
+    {
+      "text": "negativo",
+      "start": 34.444,
+      "end": 35.004
+    },
+    {
+      "text": "non",
+      "start": 35.084,
+      "end": 35.164
+    },
+    {
+      "text": "sarà",
+      "start": 35.244,
+      "end": 35.404
+    },
+    {
+      "text": "più",
+      "start": 35.484,
+      "end": 35.604
+    },
+    {
+      "text": "vincolante",
+      "start": 35.644,
+      "end": 36.284
+    },
+    {
+      "text": "per",
+      "start": 36.324,
+      "end": 36.364
+    },
+    {
+      "text": "impedirne",
+      "start": 36.444,
+      "end": 36.844
+    },
+    {
+      "text": "il",
+      "start": 36.884,
+      "end": 36.924
+    },
+    {
+      "text": "trattenimento.",
+      "start": 36.964,
+      "end": 38.207
+    },
+    {
+      "text": "Piantedosi",
+      "start": 38.299,
+      "end": 38.862
+    },
+    {
+      "text": "presenta",
+      "start": 39.022,
+      "end": 39.222
+    },
+    {
+      "text": "la",
+      "start": 39.262,
+      "end": 39.342
+    },
+    {
+      "text": "misura",
+      "start": 39.462,
+      "end": 39.742
+    },
+    {
+      "text": "come",
+      "start": 39.822,
+      "end": 39.982
+    },
+    {
+      "text": "un",
+      "start": 40.062,
+      "end": 40.142
+    },
+    {
+      "text": "modo",
+      "start": 40.262,
+      "end": 40.382
+    },
+    {
+      "text": "per",
+      "start": 40.462,
+      "end": 40.542
+    },
+    {
+      "text": "tutelare",
+      "start": 40.622,
+      "end": 41.022
+    },
+    {
+      "text": "la",
+      "start": 41.062,
+      "end": 41.102
+    },
+    {
+      "text": "salute",
+      "start": 41.182,
+      "end": 41.662
+    },
+    {
+      "text": "senza",
+      "start": 41.742,
+      "end": 41.982
+    },
+    {
+      "text": "ostacolare",
+      "start": 42.062,
+      "end": 42.462
+    },
+    {
+      "text": "i",
+      "start": 42.542,
+      "end": 42.582
+    },
+    {
+      "text": "rimpatri",
+      "start": 42.622,
+      "end": 43.182
+    },
+    {
+      "text": "con",
+      "start": 43.262,
+      "end": 43.342
+    },
+    {
+      "text": "valutazioni",
+      "start": 43.422,
+      "end": 43.982
+    },
+    {
+      "text": "che",
+      "start": 44.022,
+      "end": 44.062
+    },
+    {
+      "text": "definisce",
+      "start": 44.142,
+      "end": 44.702
+    },
+    {
+      "text": "ideologiche.",
+      "start": 44.782,
+      "end": 46.182
+    },
+    {
+      "text": "Restano",
+      "start": 46.222,
+      "end": 46.542
+    },
+    {
+      "text": "da",
+      "start": 46.582,
+      "end": 46.622
+    },
+    {
+      "text": "chiarire,",
+      "start": 46.662,
+      "end": 47.315
+    },
+    {
+      "text": "nel",
+      "start": 47.369,
+      "end": 47.422
+    },
+    {
+      "text": "testo",
+      "start": 47.542,
+      "end": 47.715
+    },
+    {
+      "text": "integrale",
+      "start": 47.769,
+      "end": 48.142
+    },
+    {
+      "text": "della",
+      "start": 48.222,
+      "end": 48.382
+    },
+    {
+      "text": "direttiva,",
+      "start": 48.502,
+      "end": 49.222
+    },
+    {
+      "text": "decorrenza,",
+      "start": 49.262,
+      "end": 50.182
+    },
+    {
+      "text": "limiti",
+      "start": 50.222,
+      "end": 50.729
+    },
+    {
+      "text": "ed",
+      "start": 50.755,
+      "end": 50.782
+    },
+    {
+      "text": "eventuali",
+      "start": 50.862,
+      "end": 51.262
+    },
+    {
+      "text": "eccezioni.",
+      "start": 51.342,
+      "end": 52.466
+    },
+    {
+      "text": "Il",
+      "start": 52.607,
+      "end": 52.634
+    },
+    {
+      "text": "governo",
+      "start": 52.674,
+      "end": 53.194
+    },
+    {
+      "text": "ha",
+      "start": 53.234,
+      "end": 53.274
+    },
+    {
+      "text": "inoltre",
+      "start": 53.354,
+      "end": 53.674
+    },
+    {
+      "text": "deciso",
+      "start": 53.794,
+      "end": 54.074
+    },
+    {
+      "text": "di",
+      "start": 54.101,
+      "end": 54.127
+    },
+    {
+      "text": "impugnare",
+      "start": 54.154,
+      "end": 54.634
+    },
+    {
+      "text": "la",
+      "start": 54.714,
+      "end": 54.754
+    },
+    {
+      "text": "legge",
+      "start": 54.794,
+      "end": 55.034
+    },
+    {
+      "text": "del",
+      "start": 55.114,
+      "end": 55.194
+    },
+    {
+      "text": "Veneto,",
+      "start": 55.314,
+      "end": 55.941
+    },
+    {
+      "text": "che",
+      "start": 55.967,
+      "end": 55.994
+    },
+    {
+      "text": "disciplina",
+      "start": 56.074,
+      "end": 56.554
+    },
+    {
+      "text": "procedure",
+      "start": 56.634,
+      "end": 57.114
+    },
+    {
+      "text": "e",
+      "start": 57.194,
+      "end": 57.274
+    },
+    {
+      "text": "tempi",
+      "start": 57.354,
+      "end": 57.674
+    },
+    {
+      "text": "per",
+      "start": 57.754,
+      "end": 57.834
+    },
+    {
+      "text": "l’assistenza",
+      "start": 57.861,
+      "end": 58.474
+    },
+    {
+      "text": "sanitaria",
+      "start": 58.554,
+      "end": 58.954
+    },
+    {
+      "text": "regionale",
+      "start": 59.154,
+      "end": 59.514
+    },
+    {
+      "text": "al",
+      "start": 59.594,
+      "end": 59.754
+    },
+    {
+      "text": "suicidio",
+      "start": 59.794,
+      "end": 60.234
+    },
+    {
+      "text": "medicalmente",
+      "start": 60.434,
+      "end": 60.794
+    },
+    {
+      "text": "assistito,",
+      "start": 60.874,
+      "end": 61.834
+    },
+    {
+      "text": "approvata",
+      "start": 61.914,
+      "end": 62.314
+    },
+    {
+      "text": "dal",
+      "start": 62.394,
+      "end": 62.474
+    },
+    {
+      "text": "Consiglio",
+      "start": 62.594,
+      "end": 62.874
+    },
+    {
+      "text": "regionale",
+      "start": 63.034,
+      "end": 63.434
+    },
+    {
+      "text": "a",
+      "start": 63.474,
+      "end": 63.514
+    },
+    {
+      "text": "settembre.",
+      "start": 63.594,
+      "end": 64.674
+    },
+    {
+      "text": "Nella",
+      "start": 64.802,
+      "end": 64.885
+    },
+    {
+      "text": "maggioranza",
+      "start": 64.965,
+      "end": 65.525
+    },
+    {
+      "text": "emergono",
+      "start": 65.605,
+      "end": 66.085
+    },
+    {
+      "text": "posizioni",
+      "start": 66.125,
+      "end": 66.485
+    },
+    {
+      "text": "diverse:",
+      "start": 66.565,
+      "end": 67.485
+    },
+    {
+      "text": "Salvini",
+      "start": 67.525,
+      "end": 68.005
+    },
+    {
+      "text": "non",
+      "start": 68.085,
+      "end": 68.165
+    },
+    {
+      "text": "ha",
+      "start": 68.205,
+      "end": 68.245
+    },
+    {
+      "text": "partecipato",
+      "start": 68.325,
+      "end": 68.885
+    },
+    {
+      "text": "al",
+      "start": 68.925,
+      "end": 68.965
+    },
+    {
+      "text": "voto",
+      "start": 69.045,
+      "end": 69.205
+    },
+    {
+      "text": "in",
+      "start": 69.285,
+      "end": 69.365
+    },
+    {
+      "text": "Consiglio",
+      "start": 69.485,
+      "end": 69.765
+    },
+    {
+      "text": "dei",
+      "start": 69.805,
+      "end": 69.885
+    },
+    {
+      "text": "ministri",
+      "start": 69.925,
+      "end": 70.725
+    },
+    {
+      "text": "e",
+      "start": 70.752,
+      "end": 70.778
+    },
+    {
+      "text": "il",
+      "start": 70.805,
+      "end": 70.845
+    },
+    {
+      "text": "ministro",
+      "start": 70.885,
+      "end": 71.285
+    },
+    {
+      "text": "per",
+      "start": 71.325,
+      "end": 71.365
+    },
+    {
+      "text": "gli",
+      "start": 71.445,
+      "end": 71.485
+    },
+    {
+      "text": "Affari",
+      "start": 71.525,
+      "end": 71.845
+    },
+    {
+      "text": "regionali",
+      "start": 71.925,
+      "end": 72.325
+    },
+    {
+      "text": "Calderoli",
+      "start": 72.405,
+      "end": 72.965
+    },
+    {
+      "text": "si",
+      "start": 73.005,
+      "end": 73.045
+    },
+    {
+      "text": "è",
+      "start": 73.125,
+      "end": 73.165
+    },
+    {
+      "text": "espresso",
+      "start": 73.205,
+      "end": 73.685
+    },
+    {
+      "text": "contro",
+      "start": 73.765,
+      "end": 74.005
+    },
+    {
+      "text": "l’impugnazione.",
+      "start": 74.085,
+      "end": 75.448
+    },
+    {
+      "text": "Infine,",
+      "start": 75.535,
+      "end": 76.282
+    },
+    {
+      "text": "i",
+      "start": 76.308,
+      "end": 76.335
+    },
+    {
+      "text": "dati",
+      "start": 76.455,
+      "end": 76.655
+    },
+    {
+      "text": "Istat",
+      "start": 76.735,
+      "end": 76.975
+    },
+    {
+      "text": "pubblicati",
+      "start": 77.055,
+      "end": 77.535
+    },
+    {
+      "text": "oggi",
+      "start": 77.615,
+      "end": 77.935
+    },
+    {
+      "text": "fotografano",
+      "start": 77.988,
+      "end": 78.495
+    },
+    {
+      "text": "le",
+      "start": 78.575,
+      "end": 78.655
+    },
+    {
+      "text": "vendite",
+      "start": 78.695,
+      "end": 78.975
+    },
+    {
+      "text": "al",
+      "start": 79.015,
+      "end": 79.055
+    },
+    {
+      "text": "dettaglio",
+      "start": 79.175,
+      "end": 79.535
+    },
+    {
+      "text": "di",
+      "start": 79.575,
+      "end": 79.615
+    },
+    {
+      "text": "settembre.",
+      "start": 79.735,
+      "end": 80.775
+    },
+    {
+      "text": "Rispetto",
+      "start": 80.815,
+      "end": 81.135
+    },
+    {
+      "text": "ad",
+      "start": 81.175,
+      "end": 81.215
+    },
+    {
+      "text": "agosto,",
+      "start": 81.295,
+      "end": 81.975
+    },
+    {
+      "text": "il",
+      "start": 82.015,
+      "end": 82.095
+    },
+    {
+      "text": "valore",
+      "start": 82.215,
+      "end": 82.495
+    },
+    {
+      "text": "è",
+      "start": 82.575,
+      "end": 82.615
+    },
+    {
+      "text": "salito",
+      "start": 82.655,
+      "end": 82.975
+    },
+    {
+      "text": "dello",
+      "start": 83.015,
+      "end": 83.295
+    },
+    {
+      "text": "0,1",
+      "start": 83.375,
+      "end": 83.455
+    },
+    {
+      "text": "per",
+      "start": 83.615,
+      "end": 84.335
+    },
+    {
+      "text": "cento,",
+      "start": 84.495,
+      "end": 85.135
+    },
+    {
+      "text": "mentre",
+      "start": 85.215,
+      "end": 85.335
+    },
+    {
+      "text": "le",
+      "start": 85.375,
+      "end": 85.455
+    },
+    {
+      "text": "quantità",
+      "start": 85.575,
+      "end": 86.015
+    },
+    {
+      "text": "sono",
+      "start": 86.095,
+      "end": 86.175
+    },
+    {
+      "text": "rimaste",
+      "start": 86.295,
+      "end": 86.575
+    },
+    {
+      "text": "stabili.",
+      "start": 86.735,
+      "end": 87.655
+    },
+    {
+      "text": "Rispetto",
+      "start": 87.695,
+      "end": 88.015
+    },
+    {
+      "text": "a",
+      "start": 88.055,
+      "end": 88.095
+    },
+    {
+      "text": "settembre",
+      "start": 88.175,
+      "end": 88.575
+    },
+    {
+      "text": "2025,",
+      "start": 88.615,
+      "end": 89.908
+    },
+    {
+      "text": "il",
+      "start": 89.962,
+      "end": 90.015
+    },
+    {
+      "text": "valore",
+      "start": 90.135,
+      "end": 90.415
+    },
+    {
+      "text": "è",
+      "start": 90.495,
+      "end": 90.522
+    },
+    {
+      "text": "aumentato",
+      "start": 90.548,
+      "end": 91.055
+    },
+    {
+      "text": "dell’1,6",
+      "start": 91.095,
+      "end": 92.015
+    },
+    {
+      "text": "per",
+      "start": 92.095,
+      "end": 92.255
+    },
+    {
+      "text": "cento,",
+      "start": 92.415,
+      "end": 93.082
+    },
+    {
+      "text": "ma",
+      "start": 93.108,
+      "end": 93.135
+    },
+    {
+      "text": "i",
+      "start": 93.215,
+      "end": 93.242
+    },
+    {
+      "text": "volumi",
+      "start": 93.268,
+      "end": 93.615
+    },
+    {
+      "text": "sono",
+      "start": 93.695,
+      "end": 93.775
+    },
+    {
+      "text": "diminuiti",
+      "start": 93.855,
+      "end": 94.415
+    },
+    {
+      "text": "sia",
+      "start": 94.495,
+      "end": 94.655
+    },
+    {
+      "text": "negli",
+      "start": 94.735,
+      "end": 94.842
+    },
+    {
+      "text": "alimentari",
+      "start": 94.868,
+      "end": 95.615
+    },
+    {
+      "text": "sia",
+      "start": 95.695,
+      "end": 95.855
+    },
+    {
+      "text": "nei",
+      "start": 95.935,
+      "end": 96.095
+    },
+    {
+      "text": "prodotti",
+      "start": 96.175,
+      "end": 96.495
+    },
+    {
+      "text": "non",
+      "start": 96.575,
+      "end": 96.655
+    },
+    {
+      "text": "alimentari.",
+      "start": 96.735,
+      "end": 98.015
+    },
+    {
+      "text": "L’aumento",
+      "start": 98.055,
+      "end": 98.455
+    },
+    {
+      "text": "degli",
+      "start": 98.495,
+      "end": 98.655
+    },
+    {
+      "text": "incassi,",
+      "start": 98.775,
+      "end": 99.175
+    },
+    {
+      "text": "quindi,",
+      "start": 99.215,
+      "end": 99.815
+    },
+    {
+      "text": "non",
+      "start": 99.855,
+      "end": 99.935
+    },
+    {
+      "text": "corrisponde",
+      "start": 100.015,
+      "end": 100.575
+    },
+    {
+      "text": "a",
+      "start": 100.615,
+      "end": 100.655
+    },
+    {
+      "text": "un",
+      "start": 100.695,
+      "end": 100.735
+    },
+    {
+      "text": "aumento",
+      "start": 100.815,
+      "end": 101.175
+    },
+    {
+      "text": "delle",
+      "start": 101.215,
+      "end": 101.375
+    },
+    {
+      "text": "quantità",
+      "start": 101.495,
+      "end": 101.775
+    }
+  ],
+  "asrWords": [
+    {
+      "text": "Secondo",
+      "start": 0,
+      "end": 0.46000000834465027
+    },
+    {
+      "text": "Associated",
+      "start": 0.46000000834465027,
+      "end": 1.059999942779541
+    },
+    {
+      "text": "Press",
+      "start": 1.059999942779541,
+      "end": 1.5399999618530273
+    },
+    {
+      "text": "pochi",
+      "start": 1.8200000524520874,
+      "end": 1.9600000381469727
+    },
+    {
+      "text": "minuti",
+      "start": 1.9600000381469727,
+      "end": 2.299999952316284
+    },
+    {
+      "text": "dopo",
+      "start": 2.299999952316284,
+      "end": 2.440000057220459
+    },
+    {
+      "text": "l’annuncio",
+      "start": 2.440000057220459,
+      "end": 2.9800000190734863
+    },
+    {
+      "text": "la",
+      "start": 3.1600000858306885,
+      "end": 3.259999990463257
+    },
+    {
+      "text": "Camera",
+      "start": 3.259999990463257,
+      "end": 3.5199999809265137
+    },
+    {
+      "text": "bassa",
+      "start": 3.5199999809265137,
+      "end": 3.940000057220459
+    },
+    {
+      "text": "ha",
+      "start": 3.940000057220459,
+      "end": 4.079999923706055
+    },
+    {
+      "text": "votato",
+      "start": 4.079999923706055,
+      "end": 4.380000114440918
+    },
+    {
+      "text": "all’unanimità",
+      "start": 4.380000114440918,
+      "end": 5.079999923706055
+    },
+    {
+      "text": "per",
+      "start": 5.079999923706055,
+      "end": 5.400000095367432
+    },
+    {
+      "text": "metterlo",
+      "start": 5.400000095367432,
+      "end": 5.699999809265137
+    },
+    {
+      "text": "in",
+      "start": 5.699999809265137,
+      "end": 5.880000114440918
+    },
+    {
+      "text": "stato",
+      "start": 5.880000114440918,
+      "end": 6.079999923706055
+    },
+    {
+      "text": "d",
+      "start": 6.079999923706055,
+      "end": 6.300000190734863
+    },
+    {
+      "text": "accusa",
+      "start": 6.300000190734863,
+      "end": 7.059999942779541
+    },
+    {
+      "text": "L",
+      "start": 7.300000190734863,
+      "end": 7.300000190734863
+    },
+    {
+      "text": "agenzia",
+      "start": 7.300000190734863,
+      "end": 7.760000228881836
+    },
+    {
+      "text": "indica",
+      "start": 7.760000228881836,
+      "end": 8.260000228881836
+    },
+    {
+      "text": "il",
+      "start": 8.260000228881836,
+      "end": 8.420000076293945
+    },
+    {
+      "text": "vicepresidente",
+      "start": 8.420000076293945,
+      "end": 9.140000343322754
+    },
+    {
+      "text": "Pedro",
+      "start": 9.140000343322754,
+      "end": 9.5
+    },
+    {
+      "text": "Alliana",
+      "start": 9.5,
+      "end": 9.920000076293945
+    },
+    {
+      "text": "come",
+      "start": 9.920000076293945,
+      "end": 10.239999771118164
+    },
+    {
+      "text": "destinato",
+      "start": 10.239999771118164,
+      "end": 10.680000305175781
+    },
+    {
+      "text": "a",
+      "start": 10.680000305175781,
+      "end": 10.859999656677246
+    },
+    {
+      "text": "sostituirlo",
+      "start": 10.859999656677246,
+      "end": 11.4399995803833
+    },
+    {
+      "text": "Il",
+      "start": 12.220000267028809,
+      "end": 12.239999771118164
+    },
+    {
+      "text": "blocco",
+      "start": 12.239999771118164,
+      "end": 12.479999542236328
+    },
+    {
+      "text": "dell",
+      "start": 12.479999542236328,
+      "end": 12.720000267028809
+    },
+    {
+      "text": "accesso",
+      "start": 12.720000267028809,
+      "end": 12.9399995803833
+    },
+    {
+      "text": "ai",
+      "start": 12.9399995803833,
+      "end": 13.140000343322754
+    },
+    {
+      "text": "conti",
+      "start": 13.140000343322754,
+      "end": 13.420000076293945
+    },
+    {
+      "text": "è",
+      "start": 13.420000076293945,
+      "end": 13.619999885559082
+    },
+    {
+      "text": "documentato",
+      "start": 13.619999885559082,
+      "end": 14.34000015258789
+    },
+    {
+      "text": "Non",
+      "start": 14.9399995803833,
+      "end": 14.9399995803833
+    },
+    {
+      "text": "è",
+      "start": 14.9399995803833,
+      "end": 15.0600004196167
+    },
+    {
+      "text": "invece",
+      "start": 15.0600004196167,
+      "end": 15.380000114440918
+    },
+    {
+      "text": "accertato",
+      "start": 15.380000114440918,
+      "end": 15.84000015258789
+    },
+    {
+      "text": "quanto",
+      "start": 15.84000015258789,
+      "end": 16.15999984741211
+    },
+    {
+      "text": "i",
+      "start": 16.15999984741211,
+      "end": 16.299999237060547
+    },
+    {
+      "text": "depositanti",
+      "start": 16.299999237060547,
+      "end": 16.84000015258789
+    },
+    {
+      "text": "abbiano",
+      "start": 16.84000015258789,
+      "end": 17.1200008392334
+    },
+    {
+      "text": "eventualmente",
+      "start": 17.1200008392334,
+      "end": 17.799999237060547
+    },
+    {
+      "text": "perso",
+      "start": 17.799999237060547,
+      "end": 18.139999389648438
+    },
+    {
+      "text": "in",
+      "start": 18.139999389648438,
+      "end": 18.31999969482422
+    },
+    {
+      "text": "via",
+      "start": 18.31999969482422,
+      "end": 18.3799991607666
+    },
+    {
+      "text": "definitiva",
+      "start": 18.3799991607666,
+      "end": 18.979999542236328
+    },
+    {
+      "text": "In",
+      "start": 19.540000915527344,
+      "end": 19.65999984741211
+    },
+    {
+      "text": "Italia",
+      "start": 19.65999984741211,
+      "end": 20
+    },
+    {
+      "text": "il",
+      "start": 20.280000686645508,
+      "end": 20.420000076293945
+    },
+    {
+      "text": "ministro",
+      "start": 20.420000076293945,
+      "end": 20.719999313354492
+    },
+    {
+      "text": "dell",
+      "start": 20.719999313354492,
+      "end": 21.200000762939453
+    },
+    {
+      "text": "interno",
+      "start": 21.200000762939453,
+      "end": 21.299999237060547
+    },
+    {
+      "text": "Matteo",
+      "start": 21.299999237060547,
+      "end": 21.68000030517578
+    },
+    {
+      "text": "Piantedosi",
+      "start": 21.68000030517578,
+      "end": 22.260000228881836
+    },
+    {
+      "text": "ha",
+      "start": 22.260000228881836,
+      "end": 22.579999923706055
+    },
+    {
+      "text": "annunciato",
+      "start": 22.579999923706055,
+      "end": 23
+    },
+    {
+      "text": "una",
+      "start": 23,
+      "end": 23.200000762939453
+    },
+    {
+      "text": "nuova",
+      "start": 23.200000762939453,
+      "end": 23.420000076293945
+    },
+    {
+      "text": "direttiva",
+      "start": 23.420000076293945,
+      "end": 23.920000076293945
+    },
+    {
+      "text": "per",
+      "start": 23.920000076293945,
+      "end": 24.1200008392334
+    },
+    {
+      "text": "i",
+      "start": 24.1200008392334,
+      "end": 24.31999969482422
+    },
+    {
+      "text": "centri",
+      "start": 24.31999969482422,
+      "end": 24.5
+    },
+    {
+      "text": "di",
+      "start": 24.5,
+      "end": 24.68000030517578
+    },
+    {
+      "text": "permanenza",
+      "start": 24.68000030517578,
+      "end": 25.139999389648438
+    },
+    {
+      "text": "per",
+      "start": 25.139999389648438,
+      "end": 25.360000610351562
+    },
+    {
+      "text": "il",
+      "start": 25.360000610351562,
+      "end": 25.479999542236328
+    },
+    {
+      "text": "rimpatrio",
+      "start": 25.479999542236328,
+      "end": 25.979999542236328
+    },
+    {
+      "text": "i",
+      "start": 26.31999969482422,
+      "end": 26.5
+    },
+    {
+      "text": "CPR",
+      "start": 26.5,
+      "end": 27
+    },
+    {
+      "text": "Secondo",
+      "start": 27,
+      "end": 28.079999923706055
+    },
+    {
+      "text": "il",
+      "start": 28.079999923706055,
+      "end": 28.139999389648438
+    },
+    {
+      "text": "ministro",
+      "start": 28.139999389648438,
+      "end": 28.6200008392334
+    },
+    {
+      "text": "i",
+      "start": 28.959999084472656,
+      "end": 29.059999465942383
+    },
+    {
+      "text": "migranti",
+      "start": 29.059999465942383,
+      "end": 29.479999542236328
+    },
+    {
+      "text": "continueranno",
+      "start": 29.479999542236328,
+      "end": 30.059999465942383
+    },
+    {
+      "text": "a",
+      "start": 30.059999465942383,
+      "end": 30.440000534057617
+    },
+    {
+      "text": "essere",
+      "start": 30.440000534057617,
+      "end": 30.440000534057617
+    },
+    {
+      "text": "visitati",
+      "start": 30.440000534057617,
+      "end": 30.920000076293945
+    },
+    {
+      "text": "dai",
+      "start": 30.920000076293945,
+      "end": 31.139999389648438
+    },
+    {
+      "text": "medici",
+      "start": 31.139999389648438,
+      "end": 31.5
+    },
+    {
+      "text": "delle",
+      "start": 31.5,
+      "end": 31.700000762939453
+    },
+    {
+      "text": "aziende",
+      "start": 31.700000762939453,
+      "end": 32
+    },
+    {
+      "text": "sanitarie",
+      "start": 32,
+      "end": 32.52000045776367
+    },
+    {
+      "text": "locali",
+      "start": 32.52000045776367,
+      "end": 33.119998931884766
+    },
+    {
+      "text": "ma",
+      "start": 33.41999816894531,
+      "end": 33.5
+    },
+    {
+      "text": "un",
+      "start": 33.5,
+      "end": 33.63999938964844
+    },
+    {
+      "text": "eventuale",
+      "start": 33.63999938964844,
+      "end": 34.119998931884766
+    },
+    {
+      "text": "parere",
+      "start": 34.119998931884766,
+      "end": 34.29999923706055
+    },
+    {
+      "text": "negativo",
+      "start": 34.29999923706055,
+      "end": 34.81999969482422
+    },
+    {
+      "text": "non",
+      "start": 34.81999969482422,
+      "end": 35.119998931884766
+    },
+    {
+      "text": "sarà",
+      "start": 35.119998931884766,
+      "end": 35.279998779296875
+    },
+    {
+      "text": "più",
+      "start": 35.279998779296875,
+      "end": 35.560001373291016
+    },
+    {
+      "text": "vincolante",
+      "start": 35.560001373291016,
+      "end": 36.13999938964844
+    },
+    {
+      "text": "per",
+      "start": 36.13999938964844,
+      "end": 36.400001525878906
+    },
+    {
+      "text": "impedirne",
+      "start": 36.400001525878906,
+      "end": 36.79999923706055
+    },
+    {
+      "text": "il",
+      "start": 36.79999923706055,
+      "end": 36.97999954223633
+    },
+    {
+      "text": "trattenimento",
+      "start": 36.97999954223633,
+      "end": 37.58000183105469
+    },
+    {
+      "text": "Piantedosi",
+      "start": 38.2400016784668,
+      "end": 38.720001220703125
+    },
+    {
+      "text": "presenta",
+      "start": 38.720001220703125,
+      "end": 39.15999984741211
+    },
+    {
+      "text": "la",
+      "start": 39.15999984741211,
+      "end": 39.36000061035156
+    },
+    {
+      "text": "misura",
+      "start": 39.36000061035156,
+      "end": 39.599998474121094
+    },
+    {
+      "text": "come",
+      "start": 39.599998474121094,
+      "end": 39.880001068115234
+    },
+    {
+      "text": "un",
+      "start": 39.880001068115234,
+      "end": 40.279998779296875
+    },
+    {
+      "text": "modo",
+      "start": 40.279998779296875,
+      "end": 40.279998779296875
+    },
+    {
+      "text": "per",
+      "start": 40.279998779296875,
+      "end": 40.560001373291016
+    },
+    {
+      "text": "tutelare",
+      "start": 40.560001373291016,
+      "end": 40.880001068115234
+    },
+    {
+      "text": "la",
+      "start": 40.880001068115234,
+      "end": 41.15999984741211
+    },
+    {
+      "text": "salute",
+      "start": 41.15999984741211,
+      "end": 41.41999816894531
+    },
+    {
+      "text": "senza",
+      "start": 41.41999816894531,
+      "end": 41.86000061035156
+    },
+    {
+      "text": "ostacolare",
+      "start": 41.86000061035156,
+      "end": 42.400001525878906
+    },
+    {
+      "text": "i",
+      "start": 42.400001525878906,
+      "end": 42.599998474121094
+    },
+    {
+      "text": "rimpatri",
+      "start": 42.599998474121094,
+      "end": 43.02000045776367
+    },
+    {
+      "text": "con",
+      "start": 43.02000045776367,
+      "end": 43.29999923706055
+    },
+    {
+      "text": "valutazioni",
+      "start": 43.29999923706055,
+      "end": 43.81999969482422
+    },
+    {
+      "text": "che",
+      "start": 43.81999969482422,
+      "end": 44.060001373291016
+    },
+    {
+      "text": "definisce",
+      "start": 44.060001373291016,
+      "end": 44.540000915527344
+    },
+    {
+      "text": "ideologiche",
+      "start": 44.540000915527344,
+      "end": 45.7400016784668
+    },
+    {
+      "text": "Restano",
+      "start": 46.34000015258789,
+      "end": 46.400001525878906
+    },
+    {
+      "text": "da",
+      "start": 46.400001525878906,
+      "end": 46.58000183105469
+    },
+    {
+      "text": "chiarire",
+      "start": 46.58000183105469,
+      "end": 46.97999954223633
+    },
+    {
+      "text": "nel",
+      "start": 47.2599983215332,
+      "end": 47.36000061035156
+    },
+    {
+      "text": "testo",
+      "start": 47.36000061035156,
+      "end": 47.70000076293945
+    },
+    {
+      "text": "integrale",
+      "start": 47.70000076293945,
+      "end": 48.060001373291016
+    },
+    {
+      "text": "della",
+      "start": 48.060001373291016,
+      "end": 48.29999923706055
+    },
+    {
+      "text": "direttiva",
+      "start": 48.29999923706055,
+      "end": 48.79999923706055
+    },
+    {
+      "text": "decorrenza",
+      "start": 49.31999969482422,
+      "end": 49.900001525878906
+    },
+    {
+      "text": "limiti",
+      "start": 50.459999084472656,
+      "end": 50.540000915527344
+    },
+    {
+      "text": "ed",
+      "start": 50.540000915527344,
+      "end": 50.779998779296875
+    },
+    {
+      "text": "eventuali",
+      "start": 50.779998779296875,
+      "end": 51.279998779296875
+    },
+    {
+      "text": "eccezioni",
+      "start": 51.279998779296875,
+      "end": 51.79999923706055
+    },
+    {
+      "text": "Il",
+      "start": 52.18000030517578,
+      "end": 52.540000915527344
+    },
+    {
+      "text": "governo",
+      "start": 52.540000915527344,
+      "end": 52.959999084472656
+    },
+    {
+      "text": "ha",
+      "start": 52.959999084472656,
+      "end": 53.18000030517578
+    },
+    {
+      "text": "inoltre",
+      "start": 53.18000030517578,
+      "end": 53.58000183105469
+    },
+    {
+      "text": "deciso",
+      "start": 53.58000183105469,
+      "end": 53.959999084472656
+    },
+    {
+      "text": "di",
+      "start": 53.959999084472656,
+      "end": 54.13999938964844
+    },
+    {
+      "text": "impugnare",
+      "start": 54.13999938964844,
+      "end": 54.47999954223633
+    },
+    {
+      "text": "la",
+      "start": 54.47999954223633,
+      "end": 54.720001220703125
+    },
+    {
+      "text": "legge",
+      "start": 54.720001220703125,
+      "end": 54.900001525878906
+    },
+    {
+      "text": "del",
+      "start": 54.900001525878906,
+      "end": 55.15999984741211
+    },
+    {
+      "text": "Veneto",
+      "start": 55.15999984741211,
+      "end": 55.52000045776367
+    },
+    {
+      "text": "che",
+      "start": 55.91999816894531,
+      "end": 55.939998626708984
+    },
+    {
+      "text": "disciplina",
+      "start": 55.939998626708984,
+      "end": 56.439998626708984
+    },
+    {
+      "text": "procedure",
+      "start": 56.439998626708984,
+      "end": 56.97999954223633
+    },
+    {
+      "text": "e",
+      "start": 56.97999954223633,
+      "end": 57.5
+    },
+    {
+      "text": "tempi",
+      "start": 57.5,
+      "end": 57.58000183105469
+    },
+    {
+      "text": "per",
+      "start": 57.58000183105469,
+      "end": 57.7599983215332
+    },
+    {
+      "text": "l",
+      "start": 57.7599983215332,
+      "end": 57.880001068115234
+    },
+    {
+      "text": "assistenza",
+      "start": 57.880001068115234,
+      "end": 58.29999923706055
+    },
+    {
+      "text": "sanitaria",
+      "start": 58.29999923706055,
+      "end": 58.84000015258789
+    },
+    {
+      "text": "regionale",
+      "start": 58.84000015258789,
+      "end": 59.36000061035156
+    },
+    {
+      "text": "al",
+      "start": 59.36000061035156,
+      "end": 59.63999938964844
+    },
+    {
+      "text": "suicidio",
+      "start": 59.63999938964844,
+      "end": 60.119998931884766
+    },
+    {
+      "text": "medicalmente",
+      "start": 60.119998931884766,
+      "end": 60.70000076293945
+    },
+    {
+      "text": "assistito",
+      "start": 60.70000076293945,
+      "end": 61.31999969482422
+    },
+    {
+      "text": "approvata",
+      "start": 61.900001525878906,
+      "end": 62.18000030517578
+    },
+    {
+      "text": "dal",
+      "start": 62.18000030517578,
+      "end": 62.380001068115234
+    },
+    {
+      "text": "Consiglio",
+      "start": 62.380001068115234,
+      "end": 62.7400016784668
+    },
+    {
+      "text": "regionale",
+      "start": 62.7400016784668,
+      "end": 63.2599983215332
+    },
+    {
+      "text": "a",
+      "start": 63.2599983215332,
+      "end": 63.63999938964844
+    },
+    {
+      "text": "settembre",
+      "start": 63.63999938964844,
+      "end": 64
+    },
+    {
+      "text": "Nella",
+      "start": 64.76000213623047,
+      "end": 64.80000305175781
+    },
+    {
+      "text": "maggioranza",
+      "start": 64.80000305175781,
+      "end": 65.37999725341797
+    },
+    {
+      "text": "emergono",
+      "start": 65.37999725341797,
+      "end": 65.86000061035156
+    },
+    {
+      "text": "posizioni",
+      "start": 65.86000061035156,
+      "end": 66.37999725341797
+    },
+    {
+      "text": "diverse",
+      "start": 66.37999725341797,
+      "end": 66.9000015258789
+    },
+    {
+      "text": "Salvini",
+      "start": 67.5199966430664,
+      "end": 67.81999969482422
+    },
+    {
+      "text": "non",
+      "start": 67.81999969482422,
+      "end": 68.04000091552734
+    },
+    {
+      "text": "ha",
+      "start": 68.04000091552734,
+      "end": 68.22000122070312
+    },
+    {
+      "text": "partecipato",
+      "start": 68.22000122070312,
+      "end": 68.73999786376953
+    },
+    {
+      "text": "al",
+      "start": 68.73999786376953,
+      "end": 68.9000015258789
+    },
+    {
+      "text": "voto",
+      "start": 68.9000015258789,
+      "end": 69.13999938964844
+    },
+    {
+      "text": "in",
+      "start": 69.13999938964844,
+      "end": 69.36000061035156
+    },
+    {
+      "text": "Consiglio",
+      "start": 69.36000061035156,
+      "end": 69.5999984741211
+    },
+    {
+      "text": "dei",
+      "start": 69.5999984741211,
+      "end": 69.81999969482422
+    },
+    {
+      "text": "ministri",
+      "start": 69.81999969482422,
+      "end": 70.55999755859375
+    },
+    {
+      "text": "e",
+      "start": 70.55999755859375,
+      "end": 70.69999694824219
+    },
+    {
+      "text": "il",
+      "start": 70.69999694824219,
+      "end": 70.81999969482422
+    },
+    {
+      "text": "ministro",
+      "start": 70.81999969482422,
+      "end": 71.13999938964844
+    },
+    {
+      "text": "per",
+      "start": 71.13999938964844,
+      "end": 71.33999633789062
+    },
+    {
+      "text": "gli",
+      "start": 71.33999633789062,
+      "end": 71.72000122070312
+    },
+    {
+      "text": "affari",
+      "start": 71.72000122070312,
+      "end": 71.72000122070312
+    },
+    {
+      "text": "regionali",
+      "start": 71.72000122070312,
+      "end": 72.22000122070312
+    },
+    {
+      "text": "Calderoli",
+      "start": 72.22000122070312,
+      "end": 72.69999694824219
+    },
+    {
+      "text": "si",
+      "start": 72.69999694824219,
+      "end": 73
+    },
+    {
+      "text": "è",
+      "start": 73,
+      "end": 73.05999755859375
+    },
+    {
+      "text": "espresso",
+      "start": 73.05999755859375,
+      "end": 73.5999984741211
+    },
+    {
+      "text": "contro",
+      "start": 73.5999984741211,
+      "end": 73.9000015258789
+    },
+    {
+      "text": "l",
+      "start": 73.9000015258789,
+      "end": 74.0999984741211
+    },
+    {
+      "text": "impugnazione",
+      "start": 74.0999984741211,
+      "end": 74.69999694824219
+    },
+    {
+      "text": "Infine",
+      "start": 75.54000091552734,
+      "end": 75.81999969482422
+    },
+    {
+      "text": "i",
+      "start": 76.13999938964844,
+      "end": 76.37999725341797
+    },
+    {
+      "text": "dati",
+      "start": 76.37999725341797,
+      "end": 76.5
+    },
+    {
+      "text": "Istat",
+      "start": 76.5,
+      "end": 76.83999633789062
+    },
+    {
+      "text": "pubblicati",
+      "start": 76.83999633789062,
+      "end": 77.31999969482422
+    },
+    {
+      "text": "oggi",
+      "start": 77.31999969482422,
+      "end": 77.72000122070312
+    },
+    {
+      "text": "fotografano",
+      "start": 77.72000122070312,
+      "end": 78.33999633789062
+    },
+    {
+      "text": "le",
+      "start": 78.33999633789062,
+      "end": 78.5999984741211
+    },
+    {
+      "text": "vendite",
+      "start": 78.5999984741211,
+      "end": 78.81999969482422
+    },
+    {
+      "text": "al",
+      "start": 78.81999969482422,
+      "end": 78.9800033569336
+    },
+    {
+      "text": "dettaglio",
+      "start": 78.9800033569336,
+      "end": 79.33999633789062
+    },
+    {
+      "text": "di",
+      "start": 79.33999633789062,
+      "end": 79.58000183105469
+    },
+    {
+      "text": "settembre",
+      "start": 79.58000183105469,
+      "end": 80
+    },
+    {
+      "text": "Rispetto",
+      "start": 80.66000366210938,
+      "end": 80.9800033569336
+    },
+    {
+      "text": "ad",
+      "start": 80.9800033569336,
+      "end": 81.13999938964844
+    },
+    {
+      "text": "agosto",
+      "start": 81.13999938964844,
+      "end": 81.54000091552734
+    },
+    {
+      "text": "il",
+      "start": 81.91999816894531,
+      "end": 82.0199966430664
+    },
+    {
+      "text": "valore",
+      "start": 82.0199966430664,
+      "end": 82.27999877929688
+    },
+    {
+      "text": "è",
+      "start": 82.27999877929688,
+      "end": 82.54000091552734
+    },
+    {
+      "text": "salito",
+      "start": 82.54000091552734,
+      "end": 82.80000305175781
+    },
+    {
+      "text": "dello",
+      "start": 82.80000305175781,
+      "end": 83.04000091552734
+    },
+    {
+      "text": "0",
+      "start": 83.04000091552734,
+      "end": 83.41999816894531
+    },
+    {
+      "text": "1",
+      "start": 83.41999816894531,
+      "end": 84.62000274658203
+    },
+    {
+      "text": "mentre",
+      "start": 84.62000274658203,
+      "end": 85.16000366210938
+    },
+    {
+      "text": "le",
+      "start": 85.16000366210938,
+      "end": 85.44000244140625
+    },
+    {
+      "text": "quantità",
+      "start": 85.44000244140625,
+      "end": 85.69999694824219
+    },
+    {
+      "text": "sono",
+      "start": 85.69999694824219,
+      "end": 86.08000183105469
+    },
+    {
+      "text": "rimaste",
+      "start": 86.08000183105469,
+      "end": 86.4000015258789
+    },
+    {
+      "text": "stabili",
+      "start": 86.4000015258789,
+      "end": 86.87999725341797
+    },
+    {
+      "text": "Rispetto",
+      "start": 87.86000061035156,
+      "end": 87.86000061035156
+    },
+    {
+      "text": "a",
+      "start": 87.86000061035156,
+      "end": 88.0999984741211
+    },
+    {
+      "text": "settembre",
+      "start": 88.0999984741211,
+      "end": 88.36000061035156
+    },
+    {
+      "text": "2025",
+      "start": 88.36000061035156,
+      "end": 89.4000015258789
+    },
+    {
+      "text": "il",
+      "start": 89.80000305175781,
+      "end": 89.94000244140625
+    },
+    {
+      "text": "valore",
+      "start": 89.94000244140625,
+      "end": 90.16000366210938
+    },
+    {
+      "text": "è",
+      "start": 90.16000366210938,
+      "end": 90.44000244140625
+    },
+    {
+      "text": "aumentato",
+      "start": 90.44000244140625,
+      "end": 90.87999725341797
+    },
+    {
+      "text": "dell",
+      "start": 90.87999725341797,
+      "end": 91.18000030517578
+    },
+    {
+      "text": "1",
+      "start": 91.18000030517578,
+      "end": 91.37999725341797
+    },
+    {
+      "text": "6",
+      "start": 91.37999725341797,
+      "end": 92.69999694824219
+    },
+    {
+      "text": "ma",
+      "start": 92.69999694824219,
+      "end": 93.04000091552734
+    },
+    {
+      "text": "i",
+      "start": 93.04000091552734,
+      "end": 93.16000366210938
+    },
+    {
+      "text": "volumi",
+      "start": 93.16000366210938,
+      "end": 93.4000015258789
+    },
+    {
+      "text": "sono",
+      "start": 93.4000015258789,
+      "end": 93.68000030517578
+    },
+    {
+      "text": "diminuiti",
+      "start": 93.68000030517578,
+      "end": 94.30000305175781
+    },
+    {
+      "text": "sia",
+      "start": 94.30000305175781,
+      "end": 94.5
+    },
+    {
+      "text": "negli",
+      "start": 94.5,
+      "end": 94.69999694824219
+    },
+    {
+      "text": "alimentari",
+      "start": 94.69999694824219,
+      "end": 95.36000061035156
+    },
+    {
+      "text": "sia",
+      "start": 95.36000061035156,
+      "end": 95.69999694824219
+    },
+    {
+      "text": "nei",
+      "start": 95.69999694824219,
+      "end": 95.87999725341797
+    },
+    {
+      "text": "prodotti",
+      "start": 95.87999725341797,
+      "end": 96.26000213623047
+    },
+    {
+      "text": "non",
+      "start": 96.26000213623047,
+      "end": 96.58000183105469
+    },
+    {
+      "text": "alimentari",
+      "start": 96.58000183105469,
+      "end": 97.69999694824219
+    },
+    {
+      "text": "L",
+      "start": 97.95999908447266,
+      "end": 98
+    },
+    {
+      "text": "aumento",
+      "start": 98,
+      "end": 98.36000061035156
+    },
+    {
+      "text": "degli",
+      "start": 98.36000061035156,
+      "end": 98.55999755859375
+    },
+    {
+      "text": "incassi",
+      "start": 98.55999755859375,
+      "end": 99.0199966430664
+    },
+    {
+      "text": "quindi",
+      "start": 99.12000274658203,
+      "end": 99.37999725341797
+    },
+    {
+      "text": "non",
+      "start": 99.72000122070312,
+      "end": 99.83999633789062
+    },
+    {
+      "text": "corrisponde",
+      "start": 99.83999633789062,
+      "end": 100.4000015258789
+    },
+    {
+      "text": "a",
+      "start": 100.4000015258789,
+      "end": 100.62000274658203
+    },
+    {
+      "text": "un",
+      "start": 100.62000274658203,
+      "end": 100.76000213623047
+    },
+    {
+      "text": "aumento",
+      "start": 100.76000213623047,
+      "end": 100.9800033569336
+    },
+    {
+      "text": "delle",
+      "start": 100.9800033569336,
+      "end": 101.23999786376953
+    },
+    {
+      "text": "quantità",
+      "start": 101.23999786376953,
+      "end": 101.58000183105469
+    },
+    {
+      "text": "vendute",
+      "start": 101.58000183105469,
+      "end": 102.08000183105469
+    }
+  ]
+}

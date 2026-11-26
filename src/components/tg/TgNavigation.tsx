@@ -2,4 +2,29 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './TgNewsroom.module.css';
-export function TgNavigation(){const pathname=usePathname();return <nav className={styles.navigation} aria-label="Studio TG"><Link href="/podcast/tg" aria-current={pathname==='/podcast/tg'?'page':undefined}>Identità e formato</Link><Link href="/podcast/tg/avatar" aria-current={pathname==='/podcast/tg/avatar'?'page':undefined}>Rifinitura Alex</Link><Link href="/podcast/tg/performance" aria-current={pathname==='/podcast/tg/performance'?'page':undefined}>Prova di recitazione</Link><Link href="/podcast/tg/espressioni" aria-current={pathname==='/podcast/tg/espressioni'?'page':undefined}>Espressioni e transizioni</Link><Link href="/podcast/tg/presentazione" aria-current={pathname==='/podcast/tg/presentazione'?'page':undefined}>Presentazione</Link><Link href="/podcast/tg/redazione" aria-current={pathname==='/podcast/tg/redazione'?'page':undefined}>Redazione e pubblicazione</Link></nav>;}
+const main = [
+  ['/podcast/tg/redazione', 'Redazione'],
+  ['/podcast/tg', 'Identità e formato'],
+  ['/podcast/tg/presentazione', 'Presentazione'],
+] as const;
+const lab = [
+  ['/podcast/tg/avatar', 'Rifinitura Alex'],
+  ['/podcast/tg/performance', 'Prova di recitazione'],
+  ['/podcast/tg/espressioni', 'Espressioni e transizioni'],
+  ['/podcast/tg/proposte', 'Confronti di recitazione'],
+  ['/podcast/tg/presentazione/prove', 'Prove di presentazione'],
+] as const;
+
+export function TgNavigation() {
+  const pathname = usePathname();
+  const laboratory = lab.some(([href]) => href === pathname);
+  const links = (items: typeof main | typeof lab) => items.map(([href, label]) =>
+    <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>);
+  return <nav className={styles.navigation} aria-label="Studio TG">
+    {links(main)}
+    <details key={pathname} className={styles.labNavigation} open={laboratory}>
+      <summary>Prove dello studio</summary>
+      <div>{links(lab)}</div>
+    </details>
+  </nav>;
+}

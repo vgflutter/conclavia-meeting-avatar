@@ -1,6 +1,6 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
-import { editionSlot } from './schedule';
+import { editionSlot,slotHasClosed } from './schedule';
 import { TgDeliveryModel } from '@/models/tg/TgDelivery';
 import { TgRunModel } from '@/models/tg/TgRun';
 import { serializeJob } from './store';
@@ -17,10 +17,10 @@ import type { TgJob } from './types';
 export class TgPublicationDeferred extends Error {}
 export function publishTimeReached(job:TgJob,now:Date){
   const scheduled=Date.parse(job.publicationPlan?.scheduledAt??'');
-  if(job.review?.mode==='ai')return Number.isFinite(scheduled)&&now.getTime()>=scheduled&&now.getTime()<=Date.parse(editionSlot(job.product,job.date).closesAt);
+  if(job.review?.mode==='ai')return job.date===localEditionDate(now,job.product.timezone)&&Number.isFinite(scheduled)&&now.getTime()>=scheduled&&!slotHasClosed(editionSlot(job.product,job.date),now);
   if(Number.isFinite(scheduled))return job.date===localEditionDate(now,job.product.timezone)&&now.getTime()>=scheduled;
   const local=new Intl.DateTimeFormat('en-GB',{timeZone:job.product.timezone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);
-  return job.date===localEditionDate(now,job.product.timezone)&&local>=job.product.publishTime;
+  return job.product.publishTime!==undefined&&job.date===localEditionDate(now,job.product.timezone)&&local>=job.product.publishTime;
 }
 const defaults={start:startDelivery,poll:pollDelivery,inspect:inspectArtifact};
 /** Durable outbox: one approved bundle, one receipt per platform, no blind reposts. */
@@ -58,7 +58,7 @@ export async function publishReadyTg(signal:AbortSignal,ports=defaults,scope:{dr
       const valid=approvalIsBound(job),fresh=auditIsCurrent(job,now)&&freshnessIsCurrent(job,now,await loadPublishedHistory(job.edition,job.date,now)),due=publishTimeReached(job,now);
       const plan=job.publicationPlan?.platforms??[];
       const control=await publicationControl();
-      const late=job.review?.mode==='ai'&&now.getTime()>Date.parse(editionSlot(job.product,job.date).closesAt);
+      const late=job.review?.mode==='ai'&&slotHasClosed(editionSlot(job.product,job.date),now);
       if((!valid||!fresh||late)&&job.state==='ready'){
         const issue=late?'Finestra di uscita superata: nessun invio automatico tardivo':!valid?'Approvazione mancante o pacchetto/destinazione cambiati: serve la revisione editoriale':'Attualità scaduta o archivio delle uscite cambiato: richiedere un nuovo controllo prima dell’uscita';
         await TgRunModel.updateOne({_id:id,publicationOwner:owner},{$set:{state:'blocked',issues:[issue]},$inc:{revision:1},$push:{events:{$each:[{at:new Date().toISOString(),stage:'blocked',detail:issue}],$slice:-50}}});

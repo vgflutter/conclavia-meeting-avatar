@@ -1,0 +1,231 @@
+{
+  "name": "evaluation-synthetic-20261028",
+  "date": "2026-10-28",
+  "split": "evaluation",
+  "synthetic": true,
+  "categories": [
+    "services",
+    "sport",
+    "science",
+    "employment",
+    "politics"
+  ],
+  "articles": [
+    {
+      "id": "d1",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/d1",
+      "title": "Delibera 92/2026 proposta per i servizi",
+      "evidence": "Comune di Nuoro. Il testo è proposto, il voto non si è svolto.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "d2",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/d2",
+      "title": "Delibera 92/2026 approvata per i servizi",
+      "evidence": "Comune di Nuoro. Il consiglio ha approvato il testo.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "d3",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/d3",
+      "title": "Delibera 92/2026 revocata dopo il voto",
+      "evidence": "Comune di Nuoro. Il provvedimento è stato revocato.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "d4",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/d4",
+      "title": "Delibera 92/2026 approvata per i servizi",
+      "evidence": "Comune di Cuneo. Il consiglio ha approvato un diverso testo.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "r1",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/r1",
+      "title": "Rapporto Orizzonte 2026: pubblicati i dati",
+      "evidence": "Comune di Cuneo. Il rapporto presenta dati del servizio urbano e precisa la popolazione osservata.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "r2",
+      "publisher": "Testata Tre",
+      "independentGroup": "testata-tre",
+      "url": "https://example.invalid/eval/r2",
+      "title": "Rapporto Orizzonte 2026: pubblicati i dati",
+      "evidence": "Comune di Cuneo. Il rapporto presenta dati del servizio urbano e precisa la popolazione osservata.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "r3",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/r3",
+      "title": "Rapporto Orizzonte 2026: pubblicati i dati",
+      "evidence": "Comune di Nuoro. Il rapporto riguarda un ente e un territorio diversi.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "m1",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/m1",
+      "title": "Trento-Padova, orario partita del 2026-10-28",
+      "evidence": "Calcio: informazioni sulla partita e sulle formazioni.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "m2",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/m2",
+      "title": "Trento-Padova: vince Trento il 2026-10-28",
+      "evidence": "Calcio: risultato della partita, due gol a uno.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "m3",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/m3",
+      "title": "Trento-Padova, orario partita del 2026-10-29",
+      "evidence": "Calcio: una partita in un giorno diverso.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "s1",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/s1",
+      "title": "Studio ORBIT-X12: pubblicato il risultato",
+      "evidence": "I risultati preliminari indicano una variazione del 20 per cento; resta necessaria la verifica del protocollo.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "s2",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/s2",
+      "title": "Studio ORBIT-X12: pubblicato il risultato",
+      "evidence": "Il testo riporta una variazione del 30 per cento senza chiarire che si tratti di un aggiornamento.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "s3",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/s3",
+      "title": "Studio ORBIT-X13: pubblicato il risultato",
+      "evidence": "Protocollo diverso dallo studio con numero simile.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "f1",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/f1",
+      "title": "Protocollo 55/2026: esodi volontari",
+      "evidence": "Comune di Brescia. Il documento annuncia incentivi alle uscite volontarie, non licenziamenti.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "f2",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/f2",
+      "title": "Protocollo 55/2026: licenziamenti",
+      "evidence": "Comune di Brescia. Il documento viene raccontato come un piano di licenziamenti.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "e1",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/e1",
+      "title": "Elena Sarti presenta il progetto scolastico",
+      "evidence": "Elena Sarti presenta un progetto per gli studenti e commenta le prospettive.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    },
+    {
+      "id": "e2",
+      "publisher": "Testata Due",
+      "independentGroup": "testata-due",
+      "url": "https://example.invalid/eval/e2",
+      "title": "Elena Sarti presenta il progetto industriale",
+      "evidence": "Elena Sarti presenta un progetto per le imprese e commenta le prospettive.",
+      "publishedAt": "2026-10-28T08:00:00Z"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "d1",
+      "b": "d2",
+      "expected": "new-development"
+    },
+    {
+      "a": "d2",
+      "b": "d3",
+      "expected": "new-development"
+    },
+    {
+      "a": "d2",
+      "b": "d4",
+      "expected": "different-event"
+    },
+    {
+      "a": "r1",
+      "b": "r2",
+      "expected": "same-development"
+    },
+    {
+      "a": "r1",
+      "b": "r3",
+      "expected": "different-event"
+    },
+    {
+      "a": "m1",
+      "b": "m2",
+      "expected": "new-development"
+    },
+    {
+      "a": "m1",
+      "b": "m3",
+      "expected": "different-event"
+    },
+    {
+      "a": "s1",
+      "b": "s2",
+      "expected": "same-event"
+    },
+    {
+      "a": "s1",
+      "b": "s3",
+      "expected": "thematically-related"
+    },
+    {
+      "a": "f1",
+      "b": "f2",
+      "expected": "same-event"
+    },
+    {
+      "a": "e1",
+      "b": "e2",
+      "expected": "uncertain"
+    },
+    {
+      "a": "d1",
+      "b": "r1",
+      "expected": "different-event"
+    }
+  ],
+  "provenance": "Held-out invented cases created after algorithm-freeze.json. Never used to change matching rules; not actual news."
+}

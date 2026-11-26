@@ -1,0 +1,69 @@
+CONCLAVIA DAILY — SCELTA DEL WRITER, 3 NOVEMBRE 2026
+
+DECISIONE PRODUTTIVA: GPT-5.4 MANTENUTO.
+Il testo Sol è il migliore candidato qualitativo osservato e costa meno della baseline, ma non ha A/B entrambi positivi sul suo hash. Terra ha B positivo e A negativo. Non promuovo nessuno come verificato, non cambio i revisori per farlo passare e non ripeto lo stesso A/B. Astra era già verificato, ma non dimostra una maggiore affidabilità fattuale, conserva il limite Inail e costa circa quattro volte GPT-5.4 per il writer. La scelta operativa è mantenere la configurazione persistente già funzionante, non lasciare una decisione aperta. Questo confronto non dimostra che GPT-5.4 scriva meglio di Sol o che i due rilievi A/B su Sol siano corretti.
+
+CAMPIONE E COSTI
+Stesso dossier congelato del job 58409951e9dd0ba870d7404a, nove notizie e ordine; stessi prompt, schema, effort low, verbosity medium, 20.000 output massimi. I JSON writer differiscono solo per model. Una generazione per Sol, Terra e Luna; GPT-5.4/Astra e i relativi A/B sono riutilizzati. Tutti i nuovi JSON hanno superato schema e validazione produttiva; nessuna correzione applicata. Disponibilità verificata con GET /v1/models (HTTP 200). Nessun nuovo dato giornalistico fornito ai writer.
+Modello | parole | secondi provider | input | cache read | cache write | output (reasoning incluso) | USD stimati writer | A/B
+gpt-5.4 | 637 | 66.077 | 26742 | 0 | 0 | 4160 (178) | 0.129255000 | A+/B+ originali, nessun nuovo giudizio ereditato
+gpt-6-astra | 654 | 50.022 | 26742 | 0 | 26739 | 3937 (37) | 0.531117500 | A+/B+ precedenti riutilizzati; nessuna nuova verifica
+gpt-6.1-sol | 697 | 42.854 | 26742 | 0 | 26739 | 4061 (38) | 0.107463500 | A−/B−, stessa versione
+gpt-6.1-terra | 661 | 46.042 | 26742 | 0 | 26739 | 4002 (30) | 0.053436750 | A−/B+, stessa versione
+gpt-6-luna | 724 | 29.234 | 26742 | 0 | 26739 | 3983 (71) | 0.005334175 | Non eseguiti: non è il candidato qualitativo migliore
+
+I token cached/read e write sono parti dell’input, non input addizionale; reasoning è parte dell’output. Astra/Sol/Terra/Luna hanno le scritture cache a 1,25 volte la tariffa input standard. Le prenotazioni non sono consumi. Il massimo prenotabile dei tre writer era 0,712337375 USD; le usage portano a 0,166234425 USD. Tariffe ufficiali standard, non fattura: https://developers.openai.com/api/docs/models/gpt-6.1-sol ; https://developers.openai.com/api/docs/models/gpt-6.1-terra ; https://developers.openai.com/api/docs/models/gpt-6-luna ; https://developers.openai.com/api/docs/pricing . Nessun fast/pro, long-context o maggiorazione regionale nei parametri inviati.
+
+MERITO EDITORIALE
+Prima valutazione con versioni A–E e senza usare costi/nomi come criterio; corrispondenza salvata separatamente. Cecità completa non rivendicata: i testi precedenti erano già noti. La versione D preferita prima di aprire la mappa era Sol. Nessun punteggio numerico che compensi errori con lo stile.
+
+Garlasco: Sol conserva ultimi atti della difesa, aggravante futili e risposta del legale nessuna novità, presenti in AGI/Rai. Terra omette questi ultimi particolari e introduce il giorno 23 agosto, effettivamente scritto nel RSS AGI: non lo classifico come inventato dal writer né come data indipendentemente certificata. Tutti distinguono richiesta e condanna.
+Riferimenti originali: dd0b4b0a7be7d704b9ca, f395a1b2017f26c015a6, 1e1eaad3be33ad41086c
+
+Cyberattacchi: Astra/Sol recuperano obsolescenza, esposizione Internet e autenticazione dalla nota governativa; Sol anche le protezioni aggiornate della maggioranza della distribuzione. Terra ne usa due; Luna privilegia riunione e cautele; GPT-5.4 elenca i partecipanti. Sol/Terra perdono il numero di nove Paesi e la data 2 novembre, conservati dagli altri: perdita reale di precisione geografica/cronologica, non contraddizione.
+Riferimenti originali: 9381e4b48d18b5f91141, ed0d96c8c60628715bd3, 4f682719dd9461b59214
+
+Midterm: Astra/Sol spiegano l’effetto condizionale del controllo di una Camera sugli ultimi due anni Trump. Sol aggiunge code in quattro Stati e maltempo dal RSS ANSA, senza inventare risultati. Terra spiega il controllo del Congresso ma non il concreto effetto politico; Luna dedica spazio a ripetere che Guam non determina l’esito nazionale. Sol omette Guam, scelta non necessariamente peggiorativa.
+Riferimenti originali: 1020f2f19995badcbce3, ee89059c1f287858260e, d6b2c657c96e1e02dd08, 04306d0b64434b7884d2
+
+Ex Ilva: Astra/Sol danno il termine 8 novembre e la cordata; Sol conserva la richiesta sindacale del titolo Rai. Terra/Luna introducono il contesto occupazione/inquinamento da Domani ma omettono la scadenza. La definizione tecnica area a caldo di Luna non è esplicita nei passaggi identificati: plausibile nozione generale, non dettaglio corroborato in questo dossier. Antonio Gozzi di Astra/Sol non era esplicito nell’input: conferma diretta successiva in Rai, non prova della provenienza generativa originale.
+Riferimenti originali: 118e0bbab93312e0d591, a2933add15e0eed43a08, 004a0cfd8e16838c0f77, ccbf073e9edc1b63426f
+
+Inail: TUTTI omettono il perimetro in occasione di lavoro, distinto dagli infortuni in itinere. Il titolo Il Fatto dà 810 mentre il brano RSS si interrompe dopo 589/570 e devono essere aggiunti: il writer non aveva la spiegazione completa. Le letture successive documentano 589 senza studenti, 221 in itinere, totale 810: non diventano informazioni disponibili retroattivamente ai writer. Astra perde 91 settembre, Sol/Terra/Luna lo mantengono. Le dinamiche degli incidenti del giorno sono supportate, separate dalle statistiche.
+Riferimenti originali: fe89d4bb21ad6da2a001, 1311682d413e191b243c, 7f11527d41106cb6e123, cba43723cfe4df73a282
+
+Gas: Astra/Sol conservano platea 2,3 milioni e prezzo totale 176,80 centesimi/m³. Terra/Luna solo il prezzo. Il collegamento alle quotazioni è esplicito nella baseline; Luna aggiunge una cautela causale piuttosto prolissa. Tutti delimitano il servizio vulnerabili; un advisory di B che ne lamenta l’assenza in Terra è debole perché il testo lo dice già.
+Riferimenti originali: ce167ba6133174e109f5, 9ed5bbe148a0cdf2dca8, 645fa34377f753db85e3
+
+Voli: Tutti riprendono la scorta dei due Ryanair, esplicita nel titolo TGcom24 e nel passaggio web Open. I nuovi A negativi non sono prova che Sol/Terra abbiano aggiunto una falsità: ANSA documenta Dublino senza negare Lisbona. È una contestazione che avrebbe bisogno di riconciliare le fonti. Non l’ho annullata, non ho corretto i testi e non ho trasformato il negativo in un positivo. Astra aggiunge Bergamo–Sofia, nel brief originale e confermato dalla lettura diretta successiva.
+Riferimenti originali: 1cfa871b4fa8e63dab10, a675cf72f0eae240b749, d54c8febcb4c5a2d6c59, 8ec09ea5ac06ee3fe816
+
+Morbillo: GPT-5.4 e Luna conservano il titolo ambiguo primo caso in oltre 30 anni, quando il fatto è un decesso. Sol/Terra/Astra usano il titolo corretto. Terra omette il 95%; Sol aggiunge due dosi, assente nei passaggi originali identificati ma confermato dalla ricerca di aggiornamento ANSA. Non lo conto come recupero documentale dell’input. Astra/Sol/Terra arrotondano oltre trent’anni a trent’anni.
+Riferimenti originali: 7ffa0a07a834e125562b, 0dd6b76291deb77f11ca, 133e2b1bc972addb7a01
+
+Bosnia: Astra/Sol/Luna riportano i nomi documentati; Sol/Astra anche i corpi. Terra/GPT-5.4 preferiscono le cause ancora da accertare. La baseline ha un aggancio sintattico infelice della basilica all’incidente; le varianti collocano correttamente la cerimonia a Roma. Astra/Sol aprono con frase nominale; Sol esplicita dopo hanno preso parte, quindi non lo considero un errore cronologico provato.
+Riferimenti originali: deabb9b0eca8d1988646, b6280438505e1e19028f
+
+A/B E VERIFICA INDIPENDENTE
+Sol: A−, B−; 114,316 s, 11 chiamate, 200.011 input (43.136 cached), 15.935 output (3.101 reasoning), 13 azioni web, 0,494184 USD. Nove aggiornamenti necessari dopo la scadenza; il controllo esistente ha conservato i vecchi passaggi statici come contesto datato. Hash 9e248ec5a47555b41db109abcc33efaad38637b0cf03630c57530ee95f626f07
+Terra: A−, B+; 59,593 s, due chiamate, 75.589 input, 4.556 output (765 reasoning), nessuna azione web, 0,24574325 USD. Riutilizzate le nove prove Sol ancora ammissibili, senza avanzarne i timestamp. Hash 8497c0e40f07c7d3991e51437c5f26d07b633a2859509084251723b0cee0598b
+A contesta la scorta militare di due voli, sia nel parlato Sol/Terra sia nel cartello Terra. La lettura diretta Open dice esplicitamente che i caccia hanno scortato i due aeroplani; TGcom24 lo dice già nel titolo RSS. ANSA descrive lo specifico volo da Dublino e non smentisce la scorta dell’altro. Quindi non è dimostrato un fatto inventato dai nuovi writer: il rinnovo e A privilegiano una prova più ristretta senza riconciliare l’evidenza positiva esistente. Non converto però il negativo ufficiale in un positivo.
+B Sol contesta “oggi è il tre novembre” pur ricevendo date=2026-11-03. È un falso positivo dimostrato dal payload, sull’intro applicativa identica per tutti, non un difetto del modello writer. B Terra approva la stessa intro. Le preferenze stilistiche restano advisory. Non ho modificato i contratti o aggiunto controlli.
+Il perimetro Inail è una lacuna comune ai cinque testi, non risolta dai modelli più capaci né segnalata da A in queste verifiche. Anche i dettagli corretti ritrovati ora restano distinti da ciò che arrivò ai writer. Nessun nuovo testo eredita i positivi della baseline/Astra. Non attribuisco ogni differenza fra i giudizi al modello: le verifiche precedenti e le nuove usano ricerche, orari e campioni generativi diversi.
+
+SPESA E PROIEZIONI
+Spesa aggiuntiva totale stimata: 0.906161675 USD, su 3 USD autorizzati. Tre writer 0,166234425; A/B Sol 0,494184; A/B Terra 0,24574325. Sedici chiamate nuove, nove ricerche web con tredici azioni. I costi precedenti della baseline/Astra sono esclusi dal tetto nuovo. Usage disponibili su tutte le chiamate; nessun retry, costo sconosciuto o riserva pendente. Nessun audio/video.
+Solo sostituzione teorica del writer nel costo misurato della run originaria (0,84396545 USD): GPT-5.4 0,84396545; Astra 1,24582795; Sol 0,82217395; Terra 0,76814720; Luna 0,720044625 USD. Sono proiezioni con tutte le altre fasi ipotizzate identiche, non Daily completi misurati. Non includono verifiche sperimentali ripetute come costo ricorrente obbligatorio.
+I contatori cumulativi di tutto il materiale condiviso, inclusi gli esperimenti precedenti conservati, sono 46 richieste, 943.457 input e 78.442 output: soglia attenzione 800k superata, tetti invariati 80 / 1.600.000 / 150.000. Riserve pendenti e usage sconosciuta zero. Ultima verifica conclusa prima della scadenza originale privata 21:29:32 CET.
+
+PRODUZIONE E VERIFICHE OFFLINE
+Nessun file produttivo o configurazione modificato: diff di questo intervento vuoto. Working tree preesistente fotografato prima del test, checksum invariati su 3.889 file; non vengono attribuite a questo intervento le modifiche già presenti. Il punto effettivo è src/lib/tg/agents.ts, writeEdition, override model=gpt-5.4 per il solo Daily. Patch/riserve e modello condiviso restano mini. Il controllo offline della funzione reale intercetta la richiesta e la confronta integralmente con la baseline: identica. Conservazione della bozza prima della validazione confermata, zero API nel controllo.
+Non sono necessari adattamenti del contatore monetario: il modello produttivo rimane uno dei modelli supportati. I costi/cache-write sperimentali sono calcolati dal raw usage e salvati separatamente, senza aggiungere tariffe produttive per modelli non adottati. Rollback non necessario: nessun override temporaneo o processo sostitutivo lasciato attivo.
+Typecheck: positivo. Lint: positivo. Build applicativa separata .next-build-verify: positiva, server su 3000 preservato. Test pertinenti eseguiti sul codice invariato: 22 positivi, uno saltato per Mongo integrativo e UN FALLIMENTO PREESISTENTE in tests/tg/budget-attention.test.ts:86: il mock si attende patched=1 prima di verifyPair ma riceve 0. Non lo dichiaro irrilevante al runner: riguarda l’ordine patch/verifica del recupero di B parziale; non è una regressione del cambio modello perché non è stato modificato alcun codice. Non corretto fuori ambito.
+Stato reale mac-agent status: database connected; tre servizi launchd caricati, produttore a intervallo 60 s, nessun job di generazione attivo. Edizione corrente editorial_ready, gate manuale in attesa. Prossimo avvio 2026-11-04T05:45:00.000Z = 4 novembre 06:45 Europe/Rome; la medesima configurazione vale per il 5 novembre. Il titolo dell’incarico cita il 5, la sezione operativa chiede di proteggere già il 4: entrambi restano con GPT-5.4, senza alterare lo scheduler. Il worker è lanciato da sorgente a ogni tick, nessun reload/deployment necessario.
+Mac alimentato, batteria 100%, ExternalConnected Yes, servizio caffeinate -s caricato. È lo stato verificato ora, non una garanzia contro scollegamento, spegnimento o logout successivi. Approvazione testo manuale, media review manuale, pubblicazione automatica sito/social disattivata. Nessun job storico, contatore o artefatto sorgente modificato.
+
+LIMITI DELLA DECISIONE
+Sol promette un miglior rapporto contenuto/costo; Terra costa ancora meno e migliora alcuni passaggi della baseline. Non li promuovo finché il contratto produttivo richiede positivi non ottenuti; non aggiungo prove o tentativi per forzare l’esito. Il confronto ha esposto un limite del giudizio A/B, non una prova che un writer più costoso risolva l’affidabilità della pipeline. Il caso Inail resta concreto. Una risposta per modello non permette di stimare la frequenza d’errore o il costo medio futuro. Nessuna ulteriore sperimentazione o sviluppo avviati.
+
+COPIONI INTEGRALI: file narration.txt nelle cinque sottocartelle e confronto-editoriali.html. Richieste, risposte, usage, anonimizzazione e A/B nei rispettivi artefatti.

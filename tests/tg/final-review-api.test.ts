@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import { reviewFinalVideo } from '../../src/lib/tg/final-review';
 import { reviewFixture,scriptReviewFixture } from './fixtures';
 import { finalReviewIsBound } from '../../src/lib/tg/final-review-policy';
+import {withProviderTelemetry,type ProviderObservation} from '../../src/lib/podcast/provider-telemetry';
+import {dailyOpenAiRetry} from '../../src/lib/tg/technical-retry';
 import type { TgJob } from '../../src/lib/tg/types';
 function fixture():TgJob{
  const job=reviewFixture();job.product.automatic=true;job.scriptReview=scriptReviewFixture(job.product,job.date,job.research!,job.script!);
@@ -29,5 +31,43 @@ test('final reviewer sees actual sampled formats and public copy; incomplete, ov
 test('media failure and stale fact evidence stop before any provider request',async()=>withEnabled(async()=>{
  const job=fixture();let calls=0;const ports={inspect:async()=>{throw new Error('Video silent');},fetch:async()=>{calls++;return Response.json({});}};
  await assert.rejects(reviewFinalVideo(job,new AbortController().signal,ports),/silent/);assert.equal(calls,0);
- job.audit!.checkedAt=new Date(Date.now()-7*3600000).toISOString();await assert.rejects(reviewFinalVideo(job,new AbortController().signal,ports),/aggiornata/);assert.equal(calls,0);
+ job.audit!.checkedAt=new Date(Date.now()-7*3600000).toISOString();await assert.rejects(reviewFinalVideo(job,new AbortController().signal,ports),/valida/);assert.equal(calls,0);
+}));
+
+test('a temporary OpenAI error retries the same final-review request without resampling media',async()=>withEnabled(async()=>{
+ const job=fixture(),events:ProviderObservation[]=[],bodies:string[]=[];
+ let now=Date.now(),inspections=0;
+ const retry=dailyOpenAiRetry(undefined,async()=>{},{now:()=>now,wait:async ms=>{now+=ms;}});
+ const report=await withProviderTelemetry(async event=>{events.push(event);},()=>reviewFinalVideo(job,new AbortController().signal,{
+  inspect:async()=>{inspections++;return checked;},
+  fetch:async(_url,init)=>{
+   bodies.push(String(init?.body));
+   if(bodies.length===1)return new Response('offline service unavailable',{status:503});
+   return Response.json({status:'completed',usage:{input_tokens:710,output_tokens:20},output:[{content:[{type:'output_text',text:JSON.stringify(verdict)}]}]});
+  },
+ }),undefined,undefined,retry);
+ assert.equal(inspections,1);
+ assert.equal(bodies.length,2);
+ assert.equal(bodies[0],bodies[1]);
+ assert.deepEqual(events.map(event=>[event.operation,event.statusCode,event.ok]),[['tg_final_video_review',503,false],['tg_final_video_review',undefined,true]]);
+ assert.equal(events[1].inputTokens,710);
+ assert.equal(finalReviewIsBound({...job,finalReview:report}),true);
+}));
+
+test('video inspection accepts automatic A/B verified twenty minutes earlier, without a manual receipt',async()=>withEnabled(async()=>{
+ const at=new Date(Date.now()-20*60000),job=reviewFixture(at);
+ job.product.automatic=true;job.product.textReviewMode='ai';
+ job.scriptReview=scriptReviewFixture(job.product,job.date,job.research!,job.script!,at);
+ job.audit!.freshness!.evidenceRetrievedAt=Object.fromEntries(job.research!.stories.map(s=>[s.id,at.toISOString()]));
+ job.manifest={version:1,product:job.product,date:job.date,seconds:180,stories:[],sources:job.research!.sources,cues:job.script!.sentences.map((s,i)=>({...s,start:i*10,end:i*10+9}))};
+ let inspections=0;
+ const ports={inspect:async()=>{inspections++;throw Error('Reached media inspection');},fetch:async()=>assert.fail('No provider in this regression')};
+ await assert.rejects(reviewFinalVideo(job,new AbortController().signal,ports),/Reached media inspection/u);
+ assert.equal(inspections,1);assert.equal(job.textApproval,undefined);
+ for(const invalid of [
+  {...job,audit:{...job.audit!,passed:false}},
+  {...job,scriptReview:{...job.scriptReview!,passed:false}},
+  {...job,script:{...job.script!,title:'Changed after A/B'}},
+ ])await assert.rejects(reviewFinalVideo(invalid,new AbortController().signal,ports),/verifica dei fatti/u);
+ assert.equal(inspections,1,'invalid verdicts/text never reach video inspection');
 }));

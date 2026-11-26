@@ -1,0 +1,283 @@
+{
+  "name": "evaluation-archived-20261025",
+  "date": "2026-10-25",
+  "split": "evaluation",
+  "synthetic": false,
+  "categories": [
+    "politics",
+    "health",
+    "world",
+    "sport",
+    "crime"
+  ],
+  "articles": [
+    {
+      "id": "8ee8393c6497fa6700e1",
+      "publisher": "Rai News",
+      "independentGroup": "rai",
+      "url": "https://www.rainews.it/articoli/2026/10/brasile-al-voto-e-un-testa-a-testa-da-brivido-tra-lula-e-bolsonaro-a6b52a25-7aff-4e37-9bfc-a3075f32849b.html",
+      "title": "Brasile, urne aperte per la sfida del ballottaggio tra Lula e Bolsonaro. Candidati testa a testa",
+      "evidence": "Sono 158,7 milioni gli elettori chiamati al voto per scegliere il capo dello Stato. I seggi saranno aperti dalle 8 alle 17, ora di Brasilia. Lo scrutinio inizierà subito dopo: i primi dati in Italia dalle 21",
+      "publishedAt": "2026-10-25T17:31:00.000Z",
+      "feedId": "rai"
+    },
+    {
+      "id": "7c3bc67a88a6e3c8301f",
+      "publisher": "Euronews Italia",
+      "independentGroup": "euronews",
+      "url": "https://it.euronews.com/video/2026/10/25/brasile-tra-lunghe-file-e-viaggi-sul-fiume-il-voto-presidenziale-decisivo",
+      "title": "Brasile, tra lunghe file e viaggi sul fiume: il voto presidenziale decisivo",
+      "evidence": "Domenica i brasiliani sono andati alle urne per scegliere tra Lula e Flávio Bolsonaro. Dall’Amazzonia a Rio e Brasilia, forte affluenza al ballottaggio.",
+      "publishedAt": "2026-10-25T17:50:02.000Z",
+      "feedId": "euronews-it"
+    },
+    {
+      "id": "9eafbe7301d16b22e7be",
+      "publisher": "Adnkronos",
+      "independentGroup": "adnkronos",
+      "url": "https://www.adnkronos.com/internazionale/esteri/spagna-barcellona-bus-scarpata-feriti-gravi_4ZyhF4nNgWPXFW5J1zk3c0",
+      "title": "Spagna, bus precipita per 20 metri: 41 feriti, la metà sono gravi",
+      "evidence": "(Adnkronos) - L'incidente è avvenuto a Fogars de Montclus, nella provincia di Barcellona. Il mezzo si è scontrato con una macchina",
+      "publishedAt": "2026-10-25T17:40:33.000Z",
+      "feedId": "adnkronos"
+    },
+    {
+      "id": "0e1f443894fd52c44030",
+      "publisher": "ANSA",
+      "independentGroup": "ansa",
+      "url": "https://www.ansa.it/sito/notizie/politica/2026/10/25/salvini-riconfermato-segretario-della-lega-con-465-voti-contro-i-146_bcf46509-0de0-4534-8ceb-a67876aeff8b.html",
+      "title": "Salvini riconfermato segretario della Lega: 'Dirò in Cdm basta soldi e armi all'Ucraina'",
+      "evidence": "Con 465 voti contro i 146 di Garavaglia. Resterà in carica 4 anni",
+      "publishedAt": "2026-10-25T17:27:22.000Z",
+      "feedId": "ansa-politica"
+    },
+    {
+      "id": "438f6e4c5beda3060178",
+      "publisher": "Adnkronos",
+      "independentGroup": "adnkronos",
+      "url": "https://www.adnkronos.com/cronaca/cancro-allo-stomaco-avanzato-nuova-terapia-riduce-del-42-il-rischio-di-morte_1K9CONRzjl729a0ij6UyMU",
+      "title": "Cancro allo stomaco avanzato, nuova terapia riduce del 42% il rischio di morte",
+      "evidence": "(Adnkronos) - A Esmo 2026 presentato studio internazionale su sonesitatug vedotin per pazienti pretrattati positivi a Claudina 18.2 - Dalla terza linea in poi, sopravvivenza mediana raddoppia da 5 a 10 mesi",
+      "publishedAt": "2026-10-25T16:16:00.000Z",
+      "feedId": "adnkronos"
+    },
+    {
+      "id": "18e75bc2be6e8447c7e3",
+      "publisher": "Il Sole 24 Ore",
+      "independentGroup": "ilsole24ore.com",
+      "url": "https://www.ilsole24ore.com/art/congresso-lega-giorgetti-credo-un-partito-nazionale-ma-non-nazionalista-AJ0Ru0tB",
+      "title": "Lega, Salvini rieletto segretario con il 75% dei voti. «Stop soldi e armi a Kiev»",
+      "evidence": "Matteo Salvini è stato confermato segretario della Lega, per la quarta volta. Resterà in carica quattro anni, fino al 2030. E’ l’esito del voto del congresso...",
+      "publishedAt": "2026-10-25T10:51:00.000Z",
+      "feedId": "sole24ore-it"
+    },
+    {
+      "id": "a1d65f5b7ba236928ac1",
+      "publisher": "TGcom24",
+      "independentGroup": "mediaset.it",
+      "url": "https://www.tgcom24.mediaset.it/mondo/trump-migranti-proteste-francia-italia-spagna_118132657-202602k.shtml",
+      "title": "Trump: \"Macron sta distruggendo la Francia con i migranti\" | \"Chi crea problemi anche in Italia e Spagna odia questi Paesi\"",
+      "evidence": "Il presidente americano: \"Sono gli ingressi in massa che alimentano le proteste in Europa\"",
+      "publishedAt": "2026-10-25T17:08:40.000Z",
+      "feedId": "tgcom24"
+    },
+    {
+      "id": "5d53106994db75f6d4a4",
+      "publisher": "ANSA",
+      "independentGroup": "ansa",
+      "url": "https://www.ansa.it/canale_saluteebenessere/notizie/focus_tumore/2026/10/25/tumore-gastrico-anticorpo-che-agisce-come-cavallo-di-troia-allunga-sopravvivenza_d47ec00a-81a1-440c-8f30-27c644f9129d.html",
+      "title": "Tumore gastrico, anticorpo che agisce come 'cavallo di Troia' allunga sopravvivenza",
+      "evidence": "In una categoria di pazienti in stadio avanzato, rischio di morte ridotto del 42%",
+      "publishedAt": "2026-10-25T16:01:28.000Z",
+      "feedId": "ansa-salute"
+    },
+    {
+      "id": "d9e7ddccfe83e9e94805",
+      "publisher": "Rai News",
+      "independentGroup": "rai",
+      "url": "https://www.rainews.it/articoli/2026/10/pallone-oro-70-edizione-lotta-ultimo-voto-tra-yamal-messi-e-mbappe-2c877878-e759-41dd-bce6-e9a145a2107f.html",
+      "title": "Pallone d&#x27;Oro, è lotta all&#x27;ultimo voto tra Yamal, Messi e Mbappé",
+      "evidence": "Domani si assegna il premio di France Football, giunto alla 70ª edizione. Premiazione a Londra in onore di Stanley Mattews, il primo vincitore",
+      "publishedAt": "2026-10-25T15:43:00.000Z",
+      "feedId": "rai"
+    },
+    {
+      "id": "c0fc067af0c36dea19b7",
+      "publisher": "Euronews Italia",
+      "independentGroup": "euronews",
+      "url": "https://it.euronews.com/2026/10/25/italia-salvini-riconfermato-segretario-della-lega-basta-armi-allucraina-e-nuovo-simbolo-pe",
+      "title": "Italia, Salvini riconfermato segretario della Lega: \"Basta armi all'Ucraina\" e nuovo simbolo per il partito",
+      "evidence": "Il segretario uscente del Carroccio è stato rieletto con oltre 450 voti contro i 146 dello sfidante Garavaglia. Salvini ha annunciato un nuovo simbolo della Lega e promesso che porterà in Consiglio dei ministri lo stop agli aiuti a Kiev",
+      "publishedAt": "2026-10-25T14:30:36.000Z",
+      "feedId": "euronews-it"
+    },
+    {
+      "id": "b6569feb8e2a77059159",
+      "publisher": "Adnkronos",
+      "independentGroup": "adnkronos",
+      "url": "https://www.adnkronos.com/cronaca/cancro-seno-triplo-negativo-oncologa-fabi-nuove-opzioni-gia-dalla-prima-linea-terapeutica_179smJzUmlYvMpt8sQl6qA",
+      "title": "Cancro seno triplo negativo, oncologa Fabi: \"Nuove opzioni già dalla prima linea terapeutica\"",
+      "evidence": "(Adnkronos) - All’Esmo 2026 presentati nuovi dati su sacituzumab govitecan - I risultati mostrano benefici anche in diversi gruppi di pazienti, comprese le donne con metastasi cerebrali o viscerali",
+      "publishedAt": "2026-10-25T15:17:00.000Z",
+      "feedId": "adnkronos"
+    },
+    {
+      "id": "d6fe326b0702b7a41151",
+      "publisher": "la Repubblica",
+      "independentGroup": "repubblica.it",
+      "url": "https://www.repubblica.it/politica/2026/10/25/news/congresso_lega_giorgetti_critiche_salvini_garavaglia_voto-425674206/",
+      "title": "Lega, Salvini confermato segretario con 465 voti contro i 146 di Garavaglia: “Stop soldi a Kiev”",
+      "evidence": "Secondo e ultimo giorno del congresso. L'intervento del ministro dell’Economia: “Credo in Lega nazionale non nazionalista”. Gli insulti del vicepremier ai giornalisti, protestano Ordine, Fnsi e Stampa parlamentare",
+      "publishedAt": "2026-10-25T11:13:27.000Z",
+      "feedId": "repubblica"
+    },
+    {
+      "id": "3909bceed94d72a196a3",
+      "publisher": "TGcom24",
+      "independentGroup": "mediaset.it",
+      "url": "https://www.tgcom24.mediaset.it/politica/lega-salvini-riconfermato-segretario-con-465-voti_118124062-202602k.shtml",
+      "title": "Lega, Salvini riconfermato segretario con 465 voti: \"Non ci fermeranno mai, dirò in Cdm stop armi e soldi all'Ucraina\"",
+      "evidence": "Il vicepremier ha ricevuto il 76% delle scelte. Lo sfidante Garavaglia fermo a 146 preferenze",
+      "publishedAt": "2026-10-25T15:18:28.000Z",
+      "feedId": "tgcom24"
+    },
+    {
+      "id": "fd265c6b2056cb988090",
+      "publisher": "TGcom24",
+      "independentGroup": "mediaset.it",
+      "url": "https://www.tgcom24.mediaset.it/2026/video/presentato-il-nuovo-simbolo-della-lega-salvini-scherza-vi-piace-se-anche-fosse-no-_118127882-02k.shtml",
+      "title": "Presentato il nuovo simbolo della Lega, Salvini scherza: \"Vi piace? Se anche fosse no...\"",
+      "evidence": "Il nuovo simbolo della Lega diventa \"Lega Italia federale\" su sfondo bianco e blu. L'ha mostrato il segretario riconfermato Matteo Salvini dal palco del congresso chiedendo alla platea: \"Vi piace?\". E aggiunge: \"Siamo in democrazia, se anche fosse no... Scherzo\", aggiunge strappando una risata ai delegati presenti. Nel simbolo la parola \"Lega\" è colorata di blu, \"Italia\" in giallo e \"federale\" in bianco. Fra le tre parole resta la sagoma di Alberto da Giussano con la spada levata. Finora il simbolo era ufficialmente \"Lega per Salvini premier\". Ora sparisce il nome del leader per adattarsi alla nuova legge elettorale che prevede l'indicazione del nome del candidato premier da parte di ogni coalizione, come ha spiegato lo stesso Salvini.",
+      "publishedAt": "2026-10-25T15:13:00.000Z",
+      "feedId": "tgcom24"
+    },
+    {
+      "id": "a0682bcb0f3d0bdb67e9",
+      "publisher": "Adnkronos",
+      "independentGroup": "adnkronos",
+      "url": "https://www.adnkronos.com/politica/salvini-rieletto-segretario-lega_3jOpIORjDNZKvoopX3o2wc",
+      "title": "Salvini rieletto segretario della Lega con 465 voti: Garavaglia si ferma a 146",
+      "evidence": "(Adnkronos) - I risultati del voto del congresso straordinario: \"Oggi comincia un percorso. Non siamo alleati di Serie B\"",
+      "publishedAt": "2026-10-25T14:03:00.000Z",
+      "feedId": "adnkronos"
+    },
+    {
+      "id": "637bb6457e1d9705427c",
+      "publisher": "TGcom24",
+      "independentGroup": "mediaset.it",
+      "url": "https://www.tgcom24.mediaset.it/2026/video/salvini-diro-in-cdm-stop-soldi-e-armi-all-ucraina-_118125722-02k.shtml",
+      "title": "Salvini: \"Dirò in Cdm stop soldi e armi all'Ucraina\"",
+      "evidence": "In merito alla guerra tra Russia e Ucraina, sul tema \"pace e guerra, in questi anni di governo abbiamo sostenuto il popolo ucraino in ogni modo possibile. Ma se mi risceglierete dopo questo congresso, mi darete il mandato di portare al Consiglio dei ministri la posizione chiara della Lega, non possiamo continuare a mandare soldi e armi all'Ucraina\". Lo ha detto il vicepremier e leader della Lega Matteo Salvini, intervenendo alla seconda giornata del Congresso straordinario federale della Lega, dal titolo \"Di lotta e di governo\", a Milano. Salvini ha poi chiesto alla platea di votare per alzata di mano \"chi ritiene che abbia questo mandato\". \"Apposto\".",
+      "publishedAt": "2026-10-25T14:30:00.000Z",
+      "feedId": "tgcom24"
+    },
+    {
+      "id": "3b83801ef4cd63ea624a",
+      "publisher": "Euronews Italia",
+      "independentGroup": "euronews",
+      "url": "https://it.euronews.com/2026/10/25/proteste-in-portogallo-polizia-carica-i-manifestanti-a-lisbona-e-porto-diversi-feriti",
+      "title": "Proteste in Portogallo, polizia carica i manifestanti a Lisbona e Porto: diversi feriti",
+      "evidence": "La polizia è tornata a intervenire contro gli accampamenti al Rossio e in Praça D. João I nella notte di domenica, con diversi arresti e feriti a Lisbona e Porto",
+      "publishedAt": "2026-10-25T10:12:15.000Z",
+      "feedId": "euronews-it"
+    },
+    {
+      "id": "a9e0e7b6f12d93a4aa81",
+      "publisher": "Rai News",
+      "independentGroup": "rai",
+      "url": "https://www.rainews.it/video/2026/10/sassari-accoltellamento-minorenne-ferito-452ba5f4-3ce2-4aa8-92c6-a884f9985dc6.html",
+      "title": "Sassari: accoltellamento davanti al locale, ragazzo di 16 anni ferito da un pugnale a due lame",
+      "evidence": "Per l&#x27;uomo arrestato, non è la prima volta, era già stato in carcere nell&#x27;estate 2025 quando, appena maggiorenne, aveva accoltellato un uomo durante una rissa a una festa di paese",
+      "publishedAt": "2026-10-25T14:27:00.000Z",
+      "feedId": "rai"
+    },
+    {
+      "id": "8bd89b3e3fe941c1653a",
+      "publisher": "Euronews Italia",
+      "independentGroup": "euronews",
+      "url": "https://it.euronews.com/2026/10/25/notte-di-scontri-a-barcellona-100-arresti-saccheggi-e-decine-di-incendi",
+      "title": "Notte di scontri a Barcellona: 100 arresti, saccheggi e decine di incendi",
+      "evidence": "Una protesta giovanile convocata sui social network, ispirata alle mobilitazioni in Francia, è sfociata sabato in scontri violenti con i Mossos d'Esquadra nel centro di Barcellona. Gli incidenti hanno portato a un centinaio di arresti, molti tra minorenni.",
+      "publishedAt": "2026-10-25T08:32:53.000Z",
+      "feedId": "euronews-it"
+    },
+    {
+      "id": "b627618157186e79e6bd",
+      "publisher": "la Repubblica",
+      "independentGroup": "repubblica.it",
+      "url": "https://www.repubblica.it/esteri/2026/10/25/news/brasile_elezioni_ballottaggio_bolsonaro_lula_sondaggi-425673418/",
+      "title": "Brasile, oggi al ballottaggio: per i sondaggi Bolsonaro e Lula alla pari",
+      "evidence": "Ieri niente comizi, solo cortei: la destra sfila in auto sotto casa del golpista Jair",
+      "publishedAt": "2026-10-24T23:00:00.000Z",
+      "feedId": "repubblica"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "0e1f443894fd52c44030",
+      "b": "a0682bcb0f3d0bdb67e9",
+      "expected": "same-development"
+    },
+    {
+      "a": "0e1f443894fd52c44030",
+      "b": "18e75bc2be6e8447c7e3",
+      "expected": "same-development"
+    },
+    {
+      "a": "0e1f443894fd52c44030",
+      "b": "fd265c6b2056cb988090",
+      "expected": "same-event"
+    },
+    {
+      "a": "0e1f443894fd52c44030",
+      "b": "637bb6457e1d9705427c",
+      "expected": "same-event"
+    },
+    {
+      "a": "438f6e4c5beda3060178",
+      "b": "5d53106994db75f6d4a4",
+      "expected": "same-development"
+    },
+    {
+      "a": "438f6e4c5beda3060178",
+      "b": "b6569feb8e2a77059159",
+      "expected": "thematically-related"
+    },
+    {
+      "a": "a1d65f5b7ba236928ac1",
+      "b": "c0fc067af0c36dea19b7",
+      "expected": "different-event"
+    },
+    {
+      "a": "8ee8393c6497fa6700e1",
+      "b": "b627618157186e79e6bd",
+      "expected": "same-event"
+    },
+    {
+      "a": "8ee8393c6497fa6700e1",
+      "b": "7c3bc67a88a6e3c8301f",
+      "expected": "same-event"
+    },
+    {
+      "a": "9eafbe7301d16b22e7be",
+      "b": "a9e0e7b6f12d93a4aa81",
+      "expected": "different-event"
+    },
+    {
+      "a": "3b83801ef4cd63ea624a",
+      "b": "8bd89b3e3fe941c1653a",
+      "expected": "thematically-related"
+    },
+    {
+      "a": "d9e7ddccfe83e9e94805",
+      "b": "b6569feb8e2a77059159",
+      "expected": "different-event"
+    },
+    {
+      "a": "3909bceed94d72a196a3",
+      "b": "d6fe326b0702b7a41151",
+      "expected": "same-development"
+    }
+  ],
+  "provenance": ".tg-artifacts/rehearsals/2026-10-25/prova-ampia/research-trace/1792950991018-catalog-it.json; SHA256 8e066bff77d121efcb60d7c1902ed7d7e5222b4b58c45ef4bce4438ce1ed8c06; source indices [1, 2, 3, 27, 30, 41, 43, 54, 73, 74, 75, 78, 88, 97, 102, 113, 116, 120, 131, 157]. Analyst annotations of archived excerpts only, not independent fact checking. Labels never passed to indexer."
+}

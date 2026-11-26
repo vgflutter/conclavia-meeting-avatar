@@ -11,32 +11,32 @@ const check:SourceEditorCheck={coreSupported:true,coherentSources:true,fresh:tru
 const verify:CoverageRecoveryPorts['verify']=async p=>({checks:Object.fromEntries(p.stories.map(s=>[s.id,check])),context:p.stories.map(s=>({storyId:s.id,brief:'Contesto realmente verificato per il writer.',sourceUrls:check.sourceUrls}))});
 const signal=()=>new AbortController().signal;
 
-test('four valid items trigger immediate supplementation to six and retain reviewed evidence and context',async()=>{
+test('two valid items trigger bounded supplementation to three and retain reviewed evidence and context',async()=>{
  const saved:CoverageRecoveryState[]=[],requested:number[]=[];
- const result=await recoverDailyCoverage(product,{now:()=>now,signal:signal(),find:async c=>{requested.push(c.missing);if(c.round===2){assert.equal(c.retained.stories.length,4);assert.match(c.feedback,/missing/u);}return c.round===1?pool(['a','b','c','d']):pool(['e','f']);},verify,save:async s=>{saved.push(s);}});
- assert.deepEqual(requested,[6,2]);assert.equal(result.stories.length,6);assert.equal(result.retrievedContext?.length,6);
- assert.deepEqual(saved.filter(s=>s.rounds.at(-1)?.status==='completed').map(s=>s.retained.stories.length),[4,6]);
- assert.equal(new Set(result.stories.map(s=>s.id)).size,6);assert.equal(saved[1].retained.stories.length,4);
+ const result=await recoverDailyCoverage(product,{now:()=>now,signal:signal(),find:async c=>{requested.push(c.missing);if(c.round===2){assert.equal(c.retained.stories.length,2);assert.match(c.feedback,/missing/u);}return c.round===1?pool(['a','b']):pool(['c']);},verify,save:async s=>{saved.push(s);}});
+ assert.deepEqual(requested,[3,1]);assert.equal(result.stories.length,3);assert.equal(result.retrievedContext?.length,3);
+ assert.deepEqual(saved.filter(s=>s.rounds.at(-1)?.status==='completed').map(s=>s.retained.stories.length),[2,3]);
+ assert.equal(new Set(result.stories.map(s=>s.id)).size,3);assert.equal(saved.find(s=>s.rounds[0]?.status==='completed')!.retained.stories.length,2);
 });
 test('unchanged rejected candidates are not rerolled, and a second deficit automatically uses the third round',async()=>{
  const seen:string[][]=[],states:CoverageRecoveryState[]=[];
- const result=await recoverDailyCoverage(product,{now:()=>now,signal:signal(),find:async c=>c.round===1?pool(['a','b','c','d','bad']):c.round===2?pool(['bad','e']):pool(['f']),verify:async p=>{seen.push(p.stories.map(s=>s.headline));return {checks:Object.fromEntries(p.stories.map(s=>[s.id,s.headline.endsWith('bad')?{...check,fresh:false,reason:'Evento precedente alla finestra temporale: non è una notizia nuova.'}:check]))};},save:async s=>{states.push(s);}});
- assert.equal(result.stories.length,6);assert.equal(seen.length,3);
+ const result=await recoverDailyCoverage(product,{now:()=>now,signal:signal(),find:async c=>c.round===1?pool(['a','bad']):c.round===2?pool(['bad','b']):pool(['c']),verify:async p=>{seen.push(p.stories.map(s=>s.headline));return {checks:Object.fromEntries(p.stories.map(s=>[s.id,s.headline.endsWith('bad')?{...check,fresh:false,reason:'Evento precedente alla finestra temporale: non è una notizia nuova.'}:check]))};},save:async s=>{states.push(s);}});
+ assert.equal(result.stories.length,3);assert.equal(seen.length,3);
  assert.ok(!seen[1].some(s=>s.endsWith('bad')));assert.equal(states.at(-1)!.rounds.length,3);
  assert.equal(states.at(-1)!.rounds[0].checks&&Object.values(states.at(-1)!.rounds[0].checks!).filter(c=>!c.fresh).length,1);
 });
 test('a restart resumes the saved counter and valid stories instead of restarting a paid cycle',async()=>{
  let initial:CoverageRecoveryState|undefined;
  const interrupted=new Error('Provider quota unavailable');
- await assert.rejects(recoverDailyCoverage(product,{now:()=>now,signal:signal(),find:async c=>{if(c.round===2)throw interrupted;return pool(['a','b','c','d']);},verify,save:async s=>{initial=s;}}),/quota/u);
- assert.equal(initial!.rounds.length,2);assert.equal(initial!.retained.stories.length,4);
+ await assert.rejects(recoverDailyCoverage(product,{now:()=>now,signal:signal(),find:async c=>{if(c.round===2)throw interrupted;return pool(['a','b']);},verify,save:async s=>{initial=s;}}),/quota/u);
+ assert.equal(initial!.rounds.length,2);assert.equal(initial!.retained.stories.length,2);
  const rounds:number[]=[];
- const result=await recoverDailyCoverage(product,{initial,now:()=>now,signal:signal(),find:async c=>{rounds.push(c.round);return pool(['e','f']);},verify,save:async()=>{}});
- assert.deepEqual(rounds,[3]);assert.equal(result.stories.length,6);
+ const result=await recoverDailyCoverage(product,{initial,now:()=>now,signal:signal(),find:async c=>{rounds.push(c.round);return pool(['c']);},verify,save:async()=>{}});
+ assert.deepEqual(rounds,[2]);assert.equal(result.stories.length,3);
 });
 test('failed supplementation stays explicit after three rounds, and service failures never become positive checks',async()=>{
  let calls=0,last:CoverageRecoveryState|undefined;
- await assert.rejects(recoverDailyCoverage(product,{now:()=>now,signal:signal(),find:async()=>{calls++;return pool(['a','b','c','d']);},verify,save:async s=>{last=s;}}),/3 giri: 4\/6/u);
+ await assert.rejects(recoverDailyCoverage(product,{now:()=>now,signal:signal(),find:async()=>{calls++;return pool(['a','b']);},verify,save:async s=>{last=s;}}),/3 giri: 2\/3/u);
  assert.equal(calls,3);assert.equal(last!.rounds.length,3);
  calls=0;await assert.rejects(recoverDailyCoverage(product,{now:()=>now,signal:signal(),find:async()=>{calls++;throw Error('OpenAI API 429 credits exhausted');},verify:async()=>{assert.fail('No source review');},save:async()=>{}}),/429/u);assert.equal(calls,1);
 });
@@ -60,9 +60,9 @@ test('one or two supplement candidates may pass their local temporal checks with
  const {requireFreshCandidates}=await import('../../src/lib/tg/freshness');
  const {requireDailyCoverage}=await import('../../src/lib/tg/editorial');
  const small=pool(['e','f']);
- assert.throws(()=>requireFreshCandidates(small,now,[]),/sufficienti/u);
+ assert.doesNotThrow(()=>requireFreshCandidates(small,now,[]),'Freshness does not impose its own story count');
  assert.doesNotThrow(()=>requireFreshCandidates(small,now,[],{allowPartial:true}));
- assert.throws(()=>requireDailyCoverage(product,small),/da 6 a 9/u);
+ assert.throws(()=>requireDailyCoverage(product,small),/da 3 a 9/u);
  const stale=structuredClone(small);stale.sources=stale.sources.map(s=>({...s,publishedAt:new Date(now.getTime()-25*3600000).toISOString()}));
  assert.throws(()=>requireFreshCandidates(stale,now,[],{allowPartial:true}),/nessuna fonte nuova/u);
 });

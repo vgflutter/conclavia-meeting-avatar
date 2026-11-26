@@ -8,7 +8,6 @@ import {produceTg,type TgProductionPorts} from '../../src/lib/tg/pipeline';
 import {freshnessFixture} from './freshness-fixture';
 import {tgSpeechPlan} from '../../src/lib/tg/speech-plan';
 import {reviewEditionScript} from '../../src/lib/tg/agents';
-import {DAILY_TIMELINE_POLICY} from '../../src/lib/tg/freshness';
 import {DAILY_NARRATIVE_POLICY,DAILY_NARRATIVE_REVIEW,DAILY_REVIEW_GENERATION,DAILY_CONTEXT_POLICY} from '../../src/lib/tg/narrative-policy';
 import type {TgJob,TgManifest,TgScript} from '../../src/lib/tg/types';
 
@@ -76,13 +75,10 @@ test('real B adapter sees complete narration and score, without checker A conclu
  const j=reviewFixture(now);let calls=0;
  t.mock.method(globalThis,'fetch',async(_url:Parameters<typeof fetch>[0],init?:RequestInit)=>{
   calls++;const request=JSON.parse(String(init?.body));assert.equal(request.text.format.name,'tg_script_review_b');assert.equal(request.store,false);
-  assert.equal(request.reasoning.effort,'medium');assert.equal(request.text.verbosity,'low');
-  assert.ok(request.instructions.includes(DAILY_TIMELINE_POLICY));
-  assert.ok(request.instructions.includes(DAILY_CONTEXT_POLICY));
-  assert.ok(request.instructions.includes(DAILY_NARRATIVE_REVIEW));
-  assert.ok(request.input.includes(JSON.stringify(dailyGreeting(j.product.language,j.date,j.product.productionStandard==='cdaily-v1'?'reviewed':undefined))));
-  assert.match(request.input,/do not demand a numeric date, year or weekday/);
-  assert.ok(request.input.includes(scoredNarration(j.script!).narrationText.split('\n')[0]));assert.ok(request.input.includes('<mood:attention'));assert.ok(request.instructions.includes('independent editor B'));assert.match(request.instructions,/Compare informational propositions/);assert.match(request.instructions,/assess priority as well as correctness/);
+  assert.equal(request.model,'gpt-6.1-sol');assert.equal(request.reasoning.effort,'low');assert.equal(request.text.verbosity,'low');
+  assert.ok(request.instructions.includes(DAILY_CONTEXT_POLICY));assert.ok(request.instructions.includes(DAILY_NARRATIVE_REVIEW));
+  const material=JSON.parse(request.input);assert.deepEqual(material.script,{sentences:j.script!.sentences});assert.deepEqual(material.selectedStories,j.research!.stories.map(({id})=>({id})));assert.equal('score' in material,false);
+  assert.ok(request.instructions.includes('Only materially misleading'));assert.doesNotMatch(request.input,/checkedStoryClaims|researchRequired|rawOutput/);
   return Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(judgement(j.script!))}]}]});
  });
  try{const result=await reviewEditionScript(j.product,j.date,j.research!,j.script!,{data:[],sources:j.audit!.sources.length?j.audit!.sources:j.research!.sources.map(s=>({url:s.url,title:s.title})),webByStory:{}},new AbortController().signal,now);assert.equal(result.passed,true);assert.equal(calls,1);assert.equal(scriptReviewIsCurrent({...j,scriptReview:result},now),true);}

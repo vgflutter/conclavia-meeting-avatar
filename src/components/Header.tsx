@@ -11,6 +11,7 @@ import styles from "./Header.module.css";
 export function Header() {
   const { locale, setLocale } = useTranslations();
   const pathname = usePathname();
+  const daily = pathname === "/podcast/tg" || pathname.startsWith("/podcast/tg/");
   const hidden = pathname === "/podcast/tg/render" || pathname.startsWith("/meeting-room/") || /^\/podcast\/[^/]+\/broadcast\/?$/u.test(pathname);
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -37,7 +38,7 @@ export function Header() {
   ] : [];
   const createHref = area === "podcast" ? "/podcast/new" : "/meetings/new";
   const createLabel = area === "podcast" ? it ? "Nuovo podcast" : "New podcast" : it ? "Nuovo meeting" : "New meeting";
-  return <header ref={headerRef} className={styles.header} data-testid="workspace-header" data-area={area}>
+  return <header ref={headerRef} className={styles.header} data-testid="workspace-header" data-area={area} data-product={daily ? 'daily' : undefined}>
     <div className={styles.topline}>
       <Link href="/" aria-label={it ? "Conclavia · Tutte le aree" : "Conclavia · All areas"} className={styles.brand}>
         <Image src="/brand/logo.svg" alt="Conclavia" width={1800} height={420} priority />
@@ -45,7 +46,7 @@ export function Header() {
       <div className={styles.tools}>
         <label className="sr-only" htmlFor="interface-language">{it ? "Lingua dell’interfaccia" : "Interface language"}</label>
         <select id="interface-language" value={locale} onChange={event => setLocale(event.target.value as Locale)}><option value="en">EN</option><option value="it">IT</option></select>
-        {(area === "meeting" || area === "podcast") && pathname !== createHref && <Link href={createHref} className={styles.create}>{createLabel}<span aria-hidden="true">＋</span></Link>}
+        {!daily && (area === "meeting" || area === "podcast") && pathname !== createHref && <Link href={createHref} className={styles.create}>{createLabel}<span aria-hidden="true">＋</span></Link>}
       </div>
     </div>
     <nav className={styles.areas} aria-label={it ? "Navigazione principale" : "Primary navigation"}>
@@ -55,7 +56,7 @@ export function Header() {
         ["onboarding", "/onboarding", "Onboarding"],
       ].map(([id, href, label]) => <Link key={id} href={href} data-area={id} aria-current={area === id ? "page" : undefined}><span className={styles.areaDot} aria-hidden="true" />{label}</Link>)}
     </nav>
-    {sections.length > 0 && <div className={styles.sectionRow}>
+    {!daily && sections.length > 0 && <div className={styles.sectionRow}>
       <span className={styles.areaName}>{area === "meeting" ? it ? "AREA MEETING" : "MEETING AREA" : it ? "AREA PODCAST" : "PODCAST AREA"}</span>
       <nav className={styles.sections} aria-label={area === "meeting" ? it ? "Navigazione meeting" : "Meeting navigation" : it ? "Navigazione podcast" : "Podcast navigation"}>
         {sections.map(section => <Link key={section.href} href={section.href} aria-current={section.active ? "page" : undefined}>{section.label}</Link>)}

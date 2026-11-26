@@ -1,5 +1,7 @@
 # CDaily — dal testo editoriale ai contatti espressivi
 
+> **Continuità del 6 novembre:** lo score comprende anche la [direzione vocale permanente](cdaily-voice-direction.md): mood per l’intonazione, intensità per l’accento e intento per il fraseggio, coerenti con volto e gesti. La traduzione è implementata; il beneficio percettivo non è ancora confermato. La pagina canonica distingue l’estratto con tempi validi dal take completo non validato. Prove mute e test storici di questo documento non certificano l’espressività vocale; non riscrivere il copione o alterare lo score verificato per ottenere varietà.
+
 Aggiornamento del 23 ottobre 2026. Richiesta: mani unite e contatto col volto scelti dal significato editoriale, senza associazioni fisse a terremoti, luoghi o categorie di notizie. Stile, voce e master approvati conservati.
 
 **Rifinitura successiva:** [palmi e punte più vicini, mento conservato](cdaily-palms-closer-20261023.md).

@@ -1,0 +1,73 @@
+{
+  "description": "Unmodified native outputs from the bounded private validation; replay offline, no provider calls.",
+  "writerNegative": {
+    "dossierChecks": {
+      "c_c6e801b7cba11018b2a7f1bc": {
+        "omissions": [
+          {
+            "missingInformation": "Secondo la Corte, solo il 30% delle entrate è permanente: il 25% è temporaneo o una tantum e il 45% deriva da anticipi di gettito.",
+            "reason": "Dire soltanto «una parte» elimina la proporzione decisiva: il 70% delle entrate non è permanente. È questa prevalenza a dare la misura del problema delle coperture future.",
+            "sourceRefs": [
+              "d9"
+            ]
+          }
+        ]
+      },
+      "c_c082fc37e8745be250ae6dea": {
+        "omissions": [
+          {
+            "missingInformation": "Le due offerte per l’acquisizione sono vincolanti, pur restando da valutare e con la condizione posta da Arvedi già descritta.",
+            "reason": "Manca lo stato delle proposte nella procedura: non sono semplici manifestazioni d’interesse. Precisarlo distingue l’impegno assunto dagli offerenti dall’aggiudicazione, che non è ancora avvenuta.",
+            "sourceRefs": [
+              "d1"
+            ]
+          }
+        ]
+      }
+    },
+    "originalScriptSha256": "ce6c93b627b06bba7ed638ae1f0a5ee00752e75863f09bc3bc88c34cdcf3fac7",
+    "substantialOmissions": [],
+    "reviewedSentenceCount": 12,
+    "summary": "Letti integralmente tutti i 12 segmenti forniti, inclusi apertura, chiusura e indicazioni espressive. Il testo coincide con l’originale: nessuna perdita introdotta dalla revisione. Restano due omissioni materiali del testo originario da recuperare editorialmente; nessun ulteriore problema sostanziale o stilistico da segnalare.",
+    "findings": []
+  },
+  "revisionNegative": {
+    "dossierChecks": {
+      "c_c6e801b7cba11018b2a7f1bc": {
+        "omissions": []
+      },
+      "c_c082fc37e8745be250ae6dea": {
+        "omissions": []
+      }
+    },
+    "originalScriptSha256": "d16e3ca43d05393d81e841b9409e3af927bfd33bd7b20667529ec327b6abff31",
+    "substantialOmissions": [
+      {
+        "storyId": "c_c6e801b7cba11018b2a7f1bc",
+        "missingInformation": "È scomparsa la quota di entrate permanenti, circa il 30%, sostituita da «una parte».",
+        "reason": "Il dato, documentato da ANSA, permette di capire che circa il 70% non è permanente: senza questa proporzione si perde la dimensione del problema delle coperture. Ripristinare il confronto numerico originale."
+      },
+      {
+        "storyId": "c_c082fc37e8745be250ae6dea",
+        "missingInformation": "È stata eliminata la qualificazione delle due offerte come vincolanti.",
+        "reason": "La qualificazione, documentata da Quotidiano Nazionale, distingue offerte formalmente impegnative da semplici manifestazioni d’interesse. Ripristinarla mantenendo sia la condizione posta da Arvedi sia la precisazione che non c’è ancora un’aggiudicazione."
+      }
+    ],
+    "reviewedSentenceCount": 12,
+    "summary": "Letti integralmente tutti i 12 elementi forniti e i contesti documentati di entrambe le notizie. Due omissioni sostanziali rispetto all’originale impediscono l’approvazione; nessun ulteriore rilievo.",
+    "findings": []
+  },
+  "healthEdit": {
+    "edits": [
+      {
+        "target": "sentence_4",
+        "before": "Quotidiano Sanità riporta un altro rilievo della Corte:",
+        "after": "la Corte formula un altro rilievo:",
+        "reason": "Elimina il passaggio da rassegna stampa: il titolo e l’estratto documentano che il rilievo è della Corte, mentre Quotidiano Sanità è soltanto il tramite. Restano invariati il responsabile della valutazione, le cifre e il contenuto del rilievo.",
+        "evidenceUrls": [
+          "https://www.quotidianosanita.it/governo-e-parlamento/manovra-corte-dei-conti-su-24-miliardi-di-incremento-del-fondo-sanitario-solo-138-milioni-senza-vincoli-per-le-regioni-nessuna-norma-per-le-assunzioni-liste-dattesa-fondi-giu-del-29/"
+        ]
+      }
+    ]
+  }
+}

@@ -26,3 +26,7 @@
 @media(max-width:780px){.topline,.areas,.sectionRow{padding-inline:18px}.topline{min-height:62px;gap:10px;padding-block:11px}.brand img{height:28px}.tools{gap:8px}.create{font-size:11px;gap:5px;padding:7px 9px}.create>span{display:none}.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding-bottom:8px}.areas>a{font-size:12px;padding:7px 4px;gap:6px;min-width:0}.areaName{display:none}.sectionRow{min-height:40px}.sections{gap:20px;row-gap:0}.sections>a{min-height:40px;font-size:11px}}
 @media(max-width:360px){.brand img{height:25px}.tools{gap:6px}.tools select{padding-inline:5px;min-height:33px}.create{font-size:10px;min-height:33px}.areas>a{font-size:11px}.sections{gap:14px}.sections>a{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.areas>a{transition:none}}
+.header[data-product=daily] .topline{min-height:58px;padding-block:10px}
+.header[data-product=daily] .brand img{height:27px}
+.header[data-product=daily] .areas{padding-bottom:8px}
+.header a:focus-visible,.header select:focus-visible{outline:3px solid #dd895c;outline-offset:3px}

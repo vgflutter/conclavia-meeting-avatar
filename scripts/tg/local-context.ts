@@ -5,6 +5,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {parseAgentSchedule} from '../../src/lib/tg/agent-schedule';
 import {localEditionDate} from '../../src/lib/tg/schedule';
+import {CENTRAL_EVIDENCE_HOURS,eventItalia} from '../../src/lib/tg/editorial-profile';
 import {TG_FEEDS} from '../../src/lib/tg/sources';
 import {dailyGreeting,dailyClosing,auditTargets,auditSchema,scriptDigest} from '../../src/lib/tg/editorial';
 import {DAILY_OPENING_PAUSE_SECONDS} from '../../src/lib/tg/opening-pause';
@@ -16,7 +17,7 @@ async function main(){
  const plan=parseAgentSchedule(JSON.parse(await readFile('config/tg/daily-agent.json','utf8')));
  const product=plan.product,date=localEditionDate(new Date(),product.timezone);
  const directory=path.resolve('.tg-artifacts/context',date);await mkdir(directory,{recursive:true,mode:0o700});
- const policy=await readFile('docs/tg/cdaily-editorial-standard-20261025.md','utf8');
+ const policy=(await readFile('docs/tg/cdaily-editorial-standard-20261025.md','utf8'))+'\n'+await readFile('docs/tg/cdaily-quick-start.md','utf8');
  const feeds=TG_FEEDS.filter(f=>f.edition===product.edition);
  const context={version:1,date,edition:product.edition,timezone:product.timezone,productionTime:product.productionTime,
   editorialProfile:product.editorialProfile,productionMode:product.productionMode??'full',textReviewMode:product.textReviewMode??'ai',model:plan.editorialModel,
@@ -30,17 +31,18 @@ async function main(){
   `Edizione: ${product.edition}. Fuso: ${product.timezone}. Avvio Mac: ${product.productionTime}. Percorso: ${context.productionMode}. Verifica testo: ${context.textReviewMode}.`,
   `Catalogo: ${context.catalog.feeds} feed, ${context.catalog.originGroups} gruppi dichiarati. I controlli sul singolo fatto devono verificare anche eventuale sindacazione.`,'',
   '## Testo fisso generato dal codice','',context.opening,'',
-  `Pausa di regia: ${DAILY_OPENING_PAUSE_SECONDS} secondi, da misurare dopo il consenso ai media. Non pronunciarla.`,'',
+  `Pausa di regia: ${DAILY_OPENING_PAUSE_SECONDS} secondi, da verificare nel timing audio effettivo. Non pronunciarla.`,'',
   context.closing.map(s=>s.text).join(' '),'',
   '## Contratto per questa edizione','',
-  '- Italia al centro; estero solo con impatto italiano verificato o eccezione mondiale motivata. World è un prodotto distinto.',
-  '- Profilo italia-morning-v2: obiettivo 5–7 minuti, almeno sei notizie, normalmente 6–8 e massimo nove. Master minimo 4:30 e inferiore a 10:00. Bacino di riserva prima della selezione; nessun riempitivo.',
+  '- Pubblico italiano generalista, grandi eventi internazionali per rilevanza propria; nessuna percentuale nazionale o quota per categoria.',
+  eventItalia(product)?'- Profilo italia-events-v3: massimo otto notizie senza obbligo di riempirle, durata naturale secondo le prove utili. Limiti tecnici: almeno una notizia corroborata, master minimo 1:00 e inferiore a 10:00, bacino schema massimo 18. Nessun riempitivo.':'- Profilo legacy: conservare la copertura e i limiti del prodotto congelato.',
+  eventItalia(product)?'- RSS → catalogo → selettore → arricchimento → ricerca/corroborazione → writer → revisione narrativa (edizioni dall’11 novembre 2026) → A/B. L’arricchimento conserva candidate e priorità, usa tutto il catalogo e non certifica le proposte. Usa i consumi e i budget ordinari.':'- Percorso legacy senza la nuova chiamata di arricchimento.',
   '- Spiegare protagonisti, sviluppo nuovo e contesto per non esperti. Fatti, dichiarazioni e incertezze distinti; nessuna promessa di imparzialità infallibile.',
-  '- Sviluppo nelle ultime 24 ore, riscontri entro 36 ore e confronto con l’archivio realmente pubblicato. Evoluzioni ammesse; vecchi fatti non diventano nuovi cambiando data.',
-  '- Ogni clausola conserva text, mood, intensity, intent, speaker, storyId e sourceIds. Il planner sceglie gesti variati o quiete; nessuna posa fissa per categoria di notizia.',
+  `- Fatto centrale sostenuto da due origini realmente indipendenti pubblicate entro ${CENTRAL_EVIDENCE_HOURS} ore. Stato attuale, latest e ricevute ancora validi; nessuna data rinnovata localmente. ${eventItalia(product)?'Ogni edizione è autonoma, senza obbligo di novità rispetto alla precedente.':'Conservare gli altri requisiti temporali del profilo legacy.'}`,
+  '- Lo score corrente conserva text, mood, intensity, intent, voice {tone, pace}, speaker, storyId e sourceIds. Voce e volto sono scelte distinte dello stesso passaggio; il planner sceglie gesti variati o quiete, senza pose fisse per categoria. Gli score storici restano compatibili.',
   '- Un solo puntamento verso i commenti in chiusura. Tempi, labiale e durata reale dipendono dall’audio futuro.',
-  '- Scrittura + sintesi social in un solo passaggio, poi A (fatti/attualità) e B (rilettura completa separata). manual aggiunge il tuo OK; ai conserva A/B e prosegue.',
-  '- Non copiare notizie, mood o prove di ieri nel copione di oggi. Riutilizzare funzioni, schemi e controlli; ogni fatto nuovo richiede prove odierne.',
+  '- Writer e sintesi social invariati. Dall’11 novembre Daily aggiunge una sola revisione del parlato: stesso contenuto e scaletta, bozza conservata, B controlla anche le omissioni sostanziali; su fallimento ritorno alla bozza e normali A/B. manual aggiunge il tuo OK; ai conserva A/B e prosegue.',
+  '- Non copiare notizie, mood o prove di ieri nel copione di oggi. Riutilizzare funzioni, schemi e controlli; ogni fatto richiede prove ancora ammissibili e verifica dello stato corrente.',
   '- Audio e video sono fuori dal lavoro di preparazione locale. Nessun cambio a voce Alex 2, identità o studio approvati.','',
   '## Riferimenti da aprire solo per il passaggio necessario','',
   '- Entrata rapida: docs/tg/cdaily-quick-start.md.',

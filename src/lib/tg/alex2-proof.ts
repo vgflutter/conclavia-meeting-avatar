@@ -19,7 +19,7 @@ export function alex2SynthesisVerified(env:Record<string,string|undefined>=proce
     for(let i=44;i+1<bytes.length;i+=2){const sample=Math.abs(bytes.readInt16LE(i)/32768);power+=sample*sample;peak=Math.max(peak,sample);if(sample>.995)clipped++;}
     const count=(bytes.length-44)/2;
     const legacy=proof.version===1&&proof.text===ALEX2_PROBE_TEXT&&proof.words?.length===tokens.length;
-    const measured=proof.version===2&&typeof proof.text==='string'&&proof.text.length>0&&proof.text.length<=4000&&['elevenlabs-native-characters','whisper-1-verified-anchors'].includes(proof.alignmentSource);
+    const measured=proof.version===2&&typeof proof.text==='string'&&proof.text.length>0&&proof.text.length<=4000&&['elevenlabs-native-characters','whisper-1-verified-anchors','elevenlabs-native-characters+whisper-1-verified-anchors'].includes(proof.alignmentSource);
     if(!legacy&&!measured)return false;
     punctuateSpeechWordAnchors([proof.text],proof.words);
     return proof.configSha256===alex2ConfigDigest(config)

@@ -1,0 +1,2757 @@
+{
+  "provenance": "Actual archived RSS item decisions from 30/31 October 2026. Original XML and author/byline fields for rejected items were not saved. Tests reconstruct only recorded URL, title and publication date; they do not recreate independent editorial origins or claim factual admission.",
+  "snapshots": [
+    {
+      "jobId": "6ae42ef23a80c1de325ac39c",
+      "feeds": [
+        {
+          "file": ".tg-artifacts/6ae42ef23a80c1de325ac39c/selection-trace/1793339123206-69862f9a-375e-4220-aa04-204f14383bee-rss-feed.json",
+          "sha256": "7cc88f15c5ba177261209491a4bd83da55cc095dd7c4226883d195249cff12bc",
+          "feedId": "ansa-cronaca",
+          "at": "2026-10-30T05:45:22.964Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 39,
+              "originalUrl": "https://www.ansa.it/sito/notizie/cronaca/2026/10/29/alla-presidente-semenzato-litalian-political-awards-2026_fb7a4454-c247-4dbe-b308-e19d4380e709.html",
+              "originalDate": "Thu, 29 Oct 2026 10:36:28 +0100",
+              "title": "Alla presidente Semenzato l'Italian Political Awards 2026",
+              "evidence": "",
+              "sourceId": "b8422d36c51d6859f964",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/6ae42ef23a80c1de325ac39c/selection-trace/1793339123141-73ba0e94-5f18-437f-bec3-e5a5055db781-rss-feed.json",
+          "sha256": "50f43f30f8dd4076404e5b8b10765aa4ccec1070f99f79ebf435ccc998a9ac9c",
+          "feedId": "repubblica",
+          "at": "2026-10-30T05:45:22.964Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 24,
+              "originalUrl": "https://www.repubblica.it/economia/dossier/manovra-finanziaria-legge-di-bilancio/2026/10/29/news/pensioni_fdi_forza_italia_attaccano_quota_100_lega-425685711/",
+              "originalDate": "Thu, 29 Oct 2026 21:09:48 +0000",
+              "title": "Pensioni, FdI e Forza Italia all’attacco della nuova Quota 100. La Lega: decisione già presa",
+              "evidence": "",
+              "sourceId": "6be169013e9e8ea762b8",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/6ae42ef23a80c1de325ac39c/selection-trace/1793339123104-e8c3ceff-3ac3-4077-a9d3-e9699241f03c-rss-feed.json",
+          "sha256": "6d704f3d45b6f1976364eb7ead6e59dac05c8259dcafd6f748e6b6bab14ee659",
+          "feedId": "rai",
+          "at": "2026-10-30T05:45:22.964Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 14,
+              "originalUrl": "https://www.rainews.it/rubriche/world24/video/2026/10/World24-del-29102026-5f360575-635a-440a-b426-4c1dab9c54ea.html",
+              "originalDate": "Thu, 29 Oct 2026 21:24:25 GMT",
+              "title": "World24 del 29/10/2026",
+              "evidence": "",
+              "sourceId": "490194ea978bda97b53c",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 30,
+              "originalUrl": "https://www.rainews.it/rubriche/economia24/video/2026/10/Economia24-del-29102026-e777f06c-5375-4362-a272-e159688f0b44.html",
+              "originalDate": "Thu, 29 Oct 2026 17:34:17 GMT",
+              "title": "Economia24 del 29/10/2026",
+              "evidence": "",
+              "sourceId": "6caa5761fa1e80e130e7",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/6ae42ef23a80c1de325ac39c/selection-trace/1793339123164-20e4272d-b75f-474f-94be-c1e80242afdf-rss-feed.json",
+          "sha256": "095f78bd5159d022a10af3ac5dd1d2ead621c81359131e6b4450a4bf040ebb46",
+          "feedId": "tgcom24",
+          "at": "2026-10-30T05:45:22.964Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 11,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/a-bologna-si-e-celebrato-il-mortadella-day_118320271-02k.shtml",
+              "originalDate": "Thu, 29 Oct 2026 19:54:00 GMT",
+              "title": "A Bologna si è celebrato il Mortadella day",
+              "evidence": "",
+              "sourceId": "7a52313653f2188a9404",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 21,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/vigili-del-fuoco-a-roma-le-nuove-divise-raccontano-la-storia-del-corpo_118312192-02k.shtml",
+              "originalDate": "Thu, 29 Oct 2026 18:13:00 GMT",
+              "title": "Vigili del Fuoco, a Roma le nuove divise raccontano la storia del Corpo",
+              "evidence": "",
+              "sourceId": "82bcecb69fed911a62fb",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 23,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/l-ex-ilva-di-taranto-deve-fermarsi_118311822-02k.shtml",
+              "originalDate": "Thu, 29 Oct 2026 18:04:00 GMT",
+              "title": "L'ex Ilva di Taranto deve fermarsi",
+              "evidence": "",
+              "sourceId": "4c658f974b6d18d2929e",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 26,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/scioperi-30-ottobre-si-scende-in-piazza-in-40-citta-allerta-massima-per-la-sicurezza_118311811-02k.shtml",
+              "originalDate": "Thu, 29 Oct 2026 17:50:00 GMT",
+              "title": "Scioperi 30 ottobre, si scende in piazza in 40 città: allerta massima per la sicurezza",
+              "evidence": "",
+              "sourceId": "2c4330222339b8f8d328",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 27,
+              "originalUrl": "https://www.tgcom24.mediaset.it/mondo/foto/elicottero-militare-italiano-precipita-in-bosnia-ci-sono-vittime_118311231-202602k.shtml",
+              "originalDate": "Thu, 29 Oct 2026 17:37:41 GMT",
+              "title": "Elicottero militare italiano precipita in Bosnia: ci sono vittime",
+              "evidence": "",
+              "sourceId": "6264a80078f911416dbc",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/6ae42ef23a80c1de325ac39c/selection-trace/1793339123177-44820a12-22ed-449c-ba72-50abd0b3b1d6-rss-feed.json",
+          "sha256": "af9ca52c9f4cfd317e09f4a75f03b528130852fdcbe21ccaeee3761a5114eb45",
+          "feedId": "ansa-home",
+          "at": "2026-10-30T05:45:22.964Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 17,
+              "originalUrl": "https://www.ansa.it/sito/podcast/la-storia-nell-armadio/2026/10/29/blu_4abfd2b8-269a-4f19-bb53-9eab46a32bf7.html",
+              "originalDate": "Thu, 29 Oct 2026 15:33:41 +0100",
+              "title": "La storia nell'armadio | Alla scoperta dei colori: il blu",
+              "evidence": "",
+              "sourceId": "8b51c3773225ecaa037e",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/6ae42ef23a80c1de325ac39c/selection-trace/1793339123267-62143424-6cf3-495c-8371-c715d526a7f7-rss-feed.json",
+          "sha256": "85d2784370c9e50633c8523fbf135e7cbd07b3fc230be7dfd237d26b51ab09aa",
+          "feedId": "domani",
+          "at": "2026-10-30T05:45:22.964Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 1,
+              "originalUrl": "https://www.editorialedomani.it/economia/manovra-meloni-2026-commento-conte-schlein-capolargo-occasione-crtkcf1m",
+              "originalDate": "Thu, 29 Oct 2026 19:55:17 GMT",
+              "title": "La manovra di Meloni ha fatto un regalo al campo largo. Conte e Schlein lo sapranno sfruttare?",
+              "evidence": "",
+              "sourceId": "2d378705ddcfb0a5bf7d",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 13,
+              "originalUrl": "https://www.editorialedomani.it/sport/san-siro-nuovo-stadio-italia-europei-2032-turchia-milano-inter-kuv05j3l",
+              "originalDate": "Thu, 29 Oct 2026 19:08:26 GMT",
+              "title": "San Siro si fa nuovo, ma gli altri stadi? Per Euro 2032 la strada è ancora lunga",
+              "evidence": "",
+              "sourceId": "c2217240a1ea08f6448c",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 30,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/mercati-brasile-diritti-ambiente-welfare-uyc2ah3v",
+              "originalDate": "Thu, 29 Oct 2026 13:00:59 GMT",
+              "title": "Se i mercati in Brasile tifano contro diritti, ambiente e welfare",
+              "evidence": "",
+              "sourceId": "337e6ddd3bbba11bb7d0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 51,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/serbia-studenti-dopo-vucic-premier-srdanovic-ue-q16ywa4b",
+              "originalDate": "Wed, 28 Oct 2026 19:46:17 GMT",
+              "title": "Il dopo Vučić. L’Ue non travisi gli Studenti, democratici ma nazionalisti",
+              "evidence": "",
+              "sourceId": "0bfabfc7dd63435d13a5",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 58,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/il-cibo-scotta-sempre-piu-se-il-clima-moltiplica-lo-sfruttamento-bpfxwi0g",
+              "originalDate": "Wed, 28 Oct 2026 18:45:06 GMT",
+              "title": "Il cibo scotta sempre più: se il clima moltiplica lo sfruttamento",
+              "evidence": "",
+              "sourceId": "4a9f1e01fedd5d693053",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 74,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/diritto-internazionale-scontro-geopolitico-europa-k1aouicn",
+              "originalDate": "Wed, 28 Oct 2026 09:36:45 GMT",
+              "title": "Diritto internazionale vs scontro geopolitico: l’asso nella manica dell’Europa",
+              "evidence": "",
+              "sourceId": "d2e4f9e3e1501c3cd509",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 79,
+              "originalUrl": "https://www.editorialedomani.it/giustizia/imputabilita-ed-etichettamento-il-decreto-sicurezza-e-antiscientifico-la-percezione-che-manca-ai-minori-itrcltxz",
+              "originalDate": "Wed, 28 Oct 2026 06:00:00 GMT",
+              "title": "Imputabilità ed etichettamento, il decreto Sicurezza è antiscientifico. La “percezione” che manca ai minori",
+              "evidence": "",
+              "sourceId": "2fcd7a03189e601eda4e",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 85,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/netanyahu-circolo-vizioso-autoritarismo-consenso-nog6z5pg",
+              "originalDate": "Tue, 27 Oct 2026 20:39:42 GMT",
+              "title": "Netanyahu e gli altri: come spezzare il circolo vizioso tra autoritarismo e consenso",
+              "evidence": "",
+              "sourceId": "ad10ce879ca4d27b7af5",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 88,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/lultimo-miglio-e-iniziato-la-campagna-di-meloni-e-quella-del-campo-largo-b6qkmmim",
+              "originalDate": "Tue, 27 Oct 2026 19:23:37 GMT",
+              "title": "L’ultimo miglio è iniziato, la campagna di Meloni e quella del campo largo",
+              "evidence": "",
+              "sourceId": "c5d1bfeaca6cb9e0a383",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 97,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/si-puo-tassare-chi-ha-di-piu-ma-le-richieste-ad-aziendam-sono-opache-e-corporative-de546lxh",
+              "originalDate": "Tue, 27 Oct 2026 17:43:29 GMT",
+              "title": "Si può tassare chi ha di più. Ma le richieste ad aziendam sono opache e corporative",
+              "evidence": "",
+              "sourceId": "53019956a4092af75285",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/6ae42ef23a80c1de325ac39c/selection-trace/1793339123439-d0ce6f11-c324-4bf9-8b5f-375d9c6db6d1-rss-feed.json",
+          "sha256": "85f9a2d7f652ead13307a70282135ec7a263a642153f4885bb17f5915667eeed",
+          "feedId": "qn",
+          "at": "2026-10-30T05:45:22.964Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 42,
+              "originalUrl": "https://www.quotidiano.net/video/papillomavirus-a-lucca-comics-la-prevenzione-si-racconta-a-fumetti-gde33v9h",
+              "originalDate": "Fri, 30 Oct 2026 02:48:55 GMT",
+              "title": "Papillomavirus, a Lucca Comics la prevenzione si racconta a fumetti",
+              "evidence": "",
+              "sourceId": "2b3c19d32d4ea09a856e",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 43,
+              "originalUrl": "https://www.quotidiano.net/video/gronchi-tra-le-parti-sociali-confronto-importante-sulla-rappresentativita-nncjbg5x",
+              "originalDate": "Fri, 30 Oct 2026 02:40:22 GMT",
+              "title": "Gronchi \"Tra le parti sociali confronto importante sulla rappresentatività\"",
+              "evidence": "",
+              "sourceId": "c2f68ecf43a3dfe077ec",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 44,
+              "originalUrl": "https://www.quotidiano.net/video/osservatorio-retail-outlet-la-crescita-punta-su-turismo-e-servizi-ei1i2vk2",
+              "originalDate": "Fri, 30 Oct 2026 02:33:11 GMT",
+              "title": "Osservatorio Retail Outlet, la crescita punta su turismo e servizi",
+              "evidence": "",
+              "sourceId": "68c0236688aaa004e5cd",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 45,
+              "originalUrl": "https://www.quotidiano.net/video/incitta-confcommercio-rilancia-a-bari-la-sfida-per-i-negozi-di-prossimita-x0j3wkbt",
+              "originalDate": "Fri, 30 Oct 2026 02:24:47 GMT",
+              "title": "\"InCittà\", Confcommercio rilancia a Bari la sfida per i negozi di prossimità",
+              "evidence": "",
+              "sourceId": "a79953ccc0a4444e26b8",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 46,
+              "originalUrl": "https://www.quotidiano.net/video/con-casa-futura-pulsee-guida-le-famiglie-verso-lautoproduzione-energetica-wm71pu1v",
+              "originalDate": "Fri, 30 Oct 2026 02:16:03 GMT",
+              "title": "Con \"Casa Futura\" Pulsee guida le famiglie verso l&#x27;autoproduzione energetica",
+              "evidence": "",
+              "sourceId": "c743546b0853b41a8a18",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 47,
+              "originalUrl": "https://www.quotidiano.net/video/educazione-finanziaria-litalia-resta-sotto-la-sufficienza-v9g0l2y2",
+              "originalDate": "Fri, 30 Oct 2026 02:09:43 GMT",
+              "title": "Educazione finanziaria, l&#x27;Italia resta sotto la sufficienza",
+              "evidence": "",
+              "sourceId": "60c3e1ca3e2755cd3029",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 54,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/al-besta-il-primo-intervento-craniale-al-mondo-guidato-da-ia-xyw93mad",
+              "originalDate": "Thu, 29 Oct 2026 23:30:20 GMT",
+              "title": "Al Besta il primo intervento craniale al mondo guidato da IA",
+              "evidence": "",
+              "sourceId": "1ebe71bc854117d260e1",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 55,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/trump-bolsonaro-rivendica-presidenza-del-brasile-non-voglio-essere-coinvolto-cf7mgyfs",
+              "originalDate": "Thu, 29 Oct 2026 23:30:15 GMT",
+              "title": "Trump, &#x27;Bolsonaro rivendica presidenza del Brasile? Non voglio essere coinvolto&#x27;",
+              "evidence": "",
+              "sourceId": "781c626be3fd850680ad",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 58,
+              "originalUrl": "https://www.quotidiano.net/video/il-piacere-della-lettura/nel-giardino-delle-ombre-di-zilahy-dove-larte-guarda-indietro-tlxlb7ea",
+              "originalDate": "Thu, 29 Oct 2026 23:00:00 GMT",
+              "title": "Nel giardino delle ombre di Zilahy, dove l’arte guarda indietro",
+              "evidence": "",
+              "sourceId": "cb51875a552367cb714f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 64,
+              "originalUrl": "https://www.quotidiano.net/video/ecco-il-generali-stadium-la-nuova-casa-di-inter-e-milan-tnp8c1uk",
+              "originalDate": "Thu, 29 Oct 2026 22:09:53 GMT",
+              "title": "Ecco il “Generali Stadium\", la nuova casa di Inter e Milan",
+              "evidence": "",
+              "sourceId": "8e233faaf64137c34d1f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 65,
+              "originalUrl": "https://www.quotidiano.net/video/in-vista/meloni-in-manovra-risposta-ai-giovani-non-ai-vandali-la-domanda-del-direttore-di-vista-jakhnagiev-p9ue6arw",
+              "originalDate": "Thu, 29 Oct 2026 22:03:12 GMT",
+              "title": "Meloni: In manovra risposta ai giovani, non ai vandali. La domanda del Direttore di Vista Jakhnagiev",
+              "evidence": "",
+              "sourceId": "e00ecb411b84dff80d89",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 70,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/turchia-crolla-un-camino-delle-fate-in-cappadocia-morti-e-feriti-dfkp21il",
+              "originalDate": "Thu, 29 Oct 2026 21:08:38 GMT",
+              "title": "Turchia, crolla un \"camino delle fate\" in Cappadocia: morti e feriti",
+              "evidence": "",
+              "sourceId": "7743766b1f1cf1f5ea8f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 71,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/perugia-con-steve-mccurry-il-racconto-di-storia-e-spiritualita-umbre-k2ty79bj",
+              "originalDate": "Thu, 29 Oct 2026 21:04:43 GMT",
+              "title": "Perugia, con Steve McCurry \"il racconto di storia e spiritualità umbre\"",
+              "evidence": "",
+              "sourceId": "28dbee538fdde5a22482",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 73,
+              "originalUrl": "https://www.quotidiano.net/video/economia/cities-liniziativa-di-confcommercio-per-la-rigenerazione-urbana-iveso7vi",
+              "originalDate": "Thu, 29 Oct 2026 20:15:52 GMT",
+              "title": "\"Cities\", l&#x27;iniziativa di Confcommercio per la rigenerazione urbana",
+              "evidence": "",
+              "sourceId": "814a74df04401c9339c6",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 74,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/francia-studenti-ministro-interno-nega-le-violenze-sui-manifestanti-vpedestu",
+              "originalDate": "Thu, 29 Oct 2026 20:13:59 GMT",
+              "title": "Francia, studenti: ministro Interno nega le violenze sui manifestanti",
+              "evidence": "",
+              "sourceId": "12b7f8253b114ba8e336",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 77,
+              "originalUrl": "https://www.quotidiano.net/video/artissima-2026-la-fiera-che-diventa-anche-intelligenza-pubblica-wibeyvz9",
+              "originalDate": "Thu, 29 Oct 2026 20:11:26 GMT",
+              "title": "Artissima 2026, la fiera che diventa (anche) intelligenza pubblica",
+              "evidence": "",
+              "sourceId": "352079a08c5f5787f3e0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 78,
+              "originalUrl": "https://www.quotidiano.net/video/magazine/torino-con-artissima-larte-contemporanea-fra-controcultura-e-attualita-iuamr7o3",
+              "originalDate": "Thu, 29 Oct 2026 20:09:53 GMT",
+              "title": "Torino, con \"Artissima\" l&#x27;arte contemporanea fra controcultura e attualità",
+              "evidence": "",
+              "sourceId": "c9f21fe151691ba60c24",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 79,
+              "originalUrl": "https://www.quotidiano.net/video/economia/edufin-index-solo-4-italiani-su-10-hanno-la-sufficienza-in-educazione-finanziaria-e-assicurativa-boqcatrs",
+              "originalDate": "Thu, 29 Oct 2026 20:07:36 GMT",
+              "title": "Edufin Index: solo 4 italiani su 10 hanno la sufficienza in educazione finanziaria e assicurativa",
+              "evidence": "",
+              "sourceId": "825b8a269dd877a3ea0c",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 80,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/francia-70000-agenti-droni-idranti-e-blindati-per-il-31-ottobre-tjo0zg7r",
+              "originalDate": "Thu, 29 Oct 2026 20:07:10 GMT",
+              "title": "Francia, \"70.000 agenti, droni, idranti e blindati\" per il 31 ottobre",
+              "evidence": "",
+              "sourceId": "b888f509d67fcfa20ef8",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 82,
+              "originalUrl": "https://www.quotidiano.net/video/artissima-coppola-siamo-sponsor-ma-tutto-parte-dal-merito-s27b8fei",
+              "originalDate": "Thu, 29 Oct 2026 20:05:30 GMT",
+              "title": "Artissima, Coppola: siamo sponsor, ma tutto parte dal merito",
+              "evidence": "",
+              "sourceId": "434e1a2beec835ae58be",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 83,
+              "originalUrl": "https://www.quotidiano.net/video/mattarella-riceve-la-presidente-del-costa-rica-lunga-amicizia-ttpuevrr",
+              "originalDate": "Thu, 29 Oct 2026 20:03:39 GMT",
+              "title": "Mattarella riceve la presidente del Costa Rica, \"Lunga amicizia\"",
+              "evidence": "",
+              "sourceId": "248652eca45c5a3d2432",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 84,
+              "originalUrl": "https://www.quotidiano.net/video/in-vista/incidente-ferroviario-in-spagna-tajani-ho-parlato-con-italiano-ferito-ricoverato-c92p9896",
+              "originalDate": "Thu, 29 Oct 2026 20:00:34 GMT",
+              "title": "Incidente ferroviario in Spagna, Tajani: Ho parlato con italiano ferito ricoverato",
+              "evidence": "",
+              "sourceId": "a46604e2654d3087992e",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 89,
+              "originalUrl": "https://www.quotidiano.net/video/rauti-artico-cruciale-e-nevralgico-per-gli-equilibri-globali-mf9oabmp",
+              "originalDate": "Thu, 29 Oct 2026 19:41:50 GMT",
+              "title": "Rauti \"Artico cruciale e nevralgico per gli equilibri globali\"",
+              "evidence": "",
+              "sourceId": "0eda69fba4c73c580c70",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 90,
+              "originalUrl": "https://www.quotidiano.net/video/stadio-milano-tifosi-dellinter-giu-le-mani-da-san-siro-crvfsrz5",
+              "originalDate": "Thu, 29 Oct 2026 19:35:58 GMT",
+              "title": "Stadio Milano, tifosi dell&#x27;Inter \"Giù le mani da San Siro\"",
+              "evidence": "",
+              "sourceId": "b0df1b598998357324a1",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 91,
+              "originalUrl": "https://www.quotidiano.net/video/con-casa-futura-pulsee-guida-le-famiglie-verso-lautoproduzione-energetica-xjj9egbo",
+              "originalDate": "Thu, 29 Oct 2026 19:33:43 GMT",
+              "title": "Con \"Casa Futura\" Pulsee guida le famiglie verso l&#x27;autoproduzione energetica",
+              "evidence": "",
+              "sourceId": "a7d755611fb41ea2ae45",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 92,
+              "originalUrl": "https://www.quotidiano.net/video/elicottero-militare-italiano-precipita-in-bosnia-aif8pjyx",
+              "originalDate": "Thu, 29 Oct 2026 19:31:55 GMT",
+              "title": "Elicottero militare italiano precipita in Bosnia",
+              "evidence": "",
+              "sourceId": "b195b070fb21f0d4ab9b",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 93,
+              "originalUrl": "https://www.quotidiano.net/video/magazine/siamo-serie-furious-storia-della-mia-famiglia-vampyr-gic8jx3m",
+              "originalDate": "Thu, 29 Oct 2026 19:27:28 GMT",
+              "title": "Siamo serie: Furious, Storia della mia famiglia, Vampyr",
+              "evidence": "",
+              "sourceId": "aec18ff8bce921a039af",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 94,
+              "originalUrl": "https://www.quotidiano.net/video/bce-lascia-i-tassi-invariati-da-febbraio-2027-nuovo-presidente-lhrxwch3",
+              "originalDate": "Thu, 29 Oct 2026 19:24:43 GMT",
+              "title": "Bce lascia i tassi invariati, da febbraio 2027 nuovo presidente",
+              "evidence": "",
+              "sourceId": "7a9a68ab2ee8851f0a39",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 95,
+              "originalUrl": "https://www.quotidiano.net/video/via-libera-dal-governo-alla-manovra-da-26-miliardi-b5yvgm3w",
+              "originalDate": "Thu, 29 Oct 2026 19:15:15 GMT",
+              "title": "Via libera dal Governo alla manovra da 26 miliardi",
+              "evidence": "",
+              "sourceId": "2f4c80a961960547aea0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 97,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/spagna-disastro-ferroviario-a-toledo-le-vittime-sono-74-hzjesdox",
+              "originalDate": "Thu, 29 Oct 2026 19:05:49 GMT",
+              "title": "Spagna, disastro ferroviario a Toledo: le vittime sono 74",
+              "evidence": "",
+              "sourceId": "bddd4cd5a1c0da59e237",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 98,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/camion-con-escavatore-urta-un-cavalcavia-sul-raccordo-avellino-salerno-k0c7gv5x",
+              "originalDate": "Thu, 29 Oct 2026 19:05:38 GMT",
+              "title": "Camion con escavatore urta un cavalcavia sul raccordo Avellino-Salerno",
+              "evidence": "",
+              "sourceId": "c99905c0e055f4791c82",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 99,
+              "originalUrl": "https://www.quotidiano.net/video/in-10-anni-individuati-dai-carabinieri-137-mila-lavoratori-irregolari-y11kcuqk",
+              "originalDate": "Thu, 29 Oct 2026 19:04:04 GMT",
+              "title": "In 10 anni individuati dai carabinieri 137 mila lavoratori irregolari",
+              "evidence": "",
+              "sourceId": "d633817b0dea16d34b75",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/6ae42ef23a80c1de325ac39c/selection-trace/1793339123301-d3a8ac2f-d466-4970-bdf4-dc1b2449417b-rss-feed.json",
+          "sha256": "8f162bb4e4dd793d298a47f9d6f4e70de3e65c9bf4d92ba2bb2a2414b31f5e8d",
+          "feedId": "libero",
+          "at": "2026-10-30T05:45:22.964Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 9,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49493275/ecco_il_generali_stadium_la_nuova_casa_di_inter_e_milan/",
+              "originalDate": "2026-10-29T21:21:48Z",
+              "title": "Ecco il “Generali Stadium\", la nuova casa di Inter e Milan",
+              "evidence": "",
+              "sourceId": "72992e5af0a0938de33b",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 10,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49493280/meloni-in-manovra-risposta-ai-giovani-non-ai-vandali-la-domanda-del-direttore-di-vista-jakhnagiev/",
+              "originalDate": "2026-10-29T21:20:15Z",
+              "title": "Meloni: In manovra risposta ai giovani, non ai vandali. La domanda del Direttore di Vista Jakhnagiev",
+              "evidence": "",
+              "sourceId": "b7f0d347185192b9d12c",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 13,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49492351/incidente-ferroviario-in-spagna-tajani-ho-parlato-con-italiano-ferito-ricoverato/",
+              "originalDate": "2026-10-29T19:06:51Z",
+              "title": "Incidente ferroviario in Spagna, Tajani: Ho parlato con italiano ferito ricoverato",
+              "evidence": "",
+              "sourceId": "aaf50dd041d22f35dd00",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 15,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49491465/mattarella_riceve_la_presidente_del_costa_rica_lunga_amicizia_/",
+              "originalDate": "2026-10-29T18:55:02Z",
+              "title": "Mattarella riceve la presidente del Costa Rica, \"Lunga amicizia\"",
+              "evidence": "",
+              "sourceId": "d9c9f6ae7e9c6afd0605",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 17,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49491964/artissima-coppola-siamo-sponsor-ma-tutto-parte-dal-merito/",
+              "originalDate": "2026-10-29T18:40:00Z",
+              "title": "Artissima, Coppola: siamo sponsor, ma tutto parte dal merito",
+              "evidence": "",
+              "sourceId": "42e8a3c60b63b57687f7",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 18,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49491866/artissima-2026-la-fiera-che-diventa-anche-intelligenza-pubblica/",
+              "originalDate": "2026-10-29T18:30:00Z",
+              "title": "Artissima 2026, la fiera che diventa (anche) intelligenza pubblica",
+              "evidence": "",
+              "sourceId": "2509c385dd9386e8db1f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 19,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49491858/francia-studenti-ministro-interno-nega-le-violenze-sui-manifestanti/",
+              "originalDate": "2026-10-29T18:29:00Z",
+              "title": "Francia, studenti: ministro Interno nega le violenze sui manifestanti",
+              "evidence": "",
+              "sourceId": "e62345102ec46c8e4e8f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 20,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49491454/barack-obama-ricrea-l-iconico-mic-drop-sul-palco-elettorale-del-dem-abdul-el-sayed/",
+              "originalDate": "2026-10-29T18:22:24Z",
+              "title": "Barack Obama ricrea l'iconico \"mic drop\" sul palco elettorale del dem Abdul El-Sayed",
+              "evidence": "",
+              "sourceId": "278775162a71853fa093",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 22,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49491458/magi-alla-presentazione-libro-emma-bonino-europa-e-patria-sovranisti-non-affrontano-le-crisi/",
+              "originalDate": "2026-10-29T18:11:47Z",
+              "title": "Magi alla presentazione libro Emma Bonino \"Europa è patria\": Sovranisti non affrontano le crisi",
+              "evidence": "",
+              "sourceId": "232dc4bb3660853009e0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 25,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49491456/francia-70-000-agenti-droni-idranti-e-blindati-per-il-31-ottobre/",
+              "originalDate": "2026-10-29T18:00:00Z",
+              "title": "Francia, \"70.000 agenti, droni, idranti e blindati\" per il 31 ottobre",
+              "evidence": "",
+              "sourceId": "7147a51a630b57bcbd52",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 26,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49490645/cina_prende_forma_il_progetto_solare_con_accumulo_termico_da_1_500_mw/",
+              "originalDate": "2026-10-29T17:59:50Z",
+              "title": "Cina, prende forma il progetto solare con accumulo termico da 1.500 MW",
+              "evidence": "",
+              "sourceId": "c445509e13d59d6fcc05",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 28,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49490632/cina_110_robot_umanoidi_stabiliscono_un_record_mondiale_di_danza/",
+              "originalDate": "2026-10-29T17:55:16Z",
+              "title": "Cina, 110 robot umanoidi stabiliscono un record mondiale di danza",
+              "evidence": "",
+              "sourceId": "865f9c449978df70f6e4",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 29,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49490510/cina_e_operativa_la_piu_lunga_linea_metro_circolare_del_paese/",
+              "originalDate": "2026-10-29T17:53:05Z",
+              "title": "Cina, è operativa la più lunga linea metro circolare del Paese",
+              "evidence": "",
+              "sourceId": "8d2bb25a505cd493d906",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 34,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49490467/tg-news---29-10-2026/",
+              "originalDate": "2026-10-29T17:19:22Z",
+              "title": "Tg News - 29/10/2026",
+              "evidence": "",
+              "sourceId": "255fdc76d2e4efe1f6fc",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 35,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49490522/caso-youssef-siher-tajani-era-come-se-fosse-in-flagranza-di-reato/",
+              "originalDate": "2026-10-29T17:16:59Z",
+              "title": "Caso Youssef Siher, Tajani: Era come se fosse in flagranza di reato",
+              "evidence": "",
+              "sourceId": "0017cc8129ca58b0610d",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 36,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49490646/spagna-disastro-ferroviario-a-toledo-le-vittime-sono-74/",
+              "originalDate": "2026-10-29T17:16:00Z",
+              "title": "Spagna, disastro ferroviario a Toledo: le vittime sono 74",
+              "evidence": "",
+              "sourceId": "5a46fc73fab991cc4f13",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 40,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49489849/in_10_anni_individuati_dai_carabinieri_137_mila_lavoratori_irregolari/",
+              "originalDate": "2026-10-29T17:05:00Z",
+              "title": "In 10 anni individuati dai carabinieri 137 mila lavoratori irregolari",
+              "evidence": "",
+              "sourceId": "4f6d31c4b59604c65fed",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 41,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49490470/cateno-de-luca-elezioni-si-terranno-il-9-e-10-maggio-l-ho-saputo-durante-seduta-spiritica/",
+              "originalDate": "2026-10-29T17:04:14Z",
+              "title": "Cateno De Luca: Elezioni si terranno il 9 e 10 maggio. L'ho saputo durante seduta spiritica",
+              "evidence": "",
+              "sourceId": "1eec87f7250db0afe8e5",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 43,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49490472/crosetto-sul-caso-youssef-siher-mi-fido-totalmente-del-lavoro-della-polizia/",
+              "originalDate": "2026-10-29T16:57:49Z",
+              "title": "Crosetto sul caso Youssef Siher: Mi fido totalmente del lavoro della Polizia",
+              "evidence": "",
+              "sourceId": "bba2842e82d72590101f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 45,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49489629/via_libera_dal_governo_alla_manovra_da_26_miliardi/",
+              "originalDate": "2026-10-29T16:56:00Z",
+              "title": "Via libera dal Governo alla manovra da 26 miliardi",
+              "evidence": "",
+              "sourceId": "572bd99a6db9d4fedc3a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 50,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49489410/bce_lascia_i_tassi_invariati_da_febbraio_2027_nuovo_presidente/",
+              "originalDate": "2026-10-29T16:54:13Z",
+              "title": "Bce lascia i tassi invariati, da febbraio 2027 nuovo presidente",
+              "evidence": "",
+              "sourceId": "ea33838b322105d852dc",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 52,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49489397/stadio_milano_tifosi_dell_inter_giu_le_mani_da_san_siro_/",
+              "originalDate": "2026-10-29T16:51:44Z",
+              "title": "Stadio Milano, tifosi dell'Inter \"Giù le mani da San Siro\"",
+              "evidence": "",
+              "sourceId": "8267de9dd161d0b677cf",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 53,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49489392/tg-economia---29-10-2026/",
+              "originalDate": "2026-10-29T16:51:43Z",
+              "title": "Tg Economia - 29/10/2026",
+              "evidence": "",
+              "sourceId": "76096dbf4a92c0377cff",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 55,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49490497/merz-a-seoul-da-lee-sicurezza-corea-del-sud-e-sicurezza-europa-/",
+              "originalDate": "2026-10-29T16:48:00Z",
+              "title": "Merz a Seoul da Lee: \"Sicurezza Corea del Sud è sicurezza Europa\"",
+              "evidence": "",
+              "sourceId": "a0dfd77b4b44981ae605",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 56,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49489281/rauti_artico_cruciale_e_nevralgico_per_gli_equilibri_globali_/",
+              "originalDate": "2026-10-29T16:43:56Z",
+              "title": "Rauti \"Artico cruciale e nevralgico per gli equilibri globali\"",
+              "evidence": "",
+              "sourceId": "3965383866fbdeba8fc0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 58,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49490489/bce-lagarde-lascia-in-anticipo-non-posso-piu-restare-neutrale-/",
+              "originalDate": "2026-10-29T16:38:00Z",
+              "title": "Bce, Lagarde lascia in anticipo: \"Non posso più restare neutrale\"",
+              "evidence": "",
+              "sourceId": "2cadd4175dfa889a8234",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 59,
+              "originalUrl": "https://www.liberoquotidiano.it/news/libero-video/49489274/montebello-battaglia-rapina-choc-uomo-cerca-fermarli-rapinatori-prendono-martellate/",
+              "originalDate": "2026-10-29T16:38:00Z",
+              "title": "Montebello della Battaglia, rapina choc: un uomo cerca di fermarli, preso a martellate dai rapinatori",
+              "evidence": "",
+              "sourceId": "090eebc29d4898fca35a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "jobId": "5ceebd06df38db2461dfd709",
+      "feeds": [
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/5ceebd06df38db2461dfd709/selection-trace/1793439712971-ec12dfba-5294-4484-9e76-fbe5d59b868a-rss-feed.json",
+          "sha256": "462d8509b95d5aa25ff0f67b406f7cba4cdb3cad5dc44b8efdb0f77b1707cb72",
+          "feedId": "domani",
+          "at": "2026-10-31T09:41:52.721Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 3,
+              "originalUrl": "https://www.editorialedomani.it/sport/milan-inter-primo-derby-senza-baresi-mazzola-passato-futuro-ambizioni-fantasmi-uwqenl38",
+              "originalDate": "Sat, 31 Oct 2026 06:00:00 GMT",
+              "title": "Il primo derby senza Baresi e Mazzola Milan e Inter tra memoria e innovazione",
+              "evidence": "",
+              "sourceId": "bbe1797e4be2fa6a080a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 10,
+              "originalUrl": "https://www.editorialedomani.it/politica/cortei-non-autorizzati-obbligo-carta-cosa-dice-costituzione-fa9ytokx",
+              "originalDate": "Fri, 30 Oct 2026 19:56:23 GMT",
+              "title": "Cortei autorizzati? Non c’è alcun obbligo nella Carta",
+              "evidence": "",
+              "sourceId": "1f6d8db617580f3de9f2",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 15,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/intelligenza-artificiale-fa-paura-ma-medicina-racconta-altra-storia-fdi3fg41",
+              "originalDate": "Fri, 30 Oct 2026 18:26:18 GMT",
+              "title": "L’intelligenza artificiale fa paura, ma la medicina racconta un’altra storia",
+              "evidence": "",
+              "sourceId": "2b98182dde48b1b0eac6",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 28,
+              "originalUrl": "https://www.editorialedomani.it/fatti/protesta-gentile-degli-studenti-pistoia-piazza-mobilitazione-giovani-scoltare-lezione-agli-adulti-gd8vbie5",
+              "originalDate": "Fri, 30 Oct 2026 15:04:25 GMT",
+              "title": "Se la protesta gentile degli studenti dà una lezione agli adulti",
+              "evidence": "",
+              "sourceId": "64b936a41ae3b5d4dec3",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 36,
+              "originalUrl": "https://www.editorialedomani.it/politica/commissione-covid-farsa-salva-amici-governo-plx9aera",
+              "originalDate": "Fri, 30 Oct 2026 06:00:00 GMT",
+              "title": "Operazione Covid: la commissione farsa che salva gli amici del governo",
+              "evidence": "",
+              "sourceId": "ff86ed9f0dab918ab10a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 40,
+              "originalUrl": "https://www.editorialedomani.it/economia/manovra-meloni-2026-commento-conte-schlein-capolargo-occasione-crtkcf1m",
+              "originalDate": "Thu, 29 Oct 2026 19:55:17 GMT",
+              "title": "La manovra di Meloni ha fatto un regalo al campo largo. Conte e Schlein lo sapranno sfruttare?",
+              "evidence": "",
+              "sourceId": "2d378705ddcfb0a5bf7d",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 52,
+              "originalUrl": "https://www.editorialedomani.it/sport/san-siro-nuovo-stadio-italia-europei-2032-turchia-milano-inter-kuv05j3l",
+              "originalDate": "Thu, 29 Oct 2026 19:08:26 GMT",
+              "title": "San Siro si fa nuovo, ma gli altri stadi? Per Euro 2032 la strada è ancora lunga",
+              "evidence": "",
+              "sourceId": "c2217240a1ea08f6448c",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 69,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/mercati-brasile-diritti-ambiente-welfare-uyc2ah3v",
+              "originalDate": "Thu, 29 Oct 2026 13:00:59 GMT",
+              "title": "Se i mercati in Brasile tifano contro diritti, ambiente e welfare",
+              "evidence": "",
+              "sourceId": "337e6ddd3bbba11bb7d0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 90,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/serbia-studenti-dopo-vucic-premier-srdanovic-ue-q16ywa4b",
+              "originalDate": "Wed, 28 Oct 2026 19:46:17 GMT",
+              "title": "Il dopo Vučić. L’Ue non travisi gli Studenti, democratici ma nazionalisti",
+              "evidence": "",
+              "sourceId": "0bfabfc7dd63435d13a5",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 97,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/il-cibo-scotta-sempre-piu-se-il-clima-moltiplica-lo-sfruttamento-bpfxwi0g",
+              "originalDate": "Wed, 28 Oct 2026 18:45:06 GMT",
+              "title": "Il cibo scotta sempre più: se il clima moltiplica lo sfruttamento",
+              "evidence": "",
+              "sourceId": "4a9f1e01fedd5d693053",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/5ceebd06df38db2461dfd709/selection-trace/1793439712841-c559181b-f798-4e37-83ad-da135b683092-rss-feed.json",
+          "sha256": "c72703b34a9eab982c139048ec4aaf4cd0e166c6d301660ff1ad74a053052ce2",
+          "feedId": "rai",
+          "at": "2026-10-31T09:41:52.721Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 16,
+              "originalUrl": "https://www.rainews.it/rubriche/ar/video/2026/10/AR-del-31102026-9a141cbc-5d82-4930-a666-16a493ebed3d.html",
+              "originalDate": "Sat, 31 Oct 2026 04:54:02 GMT",
+              "title": "AR del 31/10/2026",
+              "evidence": "",
+              "sourceId": "7bed35f326345303f416",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 39,
+              "originalUrl": "https://www.rainews.it/rubriche/world24/video/2026/10/World24-del-30102026-c9f62ea4-d069-4a66-9302-fa17fc91bd3b.html",
+              "originalDate": "Fri, 30 Oct 2026 21:54:05 GMT",
+              "title": "World24 del 30/10/2026",
+              "evidence": "",
+              "sourceId": "bbaf8808ff4e20a95867",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/5ceebd06df38db2461dfd709/selection-trace/1793439712922-066993d6-ea40-49ff-a478-900045fc9d66-rss-feed.json",
+          "sha256": "5afaa3082d402efda4a8add7282fb12ebef5a9be54c2d39f246e5ac74f74ef62",
+          "feedId": "ansa-cronaca",
+          "at": "2026-10-31T09:41:52.721Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 121,
+              "originalUrl": "https://www.ansa.it/sito/notizie/cronaca/2026/10/29/alla-presidente-semenzato-litalian-political-awards-2026_fb7a4454-c247-4dbe-b308-e19d4380e709.html",
+              "originalDate": "Thu, 29 Oct 2026 10:36:28 +0100",
+              "title": "Alla presidente Semenzato l'Italian Political Awards 2026",
+              "evidence": "",
+              "sourceId": "b8422d36c51d6859f964",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/5ceebd06df38db2461dfd709/selection-trace/1793439713183-656ce5ad-88a2-4849-87e2-ef38e575000d-rss-feed.json",
+          "sha256": "b78884505afc174b6e2cc5fb6877e4bdfda445ed90f4d42658e8cb9c9a61eb7e",
+          "feedId": "libero",
+          "at": "2026-10-31T09:41:52.721Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 2,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49501276/longevity_magazine_-_puntata_del_31_10_2026/",
+              "originalDate": "2026-10-31T08:00:00Z",
+              "title": "Longevity Magazine - Puntata del 31/10/2026",
+              "evidence": "",
+              "sourceId": "bf502bc13603ba20b686",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 15,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49500492/mazzi-di-fiori-per-i-militari-caduti-in-bosnia-al-villaggio-della-difesa-al-circo-massimo/",
+              "originalDate": "2026-10-30T22:38:41Z",
+              "title": "Mazzi di fiori per i militari caduti in Bosnia al Villaggio della Difesa al Circo Massimo",
+              "evidence": "",
+              "sourceId": "5d43dbd92a8e2c88fe51",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 19,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49500476/le-forze-dell-ordine-respingono-il-corteo-a-roma-in-via-claudia/",
+              "originalDate": "2026-10-30T20:00:45Z",
+              "title": "Le forze dell'ordine respingono il corteo a Roma in Via Claudia",
+              "evidence": "",
+              "sourceId": "4c59e8475751d43147d9",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 20,
+              "originalUrl": "https://www.liberoquotidiano.it/news/libero-video/49499313/roma-scontri-con-la-polizia-siamo-le-tenebre-che-vi-cancelleranno-/",
+              "originalDate": "2026-10-30T19:49:00Z",
+              "title": "Roma, scontri con la polizia: \"Siamo le tenebre che vi cancelleranno\"",
+              "evidence": "",
+              "sourceId": "c682bcbb24e9873d243b",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 34,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49498909/la-mercedes-cla-sfida-la-sicurezza-con-un-crash-test-laterale/",
+              "originalDate": "2026-10-30T19:06:56Z",
+              "title": "La Mercedes CLA sfida la sicurezza con un crash test laterale",
+              "evidence": "",
+              "sourceId": "21cec02abff1bdb19a24",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 35,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49498784/la-renault-clio-vince-il-premio-auto-europa-2027/",
+              "originalDate": "2026-10-30T19:06:37Z",
+              "title": "La Renault Clio vince il Premio Auto Europa 2027",
+              "evidence": "",
+              "sourceId": "fe5b2dd70bb8100461c7",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 37,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49498770/ti-accompagno-in-europa/",
+              "originalDate": "2026-10-30T19:01:48Z",
+              "title": "Ti accompagno in Europa",
+              "evidence": "",
+              "sourceId": "35c492937ab93837e6d8",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 38,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49498773/perche-la-societa-teme-le-ragazzine-/",
+              "originalDate": "2026-10-30T19:01:31Z",
+              "title": "Perché la società teme le ragazzine?",
+              "evidence": "",
+              "sourceId": "280a3b06d24c35eab0f7",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 39,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49498776/catania_giuli_candidatura_della_festa_di_sant_agata_all_unesco_competitiva_/",
+              "originalDate": "2026-10-30T18:48:34Z",
+              "title": "Catania, Giuli \"Candidatura della Festa di Sant’Agata all’Unesco competitiva\"",
+              "evidence": "",
+              "sourceId": "3552ff82a0896877a063",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 40,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49498250/fumogeni-idranti-e-scontri-tra-manifestanti-e-polizia-a-piazza-dell-emporio-a-roma/",
+              "originalDate": "2026-10-30T18:32:46Z",
+              "title": "Fumogeni idranti e scontri tra manifestanti e polizia a piazza dell'Emporio a Roma",
+              "evidence": "",
+              "sourceId": "1998d2d66d960d56b891",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 44,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49498850/gbc-forum-capaccioli-pronti-ad-accettare-sfida-delle-case-green/",
+              "originalDate": "2026-10-30T18:20:00Z",
+              "title": "GBC Forum, Capaccioli: pronti ad accettare sfida delle case green",
+              "evidence": "",
+              "sourceId": "81659fc110e731e0df9e",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 45,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49498124/ambiente-oltre-1-2-milioni-di-firme-contro-l-indebolimento-delle-tutele-ue/",
+              "originalDate": "2026-10-30T18:18:19Z",
+              "title": "Ambiente, oltre 1,2 milioni di firme contro l’indebolimento delle tutele UE",
+              "evidence": "",
+              "sourceId": "ccb050b38d86c48c960a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 46,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49498127/mediterraneo_l_innalzamento_accelera_fino_a_10_millimetri_l_anno/",
+              "originalDate": "2026-10-30T18:18:07Z",
+              "title": "Mediterraneo, l’innalzamento accelera: fino a 10 millimetri l’anno",
+              "evidence": "",
+              "sourceId": "efc6d0b970b5dff6935e",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 49,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49494275/tg-news---30-10-2026/",
+              "originalDate": "2026-10-30T18:12:03Z",
+              "title": "Tg News - 30/10/2026",
+              "evidence": "",
+              "sourceId": "afac0734999fe5331480",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 51,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49498753/il-canada-partecipera-al-prestito-da-90-miliardi-di-euro-ue-all-ucraina/",
+              "originalDate": "2026-10-30T18:08:00Z",
+              "title": "Il Canada parteciperà al prestito da 90 miliardi di euro Ue all'Ucraina",
+              "evidence": "",
+              "sourceId": "f9c84cc0fdc149dc0c77",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 55,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49498252/tafferugli-e-idranti-al-corteo-degli-studenti-al-ponte-di-porta-portese-a-roma/",
+              "originalDate": "2026-10-30T18:04:56Z",
+              "title": "Tafferugli e idranti al corteo degli studenti al ponte di Porta Portese a Roma",
+              "evidence": "",
+              "sourceId": "e5971f145144f762a5ab",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 58,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49498277/gbc-forum-morelli-green-deal-deve-essere-immediatamente-sospeso/",
+              "originalDate": "2026-10-30T17:56:00Z",
+              "title": "GBC Forum, Morelli: Green Deal deve essere immediatamente sospeso",
+              "evidence": "",
+              "sourceId": "7ea0de1ff5a19da7f749",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 59,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49498262/gbc-italia-forum-ventura-crescono-interventi-di-tutela-ambientale/",
+              "originalDate": "2026-10-30T17:49:00Z",
+              "title": "GBC Italia Forum, Ventura: crescono interventi di tutela ambientale",
+              "evidence": "",
+              "sourceId": "889543e6a0e51fb42e15",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/5ceebd06df38db2461dfd709/selection-trace/1793439712890-c148333a-9fed-4c2c-b147-8f499c6c96fc-rss-feed.json",
+          "sha256": "afd8c792afdd126d113584bda25d2256604ef7ee397778fbe43c7c3124ac050f",
+          "feedId": "ansa-home",
+          "at": "2026-10-31T09:41:52.721Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 14,
+              "originalUrl": "https://www.ansa.it/sito/podcast/impero_dei_segni/2026/10/31/silvia-salis-un-destino-nel-nome_de6da71f-1e9a-4ed2-bdbe-734bb1d8b0ea.html",
+              "originalDate": "Sat, 31 Oct 2026 09:17:01 +0100",
+              "title": "Silvia Salis, un destino nel nome?",
+              "evidence": "",
+              "sourceId": "4401099765151d2e0a3c",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 17,
+              "originalUrl": "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/podcast/2026/10/30/verso-midterm-scenari-e-incognite-dellamerica-al-voto_a51cf9be-0cc4-448c-9a81-7a9e05cb4735.html",
+              "originalDate": "Fri, 30 Oct 2026 16:41:07 +0100",
+              "title": "Verso Midterm, scenari e incognite dell'America al voto",
+              "evidence": "",
+              "sourceId": "bab84af10ea340fdae60",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/5ceebd06df38db2461dfd709/selection-trace/1793439712865-dc641926-494f-44b3-a500-808ed0cb84b0-rss-feed.json",
+          "sha256": "bfa57a6975a23463c4e19b788909a78fb81c68e3b29eb5a1d4ac478728985953",
+          "feedId": "tgcom24",
+          "at": "2026-10-31T09:41:52.721Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 2,
+              "originalUrl": "https://www.tgcom24.mediaset.it/cronaca/foto/foggia-torremaggiore-esplosione-ospedale-cassa-ticket_118373661-202602k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 08:39:46 GMT",
+              "title": "Nel Foggiano esplosione distrugge la cassa per pagare i ticket sanitari: danni ingenti",
+              "evidence": "",
+              "sourceId": "205ea8071f8acf673059",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 4,
+              "originalUrl": "https://www.tgcom24.mediaset.it/mondo/infografica/bosnia-dov-e-precipitato-l-elicottero-militare-italiano_118373269-202602k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 08:08:19 GMT",
+              "title": "Bosnia, dov'è precipitato l'elicottero militare italiano",
+              "evidence": "",
+              "sourceId": "a7e459642b3db52244f3",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 6,
+              "originalUrl": "https://www.tgcom24.mediaset.it/economia/infografica/pensioni-il-decreto-sulle-revisioni-dei-coefficienti_118373090-202602k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 08:03:55 GMT",
+              "title": "Pensioni, il decreto sulle revisioni dei coefficienti",
+              "evidence": "",
+              "sourceId": "3588f709fad7e9eb45f5",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 7,
+              "originalUrl": "https://www.tgcom24.mediaset.it/economia/infografica/manovra-2027-misure-e-coperture_118373084-202602k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 08:00:01 GMT",
+              "title": "Manovra 2027, misure e coperture",
+              "evidence": "",
+              "sourceId": "0ee3a71f78ae19b12572",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 10,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/lo-spettacolo-dei-ghiacci-sul-fiume-heilongjiang_118370648-02k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 07:20:00 GMT",
+              "title": "Lo spettacolo dei ghiacci sul fiume Heilongjiang",
+              "evidence": "",
+              "sourceId": "7848559e4ce858e5c60f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 15,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/la-distruzione-a-los-cabos-dopo-la-tempesta-tropicale-vance_118369742-02k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 06:01:00 GMT",
+              "title": "La distruzione a Los Cabos dopo la tempesta tropicale Vance",
+              "evidence": "",
+              "sourceId": "44aee1e14dd6ee1d0db6",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 16,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/trump-insulta-un-contestatore-stai-zitto-idiota-perdente-_118369738-02k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 05:54:00 GMT",
+              "title": "Trump insulta un contestatore: \"Stai zitto, idiota perdente\"",
+              "evidence": "",
+              "sourceId": "f9432cade5c7582e408b",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 23,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/roma-tensostruttura-clochard-migranti-residenti-guerra_118365344-02k.shtml",
+              "originalDate": "Fri, 30 Oct 2026 18:44:00 GMT",
+              "title": "Roma, tensostruttura per clochard e migranti diventa permanente: abitanti sul piede di guerra",
+              "evidence": "",
+              "sourceId": "91d51c26587ebf202a6e",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/5ceebd06df38db2461dfd709/selection-trace/1793439713166-caf87a2a-eacd-4fdb-90fe-50699d309cd4-rss-feed.json",
+          "sha256": "438e6437f5d3e0dd79630db861ee53faa2ba62e489e024b9383f95703c96485e",
+          "feedId": "qn",
+          "at": "2026-10-31T09:41:52.721Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 6,
+              "originalUrl": "https://www.quotidiano.net/video/sorsi-di-benessere-una-tisana-per-il-riposo-notturno-trft7p6v",
+              "originalDate": "Sat, 31 Oct 2026 09:25:30 GMT",
+              "title": "Sorsi di Benessere - Una tisana per il riposo notturno",
+              "evidence": "",
+              "sourceId": "721155bb41269cdcdb45",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 11,
+              "originalUrl": "https://www.quotidiano.net/video/madre-terra-riunione-unep-map-a-malta-focus-tecnologie-di-dissalazione-innovative-oftyr3mq",
+              "originalDate": "Sat, 31 Oct 2026 09:19:11 GMT",
+              "title": "Madre Terra - Riunione UNEP/MAP a Malta: focus tecnologie di dissalazione innovative",
+              "evidence": "",
+              "sourceId": "b5f21a05032a22921cc0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 13,
+              "originalUrl": "https://www.quotidiano.net/video/magazine/longevity-magazine-puntata-del-31-10-2026-kx9d9kbv",
+              "originalDate": "Sat, 31 Oct 2026 09:11:25 GMT",
+              "title": "Longevity Magazine - Puntata del 31/10/2026",
+              "evidence": "",
+              "sourceId": "c1df328cbac0a1e2a839",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 14,
+              "originalUrl": "https://www.quotidiano.net/video/massimo-vitali-le-mie-fotografie-sono-una-miriade-di-dettagli-s11j7cla",
+              "originalDate": "Sat, 31 Oct 2026 09:08:20 GMT",
+              "title": "Massimo Vitali: le mie fotografie sono una miriade di dettagli",
+              "evidence": "",
+              "sourceId": "7dc1e180dc38ed1901d7",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 15,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/manifestazioni-a-roma-una-ballerina-sfida-i-blindati-a-passo-di-danza-v7wx054d",
+              "originalDate": "Sat, 31 Oct 2026 09:05:53 GMT",
+              "title": "Manifestazioni a Roma, una ballerina sfida i blindati a passo di danza",
+              "evidence": "",
+              "sourceId": "bb92df4ab9bfdd5fed9d",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 23,
+              "originalUrl": "https://www.quotidiano.net/video/osteoporosi-un-policy-paper-per-favorire-lequita-di-accesso-alle-cure-p5k4en7c",
+              "originalDate": "Sat, 31 Oct 2026 07:14:19 GMT",
+              "title": "Osteoporosi, un policy paper per favorire l’equità di accesso alle cure",
+              "evidence": "",
+              "sourceId": "b2d06ae42ec4381c2809",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 25,
+              "originalUrl": "https://www.quotidiano.net/video/muoviti-per-te-lilt-lancia-la-campagna-di-prevenzione-sui-tumori-maschili-m4vsb5sx",
+              "originalDate": "Sat, 31 Oct 2026 07:01:26 GMT",
+              "title": "\"Muoviti. Per te\", LILT lancia la campagna di prevenzione sui tumori maschili",
+              "evidence": "",
+              "sourceId": "e67af26540ee98846bd2",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 26,
+              "originalUrl": "https://www.quotidiano.net/video/maran-in-europa-serve-una-politica-industriale-comune-e-incisiva-qw3v113i",
+              "originalDate": "Sat, 31 Oct 2026 06:54:47 GMT",
+              "title": "Maran \"In Europa serve una politica industriale comune e incisiva\"",
+              "evidence": "",
+              "sourceId": "4e0290f8738d3b8e04bb",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 38,
+              "originalUrl": "https://www.quotidiano.net/video/incitta-confcommercio-lancia-lallarme-su-negozi-sfitti-e-sicurezza-qiyv8du5",
+              "originalDate": "Sat, 31 Oct 2026 05:17:50 GMT",
+              "title": "\"InCittà\", Confcommercio lancia l&#x27;allarme su negozi sfitti e sicurezza",
+              "evidence": "",
+              "sourceId": "c4ab9262e8d24f1d8cfe",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 41,
+              "originalUrl": "https://www.quotidiano.net/video/mozzarella-di-bufala-meno-burocrazia-e-piu-innovazione-per-difendere-la-filiera-c7m83nv8",
+              "originalDate": "Sat, 31 Oct 2026 05:10:20 GMT",
+              "title": "Mozzarella di bufala, meno burocrazia e più innovazione per difendere la filiera",
+              "evidence": "",
+              "sourceId": "d0dd9545af0b07ad6cde",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 43,
+              "originalUrl": "https://www.quotidiano.net/video/tovaglieri-il-green-deal-una-zavorra-per-leconomia-europea-xtbctakz",
+              "originalDate": "Sat, 31 Oct 2026 05:01:50 GMT",
+              "title": "Tovaglieri \"Il Green Deal una zavorra per l&#x27;economia europea\"",
+              "evidence": "",
+              "sourceId": "e1fa1aa8e178bd229732",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 55,
+              "originalUrl": "https://www.quotidiano.net/video/ue-bordin-diritto-a-restare-e-una-sfida-ricostruzione-friuli-esempio-positivo-p0uut6pk",
+              "originalDate": "Sat, 31 Oct 2026 02:41:12 GMT",
+              "title": "Ue, Bordin \"Diritto a restare è una sfida, ricostruzione Friuli esempio positivo\"",
+              "evidence": "",
+              "sourceId": "bf086d6a0d93d10c0094",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 56,
+              "originalUrl": "https://www.quotidiano.net/video/biometano-la-filiera-italiana-tra-le-prime-in-europa-vlmopzk4",
+              "originalDate": "Sat, 31 Oct 2026 02:15:18 GMT",
+              "title": "Biometano, la filiera italiana tra le prime in Europa",
+              "evidence": "",
+              "sourceId": "8b178a6f43cc9a010f1a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 57,
+              "originalUrl": "https://www.quotidiano.net/video/lopinione-pubblica-europea-divisa-sulla-russia-cb8bnbx6",
+              "originalDate": "Sat, 31 Oct 2026 02:11:53 GMT",
+              "title": "L&#x27;opinione pubblica europea divisa sulla Russia",
+              "evidence": "",
+              "sourceId": "c782faf8aae18b661cc1",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 62,
+              "originalUrl": "https://www.quotidiano.net/video/muoviti-per-te-lilt-lancia-la-campagna-di-prevenzione-sui-tumori-maschili-d8y3acdx",
+              "originalDate": "Fri, 30 Oct 2026 23:46:47 GMT",
+              "title": "\"Muoviti. Per te\", LILT lancia la campagna di prevenzione sui tumori maschili",
+              "evidence": "",
+              "sourceId": "3954d05d825514169354",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 63,
+              "originalUrl": "https://www.quotidiano.net/video/maran-in-europa-serve-una-politica-industriale-comune-e-incisiva-b1xia011",
+              "originalDate": "Fri, 30 Oct 2026 23:40:26 GMT",
+              "title": "Maran \"In Europa serve una politica industriale comune e incisiva\"",
+              "evidence": "",
+              "sourceId": "6b5596b3efd55773c228",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 64,
+              "originalUrl": "https://www.quotidiano.net/video/in-vista/meloni-e-crosetto-al-villaggio-della-difesa-per-rendere-omaggio-ai-militari-caduti-in-bosnia-oiuo48dv",
+              "originalDate": "Fri, 30 Oct 2026 23:30:29 GMT",
+              "title": "Meloni e Crosetto al Villaggio della Difesa per rendere omaggio ai militari caduti in Bosnia",
+              "evidence": "",
+              "sourceId": "9c88df4cf5a20786ff56",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 71,
+              "originalUrl": "https://www.quotidiano.net/video/incitta-confcommercio-lancia-lallarme-su-negozi-sfitti-e-sicurezza-f36ug3b0",
+              "originalDate": "Fri, 30 Oct 2026 21:17:42 GMT",
+              "title": "\"InCittà\", Confcommercio lancia l&#x27;allarme su negozi sfitti e sicurezza",
+              "evidence": "",
+              "sourceId": "ba17deb5ee8ce2ac9f73",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 72,
+              "originalUrl": "https://www.quotidiano.net/video/mozzarella-di-bufala-meno-burocrazia-e-piu-innovazione-per-difendere-la-filiera-bsj94vt3",
+              "originalDate": "Fri, 30 Oct 2026 21:10:24 GMT",
+              "title": "Mozzarella di bufala, meno burocrazia e più innovazione per difendere la filiera",
+              "evidence": "",
+              "sourceId": "7603734ea30e32b40c2d",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 74,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/corteo-roma-idranti-e-cariche-della-polizia-fra-trastevere-e-testaccio-qtzauef3",
+              "originalDate": "Fri, 30 Oct 2026 21:07:47 GMT",
+              "title": "Corteo Roma, idranti e cariche della polizia fra Trastevere e Testaccio",
+              "evidence": "",
+              "sourceId": "1a049c4cc37851ffee2d",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 75,
+              "originalUrl": "https://www.quotidiano.net/video/in-vista/le-forze-dellordine-respingono-il-corteo-a-roma-in-via-claudia-p3c23frk",
+              "originalDate": "Fri, 30 Oct 2026 21:02:44 GMT",
+              "title": "Le forze dell&#x27;ordine respingono il corteo a Roma in Via Claudia",
+              "evidence": "",
+              "sourceId": "aff70ea2f00557ae0f11",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 76,
+              "originalUrl": "https://www.quotidiano.net/video/tovaglieri-il-green-deal-una-zavorra-per-leconomia-europea-pm1tyyvr",
+              "originalDate": "Fri, 30 Oct 2026 21:02:22 GMT",
+              "title": "Tovaglieri \"Il Green Deal una zavorra per l&#x27;economia europea\"",
+              "evidence": "",
+              "sourceId": "07592e99100dbe06d8b8",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 78,
+              "originalUrl": "https://www.quotidiano.net/video/catania-giuli-candidatura-della-festa-di-santagata-allunesco-competitiva-g586bgzm",
+              "originalDate": "Fri, 30 Oct 2026 20:22:39 GMT",
+              "title": "Catania, Giuli \"Candidatura della Festa di Sant’Agata all’Unesco competitiva\"",
+              "evidence": "",
+              "sourceId": "37eafda96e354f2eab60",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 79,
+              "originalUrl": "https://www.quotidiano.net/video/perche-la-societa-teme-le-ragazzine-hqtzezvt",
+              "originalDate": "Fri, 30 Oct 2026 20:20:28 GMT",
+              "title": "Perché la società teme le ragazzine?",
+              "evidence": "",
+              "sourceId": "694411ae24dca04dce8d",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 80,
+              "originalUrl": "https://www.quotidiano.net/video/ti-accompagno-in-europa-k4df9ygr",
+              "originalDate": "Fri, 30 Oct 2026 20:15:56 GMT",
+              "title": "Ti accompagno in Europa",
+              "evidence": "",
+              "sourceId": "8e897bbe28a52775489b",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 81,
+              "originalUrl": "https://www.quotidiano.net/video/la-renault-clio-vince-il-premio-auto-europa-2027-pyjgofpi",
+              "originalDate": "Fri, 30 Oct 2026 20:12:07 GMT",
+              "title": "La Renault Clio vince il Premio Auto Europa 2027",
+              "evidence": "",
+              "sourceId": "0fba509662f848b705fe",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 82,
+              "originalUrl": "https://www.quotidiano.net/video/economia/a-bari-si-chiude-levento-confcommercio-sinergia-per-contrastare-desertificazione-oc8iz107",
+              "originalDate": "Fri, 30 Oct 2026 20:10:27 GMT",
+              "title": "A Bari si chiude l&#x27;evento Confcommercio: “Sinergia per contrastare desertificazione”",
+              "evidence": "",
+              "sourceId": "e9056d4bb14269fa0327",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 83,
+              "originalUrl": "https://www.quotidiano.net/video/economia/gbc-forum-capaccioli-pronti-ad-accettare-sfida-delle-case-green-yubz4o3y",
+              "originalDate": "Fri, 30 Oct 2026 20:08:30 GMT",
+              "title": "GBC Forum, Capaccioli: pronti ad accettare sfida delle case green",
+              "evidence": "",
+              "sourceId": "61e1bb19a894810c27a3",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 84,
+              "originalUrl": "https://www.quotidiano.net/video/la-mercedes-cla-sfida-la-sicurezza-con-un-crash-test-laterale-yp6vvx7h",
+              "originalDate": "Fri, 30 Oct 2026 20:04:17 GMT",
+              "title": "La Mercedes CLA sfida la sicurezza con un crash test laterale",
+              "evidence": "",
+              "sourceId": "664932467b914140ee30",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 87,
+              "originalUrl": "https://www.quotidiano.net/video/ue-bordin-diritto-a-restare-e-una-sfida-ricostruzione-friuli-esempio-positivo-f0t7jwzn",
+              "originalDate": "Fri, 30 Oct 2026 19:36:43 GMT",
+              "title": "Ue, Bordin \"Diritto a restare è una sfida, ricostruzione Friuli esempio positivo\"",
+              "evidence": "",
+              "sourceId": "6630852f6b2ff5cc7b97",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 88,
+              "originalUrl": "https://www.quotidiano.net/video/politica/gbc-forum-morelli-green-deal-deve-essere-immediatamente-sospeso-l9z65c62",
+              "originalDate": "Fri, 30 Oct 2026 19:27:21 GMT",
+              "title": "GBC Forum, Morelli: Green Deal deve essere immediatamente sospeso",
+              "evidence": "",
+              "sourceId": "e5869c7533db63f7ba4a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 89,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/il-canada-partecipera-al-prestito-da-90-miliardi-di-euro-ue-allucraina-f75blaoa",
+              "originalDate": "Fri, 30 Oct 2026 19:25:33 GMT",
+              "title": "Il Canada parteciperà al prestito da 90 miliardi di euro Ue all&#x27;Ucraina",
+              "evidence": "",
+              "sourceId": "0e49ac33b095b828db05",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 90,
+              "originalUrl": "https://www.quotidiano.net/video/economia/snam-compie-85-anni-nata-nel-1941-ha-metanizzato-litalia-efcbwwlp",
+              "originalDate": "Fri, 30 Oct 2026 19:22:05 GMT",
+              "title": "Snam, compie 85 anni: nata nel 1941 ha metanizzato l&#x27;Italia",
+              "evidence": "",
+              "sourceId": "7cec921dc9f3e801295d",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 92,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/verso-una-qualificazione-europea-per-gli-appalti-iq3v1unt",
+              "originalDate": "Fri, 30 Oct 2026 19:14:07 GMT",
+              "title": "Verso una qualificazione europea per gli appalti",
+              "evidence": "",
+              "sourceId": "dfb0f277bd19aa9001b9",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 93,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/elicottero-caduto-crosetto-in-bosnia-sul-luogo-dellincidente-cuxf6gwq",
+              "originalDate": "Fri, 30 Oct 2026 19:14:03 GMT",
+              "title": "Elicottero caduto, Crosetto in Bosnia sul luogo dell&#x27;incidente",
+              "evidence": "",
+              "sourceId": "55ad315be32b61608084",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 94,
+              "originalUrl": "https://www.quotidiano.net/video/biometano-la-filiera-italiana-tra-le-prime-in-europa-cu98uzi0",
+              "originalDate": "Fri, 30 Oct 2026 19:13:37 GMT",
+              "title": "Biometano, la filiera italiana tra le prime in Europa",
+              "evidence": "",
+              "sourceId": "7e7b9eab10e80dc56c69",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 95,
+              "originalUrl": "https://www.quotidiano.net/video/economia/gbc-italia-forum-ventura-crescono-interventi-di-tutela-ambientale-uwg8lo67",
+              "originalDate": "Fri, 30 Oct 2026 19:11:25 GMT",
+              "title": "GBC Italia Forum, Ventura: crescono interventi di tutela ambientale",
+              "evidence": "",
+              "sourceId": "32f0e4ea5d92cb5f0fc0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 97,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/sciopero-a-torino-una-ragazza-dona-fiori-alla-polizia-e8xv5ajf",
+              "originalDate": "Fri, 30 Oct 2026 19:10:35 GMT",
+              "title": "Sciopero a Torino, una ragazza dona fiori alla polizia",
+              "evidence": "",
+              "sourceId": "a94dda532f1b08d664ee",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 98,
+              "originalUrl": "https://www.quotidiano.net/video/tg-news-30-10-2026-wk9edi7l",
+              "originalDate": "Fri, 30 Oct 2026 19:10:25 GMT",
+              "title": "Tg News - 30/10/2026",
+              "evidence": "",
+              "sourceId": "c60a8b04b4941e74ff48",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "jobId": "282d7730c3607e512cbe2158",
+      "feeds": [
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/282d7730c3607e512cbe2158/selection-trace/1793473934942-c5252c4c-9c8b-46b7-a02f-3583d8c67f4f-rss-feed.json",
+          "sha256": "1c4771212df1727fbfafc2bb13dc69828a8cb803189da8dc73d11dbdf0581e37",
+          "feedId": "libero",
+          "at": "2026-10-31T19:12:14.549Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 0,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49503276/mattarella_in_questi_tempi_di_incertezza_il_futuro_va_disegnato_dai_giovani_/",
+              "originalDate": "2026-10-31T17:53:58Z",
+              "title": "Mattarella \"In questi tempi di incertezza il futuro va disegnato dai giovani\"",
+              "evidence": "",
+              "sourceId": "b86954fc5d2f2adfefb9",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 2,
+              "originalUrl": "https://www.liberoquotidiano.it/news/migliori-video/49503258/le-mezze-pippe-di-de-luca-sono-i-dirigenti-del-pd/",
+              "originalDate": "2026-10-31T17:39:00Z",
+              "title": "Le mezze pippe di De Luca sono i dirigenti del Pd",
+              "evidence": "",
+              "sourceId": "49d1b177fa62a0e7e42b",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 3,
+              "originalUrl": "https://www.liberoquotidiano.it/news/libero-video/49503255/-proteste-e-manovra-su-camera-con-vista-su-la7/",
+              "originalDate": "2026-10-31T17:36:00Z",
+              "title": "\"Proteste e manovra\" su Camera con Vista su La7",
+              "evidence": "",
+              "sourceId": "21277edf908cf06dbe74",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 6,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49503241/tensione_a_palermo_tra_manifestanti_centri_sociali_e_forze_di_polizia_le_immagini/",
+              "originalDate": "2026-10-31T16:59:32Z",
+              "title": "Tensione a Palermo tra manifestanti centri sociali e forze di polizia, le immagini",
+              "evidence": "",
+              "sourceId": "ad484900d670930b6404",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 10,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49503115/da-halloween-al-prossimo-hard-rock-hotel-las-vegas-non-dorme-mai/",
+              "originalDate": "2026-10-31T15:19:00Z",
+              "title": "Da Halloween al prossimo Hard Rock Hotel: Las Vegas non dorme mai",
+              "evidence": "",
+              "sourceId": "6d81002717f3899ab76f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 16,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49502888/artissima-gallerie-d-italia-presentano-la-mostra-di-massimo-vitali/",
+              "originalDate": "2026-10-31T14:18:00Z",
+              "title": "Artissima, Gallerie d'Italia presentano la mostra di Massimo Vitali",
+              "evidence": "",
+              "sourceId": "a3c9501ac08b549ae104",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 18,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49502882/chiude-la-cop17-l-ottimismo-alla-prova-delle-azioni-reali/",
+              "originalDate": "2026-10-31T14:05:00Z",
+              "title": "Chiude la COP17, l'ottimismo alla prova delle azioni reali",
+              "evidence": "",
+              "sourceId": "fb79079b32a0273eb8c3",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 21,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49502868/parigi-negozianti-barricano-vetrine-per-paura-delle-manifestazioni/",
+              "originalDate": "2026-10-31T13:30:00Z",
+              "title": "Parigi, negozianti barricano vetrine per paura delle manifestazioni",
+              "evidence": "",
+              "sourceId": "73a3838cbd09a7a76b6b",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 23,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49502434/cina_l_alta_velocita_incontra_la_grande_muraglia/",
+              "originalDate": "2026-10-31T13:23:17Z",
+              "title": "Cina, l'alta velocità incontra la Grande Muraglia",
+              "evidence": "",
+              "sourceId": "da9454dfa974bb5ec878",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 26,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49502453/-proteste-e-manovra-su-camera-con-vista-su-la7/",
+              "originalDate": "2026-10-31T12:56:42Z",
+              "title": "'Proteste e manovra' su Camera con Vista su La7",
+              "evidence": "",
+              "sourceId": "d3455dfbbb60008a4f9f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 27,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49502468/calo-demografico-in-giappone-cani-con-il-kimono-al-posto-dei-bambini/",
+              "originalDate": "2026-10-31T12:49:00Z",
+              "title": "Calo demografico in Giappone, cani con il kimono al posto dei bambini",
+              "evidence": "",
+              "sourceId": "a42ac4958c814c5373b4",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 35,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49502205/italia-corea_del_sud_fontana_a_seoul_cooperazione_per_le_sfide_del_futuro_/",
+              "originalDate": "2026-10-31T11:26:07Z",
+              "title": "Italia-Corea del Sud, Fontana a Seoul \"Cooperazione per le sfide del futuro\"",
+              "evidence": "",
+              "sourceId": "9077a038bdd1cf2518d8",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 36,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49502319/fontana-in-corea-made-in-italy-apprezzato-si-puo-fare-molto/",
+              "originalDate": "2026-10-31T11:24:00Z",
+              "title": "Fontana in Corea: Made in Italy apprezzato, si può fare molto",
+              "evidence": "",
+              "sourceId": "6e367c6a8d3cd696bedd",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 38,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49502455/corteo-a-roma-i-manifestanti-piantano-le-tende-davanti-al-colosseo/",
+              "originalDate": "2026-10-31T11:06:26Z",
+              "title": "Corteo a Roma, i manifestanti piantano le tende davanti al Colosseo",
+              "evidence": "",
+              "sourceId": "6d5d064a0cee183f707e",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 42,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49501892/turismo-magazine---31-10-2026/",
+              "originalDate": "2026-10-31T11:00:00Z",
+              "title": "Turismo Magazine - 31/10/2026",
+              "evidence": "",
+              "sourceId": "b9ccafe66a51523cdfe4",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 45,
+              "originalUrl": "https://www.liberoquotidiano.it/news/libero-video/49501870/halloween-agrigento-la-gdf-sequestra-maschere-e-costumi-non-a-norma/",
+              "originalDate": "2026-10-31T10:27:00Z",
+              "title": "Halloween, Agrigento: la Gdf sequestra maschere e costumi non a norma",
+              "evidence": "",
+              "sourceId": "13e14424f998703e6d8e",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 46,
+              "originalUrl": "https://www.liberoquotidiano.it/news/libero-video/49501867/trump-in-comizio-interrotto-da-contestatori-pagati-da-soros-sono-dei-perdenti-/",
+              "originalDate": "2026-10-31T10:26:00Z",
+              "title": "Trump in comizio interrotto da contestatori: \"Pagati da Soros, sono dei perdenti\"",
+              "evidence": "",
+              "sourceId": "6825d0ae4d731d094baa",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 48,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49501862/sahara_occidentale_omar_all_onu_nessuno_puo_imporre_propria_posizione_/",
+              "originalDate": "2026-10-31T10:20:58Z",
+              "title": "Sahara Occidentale, Omar all'Onu \"Nessuno può imporre propria posizione\"",
+              "evidence": "",
+              "sourceId": "df1f518b1d8f392c974d",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 49,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49502437/--armi-femboy-se-ci-bruciate-il-futuro-incendiamo-la-citta-i-cartelli-al-corteo-degli-studenti/",
+              "originalDate": "2026-10-31T10:18:08Z",
+              "title": "'-Armi +Femboy', 'Se ci bruciate il futuro incendiamo la città', i cartelli al corteo degli studenti",
+              "evidence": "",
+              "sourceId": "4ee2c86cc7e60f731d30",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 52,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49501856/sahara_occidentale_waltz_all_onu_proseguiremo_sforzi_diplomatici_/",
+              "originalDate": "2026-10-31T10:09:52Z",
+              "title": "Sahara Occidentale, Waltz all'Onu \"Proseguiremo sforzi diplomatici\"",
+              "evidence": "",
+              "sourceId": "ea3c0db58a6033c0d2f9",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 54,
+              "originalUrl": "https://www.liberoquotidiano.it/news/pillole/49501831/quieuropa_magazine_-_31_10_2026/",
+              "originalDate": "2026-10-31T10:00:00Z",
+              "title": "QuiEuropa Magazine - 31/10/2026",
+              "evidence": "",
+              "sourceId": "2ce877fa89defe198fed",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 56,
+              "originalUrl": "https://www.liberoquotidiano.it/news/video-news-by-vista/49502439/-via-i-governi-della-guerra-lo-striscione-alla-manifestazione-a-roma/",
+              "originalDate": "2026-10-31T09:55:15Z",
+              "title": "'Via i Governi della guerra', lo striscione alla manifestazione a Roma",
+              "evidence": "",
+              "sourceId": "52f173f19ccd1266de87",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 58,
+              "originalUrl": "https://www.liberoquotidiano.it/news/tv-news/49501879/cop17-assunzione-di-responsabilita-ora-dobbiamo-agire-/",
+              "originalDate": "2026-10-31T09:45:00Z",
+              "title": "COP17, \"Assunzione di responsabilità, ora dobbiamo agire\"",
+              "evidence": "",
+              "sourceId": "bd3a431422aaaf80e82a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/282d7730c3607e512cbe2158/selection-trace/1793473934758-c1824f51-8da4-435c-b2de-ad5d5608a1a9-rss-feed.json",
+          "sha256": "c0a1cabe11f1db962878441fa6df1028909db896647d848683836f480d0dc3d5",
+          "feedId": "ansa-cronaca",
+          "at": "2026-10-31T19:12:14.549Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 143,
+              "originalUrl": "https://www.ansa.it/sito/notizie/cronaca/2026/10/29/alla-presidente-semenzato-litalian-political-awards-2026_fb7a4454-c247-4dbe-b308-e19d4380e709.html",
+              "originalDate": "Thu, 29 Oct 2026 10:36:28 +0100",
+              "title": "Alla presidente Semenzato l'Italian Political Awards 2026",
+              "evidence": "",
+              "sourceId": "b8422d36c51d6859f964",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/282d7730c3607e512cbe2158/selection-trace/1793473934739-09006a26-8884-40d2-b799-63e60e6b322b-rss-feed.json",
+          "sha256": "82056c10c652cf20639f80a1137dfe7ffdee1952fa218f03c43fc7bfe5c04e60",
+          "feedId": "ansa-salute",
+          "at": "2026-10-31T19:12:14.549Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 1,
+              "originalUrl": "https://www.ansa.it/canale_saluteebenessere/notizie/ospedali_italiani/2026/10/31/dona-il-fegato-a-98-anni-e-salva-una-vita_c0fab469-bff9-4f54-a743-fc61987e81a6.html",
+              "originalDate": "Sat, 31 Oct 2026 17:11:33 +0100",
+              "title": "Dona il fegato a 98 anni e salva una vita",
+              "evidence": "",
+              "sourceId": "d41fc6f9ac2a21280983",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/282d7730c3607e512cbe2158/selection-trace/1793473934721-afff837c-5d10-4f0b-be9b-cd153379b4ba-rss-feed.json",
+          "sha256": "0cf074f9f3cadda1742be06175d4c44cc4427fb31a1fd8fddacd0e31227fc059",
+          "feedId": "ansa-home",
+          "at": "2026-10-31T19:12:14.549Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 14,
+              "originalUrl": "https://www.ansa.it/sito/podcast/impero_dei_segni/2026/10/31/silvia-salis-un-destino-nel-nome_de6da71f-1e9a-4ed2-bdbe-734bb1d8b0ea.html",
+              "originalDate": "Sat, 31 Oct 2026 09:17:01 +0100",
+              "title": "Silvia Salis, un destino nel nome?",
+              "evidence": "",
+              "sourceId": "4401099765151d2e0a3c",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 23,
+              "originalUrl": "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/podcast/2026/10/30/verso-midterm-scenari-e-incognite-dellamerica-al-voto_a51cf9be-0cc4-448c-9a81-7a9e05cb4735.html",
+              "originalDate": "Sat, 31 Oct 2026 11:15:25 +0100",
+              "title": "Verso Midterm, scenari e incognite dell'America al voto",
+              "evidence": "",
+              "sourceId": "bab84af10ea340fdae60",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/282d7730c3607e512cbe2158/selection-trace/1793473934799-5321df29-bba4-42cc-8023-e445be11734d-rss-feed.json",
+          "sha256": "71d8389340b1ffdd9c7d5d078e17942f048a3e6a2e5b70636729cdecb7f7256d",
+          "feedId": "domani",
+          "at": "2026-10-31T19:12:14.549Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 0,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/esportare-la-democrazia-si-puo-ma-non-con-i-paraocchi-occidentali-f9m0m845",
+              "originalDate": "Sat, 31 Oct 2026 19:02:20 GMT",
+              "title": "Esportare la democrazia si può. Ma non con i paraocchi occidentali",
+              "evidence": "",
+              "sourceId": "6f9d23130a91de89afab",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 15,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/papa-leone-xiv-voto-elezioni-midterm-usa-percorso-chiesa-democrazia-ed22ms1u",
+              "originalDate": "Sat, 31 Oct 2026 12:08:25 GMT",
+              "title": "Il voto di papa Leone e la lunga riconciliazione della Chiesa con la democrazia",
+              "evidence": "",
+              "sourceId": "783fea960c812eb109e0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 23,
+              "originalUrl": "https://www.editorialedomani.it/sport/milan-inter-primo-derby-senza-baresi-mazzola-passato-futuro-ambizioni-fantasmi-uwqenl38",
+              "originalDate": "Sat, 31 Oct 2026 06:00:00 GMT",
+              "title": "Il primo derby senza Baresi e Mazzola Milan e Inter tra memoria e innovazione",
+              "evidence": "",
+              "sourceId": "bbe1797e4be2fa6a080a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 30,
+              "originalUrl": "https://www.editorialedomani.it/politica/cortei-non-autorizzati-obbligo-carta-cosa-dice-costituzione-fa9ytokx",
+              "originalDate": "Fri, 30 Oct 2026 19:56:23 GMT",
+              "title": "Cortei autorizzati? Non c’è alcun obbligo nella Carta",
+              "evidence": "",
+              "sourceId": "1f6d8db617580f3de9f2",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 35,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/intelligenza-artificiale-fa-paura-ma-medicina-racconta-altra-storia-fdi3fg41",
+              "originalDate": "Fri, 30 Oct 2026 18:26:18 GMT",
+              "title": "L’intelligenza artificiale fa paura, ma la medicina racconta un’altra storia",
+              "evidence": "",
+              "sourceId": "2b98182dde48b1b0eac6",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 48,
+              "originalUrl": "https://www.editorialedomani.it/fatti/protesta-gentile-degli-studenti-pistoia-piazza-mobilitazione-giovani-scoltare-lezione-agli-adulti-gd8vbie5",
+              "originalDate": "Fri, 30 Oct 2026 15:04:25 GMT",
+              "title": "Se la protesta gentile degli studenti dà una lezione agli adulti",
+              "evidence": "",
+              "sourceId": "64b936a41ae3b5d4dec3",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 56,
+              "originalUrl": "https://www.editorialedomani.it/politica/commissione-covid-farsa-salva-amici-governo-plx9aera",
+              "originalDate": "Fri, 30 Oct 2026 06:00:00 GMT",
+              "title": "Operazione Covid: la commissione farsa che salva gli amici del governo",
+              "evidence": "",
+              "sourceId": "ff86ed9f0dab918ab10a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 60,
+              "originalUrl": "https://www.editorialedomani.it/economia/manovra-meloni-2026-commento-conte-schlein-capolargo-occasione-crtkcf1m",
+              "originalDate": "Thu, 29 Oct 2026 19:55:17 GMT",
+              "title": "La manovra di Meloni ha fatto un regalo al campo largo. Conte e Schlein lo sapranno sfruttare?",
+              "evidence": "",
+              "sourceId": "2d378705ddcfb0a5bf7d",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 72,
+              "originalUrl": "https://www.editorialedomani.it/sport/san-siro-nuovo-stadio-italia-europei-2032-turchia-milano-inter-kuv05j3l",
+              "originalDate": "Thu, 29 Oct 2026 19:08:26 GMT",
+              "title": "San Siro si fa nuovo, ma gli altri stadi? Per Euro 2032 la strada è ancora lunga",
+              "evidence": "",
+              "sourceId": "c2217240a1ea08f6448c",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 89,
+              "originalUrl": "https://www.editorialedomani.it/idee/commenti/mercati-brasile-diritti-ambiente-welfare-uyc2ah3v",
+              "originalDate": "Thu, 29 Oct 2026 13:00:59 GMT",
+              "title": "Se i mercati in Brasile tifano contro diritti, ambiente e welfare",
+              "evidence": "",
+              "sourceId": "337e6ddd3bbba11bb7d0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/282d7730c3607e512cbe2158/selection-trace/1793473934715-0429bf79-1210-46db-b41e-0112cb3ce9dd-rss-feed.json",
+          "sha256": "5ec921c43706ae24d9b4ad19a5b497fcac1b2178bf096ba7d73aa403e5253174",
+          "feedId": "tgcom24",
+          "at": "2026-10-31T19:12:14.549Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 16,
+              "originalUrl": "https://www.tgcom24.mediaset.it/mondo/foto/francia-atto-terzo-proteste-caro-vita-manifestanti-parigi_118387751-202602k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 15:27:42 GMT",
+              "title": "Francia, l'atto \"tre\" delle manifestazioni contro il caro vita: migliaia di persone in piazza",
+              "evidence": "",
+              "sourceId": "81356b9f168948e81096",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 19,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/strage-castel-d-azzano-carabinieri-indagati-esplosione_118379065-02k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 14:32:25 GMT",
+              "title": "Strage di Castel D'Azzano, indagati tre carabinieri: ipotesi omicidio colposo plurimo",
+              "evidence": "",
+              "sourceId": "a6a81e57eac77095a9dd",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 20,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/parigi-partito-il-corteo-studentesco-per-protestare-contro-il-carovita_118384542-02k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 14:08:30 GMT",
+              "title": "Parigi, partito il corteo studentesco per protestare contro il carovita",
+              "evidence": "",
+              "sourceId": "b8e7722f66f89b3d0431",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 26,
+              "originalUrl": "https://www.tgcom24.mediaset.it/2026/video/astensione-lavoro-costo-cgia-studio-proteste-italia_118380183-02k.shtml",
+              "originalDate": "Sat, 31 Oct 2026 12:02:00 GMT",
+              "title": "Circa un miliardo di euro: è il costo degli scioperi del 30 ottobre",
+              "evidence": "",
+              "sourceId": "9a11ad31bdf0656b5ca4",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/282d7730c3607e512cbe2158/selection-trace/1793473934666-c248ce27-f6cd-4ac0-a3dc-37ef3749ea95-rss-feed.json",
+          "sha256": "b4e4fe50417bfed6fb6490f89e4aa5bdccb0ea82331c1b6e8c6123b12458d3ac",
+          "feedId": "rai",
+          "at": "2026-10-31T19:12:14.549Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 16,
+              "originalUrl": "https://www.rainews.it/rubriche/economia24/video/2026/10/Economia24-del-27102026-d417dd50-fa2e-4061-a97a-d582b11f5cdd.html",
+              "originalDate": "Sat, 31 Oct 2026 16:04:17 GMT",
+              "title": "Economia24 del 27/10/2026",
+              "evidence": "",
+              "sourceId": "849cc303b0a68d9d7ff8",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 17,
+              "originalUrl": "https://www.rainews.it/rubriche/economia24/video/2026/10/Economia24-del-26102026-ffa0bcff-4c8e-41d6-bb05-b1865eb52d1e.html",
+              "originalDate": "Sat, 31 Oct 2026 16:04:12 GMT",
+              "title": "Economia24 del 26/10/2026",
+              "evidence": "",
+              "sourceId": "39be9b9b0ea9d95b8e19",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 34,
+              "originalUrl": "https://www.rainews.it/rubriche/tg1motori/video/2026/10/TG1-Motori-del-31102026-3d3af3e4-336a-42c9-b887-21e4024ca847.html",
+              "originalDate": "Sat, 31 Oct 2026 12:59:30 GMT",
+              "title": "TG1 Motori del 31/10/2026",
+              "evidence": "",
+              "sourceId": "cb11b3f2865bbae3a08a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        },
+        {
+          "file": ".tg-artifacts/private-editorial/2026-10-31/282d7730c3607e512cbe2158/selection-trace/1793473935072-7a6382ef-f317-4722-9f06-b222d5ef2d57-rss-feed.json",
+          "sha256": "bbb05ee86de9c0aac0a9c5426fac7acacc6da7a3ae8dbfb39972d1e9b152ed83",
+          "feedId": "qn",
+          "at": "2026-10-31T19:12:14.549Z",
+          "days": 7,
+          "decisions": [
+            {
+              "index": 1,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/marsiglia-scontri-e-tensioni-tra-polizia-e-manifestanti-yhe6ubuh",
+              "originalDate": "Sat, 31 Oct 2026 19:08:55 GMT",
+              "title": "Marsiglia, scontri e tensioni tra polizia e manifestanti",
+              "evidence": "",
+              "sourceId": "a13b4f91bf97810bcc7f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 2,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/partorisce-in-bus-a-bologna-con-laiuto-della-conducente-grande-emozione-cq2hklsh",
+              "originalDate": "Sat, 31 Oct 2026 19:06:53 GMT",
+              "title": "Partorisce in bus a Bologna con l&#x27;aiuto della conducente: “Grande emozione”",
+              "evidence": "",
+              "sourceId": "de88f4934e0198d5c31f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 3,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/la-polizia-usa-gas-lacrimogeni-e-idranti-contro-i-manifestanti-a-tolosa-w6ynz8et",
+              "originalDate": "Sat, 31 Oct 2026 19:04:38 GMT",
+              "title": "La polizia usa gas lacrimogeni e idranti contro i manifestanti a Tolosa",
+              "evidence": "",
+              "sourceId": "d50a846c07132eb41291",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 9,
+              "originalUrl": "https://www.quotidiano.net/video/tensione-a-palermo-tra-manifestanti-centri-sociali-e-forze-di-polizia-le-immagini-t86xpgw1",
+              "originalDate": "Sat, 31 Oct 2026 18:11:22 GMT",
+              "title": "Tensione a Palermo tra manifestanti centri sociali e forze di polizia, le immagini",
+              "evidence": "",
+              "sourceId": "50d56d8fa718634a55f7",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 10,
+              "originalUrl": "https://www.quotidiano.net/video/mattarella-in-questi-tempi-di-incertezza-il-futuro-va-disegnato-dai-giovani-q3iy34nd",
+              "originalDate": "Sat, 31 Oct 2026 18:07:18 GMT",
+              "title": "Mattarella \"In questi tempi di incertezza il futuro va disegnato dai giovani\"",
+              "evidence": "",
+              "sourceId": "afd6b31444630d7b24e4",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 12,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/il-papa-gioca-con-una-palla-da-basket-poi-sale-sulla-pedana-per-sembrare-piu-alto-wryeockz",
+              "originalDate": "Sat, 31 Oct 2026 18:04:29 GMT",
+              "title": "Il Papa gioca con una palla da basket, poi sale sulla pedana per sembrare più alto",
+              "evidence": "",
+              "sourceId": "eebceccf75b1c7088cfc",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 18,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/da-halloween-al-prossimo-hard-rock-hotel-las-vegas-non-dorme-mai-savvulgf",
+              "originalDate": "Sat, 31 Oct 2026 17:11:29 GMT",
+              "title": "Da Halloween al prossimo Hard Rock Hotel: Las Vegas non dorme mai",
+              "evidence": "",
+              "sourceId": "4b969e4ce831c1177da6",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 21,
+              "originalUrl": "https://www.quotidiano.net/video/sedici-noni/intervista-al-cast-di-nina-roza-hnzwzdv1",
+              "originalDate": "Sat, 31 Oct 2026 16:39:59 GMT",
+              "title": "Intervista al cast di Nina Roza",
+              "evidence": "",
+              "sourceId": "a673bf6740ae1bca9d69",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 24,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/chiude-la-cop17-lottimismo-alla-prova-delle-azioni-reali-m0c2h65d",
+              "originalDate": "Sat, 31 Oct 2026 16:08:50 GMT",
+              "title": "Chiude la COP17, l&#x27;ottimismo alla prova delle azioni reali",
+              "evidence": "",
+              "sourceId": "163302620fe44003bc67",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 25,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/inondazioni-in-siria-7-morti-tra-cui-cinque-bambini-k26rrl93",
+              "originalDate": "Sat, 31 Oct 2026 16:07:02 GMT",
+              "title": "Inondazioni in Siria, 7 morti tra cui cinque bambini",
+              "evidence": "",
+              "sourceId": "1869e89159822c483900",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 26,
+              "originalUrl": "https://www.quotidiano.net/video/artissima-gallerie-ditalia-presentano-la-mostra-di-massimo-vitali-hutwx60n",
+              "originalDate": "Sat, 31 Oct 2026 16:06:33 GMT",
+              "title": "Artissima, Gallerie d&#x27;Italia presentano la mostra di Massimo Vitali",
+              "evidence": "",
+              "sourceId": "d6c3ff344ee6eaa4c930",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 27,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/ucraina-gli-sfollati-di-oleshky-lasciano-la-citta-dopo-la-tregua-con-i-russi-yvdiujs4",
+              "originalDate": "Sat, 31 Oct 2026 16:04:40 GMT",
+              "title": "Ucraina, gli sfollati di Oleshky lasciano la città dopo la tregua con i russi",
+              "evidence": "",
+              "sourceId": "35f375a2d4bc94154862",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 33,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/parigi-negozianti-barricano-vetrine-per-paura-delle-manifestazioni-gu7iep6t",
+              "originalDate": "Sat, 31 Oct 2026 15:06:52 GMT",
+              "title": "Parigi, negozianti barricano vetrine per paura delle manifestazioni",
+              "evidence": "",
+              "sourceId": "30c5570141e7c9e0ebf2",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 34,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/tende-al-colosseo-gli-studenti-abbiamo-perso-fiducia-nelle-istituzioni-r3e1jgjp",
+              "originalDate": "Sat, 31 Oct 2026 15:06:41 GMT",
+              "title": "Tende al Colosseo, gli studenti: \"Abbiamo perso fiducia nelle istituzioni\"",
+              "evidence": "",
+              "sourceId": "c92645a27159e23a60c0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 35,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/flavio-bolsonaro-ho-lasciato-il-brasile-per-sfuggire-alle-persecuzioni-kofugn8d",
+              "originalDate": "Sat, 31 Oct 2026 15:04:06 GMT",
+              "title": "Flavio Bolsonaro: “Ho lasciato il Brasile per sfuggire alle persecuzioni”",
+              "evidence": "",
+              "sourceId": "e37436491eb44a5bfae8",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 39,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/cani-e-gatti-in-kimono-gli-amici-a-quattro-zampe-benedetti-a-tokyo-xg1v8qat",
+              "originalDate": "Sat, 31 Oct 2026 14:08:41 GMT",
+              "title": "Cani e gatti in kimono, gli amici a quattro zampe benedetti a Tokyo",
+              "evidence": "",
+              "sourceId": "ed5482d2eed21a59675a",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 40,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/ancora-proteste-in-polonia-davanti-alla-corte-costituzionale-wbas1zul",
+              "originalDate": "Sat, 31 Oct 2026 14:06:00 GMT",
+              "title": "Ancora proteste in Polonia davanti alla Corte costituzionale",
+              "evidence": "",
+              "sourceId": "2510c526f0a12fd21139",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 41,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/calo-demografico-in-giappone-cani-con-il-kimono-al-posto-dei-bambini-hkt1z88y",
+              "originalDate": "Sat, 31 Oct 2026 14:05:14 GMT",
+              "title": "Calo demografico in Giappone, cani con il kimono al posto dei bambini",
+              "evidence": "",
+              "sourceId": "2b5004d190909c614bcc",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 42,
+              "originalUrl": "https://www.quotidiano.net/video/in-vista/via-i-governi-della-guerra-lo-striscione-alla-manifestazione-a-roma-o094ngzo",
+              "originalDate": "Sat, 31 Oct 2026 14:04:00 GMT",
+              "title": "&#x27;Via i Governi della guerra&#x27;, lo striscione alla manifestazione a Roma",
+              "evidence": "",
+              "sourceId": "54632f30a534bd4e0e87",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 43,
+              "originalUrl": "https://www.quotidiano.net/video/in-vista/armi-femboy-se-ci-bruciate-il-futuro-incendiamo-la-citta-i-cartelli-al-corteo-degli-studenti-lffs1s2l",
+              "originalDate": "Sat, 31 Oct 2026 14:03:12 GMT",
+              "title": "&#x27;-Armi +Femboy&#x27;, &#x27;Se ci bruciate il futuro incendiamo la città&#x27;, i cartelli al corteo degli studenti",
+              "evidence": "",
+              "sourceId": "418c2e94617e46a70285",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 44,
+              "originalUrl": "https://www.quotidiano.net/video/in-vista/corteo-a-roma-i-manifestanti-piantano-le-tende-davanti-al-colosseo-y3i6h2km",
+              "originalDate": "Sat, 31 Oct 2026 14:02:47 GMT",
+              "title": "Corteo a Roma, i manifestanti piantano le tende davanti al Colosseo",
+              "evidence": "",
+              "sourceId": "78b18b16070baa773eee",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 45,
+              "originalUrl": "https://www.quotidiano.net/video/in-vista/svelato-nuovo-simbolo-del-partito-sud-chiama-nord-video-di-presentazione-proiettato-al-convegno-w793n02q",
+              "originalDate": "Sat, 31 Oct 2026 14:02:15 GMT",
+              "title": "Svelato nuovo simbolo del partito &#x27;Sud chiama Nord&#x27;, video di presentazione proiettato al convegno",
+              "evidence": "",
+              "sourceId": "b64a77728a49b7de77f6",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 46,
+              "originalUrl": "https://www.quotidiano.net/video/cina-lalta-velocita-incontra-la-grande-muraglia-st4zar0c",
+              "originalDate": "Sat, 31 Oct 2026 14:02:04 GMT",
+              "title": "Cina, l&#x27;alta velocità incontra la Grande Muraglia",
+              "evidence": "",
+              "sourceId": "0f04c78934c27793d742",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 47,
+              "originalUrl": "https://www.quotidiano.net/video/in-vista/proteste-e-manovra-su-camera-con-vista-su-la7-ibqq6vbr",
+              "originalDate": "Sat, 31 Oct 2026 14:01:53 GMT",
+              "title": "&#x27;Proteste e manovra&#x27; su Camera con Vista su La7",
+              "evidence": "",
+              "sourceId": "e243add394111cd30438",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 54,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/fontana-in-corea-made-in-italy-apprezzato-si-puo-fare-molto-gic0l6tr",
+              "originalDate": "Sat, 31 Oct 2026 13:06:12 GMT",
+              "title": "Fontana in Corea: Made in Italy apprezzato, si può fare molto",
+              "evidence": "",
+              "sourceId": "19e0f9d0bb2f1901eab1",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 55,
+              "originalUrl": "https://www.quotidiano.net/video/quieuropa-magazine-31-10-2026-l85okh5v",
+              "originalDate": "Sat, 31 Oct 2026 12:48:49 GMT",
+              "title": "QuiEuropa Magazine - 31/10/2026",
+              "evidence": "",
+              "sourceId": "040766ded20a3c47f07b",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 57,
+              "originalUrl": "https://www.quotidiano.net/video/la-protesta-davanti-alla-sede-del-tribunale-costituzionale-polacco-a-varsavia-odmh8jr3",
+              "originalDate": "Sat, 31 Oct 2026 12:40:44 GMT",
+              "title": "La protesta davanti alla sede del Tribunale Costituzionale polacco a Varsavia",
+              "evidence": "",
+              "sourceId": "0dbd5fcbea35f8031cf4",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 58,
+              "originalUrl": "https://www.quotidiano.net/video/sahara-occidentale-waltz-allonu-proseguiremo-sforzi-diplomatici-nidmaxs9",
+              "originalDate": "Sat, 31 Oct 2026 12:33:41 GMT",
+              "title": "Sahara Occidentale, Waltz all&#x27;Onu \"Proseguiremo sforzi diplomatici\"",
+              "evidence": "",
+              "sourceId": "8575c16d4945f105399c",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 59,
+              "originalUrl": "https://www.quotidiano.net/video/sahara-occidentale-omar-allonu-nessuno-puo-imporre-propria-posizione-tc6fkhch",
+              "originalDate": "Sat, 31 Oct 2026 12:28:16 GMT",
+              "title": "Sahara Occidentale, Omar all&#x27;Onu \"Nessuno può imporre propria posizione\"",
+              "evidence": "",
+              "sourceId": "e32ffd899e7bb1586c83",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 60,
+              "originalUrl": "https://www.quotidiano.net/video/italia-corea-del-sud-fontana-a-seoul-cooperazione-per-le-sfide-del-futuro-c0fnqv11",
+              "originalDate": "Sat, 31 Oct 2026 12:25:44 GMT",
+              "title": "Italia-Corea del Sud, Fontana a Seoul \"Cooperazione per le sfide del futuro\"",
+              "evidence": "",
+              "sourceId": "6fcb6c6fe41f14e58122",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 61,
+              "originalUrl": "https://www.quotidiano.net/video/magazine/turismo-magazine-31-10-2026-bbf7wd09",
+              "originalDate": "Sat, 31 Oct 2026 12:23:23 GMT",
+              "title": "Turismo Magazine - 31/10/2026",
+              "evidence": "",
+              "sourceId": "965f8c72289b501e45eb",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 62,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/a-bangkok-donazione-di-sangue-a-tema-halloween-ik8m5rcj",
+              "originalDate": "Sat, 31 Oct 2026 12:09:21 GMT",
+              "title": "A Bangkok donazione di sangue a tema Halloween",
+              "evidence": "",
+              "sourceId": "da35175f8c686780e205",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 63,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/esplosione-danneggia-una-struttura-sanitaria-a-torremaggiore-nel-foggiano-t1shlxgf",
+              "originalDate": "Sat, 31 Oct 2026 12:03:20 GMT",
+              "title": "Esplosione danneggia una struttura sanitaria a Torremaggiore, nel Foggiano",
+              "evidence": "",
+              "sourceId": "0ca62c2be537267e37d1",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 65,
+              "originalUrl": "https://www.quotidiano.net/video/economia/biometano-sen-de-carlo-agricoltura-centrale-my75fava",
+              "originalDate": "Sat, 31 Oct 2026 11:31:54 GMT",
+              "title": "Biometano, sen. De Carlo: agricoltura centrale",
+              "evidence": "",
+              "sourceId": "9a4af213cb937543d5c0",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 66,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/cop17-assunzione-di-responsabilita-ora-dobbiamo-agire-uf60wlxj",
+              "originalDate": "Sat, 31 Oct 2026 11:30:01 GMT",
+              "title": "COP17, \"Assunzione di responsabilità, ora dobbiamo agire\"",
+              "evidence": "",
+              "sourceId": "b73f7e7f5122aa82caf6",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 67,
+              "originalUrl": "https://www.quotidiano.net/video/economia/biometano-forattini-pd-opportunita-concreta-agricoltori-g6fb2h90",
+              "originalDate": "Sat, 31 Oct 2026 11:28:41 GMT",
+              "title": "Biometano, Forattini (PD): opportunità concreta agricoltori",
+              "evidence": "",
+              "sourceId": "cf3aaf5b0c9e3a89cc58",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 68,
+              "originalUrl": "https://www.quotidiano.net/video/cronaca/pecoraro-scanio-emergenza-idrica-mediterraneo-priorita-assoluta-l6bzty9q",
+              "originalDate": "Sat, 31 Oct 2026 11:26:45 GMT",
+              "title": "Pecoraro Scanio: emergenza idrica Mediterraneo priorità assoluta",
+              "evidence": "",
+              "sourceId": "a76b77073306377393a4",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 69,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/g20-kallas-da-lavrov-molte-menzogne-le-abbiamo-confutate-g20rwnal",
+              "originalDate": "Sat, 31 Oct 2026 11:24:21 GMT",
+              "title": "G20, Kallas: da Lavrov molte menzogne, le abbiamo confutate",
+              "evidence": "",
+              "sourceId": "25ebd70b563502607920",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 70,
+              "originalUrl": "https://www.quotidiano.net/video/economia/biometano-agricolo-gattoni-cib-serve-quadro-stabile-owl9lid9",
+              "originalDate": "Sat, 31 Oct 2026 11:23:31 GMT",
+              "title": "Biometano agricolo, Gattoni (CIB): serve quadro stabile",
+              "evidence": "",
+              "sourceId": "b8c7489eff84095ea384",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 72,
+              "originalUrl": "https://www.quotidiano.net/video/economia/biometano-noce-mase-primi-mesi-2027-nuovo-decreto-jc96ie36",
+              "originalDate": "Sat, 31 Oct 2026 11:15:10 GMT",
+              "title": "Biometano, Noce (MASE): primi mesi 2027 nuovo decreto",
+              "evidence": "",
+              "sourceId": "3bad7e0428f5d277b5d5",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 73,
+              "originalUrl": "https://www.quotidiano.net/video/economia/biometano-samarati-nuovo-decreto-allarghi-biomasse-utilizzate-s49pm1b7",
+              "originalDate": "Sat, 31 Oct 2026 11:11:07 GMT",
+              "title": "Biometano, Samarati: nuovo decreto allarghi biomasse utilizzate",
+              "evidence": "",
+              "sourceId": "84506b3155fa0ff31016",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 74,
+              "originalUrl": "https://www.quotidiano.net/video/magazine/sulla-hollywood-walk-of-fame-brilla-la-stella-dei-b-52s-va889rc0",
+              "originalDate": "Sat, 31 Oct 2026 11:08:58 GMT",
+              "title": "Sulla Hollywood Walk of Fame brilla la stella dei B-52s",
+              "evidence": "",
+              "sourceId": "3ec7aa4b82184bd40736",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 75,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/dopo-mesi-di-incendi-arriva-la-pioggia-la-gioia-dei-volontari-in-indonesia-auouol94",
+              "originalDate": "Sat, 31 Oct 2026 11:06:55 GMT",
+              "title": "Dopo mesi di incendi arriva la pioggia, la gioia dei volontari in Indonesia",
+              "evidence": "",
+              "sourceId": "11cc0dc808193d29f72f",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 76,
+              "originalUrl": "https://www.quotidiano.net/video/osservatorio-retail-outlet-la-crescita-punta-su-turismo-e-servizi-i40dv12g",
+              "originalDate": "Sat, 31 Oct 2026 11:06:18 GMT",
+              "title": "Osservatorio Retail Outlet, la crescita punta su turismo e servizi",
+              "evidence": "",
+              "sourceId": "9130379cd2884e9c06fb",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 80,
+              "originalUrl": "https://www.quotidiano.net/video/incitta-confcommercio-rilancia-a-bari-la-sfida-per-i-negozi-di-prossimita-of6jop8q",
+              "originalDate": "Sat, 31 Oct 2026 10:55:50 GMT",
+              "title": "\"InCittà\", Confcommercio rilancia a Bari la sfida per i negozi di prossimità",
+              "evidence": "",
+              "sourceId": "4a6cc2893c611d97b8de",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 82,
+              "originalUrl": "https://www.quotidiano.net/video/energia-massone-re2sources-biometano-aiuta-a-ridurre-la-dipendenza-dallestero-tdpvz69f",
+              "originalDate": "Sat, 31 Oct 2026 10:47:58 GMT",
+              "title": "Energia, Massone (RE2Sources) “Biometano aiuta a ridurre la dipendenza dall&#x27;estero\"",
+              "evidence": "",
+              "sourceId": "a63e2058681733f7c9eb",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 88,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/forti-nevicate-in-cile-el-nino-allunga-la-stagione-dello-sci-t5acucn2",
+              "originalDate": "Sat, 31 Oct 2026 10:13:24 GMT",
+              "title": "Forti nevicate in Cile, El Nino allunga la stagione dello sci",
+              "evidence": "",
+              "sourceId": "b22b2fcef0c1723b3775",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 89,
+              "originalUrl": "https://www.quotidiano.net/video/economia/biometano-giglioli-scarto-diventa-prodotto-hir85w03",
+              "originalDate": "Sat, 31 Oct 2026 10:11:32 GMT",
+              "title": "Biometano, Giglioli: scarto diventa prodotto",
+              "evidence": "",
+              "sourceId": "a09ef609d02ec428bccf",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 91,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/erutta-il-vulcano-mayon-cenere-nei-cieli-delle-filippine-pbygia55",
+              "originalDate": "Sat, 31 Oct 2026 10:07:59 GMT",
+              "title": "Erutta il vulcano Mayon, cenere nei cieli delle Filippine",
+              "evidence": "",
+              "sourceId": "5219095f2bb754f9650b",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            },
+            {
+              "index": 93,
+              "originalUrl": "https://www.quotidiano.net/video/esteri/trump-in-florida-immaginate-il-mio-nome-sulla-scheda-elettorale-jvubql1y",
+              "originalDate": "Sat, 31 Oct 2026 10:04:51 GMT",
+              "title": "Trump in Florida: \"Immaginate il mio nome sulla scheda elettorale\"",
+              "evidence": "",
+              "sourceId": "3a1a25a0d8e24572ce1c",
+              "decision": "filtered",
+              "reason": "missing-evidence"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

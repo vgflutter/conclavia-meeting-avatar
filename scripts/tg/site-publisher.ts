@@ -5,13 +5,39 @@ import {TgRunModel} from '../../src/models/tg/TgRun';
 import {TgEditionModel} from '../../src/models/tg/TgEdition';
 import {serializeJob} from '../../src/lib/tg/store';
 import {loadPublishedHistory} from '../../src/lib/tg/history';
-import {assertSiteReady,publishEditionToSite,reconcileSitePublication} from '../../src/lib/tg/site-publication';
+import {assertSiteReady,publishEditionToSite,reconcileSitePublication,publishRecordedEditionToSite,recordedSiteContext,type RecordedSiteRequest} from '../../src/lib/tg/site-publication';
+import {auditIsCurrent,approvalIsBound} from '../../src/lib/tg/review';
+import {finalReviewIsBound} from '../../src/lib/tg/final-review-policy';
+import {editionSlot} from '../../src/lib/tg/schedule';
 async function main(){
  if(process.env.TG_SITE_PUBLISH_ENABLED!=='true'||!process.env.TG_SITE_PUBLIC_DIR||process.env.TG_PUBLISH_ENABLED==='true')throw Error('Website-only runtime required');
  await connectToDatabase();
- const action=process.argv[2]??'status';if(!['status','tick','configure','validate-upload'].includes(action))throw Error('Invalid website publisher action');
+ const action=process.argv[2]??'status';if(!['status','tick','configure','validate-upload','diagnose-upload','publish-recorded'].includes(action))throw Error('Invalid website publisher action');
  const jobId=process.argv.find(a=>a.startsWith('--job='))?.slice(6);
  if(jobId&&!/^[a-f0-9]{24}$/u.test(jobId))throw Error('Invalid upload job');
+ if(action==='publish-recorded'){
+  if(!jobId||!process.argv.includes('--explicit-existing-edition'))throw Error('Explicit recorded-edition handoff required');
+  process.stdin.setEncoding('utf8');let text='';for await(const chunk of process.stdin){text+=chunk;if(Buffer.byteLength(text)>6000000)throw Error('Recorded handoff too large');}
+  const input=JSON.parse(text) as RecordedSiteRequest;
+  const read=async()=>{
+   const raw=await TgRunModel.findById(jobId).select('+publicationLeaseUntil').lean().orFail();
+   if([raw.leaseUntil,raw.publicationLeaseUntil].some(t=>t&&new Date(t)>new Date()))throw Error('Edition has active work');
+   const job=serializeJob(raw);recordedSiteContext(input,job,new Date());
+   if(job.id!==input.approved.id)throw Error('Wrong recorded job');return job;
+  };
+  const job=await read(),receipt=await publishRecordedEditionToSite(input,job,process.env.TG_SITE_PUBLIC_DIR,new Date(),async()=>{await read()});
+  if(!job.sitePublication){
+   const update=await TgRunModel.updateOne({_id:job.id,revision:job.revision,sitePublication:{$exists:false}},{$set:{sitePublication:receipt},$push:{events:{$each:[{at:new Date().toISOString(),stage:'website-published',detail:'Pubblicata su richiesta esplicita l’edizione registrata esistente, con orario e aggiornamenti pubblici; copione, media e giudizi originali conservati.'}],$slice:-50}}});
+   if(update.matchedCount!==1)throw Error('Recorded website receipt requires reconciliation');
+  }
+  return console.log(JSON.stringify({published:true,url:receipt.url,releaseUrl:receipt.releaseUrl,publicationKey:receipt.bundleSha256,mode:'recorded',social:false,generation:false}));
+ }
+ if(action==='diagnose-upload'){
+  if(!jobId)throw Error('Upload job required');
+  const raw=await TgRunModel.findById(jobId).lean();if(!raw)return console.log(JSON.stringify({jobExists:false}));
+  const job=serializeJob(raw),at=new Date(),approved=new Date(job.approvedAt??'');
+  return console.log(JSON.stringify({jobExists:true,state:job.state,hasCutoff:'closesAt' in editionSlot(job.product,job.date),current:{audit:auditIsCurrent(job,at),final:finalReviewIsBound(job,at),approval:approvalIsBound(job,{},at)},atApproval:Number.isFinite(approved.getTime())?{audit:auditIsCurrent(job,approved),final:finalReviewIsBound(job,approved),approval:approvalIsBound(job,{},approved)}:undefined}));
+ }
  if(action==='validate-upload'){
   if(!jobId)throw Error('Upload job required');
   const job=serializeJob(await TgRunModel.findById(jobId).lean().orFail());

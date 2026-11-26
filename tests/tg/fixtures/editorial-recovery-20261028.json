@@ -1,0 +1,2406 @@
+{
+  "provenance": {
+    "jobId": "6ae18be33a80c1de325ac369",
+    "snapshotSha256": "3602000f946d7994802f52a42ee794ca5b6781e573001f87dea0d5f8db399ea6",
+    "scriptSha256": "7980e98456a41c18e5cf8e890be193cf96dfb6bdd3688eead059c00e7ba8a67a",
+    "mode": "captured-real-job-not-modified"
+  },
+  "job": {
+    "id": "6ae18be33a80c1de325ac369",
+    "edition": "it",
+    "date": "2026-10-28",
+    "state": "blocked",
+    "product": {
+      "edition": "it",
+      "name": "Conclavia Daily · Italia",
+      "language": "it",
+      "seconds": 300,
+      "presenters": 1,
+      "editorialProfile": "italia-morning-v2",
+      "textReviewMode": "manual",
+      "siteFirst": true,
+      "productionMode": "full",
+      "productionStandard": "cdaily-v1",
+      "productionTime": "06:45",
+      "publicationDriver": "chatgpt-work",
+      "publishTime": "08:15",
+      "timezone": "Europe/Rome",
+      "enabled": true,
+      "automatic": true,
+      "platforms": [
+        "youtube",
+        "instagram",
+        "tiktok",
+        "spotify"
+      ]
+    },
+    "research": {
+      "selectionReport": {
+        "version": 1,
+        "availableEventGroups": null,
+        "proposed": [
+          {
+            "id": "st1",
+            "headline": "Blitz anti-’ndrangheta nel Cosentino: 41 misure, ai domiciliari anche il sindaco di Corigliano-Rossano",
+            "importance": 95,
+            "category": "society",
+            "sourceIds": [
+              "a830e39c402d1bc153e1",
+              "61d432147aa61d08ff41"
+            ]
+          },
+          {
+            "id": "st2",
+            "headline": "Manovra, oggi il Consiglio dei ministri: trattativa finale su Irpef, pensioni e banche",
+            "importance": 93,
+            "category": "economy",
+            "sourceIds": [
+              "a94fe0907f86a2645f07",
+              "105d28787bd8eccc8658"
+            ]
+          },
+          {
+            "id": "st3",
+            "headline": "Sciopero dei trasporti del 30 ottobre, precettazione del Mit: l’Usb conferma la protesta",
+            "importance": 88,
+            "category": "society",
+            "sourceIds": [
+              "82c0a595d6eaa8a9c2a7",
+              "90e9e45f3586191c1f24"
+            ]
+          },
+          {
+            "id": "st4",
+            "headline": "Ex Ilva, confronto governo-sindacati: emerge l’ipotesi di un impegno pubblico",
+            "importance": 86,
+            "category": "economy",
+            "sourceIds": [
+              "f4a451467e1551f4573d",
+              "0a05d9d49afcf121cb2c"
+            ]
+          },
+          {
+            "id": "st5",
+            "headline": "Caso Fakir a Bologna: la perizia indica anche lo schiacciamento del corpo tra le concause della morte",
+            "importance": 90,
+            "category": "society",
+            "sourceIds": [
+              "d12e0ee9136ad0e23668",
+              "931bde6174be7e31d4cd"
+            ]
+          },
+          {
+            "id": "st6",
+            "headline": "Liste d’attesa sanitarie, Gimbe: oltre 4 milioni di prenotazioni fuori tempo",
+            "importance": 84,
+            "category": "society",
+            "sourceIds": [
+              "f12d9cc703fffbffd99c",
+              "e2bd481d1dd31e65dfaa"
+            ]
+          },
+          {
+            "id": "st7",
+            "headline": "Attacco alla mostra di Laika a Roma: imbrattate tutte le opere",
+            "importance": 73,
+            "category": "culture",
+            "sourceIds": [
+              "f478176b7e6b74a4391d",
+              "b95b827473bb9a961555"
+            ]
+          },
+          {
+            "id": "st8",
+            "headline": "Bce autorizza Intesa Sanpaolo ad acquisire il controllo di Monte dei Paschi",
+            "importance": 82,
+            "category": "economy",
+            "sourceIds": [
+              "603bb8bf680582abe0f3",
+              "5d1d20224cc3c7133638"
+            ]
+          },
+          {
+            "id": "st9",
+            "headline": "Clima e salute, nuovo rapporto Lancet: cresce l’allarme per i morti da caldo",
+            "importance": 76,
+            "category": "science",
+            "sourceIds": [
+              "5c6c234af970d8c9acea",
+              "830d764b7daf3514e3c4"
+            ]
+          },
+          {
+            "id": "st10",
+            "headline": "Elezioni in Israele, stallo dopo il voto: nessun blocco ha la maggioranza",
+            "importance": 80,
+            "category": "world",
+            "sourceIds": [
+              "f59a639c6bf90de5c7d4",
+              "15dffb2fb7d44ae2b90f"
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "id": "c_80e9ba7492307e033253816a",
+            "headline": "Blitz anti-’ndrangheta nel Cosentino: 41 misure, ai domiciliari anche il sindaco di Corigliano-Rossano",
+            "importance": 95,
+            "category": "society",
+            "sourceIds": [
+              "a830e39c402d1bc153e1",
+              "61d432147aa61d08ff41",
+              "ebd200ded7d56cb29c42"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh 28 Oct Italian justice development. ANSA and Rai independently match on the core facts: anti-'ndrangheta operation in Cosenza area, 41 measures, and the mayor of Corigliano-Rossano under house arrest. Treat charges as allegations; accessible reporting outlines accusations but not full evidentiary basis.",
+              "sourceUrls": [
+                "https://www.ansa.it/sito/notizie/topnews/2026/10/28/blitz-anti-ndrangheta-arrestato-anche-sindaco-di-corigliano-rossano_fea0b372-8b24-419b-b2e8-a01f6c2a81eb.html",
+                "https://www.rainews.it/articoli/2026/10/blitz-anti-ndrangheta-41-misure-arrestato-anche-sindaco-di-corigliano-rossano-9cab7766-117b-4808-bae2-e73cab6d6780.html"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh 28 Oct Italian justice development. ANSA and Rai independently match on the core facts: anti-'ndrangheta operation in Cosenza area, 41 measures, and the mayor of Corigliano-Rossano under house arrest. Treat charges as allegations; accessible reporting outlines accusations but not full evidentiary basis."
+          },
+          {
+            "id": "c_61b0e9cc41724ac7beb4be76",
+            "headline": "Manovra, oggi il Consiglio dei ministri: trattativa finale su Irpef, pensioni e banche",
+            "importance": 93,
+            "category": "economy",
+            "sourceIds": [
+              "a94fe0907f86a2645f07",
+              "105d28787bd8eccc8658",
+              "ccba2f3312c961d32e2f",
+              "e2f5742a671a0063a3b5",
+              "eb63023a853e2f922b9c"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh Italian economy/politics item. Multiple groups support that the budget law is expected in the Council of Ministers on 28 Oct and that negotiations remained open on Irpef and banks. Keep wording pending/expected: approval was not yet confirmed at cutoff.",
+              "sourceUrls": [
+                "https://www.ilsole24ore.com/art/manovra-trattativa-finale-tagli-irpef-tavolo-altre-richieste-banche-AJfIqGwB",
+                "https://www.rainews.it/articoli/2026/10/legge-di-bilancio-in-dirittura-darrivo-tra-coperta-corta-e-taglio-irpef-oggi-il-varo-al-cdm-03cb33b0-b467-4291-b16b-3cb49333f674.html",
+                "https://www.adnkronos.com/politica/manovra-2027-pensioni-64-anni_jRIPb7Q2BYgwCVXQERXto",
+                "https://www.ansa.it/sito/notizie/politica/2026/10/27/giorgetti-la-manovra-in-consiglio-dei-ministri-domani-fatti-progressi-con-lue_af140783-af8a-47c0-b449-b638883598ac.html"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh Italian economy/politics item. Multiple groups support that the budget law is expected in the Council of Ministers on 28 Oct and that negotiations remained open on Irpef and banks. Keep wording pending/expected: approval was not yet confirmed at cutoff."
+          },
+          {
+            "id": "c_df8d56c1a102ac9834bfa06c",
+            "headline": "Caso Fakir a Bologna: la perizia indica anche lo schiacciamento del corpo tra le concause della morte",
+            "importance": 90,
+            "category": "society",
+            "sourceIds": [
+              "d12e0ee9136ad0e23668",
+              "931bde6174be7e31d4cd",
+              "56f6fe091b27ca0f5904",
+              "33c7febbc69e4cf621bd"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh Italian justice/society development. Independent reporting supports that the newly available consultants' report in the Bologna inquiry says body compression/prone restraint was a contributing cause in Fakir's death, with other reported factors including cocaine/agitation, and that reported bodycam phrases are attributed to officers. No final criminal liability is established.",
+              "sourceUrls": [
+                "https://www.agi.it/cronaca/news/2026-10-27/fakir-schiacciamento-consulenti-39730376/",
+                "https://www.rainews.it/video/2026/10/morte-di-fakir-nella-perizia-le-frasi-degli-agenti-e-schiattato-5aede0ae-7c20-4f2f-aadd-78f1e29dd759.html",
+                "https://www.ansa.it/english/news/2026/10/27/shocking-remarks-by-officers-on-fakir-he-kicked-the-bucket-what-do-i-care_e4fe125c-2c2b-46a0-863c-ea293339cc13.html"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh Italian justice/society development. Independent reporting supports that the newly available consultants' report in the Bologna inquiry says body compression/prone restraint was a contributing cause in Fakir's death, with other reported factors including cocaine/agitation, and that reported bodycam phrases are attributed to officers. No final criminal liability is established."
+          },
+          {
+            "id": "c_1f00e48aa936cd722514c484",
+            "headline": "Sciopero dei trasporti del 30 ottobre, precettazione del Mit: l’Usb conferma la protesta",
+            "importance": 88,
+            "category": "society",
+            "sourceIds": [
+              "82c0a595d6eaa8a9c2a7",
+              "90e9e45f3586191c1f24"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh Italian work/transport item. Reporting from different groups supports that the transport strike set for 30 Oct was precettato and that USB says it will maintain the protest. The exact sanction detail and compliance outcome remain uncertain at cutoff.",
+              "sourceUrls": [
+                "https://www.today.it/attualita/sciopero-trasporti-30-ottobre-2026-precettazione-salvini-multe-usb.html",
+                "https://www.tgcom24.mediaset.it/economia/mit-precetta-sciopero-trasporti-30-ottobre-usb-conferma_118228026-202602k.shtml",
+                "https://www.ansa.it/sito/notizie/topnews/2026/10/27/mit-precetta-sciopero-trasporti-del-30.-usb-lo-confermiamo_a5821a56-2cff-47a5-92b0-773f154cf7bf.html"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh Italian work/transport item. Reporting from different groups supports that the transport strike set for 30 Oct was precettato and that USB says it will maintain the protest. The exact sanction detail and compliance outcome remain uncertain at cutoff."
+          },
+          {
+            "id": "c_c035883f52a5bc5fda4961de",
+            "headline": "Ex Ilva, confronto governo-sindacati: emerge l’ipotesi di un impegno pubblico",
+            "importance": 86,
+            "category": "economy",
+            "sourceIds": [
+              "f4a451467e1551f4573d",
+              "0a05d9d49afcf121cb2c"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": false,
+              "coherentSources": false,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "corroboration",
+              "reason": "The meeting at Palazzo Chigi on 27 Oct is supported, but the newer substantive claim in the candidate headline — that a public-role hypothesis emerged for Ex Ilva — is only directly supported by one current media group. Other available evidence confirms the meeting, not that specific new outcome or wording of a shared verbale.",
+              "sourceUrls": [
+                "https://www.governo.it/it/media/ex-ilva-di-taranto-incontro-governo-sindacati-palazzo-chigi/32951",
+                "https://www.quotidiano.net/economia/governo-e-sindacati-ex-ilva-b0539ba9",
+                "https://www.ansa.it/sito/notizie/politica/2026/10/27/il-governo-lavora-al-futuro-dellex-ilva-confronto-con-le-imprese_672ffa37-ea19-4714-96c4-6882990f3b3f.html"
+              ]
+            },
+            "decision": "excluded",
+            "kind": "factual",
+            "rules": [
+              "corroboration"
+            ],
+            "reason": "The meeting at Palazzo Chigi on 27 Oct is supported, but the newer substantive claim in the candidate headline — that a public-role hypothesis emerged for Ex Ilva — is only directly supported by one current media group. Other available evidence confirms the meeting, not that specific new outcome or wording of a shared verbale."
+          },
+          {
+            "id": "c_02982a7bb9e4aa1a60f51b28",
+            "headline": "Liste d’attesa sanitarie, Gimbe: oltre 4 milioni di prenotazioni fuori tempo",
+            "importance": 84,
+            "category": "society",
+            "sourceIds": [
+              "f12d9cc703fffbffd99c",
+              "e2bd481d1dd31e65dfaa"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh Italian health item if clearly attributed to Gimbe. Open and Quotidiano Sanità support the over-4-million claim as Gimbe's analysis of AGENAS data; AGENAS provides the underlying official dataset. Important caveat: this is a new interpretation of older official data, not a brand-new official count, and classification differs from AGENAS framing.",
+              "sourceUrls": [
+                "https://www.open.online/2026/10/27/liste-attesa-2026-quattro-milioni-prenotazioni-ritardo-gimbe/",
+                "https://www.quotidianosanita.it/studi-e-analisi/liste-di-attesa-gimbe-oltre-4-milioni-di-prenotazioni-fuori-tempo-i-dati-misurano-solo-lattesa-proposta/",
+                "https://www.agenas.gov.it/aree-tematiche/comunicazione/primo-piano/2816-online-il-bollettino-trimestrale-agenas-sul-monitoraggio-delle-liste-di-attesa"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh Italian health item if clearly attributed to Gimbe. Open and Quotidiano Sanità support the over-4-million claim as Gimbe's analysis of AGENAS data; AGENAS provides the underlying official dataset. Important caveat: this is a new interpretation of older official data, not a brand-new official count, and classification differs from AGENAS framing."
+          },
+          {
+            "id": "c_5f1a23118a6941bb63bcdd0d",
+            "headline": "Bce autorizza Intesa Sanpaolo ad acquisire il controllo di Monte dei Paschi",
+            "importance": 82,
+            "category": "economy",
+            "sourceIds": [
+              "603bb8bf680582abe0f3",
+              "5d1d20224cc3c7133638"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh Italian economy/banking development. Independent reporting supports that ECB granted authorization linked to Intesa Sanpaolo's acquisition/control step regarding MPS. Keep it as a formal regulatory step, not deal completion.",
+              "sourceUrls": [
+                "https://www.adnkronos.com/finanza/intesa-sanpaolo-bce-mps_2DqO32MPs2UmBvVZOgtmMi",
+                "https://www.quotidiano.net/economia/via-libera-di-bce-allopas-2a035ae0",
+                "https://www.ansa.it/lombardia/notizie/2026/10/27/dalla-bce-via-libera-a-intesa-sanpaolo-allacquisizione-di-mps_47c372bb-3578-4376-80f8-76a99b5c715e.html"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh Italian economy/banking development. Independent reporting supports that ECB granted authorization linked to Intesa Sanpaolo's acquisition/control step regarding MPS. Keep it as a formal regulatory step, not deal completion."
+          },
+          {
+            "id": "c_6c0894aaa1b95b2828b1f51e",
+            "headline": "Elezioni in Israele, stallo dopo il voto: nessun blocco ha la maggioranza",
+            "importance": 80,
+            "category": "world",
+            "sourceIds": [
+              "f59a639c6bf90de5c7d4",
+              "15dffb2fb7d44ae2b90f",
+              "345fb79dc5362606f6b5",
+              "a7f0da4f5904b372bd3a",
+              "475f0dbf14ab0e7e7355",
+              "c88c5e94bbfbf6f64a33",
+              "811984dfd4035b138860",
+              "d5b95f1523b210c19d63"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": false,
+              "scope": "major-world",
+              "decisionReason": "admitted",
+              "reason": "Major world item with fresh count movement within the last 24 hours. Multiple groups support that no bloc has yet reached 61 seats in Israel, while Likud/Netanyahu runs ahead as a party or bloc without a governing majority. Numbers remain partial and should not be presented as final results.",
+              "sourceUrls": [
+                "https://apnews.com/article/52c6f5a0a720a4ffc08633229e796415",
+                "https://apnews.com/article/d4680e90210c9a8611853fda9d0deb61",
+                "https://www.quotidiano.net/esteri/israele-elezioni-2026-risultati-iqz02690",
+                "https://www.rainews.it/articoli/2026/10/i-61-seggi-utili-per-governare-la-knesset-e-il-paese-sono-lontani-per-entrambi-i-blocchi-38a25228-0db0-4f03-bba3-922ea29f7d41.html"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Major world item with fresh count movement within the last 24 hours. Multiple groups support that no bloc has yet reached 61 seats in Israel, while Likud/Netanyahu runs ahead as a party or bloc without a governing majority. Numbers remain partial and should not be presented as final results."
+          },
+          {
+            "id": "c_690f73923dd87e0953c19a66",
+            "headline": "Clima e salute, nuovo rapporto Lancet: cresce l’allarme per i morti da caldo",
+            "importance": 76,
+            "category": "science",
+            "sourceIds": [
+              "5c6c234af970d8c9acea",
+              "830d764b7daf3514e3c4",
+              "33a1aefb2f27ea21c060"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": false,
+              "scope": "shared-knowledge",
+              "decisionReason": "admitted",
+              "reason": "Admissible as the single shared-knowledge science/health item. Multiple groups support a newly released Lancet Countdown report and the authors' warning that climate change should be treated as a global health emergency. Preserve limits: this is a report and an appeal, not proof of a new WHO/UN declaration; Italy-specific estimates in Domani are not independently confirmed here.",
+              "sourceUrls": [
+                "https://www.adnkronos.com/internazionale/esteri/crisi-climatica-morti-caldo-dossier-lancet_7pRSTXnyDWojoJ7T1C4jNo",
+                "https://it.euronews.com/2026/10/28/cambiamento-climatico-gli-esperti-chiedono-emergenza-sanitaria-globale",
+                "https://www.editorialedomani.it/ambiente/mondo-crisi-climatica-caldo-estremo-elnino-morte-piu-hiv-rapporto-lancet-countdown-ewwbmvs3"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Admissible as the single shared-knowledge science/health item. Multiple groups support a newly released Lancet Countdown report and the authors' warning that climate change should be treated as a global health emergency. Preserve limits: this is a report and an appeal, not proof of a new WHO/UN declaration; Italy-specific estimates in Domani are not independently confirmed here."
+          },
+          {
+            "id": "c_594de3e63191084b45918b4b",
+            "headline": "Attacco alla mostra di Laika a Roma: imbrattate tutte le opere",
+            "importance": 73,
+            "category": "culture",
+            "sourceIds": [
+              "f478176b7e6b74a4391d",
+              "b95b827473bb9a961555"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh Italian culture/society event: the attack on Laika's Rome show happened on 27 Oct and was reported by multiple groups. It is not excluded merely because no later overnight update was found; the event itself is within the window. Motive and perpetrators remain unverified.",
+              "sourceUrls": [
+                "https://www.ansa.it/sito/notizie/cultura/arte/2026/10/27/blitz-di-3-incappucciati-alla-mostra-di-laika-imbrattate-tutte-le-opere_da198b4a-e181-4f68-b905-b6ab32a1664c.html",
+                "https://www.tgcom24.mediaset.it/cronaca/mostra-laika-roma-opere-imbrattate_118227481-202602k.shtml",
+                "https://www.rainews.it/amp/tgr/lazio/articoli/2026/10/aggressione-in-una-galleria-darte-a-roma-imbrattate-le-opere-di-laika-ab41489b-82c9-4e96-aea2-d854e50b6231.html"
+              ]
+            },
+            "decision": "reserve",
+            "kind": "composition",
+            "rules": [
+              "composition-limit"
+            ],
+            "reason": "c_594de3e63191084b45918b4b: riserva corroborata (budget e ampiezza della puntata); non è uno scarto fattuale"
+          }
+        ],
+        "unassessedReason": "Articoli fuori catalogo o non proposti: nessuna decisione individuale disponibile. Gli eventi non sono raggruppati prima della riduzione."
+      },
+      "sources": [
+        {
+          "id": "a830e39c402d1bc153e1",
+          "url": "https://www.ansa.it/sito/notizie/topnews/2026/10/28/blitz-anti-ndrangheta-arrestato-anche-sindaco-di-corigliano-rossano_fea0b372-8b24-419b-b2e8-a01f6c2a81eb.html",
+          "publisher": "ANSA",
+          "title": "Blitz anti 'ndrangheta, arrestato anche sindaco di Corigliano-Rossano",
+          "evidence": "Posto ai domiciliari. Operazione del Ros e dei carabinieri di Cosenza, 41 misure",
+          "publishedAt": "2026-10-28T06:22:49.000Z",
+          "independentGroup": "ansa"
+        },
+        {
+          "id": "61d432147aa61d08ff41",
+          "url": "https://www.rainews.it/articoli/2026/10/blitz-anti-ndrangheta-41-misure-arrestato-anche-sindaco-di-corigliano-rossano-9cab7766-117b-4808-bae2-e73cab6d6780.html",
+          "publisher": "Rai News",
+          "title": "Blitz anti &#x27;ndrangheta, 41 misure, arrestato anche sindaco di Corigliano-Rossano",
+          "evidence": "Posto ai domiciliari. Operazione del Ros e dei carabinieri di Cosenza",
+          "publishedAt": "2026-10-28T06:26:00.000Z",
+          "independentGroup": "rai"
+        },
+        {
+          "id": "a94fe0907f86a2645f07",
+          "url": "https://www.ilsole24ore.com/art/manovra-trattativa-finale-tagli-irpef-tavolo-altre-richieste-banche-AJfIqGwB",
+          "publisher": "Il Sole 24 Ore",
+          "title": "Manovra, trattativa finale sui tagli Irpef. Sul tavolo altre richieste alle banche",
+          "evidence": "Alle 15 di oggi mercoledì 28 ottobre il Consiglio dei ministri dovrebbe approvare la legge di bilancio. Ma a ieri sera la rete dei negoziati incrociati tra ministeri e leader...",
+          "publishedAt": "2026-10-28T06:45:46.000Z",
+          "independentGroup": "ilsole24ore.com"
+        },
+        {
+          "id": "33a1aefb2f27ea21c060",
+          "url": "https://www.editorialedomani.it/ambiente/mondo-crisi-climatica-caldo-estremo-elnino-morte-piu-hiv-rapporto-lancet-countdown-ewwbmvs3",
+          "publisher": "Domani",
+          "title": "Nel mondo il cambiamento climatico uccide più dell’Hiv",
+          "evidence": "Le morti per calore sono cresciute del 36&nbsp;per cento&nbsp;dalla firma degli accordi di Parigi. Nell’estate 2026 in Italia se ne stimano 13.300.&nbsp;L’indagine documenta come la crisi climatica&nbsp;oggi sia un’emergenza sanitaria globale.&nbsp; Nel nostro Paese bambini e anziani sono esposti a quasi il triplo delle ondate di calore rispetto a dieci anni fa. Ma l’impegno del governo è «incostante»",
+          "publishedAt": "2026-10-28T06:00:00.000Z",
+          "independentGroup": "editorialedomani.it"
+        },
+        {
+          "id": "f59a639c6bf90de5c7d4",
+          "url": "https://www.quotidiano.net/esteri/israele-elezioni-2026-risultati-iqz02690",
+          "publisher": "Quotidiano Nazionale",
+          "title": "Risultati elezioni in Israele, Netanyahu è avanti ma senza maggioranza. Trump: “Primo grazie al mio sostegno”",
+          "evidence": "Il Likud dell’attuale premier è primo partito con 28 seggi, al principale sfidante Eisenkot 21. Il voto per coalizioni: attuale maggioranza 55, opposizione 49, liste arabe 16",
+          "publishedAt": "2026-10-28T06:33:46.000Z",
+          "independentGroup": "quotidiano.net"
+        },
+        {
+          "id": "15dffb2fb7d44ae2b90f",
+          "url": "https://www.today.it/mondo/elezioni-israele-risultato.html",
+          "publisher": "Today",
+          "title": "Israele si spacca: testa a testa Netanyahu-Eisenkot e nessuna maggioranza. L&#039;incognita delle \"doppie buste\" e gli scenari possibili",
+          "evidence": "Affluenza record al 77,7%. Nessuno ottiene i 61 seggi per governare. I numeri e tutti i possibili sviluppi",
+          "publishedAt": "2026-10-28T05:59:00.000Z",
+          "independentGroup": "citynews.it"
+        },
+        {
+          "id": "d12e0ee9136ad0e23668",
+          "url": "https://www.agi.it/cronaca/news/2026-10-27/fakir-schiacciamento-consulenti-39730376/",
+          "publisher": "AGI",
+          "title": "\"Fakir è morto anche per lo schiacciamento del corpo\"",
+          "evidence": "AGI - Lo schiacciamento del corpo di Abderrahim Fakir durante l'intervento della polizia, che lo ha trattenuto a terra, è stata una concausa della sua morte. In assenza di tale schiacciamento, dunque, il suo decesso non si sarebbe verificato. E' quanto hanno stabilito i consulenti della Procura nella relazione in cui indicano, tra i fattori determinanti della morte del 42enne marocchino (deceduto al Pilastro, a Bologna, il 19 luglio 2026, dopo essere stato immobilizzato durante un intervento della polizia) ci sono&nbsp;anche l'assunzione di cocaina - che riduce la capacità polmonare - e le condizioni di salute generale dell'uomo che soffriva di problemi cardiaci. &nbsp; &nbsp; \"I consulenti - riferisce all'AGI l'avvocato che assiste la famiglia di Fakir, Fabio Anselmo -, hanno detto che l'asfissia è stata la causa vera della morte e gli è mancata l'aria perché è stato compresso, era agit",
+          "publishedAt": "2026-10-27T17:51:05.000Z",
+          "independentGroup": "agi"
+        },
+        {
+          "id": "475f0dbf14ab0e7e7355",
+          "url": "https://www.tgcom24.mediaset.it/mondo/israele-elezioni-knesset-diretta_118186865-202602k.shtml",
+          "publisher": "TGcom24",
+          "title": "Elezioni Israele, exit poll: il blocco di Netanyahu in leggero vantaggio su quello di Eisenkot | Ma per la maggioranza alla Knesset è tutto aperto",
+          "evidence": "Testa a testa per la maggioranza relativa, Likud primo partito. Boom dei partiti arabi, che vanno verso i 19 seggi. L'affluenza definitiva si è attestata al 77,7%, la più alta dal 1999",
+          "publishedAt": "2026-10-28T01:02:11.000Z",
+          "independentGroup": "mediaset.it"
+        },
+        {
+          "id": "82c0a595d6eaa8a9c2a7",
+          "url": "https://www.today.it/attualita/sciopero-trasporti-30-ottobre-2026-precettazione-salvini-multe-usb.html",
+          "publisher": "Today",
+          "title": "Salvini precetta lo sciopero dei trasporti del 30 ottobre: \"Troppo vicino alla commemorazione dei defunti\". L&#039;Usb: \"Sbagliato, disobbediamo\"",
+          "evidence": "L&#039;ordinanza del ministro è arrivata dopo la richiesta della Commissione garanzia sciopero. L&#039;Unione sindacale di base conferma l&#039;agitazione contro \"economia di guerra e carovita\" e attacca: \"Un ordine illegittimo\". Con la precettazione chi sciopera ugualmente rischia una multa fino a mille euro",
+          "publishedAt": "2026-10-28T05:51:36.000Z",
+          "independentGroup": "citynews.it"
+        },
+        {
+          "id": "ebd200ded7d56cb29c42",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/28/blitz-anti-ndrangheta-a-cosenza-ai-domiciliari-anche-il-sindaco-di-corigliano_19b77b99-f131-486c-8893-eef313fe43b2.html",
+          "publisher": "ANSA",
+          "title": "Blitz anti 'ndrangheta a Cosenza, ai domiciliari anche il sindaco di Corigliano",
+          "evidence": "Flavio Stasi ai domiciliari. Operazione del Ros e dei carabinieri di Cosenza, 41 misure",
+          "publishedAt": "2026-10-28T06:50:56.000Z",
+          "independentGroup": "ansa"
+        },
+        {
+          "id": "ccba2f3312c961d32e2f",
+          "url": "https://www.adnkronos.com/politica/manovra-2027-pensioni-64-anni_jRIPb7Q2BYgwCVXQERXto",
+          "publisher": "Adnkronos",
+          "title": "Manovra oggi in Consiglio dei ministri, Meloni: \"Obiettivo è mantenere gli impegni\"",
+          "evidence": "(Adnkronos) - La presidente del Consiglio: \"Cercheremo di essere all'altezza delle aspettative pur con delle risorse che sono, come sappiamo, limitate\"",
+          "publishedAt": "2026-10-28T06:00:52.000Z",
+          "independentGroup": "adnkronos"
+        },
+        {
+          "id": "90e9e45f3586191c1f24",
+          "url": "https://www.tgcom24.mediaset.it/economia/mit-precetta-sciopero-trasporti-30-ottobre-usb-conferma_118228026-202602k.shtml",
+          "publisher": "TGcom24",
+          "title": "Il Mit precetta lo sciopero dei trasporti del 30 ottobre, ma l'Usb lo conferma",
+          "evidence": "Il sindacato: \"Un ordine sbagliato e illegittimo, al quale disobbediamo\"",
+          "publishedAt": "2026-10-27T21:54:26.000Z",
+          "independentGroup": "mediaset.it"
+        },
+        {
+          "id": "5d1d20224cc3c7133638",
+          "url": "https://www.quotidiano.net/economia/via-libera-di-bce-allopas-2a035ae0",
+          "publisher": "Quotidiano Nazionale",
+          "title": "Via libera di Bce all’Opas di Intesa. Mps-Mediobanca, no dei Benetton",
+          "evidence": "Il piano Lovaglio resta al palo. Intanto Messina promette \"la pace\" tra i grandi azionisti di Generali",
+          "publishedAt": "2026-10-28T04:22:45.000Z",
+          "independentGroup": "quotidiano.net"
+        },
+        {
+          "id": "e2f5742a671a0063a3b5",
+          "url": "https://www.ansa.it/sito/notizie/politica/2026/10/27/meloni-con-la-manovra-manteniamo-gli-impegni-facendo-quadrare-i-conti_85c01605-2fc6-4877-9340-d1bdedbb9cad.html",
+          "publisher": "ANSA",
+          "title": "Meloni: 'Con la manovra manteniamo gli impegni facendo quadrare i conti'",
+          "evidence": "Focus su energia, potere d'acquisto, salario, giovani, famiglia, sanità",
+          "publishedAt": "2026-10-27T21:02:05.000Z",
+          "independentGroup": "ansa"
+        },
+        {
+          "id": "931bde6174be7e31d4cd",
+          "url": "https://www.rainews.it/video/2026/10/morte-di-fakir-nella-perizia-le-frasi-degli-agenti-e-schiattato-5aede0ae-7c20-4f2f-aadd-78f1e29dd759.html",
+          "publisher": "Rai News",
+          "title": "Morte di Fakir, nella perizia le frasi degli agenti: «È schiattato»",
+          "evidence": "Nella relazione dei consulenti emergono passaggi attribuiti ai poliziotti intervenuti durante il fermo. Il documento è stato depositato nell&#x27;ambito dell&#x27;inchiesta sulla morte del 42enne",
+          "publishedAt": "2026-10-28T05:17:00.000Z",
+          "independentGroup": "rai"
+        },
+        {
+          "id": "33c7febbc69e4cf621bd",
+          "url": "https://www.today.it/cronaca/morte-abderrahim-fakir-frasi-agenti-bodycam.html",
+          "publisher": "Today",
+          "title": "\"È schiattato. Ca… me ne frega\": le frasi dei poliziotti registrate dalla bodycam dopo la morte di Fakir",
+          "evidence": "Nella consulenza del medico legale disposta dalla procura di Bologna sono riportate le parole pronunciate dai due agenti intervenuti lo scorso 19 luglio al Pilastro. Nei file audio anche le urla di aiuto dell&#039;uomo e un&#039;altra frase pronunciata durante i tentativi di rianimazione: \"Se schiatta ci divertiamo\"",
+          "publishedAt": "2026-10-27T19:59:00.000Z",
+          "independentGroup": "citynews.it"
+        },
+        {
+          "id": "345fb79dc5362606f6b5",
+          "url": "https://www.adnkronos.com/internazionale/esteri/elezioni-israele-risultati-in-diretta-ultime-news_3DpL6oxREj41CyFqHaFAOJ",
+          "publisher": "Adnkronos",
+          "title": "Elezioni in Israele, scrutinio in corso: blocco pro Netanyahu in testa ma senza maggioranza",
+          "evidence": "(Adnkronos) - Il premier: \"Likud è il primo partito, dobbiamo istituire governo di destra forte\"",
+          "publishedAt": "2026-10-28T05:47:00.000Z",
+          "independentGroup": "adnkronos"
+        },
+        {
+          "id": "5c6c234af970d8c9acea",
+          "url": "https://www.adnkronos.com/internazionale/esteri/crisi-climatica-morti-caldo-dossier-lancet_7pRSTXnyDWojoJ7T1C4jNo",
+          "publisher": "Adnkronos",
+          "title": "Crisi climatica e caldo record, Lancet: \"È un'emergenza sanitaria globale, 710mila morti nel 2023\"",
+          "evidence": "(Adnkronos) - L'ultimo studio scientifico avverte: l'aumento delle temperature è ormai una vera e propria emergenza medica planetaria",
+          "publishedAt": "2026-10-27T23:22:35.000Z",
+          "independentGroup": "adnkronos"
+        },
+        {
+          "id": "f12d9cc703fffbffd99c",
+          "url": "https://www.open.online/2026/10/27/liste-attesa-2026-quattro-milioni-prenotazioni-ritardo-gimbe/",
+          "publisher": "Open",
+          "title": "Liste d&#8217;attesa, oltre 4 milioni di prenotazioni fuori tempo per visite ed esami: «Il quadro resta critico»",
+          "evidence": "È quanto emerge dall'analisi della Fondazione Gimbe. Nei primi nove mesi del 2026 aumentano gli appuntamenti, ma i ritardi non diminuiscono. Quasi un esame urgente su quattro supera i tempi previsti L'articolo Liste d&#8217;attesa, oltre 4 milioni di prenotazioni fuori tempo per visite ed esami: «Il quadro resta critico» proviene da Open.",
+          "publishedAt": "2026-10-27T21:21:16.000Z",
+          "independentGroup": "open.online"
+        },
+        {
+          "id": "e2bd481d1dd31e65dfaa",
+          "url": "https://www.quotidianosanita.it/studi-e-analisi/liste-di-attesa-gimbe-oltre-4-milioni-di-prenotazioni-fuori-tempo-i-dati-misurano-solo-lattesa-proposta/",
+          "publisher": "Quotidiano Sanità",
+          "title": "Liste di attesa. Gimbe: &#8220;Oltre 4 milioni di prenotazioni fuori tempo, i dati misurano solo l&#8217;attesa proposta&#8221;",
+          "evidence": "L'analisi indipendente della Fondazione Gimbe sui dati Agenas: miglioramenti lievi, ma il numero assoluto di prenotazioni oltre i tempi massimi non cala. E il monitoraggio non documenta le prestazioni effettivamente erogate. Nel 2025 oltre 5,6 milioni di persone hanno rinunciato a una prestazione. The post Liste di attesa. Gimbe: &#8220;Oltre 4 milioni di prenotazioni fuori tempo, i dati misurano solo l&#8217;attesa proposta&#8221; appeared first on Quotidiano Sanità .",
+          "publishedAt": "2026-10-27T01:20:00.000Z",
+          "independentGroup": "quotidianosanita.it"
+        },
+        {
+          "id": "105d28787bd8eccc8658",
+          "url": "https://www.rainews.it/articoli/2026/10/legge-di-bilancio-in-dirittura-darrivo-tra-coperta-corta-e-taglio-irpef-oggi-il-varo-al-cdm-03cb33b0-b467-4291-b16b-3cb49333f674.html",
+          "publisher": "Rai News",
+          "title": "Legge di bilancio in dirittura d&#x27;arrivo: tra coperta corta e taglio Irpef. Oggi il varo al Cdm",
+          "evidence": "Misure fiscali per i giovani, detassazione delle tredicesime e fondi per le pensioni: chiusa la trattativa con l&#x27;Ue sulla flessibilità energetica, mentre restano nodi e tensioni sul contributo delle banche",
+          "publishedAt": "2026-10-28T03:05:00.000Z",
+          "independentGroup": "rai"
+        },
+        {
+          "id": "c88c5e94bbfbf6f64a33",
+          "url": "https://www.adnkronos.com/internazionale/esteri/elezioni-in-israele-likud-di-netanyahu-primo-partito-ma-opposizione-di-eisenkot-avanti-exit-poll-e-rebus-governo_1LyJm6kEJuUQidGOVLjWsW",
+          "publisher": "Adnkronos",
+          "title": "Elezioni in Israele, Likud di Netanyahu primo partito ma opposizione di Eisenkot avanti: exit poll e rebus governo",
+          "evidence": "(Adnkronos) - Affluenza record al 77,7%. Nessuno schieramento può arrivare alla maggioranza nella Knesset",
+          "publishedAt": "2026-10-27T23:05:00.000Z",
+          "independentGroup": "adnkronos"
+        },
+        {
+          "id": "d5b95f1523b210c19d63",
+          "url": "https://www.tgcom24.mediaset.it/2026/video/clima-di-incertezza-in-israele-dopo-il-voto-partiti-arabi-ago-della-bilanca_118231016-02k.shtml",
+          "publisher": "TGcom24",
+          "title": "Clima di incertezza in Israele dopo il voto: partiti arabi ago della bilancia",
+          "evidence": "C'è un clima di incertezza in Israele dopo gli exit poll. L'opposizione guadagna 52-53 seggi, mentre la coalizione di Benjamin Netanyahu si ferma a 50. I partiti arabi si attestano a 17-18. Per avere la maggioranza servano 61 seggi: nessuno ci arriva. Le alleanze con i partiti arabi saranno quindi fondamentali.",
+          "publishedAt": "2026-10-27T21:03:00.000Z",
+          "independentGroup": "mediaset.it"
+        },
+        {
+          "id": "830d764b7daf3514e3c4",
+          "url": "https://it.euronews.com/2026/10/28/cambiamento-climatico-gli-esperti-chiedono-emergenza-sanitaria-globale",
+          "publisher": "Euronews Italia",
+          "title": "Cambiamento climatico: gli esperti chiedono emergenza sanitaria globale",
+          "evidence": "I cambiamenti climatici dovrebbero essere dichiarati un'emergenza sanitaria globale: i loro effetti si aggravano più rapidamente delle risposte dei governi, avvertono gli autori di un nuovo importante rapporto.",
+          "publishedAt": "2026-10-28T04:05:57.000Z",
+          "independentGroup": "euronews"
+        },
+        {
+          "id": "603bb8bf680582abe0f3",
+          "url": "https://www.adnkronos.com/finanza/intesa-sanpaolo-bce-mps_2DqO32MPs2UmBvVZOgtmMi",
+          "publisher": "Adnkronos",
+          "title": "Intesa Sanpaolo, ok da Bce ad acquisizione controllo Monte dei Paschi di Siena",
+          "evidence": "(Adnkronos) - La Banca Centrale Europea ha contestualmente rilasciato l'autorizzazione ad acquisire una partecipazione in Mps e nelle sue partecipate il cui valore supera complessivamente il 10% dei fondi propri consolidati del gruppo bancario Intesa Sanpaolo",
+          "publishedAt": "2026-10-27T20:10:51.000Z",
+          "independentGroup": "adnkronos"
+        },
+        {
+          "id": "eb63023a853e2f922b9c",
+          "url": "https://www.repubblica.it/economia/dossier/manovra-finanziaria-legge-di-bilancio/2026/10/28/news/manovra_nuova_quota_100_dote_neonati_pensioni_minime-425680172/",
+          "publisher": "la Repubblica",
+          "title": "Tornano le pensioni anticipate. Un miliardo per Quota 100",
+          "evidence": "Coperture dal taglio alla rivalutazione degli assegni medio-alti. In arrivo una dote per i neonati da 50 euro l’anno fino a 18 anni, gestita da Inps, per la previdenza complementare",
+          "publishedAt": "2026-10-28T00:00:00.000Z",
+          "independentGroup": "repubblica.it"
+        },
+        {
+          "id": "811984dfd4035b138860",
+          "url": "https://www.quotidiano.net/esteri/un-risultato-storico-i-partiti-arabi-sono-decisivi-e-smotrich-li-minaccia-kffwanm8",
+          "publisher": "Quotidiano Nazionale",
+          "title": "Un risultato storico: i partiti arabi sono decisivi. E Smotrich li minaccia",
+          "evidence": "Le due liste raddoppiano i seggi ma non tutte le forze anti Bibi le vogliono in coalizione. Il leader del sionismo religioso: “Non festeggiate, creeremo nuovi insediamenti”",
+          "publishedAt": "2026-10-28T02:30:00.000Z",
+          "independentGroup": "quotidiano.net"
+        },
+        {
+          "id": "a7f0da4f5904b372bd3a",
+          "url": "https://www.rainews.it/articoli/2026/10/i-61-seggi-utili-per-governare-la-knesset-e-il-paese-sono-lontani-per-entrambi-i-blocchi-38a25228-0db0-4f03-bba3-922ea29f7d41.html",
+          "publisher": "Rai News",
+          "title": "Quei seggi utili per governare la Knesset e il Paese sono lontani per entrambi i blocchi",
+          "evidence": "Incertezza e stallo in Israele: exit poll in bilico, il blocco di Netanyahu si allontana dalla maggioranza e si affaccia l&#x27;ipotesi di un governo di unità nazionale",
+          "publishedAt": "2026-10-28T00:22:00.000Z",
+          "independentGroup": "rai"
+        },
+        {
+          "id": "56f6fe091b27ca0f5904",
+          "url": "https://www.tgcom24.mediaset.it/cronaca/morte-fakir-bologna-consulenti-pm-cocaina-agitazione-cause_118216896-202602k.shtml",
+          "publisher": "TGcom24",
+          "title": "Fakir, i consulenti dei pm: \"Morte dovuta ad agitazione, cocaina e posizione prona\" | Le frasi shock degli agenti: \"È schiattato, che me frega\"",
+          "evidence": "Il 43enne originario del Marocco morì lo scorso luglio nel quartiere Pilastro a Bologna, durante un intervento delle forze dell'ordine. Riscontrate anche \"criticità nella condotta del personale sanitario\"",
+          "publishedAt": "2026-10-27T18:30:11.000Z",
+          "independentGroup": "mediaset.it"
+        }
+      ],
+      "stories": [
+        {
+          "id": "c_80e9ba7492307e033253816a",
+          "headline": "Blitz anti-’ndrangheta nel Cosentino: 41 misure, ai domiciliari anche il sindaco di Corigliano-Rossano",
+          "category": "society",
+          "importance": 95,
+          "sourceIds": [
+            "a830e39c402d1bc153e1",
+            "61d432147aa61d08ff41",
+            "ebd200ded7d56cb29c42"
+          ],
+          "facts": [
+            {
+              "text": "Ros e carabinieri di Cosenza hanno eseguito 41 misure in un blitz anti-’ndrangheta.",
+              "sourceIds": [
+                "a830e39c402d1bc153e1",
+                "61d432147aa61d08ff41"
+              ]
+            },
+            {
+              "text": "Tra le persone raggiunte dalla misura c’è il sindaco di Corigliano-Rossano, posto ai domiciliari.",
+              "sourceIds": [
+                "a830e39c402d1bc153e1",
+                "61d432147aa61d08ff41",
+                "ebd200ded7d56cb29c42"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Nuovo sviluppo di stamattina: l’operazione di Ros e carabinieri di Cosenza con 41 misure cautelari e il coinvolgimento del sindaco non risultava nel ledger precedente alle ultime ore.",
+          "whyItMatters": "È una notizia di forte rilievo pubblico per l’impatto su criminalità organizzata, amministrazione locale e fiducia nelle istituzioni.",
+          "uncertainty": "Nel ledger disponibile non compaiono i capi d’accusa dettagliati né gli elementi probatori; il procedimento è nella fase cautelare."
+        },
+        {
+          "id": "c_61b0e9cc41724ac7beb4be76",
+          "headline": "Manovra, oggi il Consiglio dei ministri: trattativa finale su Irpef, pensioni e banche",
+          "category": "economy",
+          "importance": 93,
+          "sourceIds": [
+            "a94fe0907f86a2645f07",
+            "105d28787bd8eccc8658",
+            "ccba2f3312c961d32e2f",
+            "e2f5742a671a0063a3b5",
+            "eb63023a853e2f922b9c"
+          ],
+          "facts": [
+            {
+              "text": "Il Consiglio dei ministri per la legge di bilancio è atteso oggi 28 ottobre.",
+              "sourceIds": [
+                "a94fe0907f86a2645f07",
+                "105d28787bd8eccc8658",
+                "ccba2f3312c961d32e2f"
+              ]
+            },
+            {
+              "text": "Nel negoziato restano aperti i dossier su tagli Irpef e richieste al settore bancario.",
+              "sourceIds": [
+                "a94fe0907f86a2645f07",
+                "105d28787bd8eccc8658"
+              ]
+            },
+            {
+              "text": "Meloni ha indicato come obiettivo della manovra il mantenimento degli impegni con risorse limitate.",
+              "sourceIds": [
+                "ccba2f3312c961d32e2f",
+                "e2f5742a671a0063a3b5"
+              ]
+            },
+            {
+              "text": "Nel dibattito di vigilia compaiono anche misure su giovani, tredicesime e pensioni.",
+              "sourceIds": [
+                "105d28787bd8eccc8658",
+                "eb63023a853e2f922b9c"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Rispetto a ieri sera, il nuovo elemento è l’approdo atteso oggi in Consiglio dei ministri, con negoziato finale ancora aperto su fisco, pensioni e contributo delle banche.",
+          "whyItMatters": "La legge di bilancio incide direttamente su tasse, spesa pubblica, pensioni, sanità e conti dello Stato.",
+          "uncertainty": "Molte misure citate nel ledger risultano ancora ipotesi o oggetto di mediazione politica; fino al varo del testo restano modificabili."
+        },
+        {
+          "id": "c_df8d56c1a102ac9834bfa06c",
+          "headline": "Caso Fakir a Bologna: la perizia indica anche lo schiacciamento del corpo tra le concause della morte",
+          "category": "society",
+          "importance": 90,
+          "sourceIds": [
+            "d12e0ee9136ad0e23668",
+            "931bde6174be7e31d4cd",
+            "56f6fe091b27ca0f5904",
+            "33c7febbc69e4cf621bd"
+          ],
+          "facts": [
+            {
+              "text": "Secondo la consulenza citata da AGI, lo schiacciamento del corpo durante l’immobilizzazione è stato una concausa della morte di Abderrahim Fakir.",
+              "sourceIds": [
+                "d12e0ee9136ad0e23668",
+                "56f6fe091b27ca0f5904",
+                "931bde6174be7e31d4cd"
+              ]
+            },
+            {
+              "text": "Altri fattori indicati nel ledger includono agitazione e assunzione di cocaina.",
+              "sourceIds": [
+                "d12e0ee9136ad0e23668",
+                "56f6fe091b27ca0f5904"
+              ]
+            },
+            {
+              "text": "Nella documentazione emergono frasi shock attribuite agli agenti intervenuti dopo il fermo.",
+              "sourceIds": [
+                "931bde6174be7e31d4cd",
+                "33c7febbc69e4cf621bd",
+                "56f6fe091b27ca0f5904"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "La novità è il deposito della consulenza nell’inchiesta, con nuove conclusioni medico-legali e la diffusione di frasi attribuite agli agenti intervenuti.",
+          "whyItMatters": "È un caso rilevante per giustizia, uso della forza, responsabilità istituzionali e fiducia nei controlli su polizia e soccorsi.",
+          "uncertainty": "Le responsabilità penali individuali non sono accertate dal ledger; le frasi riportate sono attribuite ai presenti nella documentazione investigativa."
+        },
+        {
+          "id": "c_1f00e48aa936cd722514c484",
+          "headline": "Sciopero dei trasporti del 30 ottobre, precettazione del Mit: l’Usb conferma la protesta",
+          "category": "society",
+          "importance": 88,
+          "sourceIds": [
+            "82c0a595d6eaa8a9c2a7",
+            "90e9e45f3586191c1f24"
+          ],
+          "facts": [
+            {
+              "text": "Il ministero ha precettato lo sciopero dei trasporti previsto per il 30 ottobre.",
+              "sourceIds": [
+                "82c0a595d6eaa8a9c2a7",
+                "90e9e45f3586191c1f24"
+              ]
+            },
+            {
+              "text": "Secondo Today, l’ordinanza è arrivata dopo la richiesta della Commissione di garanzia sugli scioperi.",
+              "sourceIds": [
+                "82c0a595d6eaa8a9c2a7"
+              ]
+            },
+            {
+              "text": "L’Usb contesta la precettazione e conferma l’agitazione.",
+              "sourceIds": [
+                "82c0a595d6eaa8a9c2a7",
+                "90e9e45f3586191c1f24"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "La novità è la precettazione firmata dal ministro, con risposta immediata dell’Usb che annuncia di voler mantenere l’agitazione.",
+          "whyItMatters": "Può avere effetti nazionali su mobilità, lavoro e servizi, oltre ad aprire un conflitto istituzionale e sindacale.",
+          "uncertainty": "Resta da vedere quale sarà l’adesione effettiva dopo la precettazione e quali conseguenze scatteranno per chi non la rispetterà."
+        },
+        {
+          "id": "c_02982a7bb9e4aa1a60f51b28",
+          "headline": "Liste d’attesa sanitarie, Gimbe: oltre 4 milioni di prenotazioni fuori tempo",
+          "category": "society",
+          "importance": 84,
+          "sourceIds": [
+            "f12d9cc703fffbffd99c",
+            "e2bd481d1dd31e65dfaa"
+          ],
+          "facts": [
+            {
+              "text": "Secondo l’analisi Gimbe riportata da Open e Quotidiano Sanità, le prenotazioni oltre i tempi massimi superano i 4 milioni.",
+              "sourceIds": [
+                "f12d9cc703fffbffd99c",
+                "e2bd481d1dd31e65dfaa"
+              ]
+            },
+            {
+              "text": "Quotidiano Sanità riferisce che i miglioramenti risultano lievi e che il numero assoluto delle prenotazioni fuori tempo non cala.",
+              "sourceIds": [
+                "e2bd481d1dd31e65dfaa"
+              ]
+            },
+            {
+              "text": "Open riporta che nei primi nove mesi del 2026 aumentano gli appuntamenti, ma i ritardi non diminuiscono.",
+              "sourceIds": [
+                "f12d9cc703fffbffd99c"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Il dato è stato rilanciato nelle ultime ore con una nuova analisi sui tempi di attesa; il nodo resta aperto mentre il governo rivendica miglioramenti.",
+          "whyItMatters": "Tocca l’accesso alle cure e la capacità del servizio sanitario di rispettare i tempi previsti per visite ed esami.",
+          "uncertainty": "Il ledger segnala che il monitoraggio misura l’‘attesa proposta’ e non documenta tutte le prestazioni effettivamente erogate."
+        },
+        {
+          "id": "c_5f1a23118a6941bb63bcdd0d",
+          "headline": "Bce autorizza Intesa Sanpaolo ad acquisire il controllo di Monte dei Paschi",
+          "category": "economy",
+          "importance": 82,
+          "sourceIds": [
+            "603bb8bf680582abe0f3",
+            "5d1d20224cc3c7133638"
+          ],
+          "facts": [
+            {
+              "text": "La Bce ha autorizzato Intesa Sanpaolo ad acquisire il controllo di Monte dei Paschi di Siena.",
+              "sourceIds": [
+                "603bb8bf680582abe0f3",
+                "5d1d20224cc3c7133638"
+              ]
+            },
+            {
+              "text": "Adnkronos riferisce anche l’autorizzazione ad acquisire una partecipazione in Mps e nelle sue partecipate oltre il 10% dei fondi propri consolidati del gruppo.",
+              "sourceIds": [
+                "603bb8bf680582abe0f3"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "La novità è l’autorizzazione della Banca centrale europea, passaggio formale rilevante nel riassetto bancario.",
+          "whyItMatters": "È un passaggio con effetti potenziali sul sistema bancario italiano, sulla concorrenza e sui rapporti tra grandi gruppi finanziari.",
+          "uncertainty": "Nel ledger non ci sono i passaggi successivi né gli effetti definitivi sull’operazione e sugli altri dossier bancari citati."
+        },
+        {
+          "id": "c_6c0894aaa1b95b2828b1f51e",
+          "headline": "Elezioni in Israele, stallo dopo il voto: nessun blocco ha la maggioranza",
+          "category": "world",
+          "importance": 80,
+          "sourceIds": [
+            "f59a639c6bf90de5c7d4",
+            "15dffb2fb7d44ae2b90f",
+            "345fb79dc5362606f6b5",
+            "a7f0da4f5904b372bd3a",
+            "475f0dbf14ab0e7e7355",
+            "c88c5e94bbfbf6f64a33",
+            "811984dfd4035b138860",
+            "d5b95f1523b210c19d63"
+          ],
+          "facts": [
+            {
+              "text": "Dopo il voto in Israele, nessun blocco dispone della maggioranza alla Knesset.",
+              "sourceIds": [
+                "f59a639c6bf90de5c7d4",
+                "15dffb2fb7d44ae2b90f",
+                "345fb79dc5362606f6b5",
+                "a7f0da4f5904b372bd3a"
+              ]
+            },
+            {
+              "text": "Il Likud di Netanyahu risulta primo partito, ma senza numeri sufficienti per governare da solo.",
+              "sourceIds": [
+                "f59a639c6bf90de5c7d4",
+                "345fb79dc5362606f6b5",
+                "475f0dbf14ab0e7e7355"
+              ]
+            },
+            {
+              "text": "Le testate citano un’affluenza molto alta, intorno al 77,7%.",
+              "sourceIds": [
+                "f59a639c6bf90de5c7d4",
+                "15dffb2fb7d44ae2b90f",
+                "c88c5e94bbfbf6f64a33"
+              ]
+            },
+            {
+              "text": "Nel ledger emerge il possibile ruolo decisivo dei partiti arabi negli sviluppi successivi.",
+              "sourceIds": [
+                "15dffb2fb7d44ae2b90f",
+                "811984dfd4035b138860",
+                "d5b95f1523b210c19d63"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "La novità è l’avanzamento dello scrutinio e la conferma, nelle ultime ore, che né il blocco di Netanyahu né quello avversario raggiungono i numeri per governare da soli.",
+          "whyItMatters": "È un evento internazionale maggiore, con possibili ricadute su Medio Oriente, mercati energetici e linea diplomatica europea e italiana.",
+          "uncertainty": "I numeri sono ancora parziali nel ledger e gli scenari di governo restano aperti, inclusa l’ipotesi di coalizioni o governo di unità."
+        },
+        {
+          "id": "c_690f73923dd87e0953c19a66",
+          "headline": "Clima e salute, nuovo rapporto Lancet: cresce l’allarme per i morti da caldo",
+          "category": "science",
+          "importance": 76,
+          "sourceIds": [
+            "5c6c234af970d8c9acea",
+            "830d764b7daf3514e3c4",
+            "33a1aefb2f27ea21c060"
+          ],
+          "facts": [
+            {
+              "text": "Un nuovo rapporto rilanciato da più testate definisce il cambiamento climatico un’emergenza sanitaria globale.",
+              "sourceIds": [
+                "5c6c234af970d8c9acea",
+                "830d764b7daf3514e3c4",
+                "33a1aefb2f27ea21c060"
+              ]
+            },
+            {
+              "text": "Adnkronos riporta una stima di 710mila morti nel 2023 legate al quadro descritto dal rapporto.",
+              "sourceIds": [
+                "5c6c234af970d8c9acea"
+              ]
+            },
+            {
+              "text": "Domani scrive che le morti per calore sono cresciute del 36% dalla firma degli accordi di Parigi e cita una stima per l’estate 2026 in Italia.",
+              "sourceIds": [
+                "33a1aefb2f27ea21c060"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Nelle ultime ore più testate hanno rilanciato il nuovo rapporto che definisce la crisi climatica un’emergenza sanitaria globale.",
+          "whyItMatters": "È il principale candidato scienza/salute della giornata: aggiorna il quadro dei rischi sanitari legati al caldo, tema con rilievo anche per l’Italia.",
+          "uncertainty": "I numeri e le stime dipendono dal metodo del rapporto; non indicano da soli effetti immediati di policy né costituiscono raccomandazioni cliniche."
+        }
+      ],
+      "collectedAt": "2026-10-28T06:58:06.561Z",
+      "searchCalls": 0,
+      "warnings": [
+        "Feed Punto Informatico non disponibile",
+        "c_594de3e63191084b45918b4b: riserva corroborata (budget e ampiezza della puntata); non è uno scarto fattuale",
+        "c_c035883f52a5bc5fda4961de: The meeting at Palazzo Chigi on 27 Oct is supported, but the newer substantive claim in the candidate headline — that a public-role hypothesis emerged for Ex Ilva — is only directly supported by one current media group. Other available evidence confirms the meeting, not that specific new outcome or wording of a shared verbale."
+      ]
+    },
+    "script": {
+      "title": "Conclavia Daily Italia — 28 ottobre 2026",
+      "description": "Stamattina in Italia: • Nel Cosentino 41 misure cautelari in un blitz anti-'ndrangheta: 24 in carcere, 17 ai domiciliari, fra cui il sindaco di Corigliano-Rossano. • La manovra è attesa oggi in Cdm, con trattativa ancora aperta su Irpef, pensioni e banche. • A Bologna è stata depositata la consulenza sulla morte di Fakir; emergono anche frasi attribuite agli agenti. • Il Mit precetta lo sciopero dei trasporti del 30, ma l'Usb conferma la protesta. • Gimbe, usando dati Agenas aggiornati al 30 settembre, parla di oltre 4 milioni di prenotazioni sanitarie fuori tempo. • La Bce autorizza Intesa per il controllo di Mps. • In Israele nessun blocco ha la maggioranza. • Un nuovo rapporto Lancet rilancia l'allarme sanitario per la crisi climatica.",
+      "cards": [
+        {
+          "storyId": "c_80e9ba7492307e033253816a",
+          "context": "L'operazione riguarda il Cosentino, è nella fase cautelare e le prime ricostruzioni parlano di 24 misure in carcere e 17 ai domiciliari.",
+          "change": "Ros e carabinieri eseguono 41 misure cautelari; ai domiciliari anche il sindaco Stasi."
+        },
+        {
+          "storyId": "c_61b0e9cc41724ac7beb4be76",
+          "context": "La legge di bilancio non è ancora approvata e il testo può cambiare fino al Cdm.",
+          "change": "Oggi è atteso il Cdm sulla manovra, con nodi aperti su Irpef, pensioni e banche."
+        },
+        {
+          "storyId": "c_df8d56c1a102ac9834bfa06c",
+          "context": "La consulenza è stata depositata nell'inchiesta sulla morte di Fakir a Bologna.",
+          "change": "Depositata la consulenza sulla morte di Fakir: emergono anche frasi attribuite agli agenti."
+        },
+        {
+          "storyId": "c_1f00e48aa936cd722514c484",
+          "context": "Lo sciopero nazionale dei trasporti resta fissato per il 30 ottobre.",
+          "change": "Il Mit precetta il settore trasporti, ma l'Usb conferma comunque la protesta."
+        },
+        {
+          "storyId": "c_02982a7bb9e4aa1a60f51b28",
+          "context": "L'analisi Gimbe usa dati Agenas aggiornati al 30 settembre.",
+          "change": "Per Gimbe, usando dati Agenas, le prenotazioni fuori tempo superano i quattro milioni."
+        },
+        {
+          "storyId": "c_5f1a23118a6941bb63bcdd0d",
+          "context": "Il via libera della Bce è un passaggio regolatorio nel riassetto bancario.",
+          "change": "La Bce autorizza Intesa Sanpaolo ad acquisire il controllo di Monte dei Paschi."
+        },
+        {
+          "storyId": "c_6c0894aaa1b95b2828b1f51e",
+          "context": "Per governare servono 61 seggi alla Knesset, e il conteggio è ancora parziale.",
+          "change": "Né il blocco di Netanyahu né quello avversario raggiunge la maggioranza."
+        },
+        {
+          "storyId": "c_690f73923dd87e0953c19a66",
+          "context": "Il nuovo Lancet Countdown è un rapporto scientifico rilanciato nelle ultime ore.",
+          "change": "Gli autori del nuovo rapporto chiedono di trattare il clima come emergenza sanitaria."
+        }
+      ],
+      "headlines": [
+        {
+          "storyId": "c_80e9ba7492307e033253816a",
+          "title": "Cosentino, blitz anti-'ndrangheta: ai domiciliari il sindaco di Corigliano-Rossano"
+        },
+        {
+          "storyId": "c_61b0e9cc41724ac7beb4be76",
+          "title": "Manovra, oggi il Cdm: trattativa aperta su Irpef, pensioni e banche"
+        },
+        {
+          "storyId": "c_df8d56c1a102ac9834bfa06c",
+          "title": "Caso Fakir, depositata la consulenza sulla morte dopo il fermo"
+        },
+        {
+          "storyId": "c_1f00e48aa936cd722514c484",
+          "title": "Sciopero trasporti del 30, precettazione del Mit: l'Usb conferma"
+        },
+        {
+          "storyId": "c_02982a7bb9e4aa1a60f51b28",
+          "title": "Liste d'attesa, Gimbe: oltre 4 milioni di prenotazioni fuori tempo"
+        },
+        {
+          "storyId": "c_5f1a23118a6941bb63bcdd0d",
+          "title": "Bce, via libera a Intesa Sanpaolo per il controllo di Mps"
+        },
+        {
+          "storyId": "c_6c0894aaa1b95b2828b1f51e",
+          "title": "Israele, stallo dopo il voto: nessun blocco ha la maggioranza"
+        },
+        {
+          "storyId": "c_690f73923dd87e0953c19a66",
+          "title": "Rapporto Lancet, cresce l'allarme sanitario per il caldo estremo"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. Oggi è il ventotto ottobre.",
+          "storyId": "intro",
+          "speaker": 0,
+          "mood": "agreement",
+          "intensity": 0.45,
+          "sourceIds": [],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "Nel Cosentino, stamattina, Ros e carabinieri hanno eseguito 41 misure cautelari in un blitz anti-'ndrangheta: secondo le ricostruzioni disponibili, 24 persone sono finite in carcere e 17 ai domiciliari.",
+          "storyId": "c_80e9ba7492307e033253816a",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.77,
+          "sourceIds": [
+            "a830e39c402d1bc153e1",
+            "61d432147aa61d08ff41"
+          ],
+          "intent": "emphasize"
+        },
+        {
+          "text": "Tra le persone raggiunte c'è anche il sindaco di Corigliano-Rossano, Flavio Stasi, posto ai domiciliari secondo le prime ricostruzioni pubblicate da ANSA e Rai News, che parlano di un'ordinanza del gip nell'ambito dell'inchiesta antimafia.",
+          "storyId": "c_80e9ba7492307e033253816a",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.71,
+          "sourceIds": [
+            "a830e39c402d1bc153e1",
+            "61d432147aa61d08ff41",
+            "ebd200ded7d56cb29c42"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Siamo nella fase cautelare dell'inchiesta: le prime cronache parlano di contestazioni molto pesanti, fra cui l'associazione mafiosa, ma quello che sappiamo con certezza per ora è la misura eseguita, non un esito processuale.",
+          "storyId": "c_80e9ba7492307e033253816a",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.43,
+          "sourceIds": [
+            "a830e39c402d1bc153e1",
+            "ebd200ded7d56cb29c42"
+          ],
+          "intent": "reassure"
+        },
+        {
+          "text": "La giornata politica ruota soprattutto intorno alla manovra: il Consiglio dei ministri è atteso oggi, 28 ottobre, e diverse ricostruzioni indicano il pomeriggio, ma all'inizio di questa mattina il testo non risulta ancora approvato.",
+          "storyId": "c_61b0e9cc41724ac7beb4be76",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.74,
+          "sourceIds": [
+            "a94fe0907f86a2645f07",
+            "105d28787bd8eccc8658",
+            "ccba2f3312c961d32e2f"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Nel negoziato restano aperti i capitoli sul taglio dell'Irpef, sulle pensioni e sul contributo chiesto alle banche, mentre nelle bozze e nelle trattative di vigilia compaiono anche misure per i giovani e la detassazione delle tredicesime.",
+          "storyId": "c_61b0e9cc41724ac7beb4be76",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.68,
+          "sourceIds": [
+            "a94fe0907f86a2645f07",
+            "105d28787bd8eccc8658",
+            "eb63023a853e2f922b9c"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Giorgia Meloni ha detto che l'obiettivo è mantenere gli impegni pur con risorse limitate e facendo quadrare i conti.",
+          "storyId": "c_61b0e9cc41724ac7beb4be76",
+          "speaker": 0,
+          "mood": "agreement",
+          "intensity": 0.49,
+          "sourceIds": [
+            "ccba2f3312c961d32e2f",
+            "e2f5742a671a0063a3b5"
+          ],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "Tradotto in pratica: fino al via libera del Cdm molte delle misure circolate restano ipotesi negoziate e possono ancora cambiare, anche quando compaiono già nelle bozze o nei retroscena della vigilia.",
+          "storyId": "c_61b0e9cc41724ac7beb4be76",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.45,
+          "sourceIds": [
+            "a94fe0907f86a2645f07",
+            "105d28787bd8eccc8658",
+            "eb63023a853e2f922b9c"
+          ],
+          "intent": "reassure"
+        },
+        {
+          "text": "A Bologna è stata depositata la consulenza nell'inchiesta sulla morte di Abderrahim Fakir dopo il fermo. Le ricostruzioni citano insufficienza respiratoria e posizione prona, cioè con il corpo a faccia in giù, insieme ad altri fattori.",
+          "storyId": "c_df8d56c1a102ac9834bfa06c",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.75,
+          "sourceIds": [
+            "d12e0ee9136ad0e23668",
+            "931bde6174be7e31d4cd",
+            "56f6fe091b27ca0f5904"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Nella stessa ricostruzione vengono citati anche altri fattori, fra cui agitazione, assunzione di cocaina e condizioni di salute generali riportate dalle testate che hanno letto il documento.",
+          "storyId": "c_df8d56c1a102ac9834bfa06c",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.61,
+          "sourceIds": [
+            "d12e0ee9136ad0e23668",
+            "56f6fe091b27ca0f5904"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "E dalla documentazione emergono pure frasi molto dure attribuite agli agenti intervenuti e riportate dai media sulla base della bodycam.",
+          "storyId": "c_df8d56c1a102ac9834bfa06c",
+          "speaker": 0,
+          "mood": "surprise",
+          "intensity": 0.62,
+          "sourceIds": [
+            "931bde6174be7e31d4cd",
+            "33c7febbc69e4cf621bd",
+            "56f6fe091b27ca0f5904"
+          ],
+          "intent": "emphasize"
+        },
+        {
+          "text": "Sono però elementi d'indagine, non una sentenza: le eventuali responsabilità penali individuali restano da accertare.",
+          "storyId": "c_df8d56c1a102ac9834bfa06c",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.46,
+          "sourceIds": [
+            "d12e0ee9136ad0e23668",
+            "931bde6174be7e31d4cd"
+          ],
+          "intent": "reassure"
+        },
+        {
+          "text": "Sul fronte dei trasporti, il ministero ha precettato lo sciopero previsto per il 30 ottobre.",
+          "storyId": "c_1f00e48aa936cd722514c484",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.68,
+          "sourceIds": [
+            "82c0a595d6eaa8a9c2a7"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "L'Usb però contesta la precettazione, la definisce sbagliata e conferma comunque l'agitazione.",
+          "storyId": "c_1f00e48aa936cd722514c484",
+          "speaker": 0,
+          "mood": "disagreement",
+          "intensity": 0.63,
+          "sourceIds": [
+            "82c0a595d6eaa8a9c2a7",
+            "90e9e45f3586191c1f24"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Quindi la novità non è solo uno sciopero già annunciato da giorni, ma uno scontro aperto su chi può limitarlo e con quali effetti reali sul servizio, effetti che si vedranno più vicino a venerdì.",
+          "storyId": "c_1f00e48aa936cd722514c484",
+          "speaker": 0,
+          "mood": "curiosity",
+          "intensity": 0.48,
+          "sourceIds": [
+            "82c0a595d6eaa8a9c2a7",
+            "90e9e45f3586191c1f24"
+          ],
+          "intent": "reflect"
+        },
+        {
+          "text": "Sulla sanità, il dato rilanciato nelle ultime ore arriva dalla Fondazione Gimbe: usando dati Agenas aggiornati al 30 settembre, la fondazione parla di oltre 4 milioni di prenotazioni fuori tempo per visite ed esami.",
+          "storyId": "c_02982a7bb9e4aa1a60f51b28",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.72,
+          "sourceIds": [
+            "f12d9cc703fffbffd99c",
+            "e2bd481d1dd31e65dfaa"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Gimbe sostiene che i miglioramenti siano lievi e che il numero assoluto delle prenotazioni oltre i tempi massimi non stia scendendo, mentre Open segnala che gli appuntamenti aumentano ma i ritardi, letti con questo criterio, non diminuiscono.",
+          "storyId": "c_02982a7bb9e4aa1a60f51b28",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.63,
+          "sourceIds": [
+            "f12d9cc703fffbffd99c",
+            "e2bd481d1dd31e65dfaa"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "La stessa analisi aggiunge però un limite importante: questo monitoraggio misura l'attesa proposta e non documenta da solo tutte le prestazioni effettivamente erogate né l'intero percorso reale dalla prescrizione all'appuntamento.",
+          "storyId": "c_02982a7bb9e4aa1a60f51b28",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.47,
+          "sourceIds": [
+            "e2bd481d1dd31e65dfaa"
+          ],
+          "intent": "reassure"
+        },
+        {
+          "text": "Nel risiko bancario, la Bce ha autorizzato Intesa Sanpaolo ad acquisire il controllo di Monte dei Paschi di Siena, in un passaggio legato all'operazione in corso sul gruppo senese.",
+          "storyId": "c_5f1a23118a6941bb63bcdd0d",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.69,
+          "sourceIds": [
+            "603bb8bf680582abe0f3",
+            "5d1d20224cc3c7133638"
+          ],
+          "intent": "emphasize"
+        },
+        {
+          "text": "È un passaggio formale importante nel riassetto in corso, perché sblocca un pezzo centrale dell'operazione dal lato regolatorio.",
+          "storyId": "c_5f1a23118a6941bb63bcdd0d",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.54,
+          "sourceIds": [
+            "603bb8bf680582abe0f3",
+            "5d1d20224cc3c7133638"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Il via libera della Bce è un'autorizzazione: non significa che l'acquisizione sia già conclusa. Restano da chiarire i tempi e i passaggi successivi, così come gli effetti finali sul riassetto bancario.",
+          "storyId": "c_5f1a23118a6941bb63bcdd0d",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.42,
+          "sourceIds": [
+            "603bb8bf680582abe0f3",
+            "5d1d20224cc3c7133638"
+          ],
+          "intent": "reflect"
+        },
+        {
+          "text": "In Israele, con lo scrutinio ancora in corso, nessun blocco arriva alla soglia dei 61 seggi necessaria per governare la Knesset.",
+          "storyId": "c_6c0894aaa1b95b2828b1f51e",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.73,
+          "sourceIds": [
+            "f59a639c6bf90de5c7d4",
+            "15dffb2fb7d44ae2b90f",
+            "345fb79dc5362606f6b5",
+            "a7f0da4f5904b372bd3a"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Il Likud di Benjamin Netanyahu risulta primo partito nelle proiezioni e nei conteggi parziali citati dalle testate, ma senza numeri sufficienti per governare da solo.",
+          "storyId": "c_6c0894aaa1b95b2828b1f51e",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.65,
+          "sourceIds": [
+            "f59a639c6bf90de5c7d4",
+            "345fb79dc5362606f6b5",
+            "475f0dbf14ab0e7e7355"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "L'affluenza è stata molto alta, intorno al 77,7%, e questo rende ancora più visibile il peso politico dello stallo.",
+          "storyId": "c_6c0894aaa1b95b2828b1f51e",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.58,
+          "sourceIds": [
+            "f59a639c6bf90de5c7d4",
+            "15dffb2fb7d44ae2b90f",
+            "c88c5e94bbfbf6f64a33"
+          ],
+          "intent": "emphasize"
+        },
+        {
+          "text": "Per questo il ruolo dei partiti arabi può diventare decisivo negli sviluppi successivi, mentre tra le ipotesi resta anche un governo di unità nazionale.",
+          "storyId": "c_6c0894aaa1b95b2828b1f51e",
+          "speaker": 0,
+          "mood": "curiosity",
+          "intensity": 0.56,
+          "sourceIds": [
+            "15dffb2fb7d44ae2b90f",
+            "811984dfd4035b138860",
+            "d5b95f1523b210c19d63",
+            "a7f0da4f5904b372bd3a"
+          ],
+          "intent": "reflect"
+        },
+        {
+          "text": "Ma i numeri sono ancora parziali, quindi la fotografia politica c'è, la formula di governo no.",
+          "storyId": "c_6c0894aaa1b95b2828b1f51e",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.44,
+          "sourceIds": [
+            "345fb79dc5362606f6b5",
+            "a7f0da4f5904b372bd3a",
+            "c88c5e94bbfbf6f64a33"
+          ],
+          "intent": "reassure"
+        },
+        {
+          "text": "Chiudiamo con un allarme di salute pubblica globale: gli autori del nuovo rapporto Lancet Countdown, rilanciato nelle ultime ore da più testate, chiedono che la crisi climatica sia trattata come un'emergenza sanitaria globale.",
+          "storyId": "c_690f73923dd87e0953c19a66",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.71,
+          "sourceIds": [
+            "5c6c234af970d8c9acea",
+            "830d764b7daf3514e3c4",
+            "33a1aefb2f27ea21c060"
+          ],
+          "intent": "emphasize"
+        },
+        {
+          "text": "Adnkronos riporta una stima di 710mila morti nel 2023 nel quadro descritto dal rapporto, mentre Domani scrive che le morti per calore sono cresciute del 36% nel periodo successivo agli accordi di Parigi rispetto al decennio precedente.",
+          "storyId": "c_690f73923dd87e0953c19a66",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.63,
+          "sourceIds": [
+            "5c6c234af970d8c9acea",
+            "33a1aefb2f27ea21c060"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Non stiamo parlando di una decisione già presa dall'Organizzazione mondiale della sanità, ma di un richiamo scientifico: secondo gli autori, gli effetti del clima stanno peggiorando più in fretta delle risposte dei governi.",
+          "storyId": "c_690f73923dd87e0953c19a66",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.49,
+          "sourceIds": [
+            "830d764b7daf3514e3c4",
+            "5c6c234af970d8c9acea"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Fonti e approfondimenti su daily.conclavia.me.",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.35,
+          "sourceIds": [],
+          "intent": "explain"
+        },
+        {
+          "text": "Scrivici nei commenti cosa vuoi approfondire:",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "curiosity",
+          "intensity": 0.64,
+          "sourceIds": [],
+          "intent": "point-down",
+          "gestureWord": "commenti"
+        },
+        {
+          "text": "partiamo dalle tue domande.",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "agreement",
+          "intensity": 0.55,
+          "sourceIds": [],
+          "intent": "invite"
+        },
+        {
+          "text": "Segui Conclavia Daily. Ciao a tutti, a domani!",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "agreement",
+          "intensity": 0.44,
+          "sourceIds": [],
+          "intent": "acknowledge"
+        }
+      ]
+    },
+    "audit": {
+      "freshness": {
+        "version": 1,
+        "checkedAt": "2026-10-28T07:20:57.981Z",
+        "evidenceCheckedAt": "2026-10-28T07:20:42.619Z",
+        "researchSha256": "5c2fc253f34c2655b950a7b4b5ed3a1581b1be641c536400dfa656e6ab5e6d7f",
+        "scriptSha256": "7980e98456a41c18e5cf8e890be193cf96dfb6bdd3688eead059c00e7ba8a67a",
+        "historySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "windowStart": "2026-10-27T07:20:57.981Z",
+        "previousStoryKeys": [],
+        "checks": [
+          {
+            "status": "new",
+            "development": "Nuovo sviluppo di stamattina: operazione anti-'ndrangheta nel Cosentino con 41 misure cautelari; tra i destinatari ai domiciliari c'è il sindaco di Corigliano-Rossano, Flavio Stasi.",
+            "eventDate": "2026-10-28",
+            "evidence": "ANSA del 28 ottobre parla di blitz 'stamani' con 41 misure, 24 in carcere e 17 ai domiciliari; Rai News conferma l'operazione e il coinvolgimento del sindaco. Archivio pubblicato vuoto, quindi non è un update ma una notizia nuova per questa Daily.",
+            "latest": {
+              "status": "current",
+              "evidence": "L'ultimo snapshot verificato resta ANSA del 28 ottobre: 41 misure, 24 in carcere, 17 ai domiciliari, Stasi ai domiciliari. Le frasi del copione restano compatibili e mantengono correttamente la fase cautelare.",
+              "webUrls": [
+                "https://www.ansa.it/sito/notizie/topnews/2026/10/28/blitz-anti-ndrangheta-arrestato-anche-sindaco-di-corigliano-rossano_fea0b372-8b24-419b-b2e8-a01f6c2a81eb.html"
+              ],
+              "supersededText": "",
+              "replacementText": ""
+            },
+            "sourcePair": {
+              "first": "a830e39c402d1bc153e1",
+              "second": "61d432147aa61d08ff41"
+            },
+            "sourceIds": [
+              "a830e39c402d1bc153e1",
+              "61d432147aa61d08ff41",
+              "ebd200ded7d56cb29c42"
+            ],
+            "webUrls": [
+              "https://www.ansa.it/sito/notizie/topnews/2026/10/28/blitz-anti-ndrangheta-arrestato-anche-sindaco-di-corigliano-rossano_fea0b372-8b24-419b-b2e8-a01f6c2a81eb.html"
+            ],
+            "previousStoryKeys": [],
+            "storyId": "c_80e9ba7492307e033253816a"
+          },
+          {
+            "status": "new",
+            "development": "Nuova è l'attesa del Consiglio dei ministri del 28 ottobre sulla manovra, con trattativa ancora aperta su Irpef, pensioni e banche e senza approvazione avvenuta al momento della verifica.",
+            "eventDate": "2026-10-27",
+            "evidence": "ANSA del 27 ottobre riferisce che il Cdm sulla manovra è previsto il 28 ottobre ed è slittato alle 15, senza formale convocazione già perfezionata; Rai News del 28 ottobre continua a descrivere il testo come in arrivo al Cdm con nodi aperti. Con archivio vuoto è nuova per questa edizione.",
+            "latest": {
+              "status": "current",
+              "evidence": "Gli ultimi riscontri recuperati da Rai News, ANSA e Adnkronos mantengono il quadro di Cdm ancora atteso e misure ancora negoziate. Non emerge un'approvazione già avvenuta entro il momento di verifica, quindi il parlato 'atteso oggi' e 'non ancora approvata' resta compatibile.",
+              "webUrls": [
+                "https://www.rainews.it/articoli/2026/10/legge-di-bilancio-in-dirittura-darrivo-tra-coperta-corta-e-taglio-irpef-oggi-il-varo-al-cdm-03cb33b0-b467-4291-b16b-3cb49333f674.html",
+                "https://www.ansa.it/amp/sito/notizie/economia/2026/10/27/salta-lipotesi-del-taglio-irpef-oltre-i-50mila-euro-in-manovra_6fc9fca1-c596-4520-94b8-30e064861904.html",
+                "https://www.ansa.it/sito/notizie/economia/2026/10/27/le-misure-in-manovra-dalla-card-per-gli-anziani-allaiuto-alle-mamme_15fe28f6-37bf-43ae-8fac-256f2338cd34.html",
+                "https://www.adnkronos.com/economia/manovra-al-rush-finale-dal-fisco-alle-pensioni-la-maggioranza-cerca-la-quadra-sulle-misure_1quLsmH6LUSQRYWxHnmaEG"
+              ],
+              "supersededText": "",
+              "replacementText": ""
+            },
+            "sourcePair": {
+              "first": "105d28787bd8eccc8658",
+              "second": "e2f5742a671a0063a3b5"
+            },
+            "sourceIds": [
+              "105d28787bd8eccc8658",
+              "e2f5742a671a0063a3b5",
+              "ccba2f3312c961d32e2f"
+            ],
+            "webUrls": [
+              "https://www.rainews.it/articoli/2026/10/legge-di-bilancio-in-dirittura-darrivo-tra-coperta-corta-e-taglio-irpef-oggi-il-varo-al-cdm-03cb33b0-b467-4291-b16b-3cb49333f674.html",
+              "https://www.ansa.it/amp/sito/notizie/economia/2026/10/27/salta-lipotesi-del-taglio-irpef-oltre-i-50mila-euro-in-manovra_6fc9fca1-c596-4520-94b8-30e064861904.html"
+            ],
+            "previousStoryKeys": [],
+            "storyId": "c_61b0e9cc41724ac7beb4be76"
+          },
+          {
+            "status": "new",
+            "development": "La novità è il deposito e la pubblica emersione, il 27 ottobre, della consulenza sulla morte di Abderrahim Fakir, con nuove conclusioni medico-legali e frasi attribuite agli agenti presenti nella documentazione.",
+            "eventDate": "2026-10-27",
+            "evidence": "ANSA il 21 ottobre segnalava che il deposito della relazione era stato rinviato alla settimana successiva; AGI il 27 ottobre e Rai News tra 27 e 28 ottobre riferiscono il deposito e i contenuti della consulenza. Senza archivio pubblicato precedente, per questa Daily è notizia nuova.",
+            "latest": {
+              "status": "current",
+              "evidence": "Gli ultimi articoli Rai recuperati il 28 ottobre mantengono il quadro: schiacciamento/compressione tra le concause, altri fattori clinici e tossicologici, frasi attribuite agli agenti dalla bodycam. Il copione resta compatibile perché presenta tutto come elementi d'indagine e non come responsabilità penali accertate.",
+              "webUrls": [
+                "https://www.rainews.it/articoli/2026/10/la-morte-di-fakir-i-periti-della-procura-lo-schiacciamento-e-stata-concausa-della-morte-bologna-pilastro-e9dc8446-4b0b-473c-bcb8-9c21f2132e2a.html",
+                "https://www.ansa.it/sito/notizie/cronaca/2026/10/21/fakir-slitta-alla-prossima-settimana-il-deposito-della-relazione-su-autopsia_85d2163e-e458-4fcc-9fc8-19896539c1f3.html",
+                "https://www.rainews.it/amp/tgr/emiliaromagna/articoli/2026/10/frasi-shock-nella-relazione-dei-periti-per-far-luce-sulla-morte-di-fakir-4deeaa5e-32e9-40c7-b3a5-5e19c55b96b6.html"
+              ],
+              "supersededText": "",
+              "replacementText": ""
+            },
+            "sourcePair": {
+              "first": "d12e0ee9136ad0e23668",
+              "second": "931bde6174be7e31d4cd"
+            },
+            "sourceIds": [
+              "d12e0ee9136ad0e23668",
+              "931bde6174be7e31d4cd",
+              "56f6fe091b27ca0f5904",
+              "33c7febbc69e4cf621bd"
+            ],
+            "webUrls": [
+              "https://www.rainews.it/articoli/2026/10/la-morte-di-fakir-i-periti-della-procura-lo-schiacciamento-e-stata-concausa-della-morte-bologna-pilastro-e9dc8446-4b0b-473c-bcb8-9c21f2132e2a.html",
+              "https://www.rainews.it/amp/tgr/emiliaromagna/articoli/2026/10/frasi-shock-nella-relazione-dei-periti-per-far-luce-sulla-morte-di-fakir-4deeaa5e-32e9-40c7-b3a5-5e19c55b96b6.html"
+            ],
+            "previousStoryKeys": [],
+            "storyId": "c_df8d56c1a102ac9834bfa06c"
+          },
+          {
+            "status": "new",
+            "development": "Il fatto nuovo non è lo sciopero già calendarizzato, ma la precettazione del Mit nelle ultime ore e la risposta dell'Usb che conferma comunque l'agitazione.",
+            "eventDate": "2026-10-27",
+            "evidence": "ANSA e TGcom24 il 27 ottobre riportano la precettazione del ministero e la conferma dell'Usb; il portale MIT mostra che lo sciopero del 30 ottobre era già previsto prima, quindi la novità verificata è lo scontro istituzionale-sindacale.",
+            "latest": {
+              "status": "current",
+              "evidence": "L'ultimo quadro verificato resta: sciopero del 30 ottobre ancora presente nel calendario MIT, ma con precettazione e contestazione Usb. Il copione è compatibile perché non tratta l'impatto sui servizi come già avvenuto.",
+              "webUrls": [
+                "https://scioperi.mit.gov.it/mit2/public/scioperi",
+                "https://www.tgcom24.mediaset.it/economia/mit-precetta-sciopero-trasporti-30-ottobre-usb-conferma_118228026-202602k.shtml",
+                "https://www.ansa.it/sito/notizie/topnews/2026/10/27/mit-precetta-sciopero-trasporti-del-30.-usb-lo-confermiamo_a5821a56-2cff-47a5-92b0-773f154cf7bf.html"
+              ],
+              "supersededText": "",
+              "replacementText": ""
+            },
+            "sourcePair": {
+              "first": "82c0a595d6eaa8a9c2a7",
+              "second": "90e9e45f3586191c1f24"
+            },
+            "sourceIds": [
+              "82c0a595d6eaa8a9c2a7",
+              "90e9e45f3586191c1f24"
+            ],
+            "webUrls": [
+              "https://scioperi.mit.gov.it/mit2/public/scioperi",
+              "https://www.tgcom24.mediaset.it/economia/mit-precetta-sciopero-trasporti-30-ottobre-usb-conferma_118228026-202602k.shtml",
+              "https://www.ansa.it/sito/notizie/topnews/2026/10/27/mit-precetta-sciopero-trasporti-del-30.-usb-lo-confermiamo_a5821a56-2cff-47a5-92b0-773f154cf7bf.html"
+            ],
+            "previousStoryKeys": [],
+            "storyId": "c_1f00e48aa936cd722514c484"
+          },
+          {
+            "status": "stale",
+            "development": "La lettura Gimbe dei dati Agenas non nasce dentro questa finestra: il primo rilancio verificato è precedente all'inizio del window; le pubblicazioni successive ripetono lo stesso dato.",
+            "eventDate": "2026-10-27",
+            "evidence": "Quotidiano Sanità pubblica l'analisi Gimbe alle 01:20 UTC del 27 ottobre, quindi prima dell'inizio finestra delle 07:20 UTC. Open la riprende alle 21:21 UTC, ma senza un nuovo disclosure distinto. Il bollettino AGENAS di base è ancora precedente.",
+            "latest": {
+              "status": "current",
+              "evidence": "Nel copione il dato 'oltre 4 milioni' è attribuito a Gimbe e accompagnato dal limite metodologico del monitoraggio; questo resta compatibile con il materiale più autorevole recuperato, anche se il bollettino AGENAS usa indicatori più stretti che non vanno confusi con la cifra Gimbe.",
+              "webUrls": [
+                "https://www.agenas.gov.it/aree-tematiche/comunicazione/primo-piano/2816-online-il-bollettino-trimestrale-agenas-sul-monitoraggio-delle-liste-di-attesa",
+                "https://www.quotidianosanita.it/studi-e-analisi/liste-di-attesa-gimbe-oltre-4-milioni-di-prenotazioni-fuori-tempo-i-dati-misurano-solo-lattesa-proposta/",
+                "https://www.open.online/2026/10/27/liste-attesa-2026-quattro-milioni-prenotazioni-ritardo-gimbe/",
+                "https://www.agenas.gov.it/images/2026/Bollettino_LA_numero_1.pdf"
+              ],
+              "supersededText": "",
+              "replacementText": ""
+            },
+            "sourcePair": {
+              "first": "f12d9cc703fffbffd99c",
+              "second": "e2bd481d1dd31e65dfaa"
+            },
+            "sourceIds": [
+              "f12d9cc703fffbffd99c",
+              "e2bd481d1dd31e65dfaa"
+            ],
+            "webUrls": [
+              "https://www.quotidianosanita.it/studi-e-analisi/liste-di-attesa-gimbe-oltre-4-milioni-di-prenotazioni-fuori-tempo-i-dati-misurano-solo-lattesa-proposta/",
+              "https://www.open.online/2026/10/27/liste-attesa-2026-quattro-milioni-prenotazioni-ritardo-gimbe/",
+              "https://www.agenas.gov.it/images/2026/Bollettino_LA_numero_1.pdf"
+            ],
+            "previousStoryKeys": [],
+            "storyId": "c_02982a7bb9e4aa1a60f51b28"
+          },
+          {
+            "status": "new",
+            "development": "Nuovo sviluppo del 27 ottobre: la BCE ha dato a Intesa Sanpaolo l'autorizzazione preventiva ad acquisire il controllo di MPS nell'ambito dell'operazione in corso.",
+            "eventDate": "2026-10-27",
+            "evidence": "ANSA la sera del 27 ottobre e Adnkronos poco prima riferiscono il via libera BCE; i pezzi precedenti disponibili la trattavano ancora come passaggio atteso. Non essendoci edizioni archiviate, per questa Daily è una notizia nuova.",
+            "latest": {
+              "status": "current",
+              "evidence": "L'ultimo materiale recuperato continua a descrivere il fatto come autorizzazione regolatoria, non come acquisizione già conclusa. Il copione mantiene correttamente questa distinzione e resta allineato.",
+              "webUrls": [
+                "https://www.ansa.it/lombardia/notizie/2026/10/27/dalla-bce-via-libera-a-intesa-sanpaolo-allacquisizione-di-mps_47c372bb-3578-4376-80f8-76a99b5c715e.html",
+                "https://www.ansa.it/sito/notizie/topnews/2026/10/27/banco-bpm-non-partecipera-allassemblea-di-mps_e5ef3ae8-2e34-4a6e-b77c-48cc3681fb60.html",
+                "https://www.ansa.it/sito/notizie/economia/2026/09/10/da-assemblea-di-intesa-via-libera-allaumento-per-opas-su-mps_c517e14a-2b88-41bc-b35a-1b31e2ed4c08.html"
+              ],
+              "supersededText": "",
+              "replacementText": ""
+            },
+            "sourcePair": {
+              "first": "603bb8bf680582abe0f3",
+              "second": "5d1d20224cc3c7133638"
+            },
+            "sourceIds": [
+              "603bb8bf680582abe0f3",
+              "5d1d20224cc3c7133638"
+            ],
+            "webUrls": [
+              "https://www.ansa.it/lombardia/notizie/2026/10/27/dalla-bce-via-libera-a-intesa-sanpaolo-allacquisizione-di-mps_47c372bb-3578-4376-80f8-76a99b5c715e.html"
+            ],
+            "previousStoryKeys": [],
+            "storyId": "c_5f1a23118a6941bb63bcdd0d"
+          },
+          {
+            "status": "new",
+            "development": "Lo sviluppo nuovo è il passaggio dai soli exit poll al conteggio parziale dei voti in Israele, che continua a mostrare nessun blocco sopra la soglia di 61 seggi.",
+            "eventDate": "2026-10-28",
+            "evidence": "AP il 28 ottobre riporta scrutinio parziale con risultati ancora incompleti e nessuna maggioranza; più testate italiane nella finestra notturna e mattutina confermano lo stallo. Senza archivio pubblicato precedente, la storia è nuova per questa Daily.",
+            "latest": {
+              "status": "current",
+              "evidence": "L'ultimo snapshot recuperato da AP e ANSA mantiene il quadro di scrutinio parziale, Likud primo partito/avanti nel conteggio, affluenza intorno al 77,7% e nessun blocco a 61. Il copione non usa vecchi numeri da exit poll come dato principale, quindi resta compatibile.",
+              "webUrls": [
+                "https://apnews.com/article/d4680e90210c9a8611853fda9d0deb61",
+                "https://videoembed.ansa.it/sito/notizie/mondo/2026/10/28/israele-ad-un-quarto-dei-seggi-scrutinati-likud-in-testa-con-il-2336_958b1ab2-5280-44a8-9639-8f99dc19e720.html",
+                "https://www.ansa.it/sito/notizie/mondo/2026/10/27/israele-al-voto-exit-poll-il-blocco-di-eisenkot-a-52-seggi-quello-di-netanyahu-a-50_a1c108b8-6cbb-4e8e-bbd7-353e896240bd.html"
+              ],
+              "supersededText": "",
+              "replacementText": ""
+            },
+            "sourcePair": {
+              "first": "345fb79dc5362606f6b5",
+              "second": "15dffb2fb7d44ae2b90f"
+            },
+            "sourceIds": [
+              "345fb79dc5362606f6b5",
+              "15dffb2fb7d44ae2b90f",
+              "f59a639c6bf90de5c7d4",
+              "a7f0da4f5904b372bd3a"
+            ],
+            "webUrls": [
+              "https://apnews.com/article/d4680e90210c9a8611853fda9d0deb61",
+              "https://videoembed.ansa.it/sito/notizie/mondo/2026/10/28/israele-ad-un-quarto-dei-seggi-scrutinati-likud-in-testa-con-il-2336_958b1ab2-5280-44a8-9639-8f99dc19e720.html"
+            ],
+            "previousStoryKeys": [],
+            "storyId": "c_6c0894aaa1b95b2828b1f51e"
+          },
+          {
+            "status": "new",
+            "development": "Nuovo nella finestra è il rilancio del nuovo rapporto Lancet Countdown e del suo appello a trattare la crisi climatica come emergenza sanitaria globale.",
+            "eventDate": "2026-10-27",
+            "evidence": "Adnkronos pubblica i contenuti del rapporto il 27 ottobre in tarda serata; Euronews e Domani li riprendono il 28 ottobre. La novità è la nuova disclosure del rapporto, non il fatto che i numeri citati riguardino il 2023 o periodi precedenti.",
+            "latest": {
+              "status": "current",
+              "evidence": "Gli ultimi riscontri da Euronews e Domani confermano gli stessi punti centrali: appello degli autori, 710 mila morti legate al caldo nel 2023 nel quadro del rapporto, crescita del 36% delle morti da calore; la pagina WHO disponibile mostra che non si tratta di una dichiarazione OMS già adottata. Il copione preserva questa distinzione, quindi resta aggiornato.",
+              "webUrls": [
+                "https://www.euronews.com/2026/10/28/climate-change-should-be-declared-health-emergency-as-health-risks-can-no-longer-be-ignore",
+                "https://www.editorialedomani.it/ambiente/mondo-crisi-climatica-caldo-estremo-elnino-morte-piu-hiv-rapporto-lancet-countdown-ewwbmvs3",
+                "https://www.who.int/europe/news/item/17-05-2026-climate-change-is-a-health-crisis---and-fixing-it-is-a-health-opportunity"
+              ],
+              "supersededText": "",
+              "replacementText": ""
+            },
+            "sourcePair": {
+              "first": "5c6c234af970d8c9acea",
+              "second": "830d764b7daf3514e3c4"
+            },
+            "sourceIds": [
+              "5c6c234af970d8c9acea",
+              "830d764b7daf3514e3c4",
+              "33a1aefb2f27ea21c060"
+            ],
+            "webUrls": [
+              "https://www.euronews.com/2026/10/28/climate-change-should-be-declared-health-emergency-as-health-risks-can-no-longer-be-ignore",
+              "https://www.editorialedomani.it/ambiente/mondo-crisi-climatica-caldo-estremo-elnino-morte-piu-hiv-rapporto-lancet-countdown-ewwbmvs3",
+              "https://www.who.int/europe/news/item/17-05-2026-climate-change-is-a-health-crisis---and-fixing-it-is-a-health-opportunity"
+            ],
+            "previousStoryKeys": [],
+            "storyId": "c_690f73923dd87e0953c19a66"
+          }
+        ],
+        "issues": [
+          "c_02982a7bb9e4aa1a60f51b28: stale — Quotidiano Sanità pubblica l'analisi Gimbe alle 01:20 UTC del 27 ottobre, quindi prima dell'inizio finestra delle 07:20 UTC. Open la riprende alle 21:21 UTC, ma senza un nuovo disclosure distinto. Il bollettino AGENAS di base è ancora precedente."
+        ],
+        "passed": false
+      },
+      "scriptSha256": "7980e98456a41c18e5cf8e890be193cf96dfb6bdd3688eead059c00e7ba8a67a",
+      "passed": false,
+      "issues": [
+        "c_02982a7bb9e4aa1a60f51b28: stale — Quotidiano Sanità pubblica l'analisi Gimbe alle 01:20 UTC del 27 ottobre, quindi prima dell'inizio finestra delle 07:20 UTC. Open la riprende alle 21:21 UTC, ma senza un nuovo disclosure distinto. Il bollettino AGENAS di base è ancora precedente."
+      ],
+      "checkedFacts": 0,
+      "checkedAt": "2026-10-28T07:20:57.981Z",
+      "evidence": "Verifica dei fatti non avviata: scaletta respinta dal controllo di attualità.",
+      "sources": [
+        {
+          "url": "https://www.ansa.it/sito/notizie/topnews/2026/10/28/blitz-anti-ndrangheta-arrestato-anche-sindaco-di-corigliano-rossano_fea0b372-8b24-419b-b2e8-a01f6c2a81eb.html",
+          "title": "Blitz anti 'ndrangheta, arrestato anche sindaco di Corigliano-Rossano"
+        },
+        {
+          "url": "https://www.rainews.it/articoli/2026/10/legge-di-bilancio-in-dirittura-darrivo-tra-coperta-corta-e-taglio-irpef-oggi-il-varo-al-cdm-03cb33b0-b467-4291-b16b-3cb49333f674.html",
+          "title": "Legge di bilancio in dirittura d&#x27;arrivo: tra coperta corta e taglio Irpef. Oggi il varo al Cdm"
+        },
+        {
+          "url": "https://www.ansa.it/amp/sito/notizie/economia/2026/10/27/salta-lipotesi-del-taglio-irpef-oltre-i-50mila-euro-in-manovra_6fc9fca1-c596-4520-94b8-30e064861904.html",
+          "title": "https://www.ansa.it/amp/sito/notizie/economia/2026/10/27/salta-lipotesi-del-taglio-irpef-oltre-i-50mila-euro-in-manovra_6fc9fca1-c596-4520-94b8-30e064861904.html"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/economia/2026/10/27/le-misure-in-manovra-dalla-card-per-gli-anziani-allaiuto-alle-mamme_15fe28f6-37bf-43ae-8fac-256f2338cd34.html",
+          "title": "https://www.ansa.it/sito/notizie/economia/2026/10/27/le-misure-in-manovra-dalla-card-per-gli-anziani-allaiuto-alle-mamme_15fe28f6-37bf-43ae-8fac-256f2338cd34.html"
+        },
+        {
+          "url": "https://www.adnkronos.com/economia/manovra-al-rush-finale-dal-fisco-alle-pensioni-la-maggioranza-cerca-la-quadra-sulle-misure_1quLsmH6LUSQRYWxHnmaEG",
+          "title": "https://www.adnkronos.com/economia/manovra-al-rush-finale-dal-fisco-alle-pensioni-la-maggioranza-cerca-la-quadra-sulle-misure_1quLsmH6LUSQRYWxHnmaEG"
+        },
+        {
+          "url": "https://www.rainews.it/articoli/2026/10/la-morte-di-fakir-i-periti-della-procura-lo-schiacciamento-e-stata-concausa-della-morte-bologna-pilastro-e9dc8446-4b0b-473c-bcb8-9c21f2132e2a.html",
+          "title": "https://www.rainews.it/articoli/2026/10/la-morte-di-fakir-i-periti-della-procura-lo-schiacciamento-e-stata-concausa-della-morte-bologna-pilastro-e9dc8446-4b0b-473c-bcb8-9c21f2132e2a.html"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/21/fakir-slitta-alla-prossima-settimana-il-deposito-della-relazione-su-autopsia_85d2163e-e458-4fcc-9fc8-19896539c1f3.html",
+          "title": "https://www.ansa.it/sito/notizie/cronaca/2026/10/21/fakir-slitta-alla-prossima-settimana-il-deposito-della-relazione-su-autopsia_85d2163e-e458-4fcc-9fc8-19896539c1f3.html"
+        },
+        {
+          "url": "https://www.rainews.it/amp/tgr/emiliaromagna/articoli/2026/10/frasi-shock-nella-relazione-dei-periti-per-far-luce-sulla-morte-di-fakir-4deeaa5e-32e9-40c7-b3a5-5e19c55b96b6.html",
+          "title": "https://www.rainews.it/amp/tgr/emiliaromagna/articoli/2026/10/frasi-shock-nella-relazione-dei-periti-per-far-luce-sulla-morte-di-fakir-4deeaa5e-32e9-40c7-b3a5-5e19c55b96b6.html"
+        },
+        {
+          "url": "https://scioperi.mit.gov.it/mit2/public/scioperi",
+          "title": "https://scioperi.mit.gov.it/mit2/public/scioperi"
+        },
+        {
+          "url": "https://www.tgcom24.mediaset.it/economia/mit-precetta-sciopero-trasporti-30-ottobre-usb-conferma_118228026-202602k.shtml",
+          "title": "Il Mit precetta lo sciopero dei trasporti del 30 ottobre, ma l'Usb lo conferma"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/topnews/2026/10/27/mit-precetta-sciopero-trasporti-del-30.-usb-lo-confermiamo_a5821a56-2cff-47a5-92b0-773f154cf7bf.html",
+          "title": "https://www.ansa.it/sito/notizie/topnews/2026/10/27/mit-precetta-sciopero-trasporti-del-30.-usb-lo-confermiamo_a5821a56-2cff-47a5-92b0-773f154cf7bf.html"
+        },
+        {
+          "url": "https://www.agenas.gov.it/aree-tematiche/comunicazione/primo-piano/2816-online-il-bollettino-trimestrale-agenas-sul-monitoraggio-delle-liste-di-attesa",
+          "title": "https://www.agenas.gov.it/aree-tematiche/comunicazione/primo-piano/2816-online-il-bollettino-trimestrale-agenas-sul-monitoraggio-delle-liste-di-attesa"
+        },
+        {
+          "url": "https://www.quotidianosanita.it/studi-e-analisi/liste-di-attesa-gimbe-oltre-4-milioni-di-prenotazioni-fuori-tempo-i-dati-misurano-solo-lattesa-proposta/",
+          "title": "Liste di attesa. Gimbe: &#8220;Oltre 4 milioni di prenotazioni fuori tempo, i dati misurano solo l&#8217;attesa proposta&#8221;"
+        },
+        {
+          "url": "https://www.open.online/2026/10/27/liste-attesa-2026-quattro-milioni-prenotazioni-ritardo-gimbe/",
+          "title": "Liste d&#8217;attesa, oltre 4 milioni di prenotazioni fuori tempo per visite ed esami: «Il quadro resta critico»"
+        },
+        {
+          "url": "https://www.agenas.gov.it/images/2026/Bollettino_LA_numero_1.pdf",
+          "title": "Microsoft PowerPoint - bollettino LA numero 1_v7"
+        },
+        {
+          "url": "https://www.ansa.it/lombardia/notizie/2026/10/27/dalla-bce-via-libera-a-intesa-sanpaolo-allacquisizione-di-mps_47c372bb-3578-4376-80f8-76a99b5c715e.html",
+          "title": "https://www.ansa.it/lombardia/notizie/2026/10/27/dalla-bce-via-libera-a-intesa-sanpaolo-allacquisizione-di-mps_47c372bb-3578-4376-80f8-76a99b5c715e.html"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/topnews/2026/10/27/banco-bpm-non-partecipera-allassemblea-di-mps_e5ef3ae8-2e34-4a6e-b77c-48cc3681fb60.html",
+          "title": "https://www.ansa.it/sito/notizie/topnews/2026/10/27/banco-bpm-non-partecipera-allassemblea-di-mps_e5ef3ae8-2e34-4a6e-b77c-48cc3681fb60.html"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/economia/2026/09/10/da-assemblea-di-intesa-via-libera-allaumento-per-opas-su-mps_c517e14a-2b88-41bc-b35a-1b31e2ed4c08.html",
+          "title": "https://www.ansa.it/sito/notizie/economia/2026/09/10/da-assemblea-di-intesa-via-libera-allaumento-per-opas-su-mps_c517e14a-2b88-41bc-b35a-1b31e2ed4c08.html"
+        },
+        {
+          "url": "https://apnews.com/article/d4680e90210c9a8611853fda9d0deb61",
+          "title": "https://apnews.com/article/d4680e90210c9a8611853fda9d0deb61"
+        },
+        {
+          "url": "https://videoembed.ansa.it/sito/notizie/mondo/2026/10/28/israele-ad-un-quarto-dei-seggi-scrutinati-likud-in-testa-con-il-2336_958b1ab2-5280-44a8-9639-8f99dc19e720.html",
+          "title": "https://videoembed.ansa.it/sito/notizie/mondo/2026/10/28/israele-ad-un-quarto-dei-seggi-scrutinati-likud-in-testa-con-il-2336_958b1ab2-5280-44a8-9639-8f99dc19e720.html"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/mondo/2026/10/27/israele-al-voto-exit-poll-il-blocco-di-eisenkot-a-52-seggi-quello-di-netanyahu-a-50_a1c108b8-6cbb-4e8e-bbd7-353e896240bd.html",
+          "title": "https://www.ansa.it/sito/notizie/mondo/2026/10/27/israele-al-voto-exit-poll-il-blocco-di-eisenkot-a-52-seggi-quello-di-netanyahu-a-50_a1c108b8-6cbb-4e8e-bbd7-353e896240bd.html"
+        },
+        {
+          "url": "https://www.quotidiano.net/esteri/israele-elezioni-2026-risultati-iqz02690",
+          "title": "Risultati elezioni in Israele, Netanyahu è avanti ma senza maggioranza. Trump: “Primo grazie al mio sostegno”"
+        },
+        {
+          "url": "https://www.euronews.com/2026/10/28/climate-change-should-be-declared-health-emergency-as-health-risks-can-no-longer-be-ignore",
+          "title": "https://www.euronews.com/2026/10/28/climate-change-should-be-declared-health-emergency-as-health-risks-can-no-longer-be-ignore"
+        },
+        {
+          "url": "https://www.editorialedomani.it/ambiente/mondo-crisi-climatica-caldo-estremo-elnino-morte-piu-hiv-rapporto-lancet-countdown-ewwbmvs3",
+          "title": "Nel mondo il cambiamento climatico uccide più dell’Hiv"
+        },
+        {
+          "url": "https://www.who.int/europe/news/item/17-05-2026-climate-change-is-a-health-crisis---and-fixing-it-is-a-health-opportunity",
+          "title": "https://www.who.int/europe/news/item/17-05-2026-climate-change-is-a-health-crisis---and-fixing-it-is-a-health-opportunity"
+        },
+        {
+          "url": "https://www.rainews.it/articoli/2026/10/blitz-anti-ndrangheta-41-misure-arrestato-anche-sindaco-di-corigliano-rossano-9cab7766-117b-4808-bae2-e73cab6d6780.html",
+          "title": "Blitz anti &#x27;ndrangheta, 41 misure, arrestato anche sindaco di Corigliano-Rossano"
+        },
+        {
+          "url": "https://www.today.it/mondo/elezioni-israele-risultato.html",
+          "title": "Israele si spacca: testa a testa Netanyahu-Eisenkot e nessuna maggioranza. L&#039;incognita delle \"doppie buste\" e gli scenari possibili"
+        },
+        {
+          "url": "https://www.agi.it/cronaca/news/2026-10-27/fakir-schiacciamento-consulenti-39730376/",
+          "title": "\"Fakir è morto anche per lo schiacciamento del corpo\""
+        },
+        {
+          "url": "https://www.today.it/attualita/sciopero-trasporti-30-ottobre-2026-precettazione-salvini-multe-usb.html",
+          "title": "Salvini precetta lo sciopero dei trasporti del 30 ottobre: \"Troppo vicino alla commemorazione dei defunti\". L&#039;Usb: \"Sbagliato, disobbediamo\""
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/28/blitz-anti-ndrangheta-a-cosenza-ai-domiciliari-anche-il-sindaco-di-corigliano_19b77b99-f131-486c-8893-eef313fe43b2.html",
+          "title": "Blitz anti 'ndrangheta a Cosenza, ai domiciliari anche il sindaco di Corigliano"
+        },
+        {
+          "url": "https://www.adnkronos.com/politica/manovra-2027-pensioni-64-anni_jRIPb7Q2BYgwCVXQERXto",
+          "title": "Manovra oggi in Consiglio dei ministri, Meloni: \"Obiettivo è mantenere gli impegni\""
+        },
+        {
+          "url": "https://www.quotidiano.net/economia/via-libera-di-bce-allopas-2a035ae0",
+          "title": "Via libera di Bce all’Opas di Intesa. Mps-Mediobanca, no dei Benetton"
+        },
+        {
+          "url": "https://www.ansa.it/sito/notizie/politica/2026/10/27/meloni-con-la-manovra-manteniamo-gli-impegni-facendo-quadrare-i-conti_85c01605-2fc6-4877-9340-d1bdedbb9cad.html",
+          "title": "Meloni: 'Con la manovra manteniamo gli impegni facendo quadrare i conti'"
+        },
+        {
+          "url": "https://www.rainews.it/video/2026/10/morte-di-fakir-nella-perizia-le-frasi-degli-agenti-e-schiattato-5aede0ae-7c20-4f2f-aadd-78f1e29dd759.html",
+          "title": "Morte di Fakir, nella perizia le frasi degli agenti: «È schiattato»"
+        },
+        {
+          "url": "https://www.today.it/cronaca/morte-abderrahim-fakir-frasi-agenti-bodycam.html",
+          "title": "\"È schiattato. Ca… me ne frega\": le frasi dei poliziotti registrate dalla bodycam dopo la morte di Fakir"
+        },
+        {
+          "url": "https://www.adnkronos.com/internazionale/esteri/elezioni-israele-risultati-in-diretta-ultime-news_3DpL6oxREj41CyFqHaFAOJ",
+          "title": "Elezioni in Israele, scrutinio in corso: blocco pro Netanyahu in testa ma senza maggioranza"
+        },
+        {
+          "url": "https://www.adnkronos.com/internazionale/esteri/crisi-climatica-morti-caldo-dossier-lancet_7pRSTXnyDWojoJ7T1C4jNo",
+          "title": "Crisi climatica e caldo record, Lancet: \"È un'emergenza sanitaria globale, 710mila morti nel 2023\""
+        },
+        {
+          "url": "https://it.euronews.com/2026/10/28/cambiamento-climatico-gli-esperti-chiedono-emergenza-sanitaria-globale",
+          "title": "Cambiamento climatico: gli esperti chiedono emergenza sanitaria globale"
+        },
+        {
+          "url": "https://www.adnkronos.com/finanza/intesa-sanpaolo-bce-mps_2DqO32MPs2UmBvVZOgtmMi",
+          "title": "Intesa Sanpaolo, ok da Bce ad acquisizione controllo Monte dei Paschi di Siena"
+        },
+        {
+          "url": "https://www.rainews.it/articoli/2026/10/i-61-seggi-utili-per-governare-la-knesset-e-il-paese-sono-lontani-per-entrambi-i-blocchi-38a25228-0db0-4f03-bba3-922ea29f7d41.html",
+          "title": "Quei seggi utili per governare la Knesset e il Paese sono lontani per entrambi i blocchi"
+        },
+        {
+          "url": "https://www.tgcom24.mediaset.it/cronaca/morte-fakir-bologna-consulenti-pm-cocaina-agitazione-cause_118216896-202602k.shtml",
+          "title": "Fakir, i consulenti dei pm: \"Morte dovuta ad agitazione, cocaina e posizione prona\" | Le frasi shock degli agenti: \"È schiattato, che me frega\""
+        }
+      ],
+      "checks": []
+    },
+    "scriptReview": {
+      "version": 1,
+      "inputSha256": "595d8941ab5d7e242ae6590ddcb53db09702d5e6f3be9634bdaa9216e5e04a89",
+      "scriptSha256": "7980e98456a41c18e5cf8e890be193cf96dfb6bdd3688eead059c00e7ba8a67a",
+      "checkedAt": "2026-10-28T07:20:57.986Z",
+      "model": "openai/openai-default",
+      "passed": false,
+      "issues": [
+        "Clause 27 adds an unsupported comparison frame: the retrieved evidence supports reporting a 36% rise in heat deaths since the Paris Agreement era, but not the more specific wording 'rispetto al decennio precedente'. That extra baseline is not established in the checked excerpts/web evidence and should not be stated as fact.",
+        "Frase 28: The 710,000 estimate is supported, but the added baseline 'rispetto al decennio precedente' for the 36% figure is not established by the checked evidence; available verification supports a 36% rise since the Paris Agreement era, not that more specific comparison.",
+        "B informationValue · frasi 28: Most clauses add real information, but clause 27 introduces a more specific metric comparison than the checked evidence supports, which reduces reliability at that point.",
+        "Seconda revisione: controllo coverage non superato"
+      ],
+      "scoreMarkup": "<mood:agreement intensity=\"0.45\" intent=\"acknowledge\">Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. Oggi è il ventotto ottobre.</mood>\n<mood:attention intensity=\"0.77\" intent=\"emphasize\">Nel Cosentino, stamattina, Ros e carabinieri hanno eseguito 41 misure cautelari in un blitz anti-'ndrangheta: secondo le ricostruzioni disponibili, 24 persone sono finite in carcere e 17 ai domiciliari.</mood>\n<mood:attention intensity=\"0.71\" intent=\"explain\">Tra le persone raggiunte c'è anche il sindaco di Corigliano-Rossano, Flavio Stasi, posto ai domiciliari secondo le prime ricostruzioni pubblicate da ANSA e Rai News, che parlano di un'ordinanza del gip nell'ambito dell'inchiesta antimafia.</mood>\n<mood:doubt intensity=\"0.43\" intent=\"reassure\">Siamo nella fase cautelare dell'inchiesta: le prime cronache parlano di contestazioni molto pesanti, fra cui l'associazione mafiosa, ma quello che sappiamo con certezza per ora è la misura eseguita, non un esito processuale.</mood>\n<mood:attention intensity=\"0.74\" intent=\"explain\">La giornata politica ruota soprattutto intorno alla manovra: il Consiglio dei ministri è atteso oggi, 28 ottobre, e diverse ricostruzioni indicano il pomeriggio, ma all'inizio di questa mattina il testo non risulta ancora approvato.</mood>\n<mood:attention intensity=\"0.68\" intent=\"explain\">Nel negoziato restano aperti i capitoli sul taglio dell'Irpef, sulle pensioni e sul contributo chiesto alle banche, mentre nelle bozze e nelle trattative di vigilia compaiono anche misure per i giovani e la detassazione delle tredicesime.</mood>\n<mood:agreement intensity=\"0.49\" intent=\"acknowledge\">Giorgia Meloni ha detto che l'obiettivo è mantenere gli impegni pur con risorse limitate e facendo quadrare i conti.</mood>\n<mood:doubt intensity=\"0.45\" intent=\"reassure\">Tradotto in pratica: fino al via libera del Cdm molte delle misure circolate restano ipotesi negoziate e possono ancora cambiare, anche quando compaiono già nelle bozze o nei retroscena della vigilia.</mood>\n<mood:attention intensity=\"0.75\" intent=\"explain\">A Bologna è stata depositata la consulenza nell'inchiesta sulla morte di Abderrahim Fakir dopo il fermo. Le ricostruzioni citano insufficienza respiratoria e posizione prona, cioè con il corpo a faccia in giù, insieme ad altri fattori.</mood>\n<mood:attention intensity=\"0.61\" intent=\"explain\">Nella stessa ricostruzione vengono citati anche altri fattori, fra cui agitazione, assunzione di cocaina e condizioni di salute generali riportate dalle testate che hanno letto il documento.</mood>\n<mood:surprise intensity=\"0.62\" intent=\"emphasize\">E dalla documentazione emergono pure frasi molto dure attribuite agli agenti intervenuti e riportate dai media sulla base della bodycam.</mood>\n<mood:doubt intensity=\"0.46\" intent=\"reassure\">Sono però elementi d'indagine, non una sentenza: le eventuali responsabilità penali individuali restano da accertare.</mood>\n<mood:attention intensity=\"0.68\" intent=\"explain\">Sul fronte dei trasporti, il ministero ha precettato lo sciopero previsto per il 30 ottobre.</mood>\n<mood:disagreement intensity=\"0.63\" intent=\"contrast\">L'Usb però contesta la precettazione, la definisce sbagliata e conferma comunque l'agitazione.</mood>\n<mood:curiosity intensity=\"0.48\" intent=\"reflect\">Quindi la novità non è solo uno sciopero già annunciato da giorni, ma uno scontro aperto su chi può limitarlo e con quali effetti reali sul servizio, effetti che si vedranno più vicino a venerdì.</mood>\n<mood:attention intensity=\"0.72\" intent=\"explain\">Sulla sanità, il dato rilanciato nelle ultime ore arriva dalla Fondazione Gimbe: usando dati Agenas aggiornati al 30 settembre, la fondazione parla di oltre 4 milioni di prenotazioni fuori tempo per visite ed esami.</mood>\n<mood:attention intensity=\"0.63\" intent=\"explain\">Gimbe sostiene che i miglioramenti siano lievi e che il numero assoluto delle prenotazioni oltre i tempi massimi non stia scendendo, mentre Open segnala che gli appuntamenti aumentano ma i ritardi, letti con questo criterio, non diminuiscono.</mood>\n<mood:doubt intensity=\"0.47\" intent=\"reassure\">La stessa analisi aggiunge però un limite importante: questo monitoraggio misura l'attesa proposta e non documenta da solo tutte le prestazioni effettivamente erogate né l'intero percorso reale dalla prescrizione all'appuntamento.</mood>\n<mood:attention intensity=\"0.69\" intent=\"emphasize\">Nel risiko bancario, la Bce ha autorizzato Intesa Sanpaolo ad acquisire il controllo di Monte dei Paschi di Siena, in un passaggio legato all'operazione in corso sul gruppo senese.</mood>\n<mood:attention intensity=\"0.54\" intent=\"explain\">È un passaggio formale importante nel riassetto in corso, perché sblocca un pezzo centrale dell'operazione dal lato regolatorio.</mood>\n<mood:doubt intensity=\"0.42\" intent=\"reflect\">Il via libera della Bce è un'autorizzazione: non significa che l'acquisizione sia già conclusa. Restano da chiarire i tempi e i passaggi successivi, così come gli effetti finali sul riassetto bancario.</mood>\n<mood:attention intensity=\"0.73\" intent=\"explain\">In Israele, con lo scrutinio ancora in corso, nessun blocco arriva alla soglia dei 61 seggi necessaria per governare la Knesset.</mood>\n<mood:attention intensity=\"0.65\" intent=\"explain\">Il Likud di Benjamin Netanyahu risulta primo partito nelle proiezioni e nei conteggi parziali citati dalle testate, ma senza numeri sufficienti per governare da solo.</mood>\n<mood:attention intensity=\"0.58\" intent=\"emphasize\">L'affluenza è stata molto alta, intorno al 77,7%, e questo rende ancora più visibile il peso politico dello stallo.</mood>\n<mood:curiosity intensity=\"0.56\" intent=\"reflect\">Per questo il ruolo dei partiti arabi può diventare decisivo negli sviluppi successivi, mentre tra le ipotesi resta anche un governo di unità nazionale.</mood>\n<mood:doubt intensity=\"0.44\" intent=\"reassure\">Ma i numeri sono ancora parziali, quindi la fotografia politica c'è, la formula di governo no.</mood>\n<mood:attention intensity=\"0.71\" intent=\"emphasize\">Chiudiamo con un allarme di salute pubblica globale: gli autori del nuovo rapporto Lancet Countdown, rilanciato nelle ultime ore da più testate, chiedono che la crisi climatica sia trattata come un'emergenza sanitaria globale.</mood>\n<mood:attention intensity=\"0.63\" intent=\"explain\">Adnkronos riporta una stima di 710mila morti nel 2023 nel quadro descritto dal rapporto, mentre Domani scrive che le morti per calore sono cresciute del 36% nel periodo successivo agli accordi di Parigi rispetto al decennio precedente.</mood>\n<mood:doubt intensity=\"0.49\" intent=\"contrast\">Non stiamo parlando di una decisione già presa dall'Organizzazione mondiale della sanità, ma di un richiamo scientifico: secondo gli autori, gli effetti del clima stanno peggiorando più in fretta delle risposte dei governi.</mood>\n<mood:attention intensity=\"0.35\" intent=\"explain\">Fonti e approfondimenti su daily.conclavia.me.</mood>\n<mood:curiosity intensity=\"0.64\" intent=\"point-down\">Scrivici nei commenti cosa vuoi approfondire:</mood>\n<mood:agreement intensity=\"0.55\" intent=\"invite\">partiamo dalle tue domande.</mood>\n<mood:agreement intensity=\"0.44\" intent=\"acknowledge\">Segui Conclavia Daily. Ciao a tutti, a domani!</mood>",
+      "narrationText": "Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. Oggi è il ventotto ottobre.\n\nNel Cosentino, stamattina, Ros e carabinieri hanno eseguito 41 misure cautelari in un blitz anti-'ndrangheta: secondo le ricostruzioni disponibili, 24 persone sono finite in carcere e 17 ai domiciliari. Tra le persone raggiunte c'è anche il sindaco di Corigliano-Rossano, Flavio Stasi, posto ai domiciliari secondo le prime ricostruzioni pubblicate da ANSA e Rai News, che parlano di un'ordinanza del gip nell'ambito dell'inchiesta antimafia.\n\nSiamo nella fase cautelare dell'inchiesta: le prime cronache parlano di contestazioni molto pesanti, fra cui l'associazione mafiosa, ma quello che sappiamo con certezza per ora è la misura eseguita, non un esito processuale.\n\nLa giornata politica ruota soprattutto intorno alla manovra: il Consiglio dei ministri è atteso oggi, 28 ottobre, e diverse ricostruzioni indicano il pomeriggio, ma all'inizio di questa mattina il testo non risulta ancora approvato. Nel negoziato restano aperti i capitoli sul taglio dell'Irpef, sulle pensioni e sul contributo chiesto alle banche, mentre nelle bozze e nelle trattative di vigilia compaiono anche misure per i giovani e la detassazione delle tredicesime.\n\nGiorgia Meloni ha detto che l'obiettivo è mantenere gli impegni pur con risorse limitate e facendo quadrare i conti. Tradotto in pratica: fino al via libera del Cdm molte delle misure circolate restano ipotesi negoziate e possono ancora cambiare, anche quando compaiono già nelle bozze o nei retroscena della vigilia.\n\nA Bologna è stata depositata la consulenza nell'inchiesta sulla morte di Abderrahim Fakir dopo il fermo. Le ricostruzioni citano insufficienza respiratoria e posizione prona, cioè con il corpo a faccia in giù, insieme ad altri fattori. Nella stessa ricostruzione vengono citati anche altri fattori, fra cui agitazione, assunzione di cocaina e condizioni di salute generali riportate dalle testate che hanno letto il documento.\n\nE dalla documentazione emergono pure frasi molto dure attribuite agli agenti intervenuti e riportate dai media sulla base della bodycam. Sono però elementi d'indagine, non una sentenza: le eventuali responsabilità penali individuali restano da accertare.\n\nSul fronte dei trasporti, il ministero ha precettato lo sciopero previsto per il 30 ottobre. L'Usb però contesta la precettazione, la definisce sbagliata e conferma comunque l'agitazione. Quindi la novità non è solo uno sciopero già annunciato da giorni, ma uno scontro aperto su chi può limitarlo e con quali effetti reali sul servizio, effetti che si vedranno più vicino a venerdì.\n\nSulla sanità, il dato rilanciato nelle ultime ore arriva dalla Fondazione Gimbe: usando dati Agenas aggiornati al 30 settembre, la fondazione parla di oltre 4 milioni di prenotazioni fuori tempo per visite ed esami. Gimbe sostiene che i miglioramenti siano lievi e che il numero assoluto delle prenotazioni oltre i tempi massimi non stia scendendo, mentre Open segnala che gli appuntamenti aumentano ma i ritardi, letti con questo criterio, non diminuiscono.\n\nLa stessa analisi aggiunge però un limite importante: questo monitoraggio misura l'attesa proposta e non documenta da solo tutte le prestazioni effettivamente erogate né l'intero percorso reale dalla prescrizione all'appuntamento.\n\nNel risiko bancario, la Bce ha autorizzato Intesa Sanpaolo ad acquisire il controllo di Monte dei Paschi di Siena, in un passaggio legato all'operazione in corso sul gruppo senese. È un passaggio formale importante nel riassetto in corso, perché sblocca un pezzo centrale dell'operazione dal lato regolatorio. Il via libera della Bce è un'autorizzazione: non significa che l'acquisizione sia già conclusa. Restano da chiarire i tempi e i passaggi successivi, così come gli effetti finali sul riassetto bancario.\n\nIn Israele, con lo scrutinio ancora in corso, nessun blocco arriva alla soglia dei 61 seggi necessaria per governare la Knesset. Il Likud di Benjamin Netanyahu risulta primo partito nelle proiezioni e nei conteggi parziali citati dalle testate, ma senza numeri sufficienti per governare da solo. L'affluenza è stata molto alta, intorno al 77,7%, e questo rende ancora più visibile il peso politico dello stallo.\n\nPer questo il ruolo dei partiti arabi può diventare decisivo negli sviluppi successivi, mentre tra le ipotesi resta anche un governo di unità nazionale. Ma i numeri sono ancora parziali, quindi la fotografia politica c'è, la formula di governo no.\n\nChiudiamo con un allarme di salute pubblica globale: gli autori del nuovo rapporto Lancet Countdown, rilanciato nelle ultime ore da più testate, chiedono che la crisi climatica sia trattata come un'emergenza sanitaria globale. Adnkronos riporta una stima di 710mila morti nel 2023 nel quadro descritto dal rapporto, mentre Domani scrive che le morti per calore sono cresciute del 36% nel periodo successivo agli accordi di Parigi rispetto al decennio precedente.\n\nNon stiamo parlando di una decisione già presa dall'Organizzazione mondiale della sanità, ma di un richiamo scientifico: secondo gli autori, gli effetti del clima stanno peggiorando più in fretta delle risposte dei governi.\n\nFonti e approfondimenti su daily.conclavia.me. Scrivici nei commenti cosa vuoi approfondire: partiamo dalle tue domande. Segui Conclavia Daily. Ciao a tutti, a domani!",
+      "checks": {
+        "coherence": true,
+        "impartiality": true,
+        "opening": true,
+        "closing": true,
+        "coverage": false
+      },
+      "clauses": [
+        {
+          "index": 0,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Exact registered opening formula with correct day/month; no unsupported claim."
+        },
+        {
+          "index": 1,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported by checked reporting on the 41 measures and 24/17 split; natural lead phrasing and proportionate emphasis."
+        },
+        {
+          "index": 2,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported on Stasi being among those under house arrest and on the GIP-order/investigation framing; attribution is preserved."
+        },
+        {
+          "index": 3,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Correctly distinguishes precautionary measures from any trial outcome; spoken clearly and with suitable restraint."
+        },
+        {
+          "index": 4,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported by reporting that the Cdm was expected on 28 October, with afternoon timing mentioned and no approval yet verified that morning."
+        },
+        {
+          "index": 5,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Open issues on Irpef, pensions, banks, youth measures and tredicesime are supported as negotiation-stage items."
+        },
+        {
+          "index": 6,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Accurately attributes Meloni's line about maintaining commitments with limited resources and balancing the accounts."
+        },
+        {
+          "index": 7,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Useful synthesis of the draft-status point; supported by reports that measures could still change before Cdm approval."
+        },
+        {
+          "index": 8,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported by reporting on the deposited consultation and the cited causal factors; the brief explanation of 'posizione prona' is helpful."
+        },
+        {
+          "index": 9,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported on agitation, cocaine use and general health conditions as reported contributing factors."
+        },
+        {
+          "index": 10,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Correctly attributes the harsh phrases to agents via media reports based on bodycam material; emphasis is restrained enough for the subject."
+        },
+        {
+          "index": 11,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Important and supported procedural qualification; natural wording."
+        },
+        {
+          "index": 12,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported by reporting on the ministry's precettazione of the 30 October transport strike."
+        },
+        {
+          "index": 13,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported and properly attributed to USB's response; contrastive delivery fits."
+        },
+        {
+          "index": 14,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "The fresh element is correctly identified as the clash over the precettazione rather than the older strike notice; pending service effects are left unresolved."
+        },
+        {
+          "index": 15,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Correctly attributes the 'oltre 4 milioni' figure to Gimbe using AGENAS data updated to 30 September."
+        },
+        {
+          "index": 16,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "The interpretation is kept attributed to Gimbe/Open, which is necessary given metric-definition differences in official monitoring."
+        },
+        {
+          "index": 17,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported caveat about the monitor's scope; materially useful context."
+        },
+        {
+          "index": 18,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported by reports of ECB authorization tied to Intesa's ongoing operation on MPS."
+        },
+        {
+          "index": 19,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Fair contextualization of the ECB move as a significant regulatory step; not overstated into completion."
+        },
+        {
+          "index": 20,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Correctly states that authorization is not the same as a completed acquisition and that later steps remain open."
+        },
+        {
+          "index": 21,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported by multiple reports that no bloc had reached the 61-seat threshold while counting continued."
+        },
+        {
+          "index": 22,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported on Likud leading while lacking sufficient numbers to govern; phrasing remains cautious about partial counts."
+        },
+        {
+          "index": 23,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "The turnout figure is supported; the closing phrase is light analysis but not materially misleading."
+        },
+        {
+          "index": 24,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported as a scenario, not an outcome: Arab parties could become pivotal and a unity option remained discussed."
+        },
+        {
+          "index": 25,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Accurately captures partial numbers and unresolved coalition outcome in concise spoken language."
+        },
+        {
+          "index": 26,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported on the new Lancet Countdown report and the authors' call to treat climate change as a global health emergency."
+        },
+        {
+          "index": 27,
+          "content": false,
+          "form": true,
+          "delivery": true,
+          "reason": "The 710,000 estimate is supported, but the added baseline 'rispetto al decennio precedente' for the 36% figure is not established by the checked evidence; available verification supports a 36% rise since the Paris Agreement era, not that more specific comparison."
+        },
+        {
+          "index": 28,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Supported and useful: it correctly distinguishes a scientific appeal from an already-made WHO decision."
+        },
+        {
+          "index": 29,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Matches the registered closing formula."
+        },
+        {
+          "index": 30,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Matches the registered invitation; natural as the first half of one connected sentence."
+        },
+        {
+          "index": 31,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "Matches the registered closing formula and completes the connected invitation naturally."
+        },
+        {
+          "index": 32,
+          "content": true,
+          "form": true,
+          "delivery": true,
+          "reason": "No additional spoken clause to assess."
+        }
+      ],
+      "quality": {
+        "naturalness": {
+          "passed": true,
+          "reason": "The script is mostly brisk, conversational and listenable, with useful inline clarification where needed rather than stiff studio phrasing.",
+          "clauseIndices": [
+            1,
+            8,
+            15
+          ]
+        },
+        "nonRedundancy": {
+          "passed": true,
+          "reason": "Uncertainty lines are mostly story-specific and do not simply repeat the same proposition; the edition avoids boilerplate mini-recaps.",
+          "clauseIndices": [
+            3,
+            7,
+            11,
+            20,
+            25
+          ]
+        },
+        "contextRelevance": {
+          "passed": true,
+          "reason": "Most background directly helps listeners understand procedural status or what is still pending, such as precautionary measures, a not-yet-approved budget text, and partial election counts.",
+          "clauseIndices": [
+            3,
+            7,
+            20,
+            25,
+            28
+          ]
+        },
+        "informationValue": {
+          "passed": false,
+          "reason": "Most clauses add real information, but clause 27 introduces a more specific metric comparison than the checked evidence supports, which reduces reliability at that point.",
+          "clauseIndices": [
+            27
+          ]
+        }
+      }
+    },
+    "attempts": 3,
+    "editorialRepairs": 3,
+    "durationRepairs": 0,
+    "issues": [
+      "c_02982a7bb9e4aa1a60f51b28: stale — Quotidiano Sanità pubblica l'analisi Gimbe alle 01:20 UTC del 27 ottobre, quindi prima dell'inizio finestra delle 07:20 UTC. Open la riprende alle 21:21 UTC, ma senza un nuovo disclosure distinto. Il bollettino AGENAS di base è ancora precedente.",
+      "Clause 27 adds an unsupported comparison frame: the retrieved evidence supports reporting a 36% rise in heat deaths since the Paris Agreement era, but not the more specific wording 'rispetto al decennio precedente'. That extra baseline is not established in the checked excerpts/web evidence and should not be stated as fact.",
+      "Frase 28: The 710,000 estimate is supported, but the added baseline 'rispetto al decennio precedente' for the 36% figure is not established by the checked evidence; available verification supports a 36% rise since the Paris Agreement era, not that more specific comparison.",
+      "B informationValue · frasi 28: Most clauses add real information, but clause 27 introduces a more specific metric comparison than the checked evidence supports, which reduces reliability at that point.",
+      "Seconda revisione: controllo coverage non superato"
+    ],
+    "events": [
+      {
+        "at": "2026-10-28T05:45:07.293Z",
+        "stage": "queued",
+        "detail": "Edizione accodata; configurazione congelata"
+      },
+      {
+        "at": "2026-10-28T05:45:08.343Z",
+        "stage": "researching",
+        "detail": "Ricerca live, fonti indipendenti e confronto con la settimana"
+      },
+      {
+        "at": "2026-10-28T05:45:08.362Z",
+        "stage": "researching",
+        "detail": "Ricerca 1/3: 0 notizie valide conservate, ne mancano 6"
+      },
+      {
+        "at": "2026-10-28T05:45:10.028Z",
+        "stage": "researching",
+        "detail": "Ricerca 1: catalogo e parametri congelati prima della chiamata; ripresa tecnica sullo stesso giro"
+      },
+      {
+        "at": "2026-10-28T05:45:12.521Z",
+        "stage": "failed",
+        "detail": "OpenAI API 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      {
+        "at": "2026-10-28T06:56:54.884Z",
+        "stage": "queued",
+        "detail": "Ricarica crediti confermata esplicitamente dall’utente: ripresa dello stesso job; errore tecnico, fonti e contatori conservati; nessuna approvazione implicita"
+      },
+      {
+        "at": "2026-10-28T06:56:56.335Z",
+        "stage": "researching",
+        "detail": "Ricerca live, fonti indipendenti e confronto con la settimana"
+      },
+      {
+        "at": "2026-10-28T06:56:56.359Z",
+        "stage": "researching",
+        "detail": "Ricerca 1/3: 0 notizie valide conservate, ne mancano 6"
+      },
+      {
+        "at": "2026-10-28T06:56:56.401Z",
+        "stage": "researching",
+        "detail": "Ricerca 1: snapshot tecnico scaduto o incompatibile; aggiornare le prove nello stesso giro, contatori e primo avvio conservati"
+      },
+      {
+        "at": "2026-10-28T06:57:11.450Z",
+        "stage": "researching",
+        "detail": "Ricerca 1: catalogo e parametri congelati prima della chiamata; ripresa tecnica sullo stesso giro"
+      },
+      {
+        "at": "2026-10-28T06:58:06.522Z",
+        "stage": "researching",
+        "detail": "Ricerca 1: candidate salvate prima della corroborazione"
+      },
+      {
+        "at": "2026-10-28T06:59:29.280Z",
+        "stage": "researching",
+        "detail": "Copertura raggiunta: 8 notizie; proseguono scrittura e controlli A/B"
+      },
+      {
+        "at": "2026-10-28T06:59:29.319Z",
+        "stage": "writing",
+        "detail": "Fonti raccolte e notizie ordinate per rilevanza"
+      },
+      {
+        "at": "2026-10-28T07:01:16.168Z",
+        "stage": "verifying",
+        "detail": "Copione con fonti e mood per ogni frase"
+      },
+      {
+        "at": "2026-10-28T07:01:16.191Z",
+        "stage": "verifying",
+        "detail": "Correzione della profondità del copione registrata prima della riscrittura"
+      },
+      {
+        "at": "2026-10-28T07:02:29.979Z",
+        "stage": "verifying",
+        "detail": "Copione sviluppato: entrambi i controlli AI devono ripartire"
+      },
+      {
+        "at": "2026-10-28T07:05:22.215Z",
+        "stage": "verifying",
+        "detail": "Controlli indipendenti A/B sulla stessa versione: rilievi raccolti insieme"
+      },
+      {
+        "at": "2026-10-28T07:05:22.240Z",
+        "stage": "verifying",
+        "detail": "Correzione editoriale registrata prima della riscrittura"
+      },
+      {
+        "at": "2026-10-28T07:06:00.486Z",
+        "stage": "blocked",
+        "detail": "Titoli video non validi"
+      },
+      {
+        "at": "2026-10-28T07:20:12.244Z",
+        "stage": "queued",
+        "detail": "Patch assistita da operatore applicata e validata localmente; e67b5f9c3d168e798b537854391e7a16ca3801f41dbe47779911cd80d99df83e → 7980e98456a41c18e5cf8e890be193cf96dfb6bdd3688eead059c00e7ba8a67a; campi: sentence_8, sentence_12, sentence_20, headline_2, change_2, description; A/B da ripetere; nessuna approvazione implicita"
+      },
+      {
+        "at": "2026-10-28T07:23:13.913Z",
+        "stage": "verifying",
+        "detail": "Controlli indipendenti A/B sulla stessa versione: rilievi raccolti insieme"
+      },
+      {
+        "at": "2026-10-28T07:23:13.937Z",
+        "stage": "blocked",
+        "detail": "Doppio controllo non superato entro il budget di correzione editoriale"
+      }
+    ],
+    "assets": [],
+    "deliveries": [],
+    "createdAt": "2026-10-28T05:45:07.589Z",
+    "updatedAt": "2026-10-28T07:23:36.934Z",
+    "revision": 21
+  }
+}

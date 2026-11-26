@@ -1,6 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 import type {RobotPose} from '@conclavia/avatar-kit/characters/robot';
 import {names} from '@conclavia/avatar-kit/performance';
+import {alexGestures} from '../../src/components/tg/alex-rehearsal';
 type Rect={x:number;y:number;width:number;height:number};
 type Sample={actor:RobotPose;texts:{overflow:boolean}[];regions:{head:Rect;hands:Rect[]}[]};
 async function selectAnatomicalTrial(page:Page){
@@ -38,6 +39,55 @@ test('Alex finish comparison preserves the rig and cached audio; every mood rema
  expect(await page.locator('audio').getAttribute('src')).toBe(audio);expect(writes).toEqual([]);expect(external).toEqual([]);expect(errors).toEqual([]);
 });
 
+test('Studio renders the eight moods and the full anatomical gesture catalogue',async({page})=>{
+ await page.setViewportSize({width:390,height:1000});
+ await page.goto('/podcast/tg/avatar');await page.waitForFunction(()=>window.conclaviaAvatarReview);
+ await page.getByText('Prove dello studio',{exact:true}).click();
+ const canvas=page.locator('canvas'),audio=await page.locator('audio').getAttribute('src');
+ await page.getByRole('button',{name:'Finitura Studio',exact:true}).click();
+ await expect(canvas).toHaveAttribute('data-finish','studio');
+ await page.getByRole('button',{name:'9:16',exact:true}).click();
+ await expect(canvas).toHaveJSProperty('height',1920);
+ await page.getByText('Prova le otto espressioni',{exact:true}).click();
+ const faces=new Set();
+ for(const [mood,label] of Object.entries(names)){
+  await page.getByRole('button',{name:label,exact:true}).click();
+  await expect(canvas).toHaveAttribute('data-mood',mood);
+  const sample=await page.evaluate(()=>{
+   const review=window.conclaviaAvatarReview!;review.frame(8.8,false);return review.sample();
+  }) as Sample;
+  expect(sample.actor.headGeometry).toBe('spatial');
+  faces.add(JSON.stringify(sample.actor.face));
+ }
+ expect(faces.size).toBe(8);
+ await page.getByRole('button',{name:'Segue il copione',exact:true}).click();
+ await page.getByText('Prova le pose delle mani',{exact:true}).click();
+ expect(Object.keys(alexGestures)).toHaveLength(17);
+ for(const [move,trial] of Object.entries(alexGestures)){
+  await page.getByRole('button',{name:trial.label,exact:true}).click();
+  await expect(canvas).toHaveAttribute('data-gesture',move);
+  await expect(canvas).toHaveAttribute('data-mood',trial.mood);
+  await expect(canvas).toHaveAttribute('data-posture',move==='interlace'?'desk':'standing');
+  const [rest,accent]=await page.evaluate(()=>{
+   const review=window.conclaviaAvatarReview!;review.frame(0,false);const rest=review.sample();
+   for(let i=1;i<=24;i++)review.frame(i/10,false);
+   return [rest,review.sample()];
+  }) as [Sample,Sample];
+  expect(accent.regions[0].hands).not.toEqual(rest.regions[0].hands);
+  expect(accent.texts.every(t=>!t.overflow)).toBe(true);
+  for(const hand of accent.regions[0].hands){
+   expect(hand.x).toBeGreaterThan(0);expect(hand.x+hand.width).toBeLessThan(720);
+   expect(hand.y+hand.height).toBeLessThan(1280);
+  }
+  const motion=accent.actor.motion;
+  if(move==='palms-joined')expect(motion.handsPrayer??0).toBeGreaterThan(.88);
+  if(move==='chin-touch')expect(motion.right.chinTouch??0).toBeGreaterThan(.88);
+  if(move==='interlace')await page.getByRole('button',{name:'In piedi',exact:true}).click();
+ }
+ expect(await page.locator('audio').getAttribute('src')).toBe(audio);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test('Alex refinement uses the audio clock through mood transitions and holds a paused pose',async({page})=>{
  await page.goto('/podcast/tg/avatar');await page.waitForFunction(()=>window.conclaviaAvatarReview);
  await selectAnatomicalTrial(page);
@@ -50,6 +100,42 @@ test('Alex refinement uses the audio clock through mood transitions and holds a 
  await page.evaluate(()=>new Promise<void>(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
  const pose=await page.evaluate(()=>window.conclaviaAvatarReview!.sample());await page.waitForTimeout(120);
  expect(await page.evaluate(()=>window.conclaviaAvatarReview!.sample())).toEqual(pose);
+});
+
+test('Studio three-quarter changes the torso and wrists on the same held line and restores the exact front view',async({page})=>{
+ await page.setViewportSize({width:1280,height:1000});
+ await page.goto('/podcast/tg/avatar');await page.waitForFunction(()=>window.conclaviaAvatarReview);
+ const canvas=page.locator('canvas');
+ await page.getByRole('button',{name:'Finitura Studio',exact:true}).click();
+ await expect(canvas).toHaveAttribute('data-finish','studio');
+ const angles=page.getByRole('group',{name:'Angolazione di Alex'});
+ const front=angles.getByRole('button',{name:'Frontale'}),turned=angles.getByRole('button',{name:'Tre quarti'});
+ const capture=()=>page.evaluate(async()=>{
+  const element=document.querySelector('canvas')!;
+  const y=Math.floor(element.height*.62),height=Math.floor(element.height*.14);
+  const copy=new OffscreenCanvas(element.width,height).getContext('2d',{willReadFrequently:true})!;
+  copy.drawImage(element,0,y,element.width,height,0,0,element.width,height);
+  const pixels=copy.getImageData(0,0,element.width,height).data;
+  const digest=await crypto.subtle.digest('SHA-256',pixels);
+  return {body:Array.from(new Uint8Array(digest)),sample:window.conclaviaAvatarReview!.sample() as Sample,
+   audio:document.querySelector('audio')!.currentSrc};
+ });
+ for(const posture of ['standing','desk']){
+  if(posture==='desk'){
+   await page.getByRole('button',{name:'Seduto · confronto',exact:true}).click();
+   await expect(canvas).toHaveAttribute('data-posture','desk');
+  }
+  await page.evaluate(()=>window.conclaviaAvatarReview!.frame(8.8,false));
+  const a=await capture();
+  await turned.click();await expect(canvas).toHaveAttribute('data-view','three-quarter');
+  const b=await capture();
+  expect(b.body).not.toEqual(a.body);
+  expect(b.sample.actor).toEqual(a.sample.actor);
+  expect(b.sample.regions[0].hands).not.toEqual(a.sample.regions[0].hands);
+  expect(b.audio).toBe(a.audio);
+  await front.click();await expect(canvas).toHaveAttribute('data-view','front');
+  expect(await capture()).toEqual(a);
+ }
 });
 
 test('standing hands and forearms remain inside both compositions and below the moving face throughout each mood',async({page})=>{

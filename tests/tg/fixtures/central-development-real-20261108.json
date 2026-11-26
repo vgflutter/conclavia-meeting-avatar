@@ -1,0 +1,455 @@
+{
+  "provenance": {
+    "jobId": "6af00c6d3a80c1de325ac3c4",
+    "clock": "2026-11-08T05:46:32.000Z",
+    "originalCheckIsNormalized": true,
+    "note": "Original decisions are archived normalized source checks, not fabricated raw provider responses. All passages, source dates and selection proposals are copied from the frozen artifacts. No semantic approval is inferred from coreSupported.",
+    "files": {
+      "selection-report.json": "a5a8151761c61fda25600cdf599768dc5ae01c939f26234ceb4d3ae7ba12fa07",
+      "research.json": "cadab858212bd6cdd4f13b5713b1411228b44b1f531995a8c78b4f523d01ab19",
+      "evidence-dossier.json": "7bfe70a2d31d062bac6647255efe6fd2b50763225871d458cdf9102c10ceead0",
+      "selection-trace/1794116782925-c0629b7d-78cc-4acf-ba09-00a590452fed-selection-proposals.json": "6caf819f212a7c5282ae914c84520830e3a2ccc16d32476f60d71c9dc6712d28"
+    }
+  },
+  "research": {
+    "stories": [
+      {
+        "id": "c_35b4a918215825965e313140",
+        "headline": "Ucraina, nuovi raid sulla rete elettrica mentre Berlino segnala limiti alle forniture Patriot",
+        "category": "world",
+        "importance": 96,
+        "changedSinceYesterday": "Le fonti del 7 novembre e gli aggiornamenti Rai dell’8 descrivono attacchi in corso e difficoltà nelle forniture di difesa aerea; non documentano un accordo negoziale.",
+        "whyItMatters": "Gli attacchi colpiscono infrastrutture e abitanti mentre la disponibilità di difese aeree resta critica.",
+        "uncertainty": "Verificare cronologia e bilanci dei singoli raid. Le fonti distinguono in modo non uniforme sistemi Patriot e intercettori; composizione e calendario dei colloqui richiedono conferma.",
+        "facts": [
+          {
+            "text": "Rai riferisce l’8 novembre di nuovi raid sulla capitale, un morto e popolazione esposta al freddo.",
+            "sourceIds": [
+              "f3b98c28c68e0d46f08b"
+            ]
+          },
+          {
+            "text": "Euronews il 7 novembre segnala infrastrutture e un asilo colpiti nella regione di Kiev, con cinque feriti.",
+            "sourceIds": [
+              "45f595702e4401160e18"
+            ]
+          },
+          {
+            "text": "Secondo le notizie del 7 novembre, il ministro Pistorius ha dichiarato che la Germania non può attualmente fornire altri sistemi Patriot all’Ucraina.",
+            "sourceIds": [
+              "fabc23578485f2420987",
+              "e7d341daa0ca985ace24"
+            ]
+          }
+        ],
+        "selectionReason": "Priorità per conseguenze civili, sicurezza europea e vulnerabilità energetica; i limiti tedeschi sono contesto pertinente, non conferma dei singoli attacchi.",
+        "sourceIds": [
+          "f3b98c28c68e0d46f08b",
+          "45f595702e4401160e18",
+          "fabc23578485f2420987",
+          "e7d341daa0ca985ace24"
+        ]
+      },
+      {
+        "selectionReason": "Gravità della violenza e rilevanza europea giustificano una priorità elevata, indipendentemente dalla presenza italiana.",
+        "id": "c_aeefcdd85d6ce408ba871631",
+        "headline": "Cracovia, sei morti nella sparatoria in centro: indagini sull’assalitore",
+        "category": "world",
+        "importance": 91,
+        "sourceIds": [
+          "b6d6e9793ab4ae9835c7",
+          "645f5b987a2c038f19ac",
+          "68dd7461bfaf0f93a5ab",
+          "1d220cbe3dd2cf8c7580",
+          "15d89041752fe6b29718"
+        ],
+        "facts": [
+          {
+            "text": "Le fonti del 7 novembre riportano sei morti dopo spari sulla folla nel centro di Cracovia.",
+            "sourceIds": [
+              "b6d6e9793ab4ae9835c7",
+              "645f5b987a2c038f19ac"
+            ]
+          },
+          {
+            "text": "Il ministro dell’Interno polacco ha descritto l’assalitore come affascinato da ideologie di estrema destra.",
+            "sourceIds": [
+              "68dd7461bfaf0f93a5ab"
+            ]
+          },
+          {
+            "text": "Un gruppo di studenti italiani presente in piazza ha riferito di stare bene.",
+            "sourceIds": [
+              "1d220cbe3dd2cf8c7580"
+            ]
+          },
+          {
+            "text": "ANSA segnala l’inizio di due giorni di lutto nazionale.",
+            "sourceIds": [
+              "15d89041752fe6b29718"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "La sparatoria è avvenuta il 7 novembre; le notizie serali riportano sei vittime e l’avvio di due giorni di lutto nazionale.",
+        "whyItMatters": "Una strage in una piazza europea molto frequentata, con coinvolgimento di visitatori italiani e implicazioni di sicurezza pubblica.",
+        "uncertainty": "Le fonti divergono su età dell’assalitore e numero dei feriti. I tre corpi trovati nella sua abitazione vanno distinti dal bilancio in piazza; movente e qualificazione giudiziaria restano da verificare."
+      }
+    ],
+    "sources": [
+      {
+        "id": "f3b98c28c68e0d46f08b",
+        "url": "https://www.rainews.it/maratona/2026/11/media-mosca-ad-abu-dhabi-con-delegazione-ampliata-ucraina-al-gelo-sotto-i-raid-russi-dc41b29e-9f1b-42d3-8fee-edf4f23b7cd3.html",
+        "publisher": "Rai News",
+        "title": "Media, Mosca ad Abu Dhabi con delegazione ampliata. Ucraina al gelo sotto i raid russi",
+        "evidence": "Peskov, nella delegazione alti diplomatici e ufficiali militari. Nuovi raid sulla capitale ucraina, un morto\". Zelensky alla Cnn: “No a una nuova Yalta tra Trump e Putin”",
+        "publishedAt": "2026-11-08T05:39:00.000Z",
+        "independentGroup": "rai"
+      },
+      {
+        "id": "45f595702e4401160e18",
+        "url": "https://it.euronews.com/video/2026/11/07/attacchi-russi-nella-regione-di-kiev-colpiscono-infrastrutture-e-asilo-cinque-feriti",
+        "publisher": "Euronews Italia",
+        "title": "Attacchi russi nella regione di Kiev colpiscono infrastrutture e asilo, cinque feriti",
+        "evidence": "Gli attacchi russi hanno danneggiato infrastrutture nella regione di Kiev e ridotto in macerie un asilo nella capitale ucraina. I vigili del fuoco hanno domato un vasto incendio, mentre l'Ucraina affronta nuovi attacchi alla sua rete energetica.",
+        "publishedAt": "2026-11-07T21:46:31.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "e7d341daa0ca985ace24",
+        "url": "https://ilmanifesto.it/da-berlino-stop-ai-patriot-per-kiev-mosca-inviati-top-per-il-trilaterale",
+        "publisher": "il manifesto",
+        "title": "Da Berlino stop ai Patriot per Kiev. Mosca, inviati top per il trilaterale",
+        "evidence": "La Germania non può più fornire sistemi Patriot all’Ucraina per il rischio di rimanerne senza. A dirlo è stato proprio il ministro della Difesa tedesco Boris Pistorius in un’intervista. «Non [&#8230;] The post Da Berlino stop ai Patriot per Kiev. Mosca, inviati top per il trilaterale first appeared on il manifesto .",
+        "publishedAt": "2026-11-07T23:04:35.000Z",
+        "independentGroup": "ilmanifesto.it"
+      },
+      {
+        "id": "fabc23578485f2420987",
+        "url": "https://www.ilfattoquotidiano.it/2026/11/07/ucraina-berlino-non-puo-piu-fornire-patriot-pistorius-agli-alleati-altri-paesi-hanno-fatto-molto-meno-di-noi/8564257/",
+        "publisher": "Il Fatto Quotidiano",
+        "title": "Ucraina, Berlino non può più fornire Patriot. Pistorius agli alleati: &#8220;Altri Paesi hanno fatto molto meno di noi&#8221;",
+        "evidence": "La Germania non può più fornire all&#8217;Ucraina sistemi di difesa aerea Patriot, almeno per il momento. A dichiararlo è il ministro della Difesa tedesco Boris Pistorius, che in un&#8217;intervista alla testata Berliner Morgenpost ha spiegato come ulteriori consegne rischierebbero di compromettere la capacità difensiva della stessa Germania. &#8220;Le forniture, in particolare quelle dei sistemi Patriot, [&#8230;] L'articolo Ucraina, Berlino non può più fornire Patriot. Pistorius agli alleati: &#8220;Altri Paesi hanno fatto molto meno di noi&#8221; proviene da Il Fatto Quotidiano .",
+        "publishedAt": "2026-11-07T16:53:22.000Z",
+        "independentGroup": "ilfattoquotidiano.it"
+      },
+      {
+        "id": "15d89041752fe6b29718",
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+        "publisher": "ANSA",
+        "title": "Candele accese vicino alla piazza principale di Cracovia dopo la strage",
+        "evidence": "Proseguono le indagini. Iniziato il lutto nazionale di due giorni",
+        "publishedAt": "2026-11-07T23:11:39.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "645f5b987a2c038f19ac",
+        "url": "https://it.euronews.com/2026/11/07/polonia-spari-sulla-folla-a-cracovia-5-morti-tusk-parla-di-attentato",
+        "publisher": "Euronews Italia",
+        "title": "Polonia, spari sulla folla a Cracovia: almeno 6 morti, Tusk parla di \"attentato\"",
+        "evidence": "Bilancio tragico per una sparatoria in piazza del Mercato a Cracovia: almeno sei morti e quindici feriti. La polizia ha reso noto che l'autore è stato colpito da armi da fuoco degli agenti",
+        "publishedAt": "2026-11-07T15:55:12.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "b6d6e9793ab4ae9835c7",
+        "url": "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8",
+        "publisher": "Adnkronos",
+        "title": "Attacco a Cracovia, spari in piazza e 6 morti: attentatore ferito. La strage a casa, cosa sappiamo",
+        "evidence": "(Adnkronos) - Un 24enne apre il fuoco dall'auto, la polizia lo neutralizza. Nella sua abitazione trovati i corpi di padre, madre e sorella",
+        "publishedAt": "2026-11-07T23:06:54.000Z",
+        "independentGroup": "adnkronos"
+      },
+      {
+        "id": "68dd7461bfaf0f93a5ab",
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/07/ministro-interni-polacco-il-killer-affascinato-da-ideologie-di-estrema-destra_281128ae-e042-4f84-875d-fccedfa87363.html",
+        "publisher": "ANSA",
+        "title": "Ministro interni polacco, 'il killer affascinato da ideologie di estrema destra'",
+        "evidence": "'Nutriva posizioni molto radicali'",
+        "publishedAt": "2026-11-07T21:39:59.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "1d220cbe3dd2cf8c7580",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/07/cracovia-studenti-italiani-siamo-terrorizzati-ma-stiamo-bene_3a497981-0da9-409d-b4f8-53bcda9daad5.html",
+        "publisher": "ANSA",
+        "title": "Cracovia, studenti italiani 'siamo terrorizzati ma stiamo bene'",
+        "evidence": "Due quarte erano partite per il 'Viaggio della Memoria' hanno contattato gli amici",
+        "publishedAt": "2026-11-07T20:33:29.000Z",
+        "independentGroup": "ansa"
+      }
+    ],
+    "collectedAt": "2026-11-08T05:46:23.105Z",
+    "searchCalls": 2,
+    "warnings": [],
+    "dossier": [
+      {
+        "storyId": "c_35b4a918215825965e313140",
+        "brief": "Supporto verificato solo in parte. Rai News, nell’aggiornamento dell’8 novembre 2026, conferma nuovi raid russi su Kyiv e l’inserimento della notizia nel quadro di una notte critica; però il passaggio consultato riporta solo “un morto” nel titolo/occhiello e non consente di verificare qui il bilancio completo né il dettaglio sul freddo come conseguenza diretta dei raid. Euronews, con aggiornamento del 7 novembre 2026 alle 22:46 CET, conferma attacchi nella regione di Kiev con infrastrutture danneggiate, asilo colpito e cinque feriti. Il Fatto Quotidiano, basandosi su un’intervista alla Berliner Morgenpost, conferma che Boris Pistorius ha detto che la Germania non può al momento fornire ulteriori sistemi Patriot all’Ucraina. Non emerge da queste fonti alcun accordo negoziale; anzi, i materiali consultati parlano di raid in corso e di limiti alle forniture difensive.",
+        "sources": [
+          {
+            "url": "https://www.rainews.it/maratona/2026/11/media-mosca-ad-abu-dhabi-con-delegazione-ampliata-ucraina-al-gelo-sotto-i-raid-russi-dc41b29e-9f1b-42d3-8fee-edf4f23b7cd3.html",
+            "title": "Media, Mosca ad Abu Dhabi con delegazione ampliata. Ucraina al gelo sotto i raid russi",
+            "publisher": "Rai News",
+            "publishedAt": "2026-11-08T00:00:00+01:00",
+            "independentGroup": "https://www.rai.it",
+            "evidence": "L24-L30 mostrano titolo, occhiello e data dell’8/11/2026; L26 riporta \"Nuovi raid sulla capitale ucraina, un morto\". L60-L62 aggiungono che l’Ucraina affronta una notte critica, tra gelo e devastazione della rete energetica, con danni a infrastrutture strategiche e un bilancio provvisorio riportato nel testo consultato."
+          },
+          {
+            "url": "https://it.euronews.com/video/2026/11/07/attacchi-russi-nella-regione-di-kiev-colpiscono-infrastrutture-e-asilo-cinque-feriti",
+            "title": "Attacchi russi nella regione di Kiev colpiscono infrastrutture e asilo, cinque feriti",
+            "publisher": "Euronews Italia",
+            "publishedAt": "2026-11-07T22:46:00+01:00",
+            "independentGroup": "https://www.euronews.com",
+            "evidence": "L258-L266 riportano il titolo, l’ultimo aggiornamento del 7 novembre 2026 alle 22:46 CET e il contenuto: infrastrutture danneggiate nella regione di Kiev, asilo gravemente colpito nella capitale e cinque feriti."
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:30.774Z"
+      },
+      {
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "brief": "Verifica parziale e con un punto ancora controverso. Il materiale fornito e le fonti consultate confermano che la sparatoria nel centro di Cracovia è avvenuta il 7 novembre 2026, con bilanci aggiornati a sei morti; Adnkronos la colloca attorno alle 15 di sabato 7 novembre e la definisce una sparatoria dalla macchina nella Piazza del Mercato Principale, mentre Euronews la data al 7 novembre con pubblicazione e aggiornamento del pezzo nel pomeriggio dello stesso giorno. ([adnkronos.com](https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8)) Le fonti consultate non confermano però in modo diretto, nel testo visibile, il dettaglio \"15 feriti\" di Euronews; ANSA invece parla di \"una quindicina\" di feriti e di lutto nazionale di due giorni, indicando anche che le bandiere saranno a mezz’asta fino a lunedì. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html)) Sul movente/qualificazione giudiziaria, ANSA e Adnkronos riferiscono che il killer è descritto come affascinato da ideologie di estrema destra o come giovane con posizioni radicali, ma questa resta una descrizione attribuita, non una qualificazione definitiva. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html)) Non ho trovato nel testo consultato una conferma diretta dell’asserto sugli studenti italiani presenti in piazza; la fonte ANSA consultata parla invece di studenti italiani che hanno contattato gli amici e dicono di stare bene, ma il nesso con la piazza non è esplicitato nel passaggio visibile. ([adnkronos.com](https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8))",
+        "sources": [
+          {
+            "url": "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8",
+            "title": "Attacco Cracovia, la doppia strage: chi è l'attentatore, cosa sappiamo",
+            "publisher": "Adnkronos",
+            "publishedAt": "2026-11-08T00:06:00+01:00",
+            "independentGroup": "https://www.adnkronos.com",
+            "evidence": "L64: \"attacco\" avviene \"attorno alle 15 di sabato 7 novembre\"; L64: \"il bilancio è di 6 morti e 16 feriti\"; L68: \"Nella casa dove vive il 24enne vengono trovati altri 3 cadaveri\"; L69: \"Il killer, descritto come un giovane affascinato dalle idee estremiste\"."
+          },
+          {
+            "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+            "title": "Candele accese vicino alla piazza principale di Cracovia dopo la strage - Ultima ora - Ansa.it",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-08T00:10:00+01:00",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "L276-L278: \"ROMA, 08 novembre 2026, 00:10\" / \"Redazione ANSA\"; L283-L284: \"sono state uccise sei persone e una quindicina sono rimaste ferite\"; \"affascinato dalle ideologie di estrema destra\"; \"Iniziato il lutto nazionale di due giorni\"."
+          },
+          {
+            "url": "https://it.euronews.com/2026/11/07/polonia-spari-sulla-folla-a-cracovia-5-morti-tusk-parla-di-attentato",
+            "title": "Polonia, spari sulla folla a Cracovia: almeno 6 morti, Tusk parla di \"attentato\"",
+            "publisher": "Euronews Italia",
+            "publishedAt": "2026-11-07T16:55:00+01:00",
+            "independentGroup": "https://www.euronews.com",
+            "evidence": "L263-L265: byline \"Di Tomasz Lezon & Euronews\"; \"Pubblicato il 7 novembre 2026 - 16:55 CET\"; L274: la polizia riferisce che l'attentatore è un cittadino polacco; L279-L280: Tusk afferma che la polizia sta esaminando contesto e circostanze e invita a non speculare."
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:31.403Z"
+      }
+    ]
+  },
+  "evidence": {
+    "data": [
+      {
+        "storyId": "c_35b4a918215825965e313140",
+        "brief": "Supporto verificato solo in parte. Rai News, nell’aggiornamento dell’8 novembre 2026, conferma nuovi raid russi su Kyiv e l’inserimento della notizia nel quadro di una notte critica; però il passaggio consultato riporta solo “un morto” nel titolo/occhiello e non consente di verificare qui il bilancio completo né il dettaglio sul freddo come conseguenza diretta dei raid. Euronews, con aggiornamento del 7 novembre 2026 alle 22:46 CET, conferma attacchi nella regione di Kiev con infrastrutture danneggiate, asilo colpito e cinque feriti. Il Fatto Quotidiano, basandosi su un’intervista alla Berliner Morgenpost, conferma che Boris Pistorius ha detto che la Germania non può al momento fornire ulteriori sistemi Patriot all’Ucraina. Non emerge da queste fonti alcun accordo negoziale; anzi, i materiali consultati parlano di raid in corso e di limiti alle forniture difensive.",
+        "sources": [
+          {
+            "url": "https://www.rainews.it/maratona/2026/11/media-mosca-ad-abu-dhabi-con-delegazione-ampliata-ucraina-al-gelo-sotto-i-raid-russi-dc41b29e-9f1b-42d3-8fee-edf4f23b7cd3.html",
+            "title": "Media, Mosca ad Abu Dhabi con delegazione ampliata. Ucraina al gelo sotto i raid russi",
+            "publisher": "Rai News",
+            "publishedAt": "2026-11-08T00:00:00+01:00",
+            "independentGroup": "https://www.rai.it",
+            "evidence": "L24-L30 mostrano titolo, occhiello e data dell’8/11/2026; L26 riporta \"Nuovi raid sulla capitale ucraina, un morto\". L60-L62 aggiungono che l’Ucraina affronta una notte critica, tra gelo e devastazione della rete energetica, con danni a infrastrutture strategiche e un bilancio provvisorio riportato nel testo consultato."
+          },
+          {
+            "url": "https://it.euronews.com/video/2026/11/07/attacchi-russi-nella-regione-di-kiev-colpiscono-infrastrutture-e-asilo-cinque-feriti",
+            "title": "Attacchi russi nella regione di Kiev colpiscono infrastrutture e asilo, cinque feriti",
+            "publisher": "Euronews Italia",
+            "publishedAt": "2026-11-07T22:46:00+01:00",
+            "independentGroup": "https://www.euronews.com",
+            "evidence": "L258-L266 riportano il titolo, l’ultimo aggiornamento del 7 novembre 2026 alle 22:46 CET e il contenuto: infrastrutture danneggiate nella regione di Kiev, asilo gravemente colpito nella capitale e cinque feriti."
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:30.774Z"
+      },
+      {
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "brief": "Verifica parziale e con un punto ancora controverso. Il materiale fornito e le fonti consultate confermano che la sparatoria nel centro di Cracovia è avvenuta il 7 novembre 2026, con bilanci aggiornati a sei morti; Adnkronos la colloca attorno alle 15 di sabato 7 novembre e la definisce una sparatoria dalla macchina nella Piazza del Mercato Principale, mentre Euronews la data al 7 novembre con pubblicazione e aggiornamento del pezzo nel pomeriggio dello stesso giorno. ([adnkronos.com](https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8)) Le fonti consultate non confermano però in modo diretto, nel testo visibile, il dettaglio \"15 feriti\" di Euronews; ANSA invece parla di \"una quindicina\" di feriti e di lutto nazionale di due giorni, indicando anche che le bandiere saranno a mezz’asta fino a lunedì. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html)) Sul movente/qualificazione giudiziaria, ANSA e Adnkronos riferiscono che il killer è descritto come affascinato da ideologie di estrema destra o come giovane con posizioni radicali, ma questa resta una descrizione attribuita, non una qualificazione definitiva. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html)) Non ho trovato nel testo consultato una conferma diretta dell’asserto sugli studenti italiani presenti in piazza; la fonte ANSA consultata parla invece di studenti italiani che hanno contattato gli amici e dicono di stare bene, ma il nesso con la piazza non è esplicitato nel passaggio visibile. ([adnkronos.com](https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8))",
+        "sources": [
+          {
+            "url": "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8",
+            "title": "Attacco Cracovia, la doppia strage: chi è l'attentatore, cosa sappiamo",
+            "publisher": "Adnkronos",
+            "publishedAt": "2026-11-08T00:06:00+01:00",
+            "independentGroup": "https://www.adnkronos.com",
+            "evidence": "L64: \"attacco\" avviene \"attorno alle 15 di sabato 7 novembre\"; L64: \"il bilancio è di 6 morti e 16 feriti\"; L68: \"Nella casa dove vive il 24enne vengono trovati altri 3 cadaveri\"; L69: \"Il killer, descritto come un giovane affascinato dalle idee estremiste\"."
+          },
+          {
+            "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+            "title": "Candele accese vicino alla piazza principale di Cracovia dopo la strage - Ultima ora - Ansa.it",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-08T00:10:00+01:00",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "L276-L278: \"ROMA, 08 novembre 2026, 00:10\" / \"Redazione ANSA\"; L283-L284: \"sono state uccise sei persone e una quindicina sono rimaste ferite\"; \"affascinato dalle ideologie di estrema destra\"; \"Iniziato il lutto nazionale di due giorni\"."
+          },
+          {
+            "url": "https://it.euronews.com/2026/11/07/polonia-spari-sulla-folla-a-cracovia-5-morti-tusk-parla-di-attentato",
+            "title": "Polonia, spari sulla folla a Cracovia: almeno 6 morti, Tusk parla di \"attentato\"",
+            "publisher": "Euronews Italia",
+            "publishedAt": "2026-11-07T16:55:00+01:00",
+            "independentGroup": "https://www.euronews.com",
+            "evidence": "L263-L265: byline \"Di Tomasz Lezon & Euronews\"; \"Pubblicato il 7 novembre 2026 - 16:55 CET\"; L274: la polizia riferisce che l'attentatore è un cittadino polacco; L279-L280: Tusk afferma che la polizia sta esaminando contesto e circostanze e invita a non speculare."
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:31.403Z"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.rainews.it/maratona/2026/11/media-mosca-ad-abu-dhabi-con-delegazione-ampliata-ucraina-al-gelo-sotto-i-raid-russi-dc41b29e-9f1b-42d3-8fee-edf4f23b7cd3.html",
+        "title": "Media, Mosca ad Abu Dhabi con delegazione ampliata. Ucraina al gelo sotto i raid russi",
+        "publisher": "Rai News",
+        "publishedAt": "2026-11-08T00:00:00+01:00",
+        "independentGroup": "https://www.rai.it",
+        "evidence": "L24-L30 mostrano titolo, occhiello e data dell’8/11/2026; L26 riporta \"Nuovi raid sulla capitale ucraina, un morto\". L60-L62 aggiungono che l’Ucraina affronta una notte critica, tra gelo e devastazione della rete energetica, con danni a infrastrutture strategiche e un bilancio provvisorio riportato nel testo consultato."
+      },
+      {
+        "url": "https://it.euronews.com/video/2026/11/07/attacchi-russi-nella-regione-di-kiev-colpiscono-infrastrutture-e-asilo-cinque-feriti",
+        "title": "Attacchi russi nella regione di Kiev colpiscono infrastrutture e asilo, cinque feriti",
+        "publisher": "Euronews Italia",
+        "publishedAt": "2026-11-07T22:46:00+01:00",
+        "independentGroup": "https://www.euronews.com",
+        "evidence": "L258-L266 riportano il titolo, l’ultimo aggiornamento del 7 novembre 2026 alle 22:46 CET e il contenuto: infrastrutture danneggiate nella regione di Kiev, asilo gravemente colpito nella capitale e cinque feriti."
+      },
+      {
+        "url": "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8",
+        "title": "Attacco Cracovia, la doppia strage: chi è l'attentatore, cosa sappiamo",
+        "publisher": "Adnkronos",
+        "publishedAt": "2026-11-08T00:06:00+01:00",
+        "independentGroup": "https://www.adnkronos.com",
+        "evidence": "L64: \"attacco\" avviene \"attorno alle 15 di sabato 7 novembre\"; L64: \"il bilancio è di 6 morti e 16 feriti\"; L68: \"Nella casa dove vive il 24enne vengono trovati altri 3 cadaveri\"; L69: \"Il killer, descritto come un giovane affascinato dalle idee estremiste\"."
+      },
+      {
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+        "title": "Candele accese vicino alla piazza principale di Cracovia dopo la strage - Ultima ora - Ansa.it",
+        "publisher": "ANSA",
+        "publishedAt": "2026-11-08T00:10:00+01:00",
+        "independentGroup": "https://www.ansa.it",
+        "evidence": "L276-L278: \"ROMA, 08 novembre 2026, 00:10\" / \"Redazione ANSA\"; L283-L284: \"sono state uccise sei persone e una quindicina sono rimaste ferite\"; \"affascinato dalle ideologie di estrema destra\"; \"Iniziato il lutto nazionale di due giorni\"."
+      },
+      {
+        "url": "https://it.euronews.com/2026/11/07/polonia-spari-sulla-folla-a-cracovia-5-morti-tusk-parla-di-attentato",
+        "title": "Polonia, spari sulla folla a Cracovia: almeno 6 morti, Tusk parla di \"attentato\"",
+        "publisher": "Euronews Italia",
+        "publishedAt": "2026-11-07T16:55:00+01:00",
+        "independentGroup": "https://www.euronews.com",
+        "evidence": "L263-L265: byline \"Di Tomasz Lezon & Euronews\"; \"Pubblicato il 7 novembre 2026 - 16:55 CET\"; L274: la polizia riferisce che l'attentatore è un cittadino polacco; L279-L280: Tusk afferma che la polizia sta esaminando contesto e circostanze e invita a non speculare."
+      }
+    ],
+    "webByStory": {}
+  },
+  "originalChecks": {
+    "c_35b4a918215825965e313140": {
+      "coreSupported": true,
+      "coherentSources": false,
+      "fresh": true,
+      "italyFocus": false,
+      "scope": "major-world",
+      "decisionReason": "corroboration",
+      "reason": "La parte sui raid su Kyiv è corroborata, ma il blocco unisce due sviluppi distinti e le limitazioni sui Patriot non hanno un secondo origine indipendente chiaramente distinto nel materiale consultato.",
+      "sourceUrls": [
+        "https://www.rainews.it/maratona/2026/11/media-mosca-ad-abu-dhabi-con-delegazione-ampliata-ucraina-al-gelo-sotto-i-raid-russi-dc41b29e-9f1b-42d3-8fee-edf4f23b7cd3.html",
+        "https://it.euronews.com/video/2026/11/07/attacchi-russi-nella-regione-di-kiev-colpiscono-infrastrutture-e-asilo-cinque-feriti",
+        "https://www.ilfattoquotidiano.it/2026/11/07/ucraina-berlino-non-puo-piu-fornire-patriot-pistorius-agli-alleati-altri-paesi-hanno-fatto-molto-meno-di-noi/8564257/",
+        "https://ilmanifesto.it/da-berlino-stop-ai-patriot-per-kiev-mosca-inviati-top-per-il-trilaterale"
+      ]
+    },
+    "c_aeefcdd85d6ce408ba871631": {
+      "coreSupported": true,
+      "coherentSources": true,
+      "fresh": true,
+      "italyFocus": false,
+      "scope": "major-world",
+      "decisionReason": "admitted",
+      "reason": "",
+      "sourceUrls": [
+        "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8",
+        "https://it.euronews.com/2026/11/07/polonia-spari-sulla-folla-a-cracovia-5-morti-tusk-parla-di-attentato",
+        "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html"
+      ],
+      "sources": [
+        {
+          "id": "b6d6e9793ab4ae9835c7",
+          "url": "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8",
+          "publisher": "Adnkronos",
+          "title": "Attacco a Cracovia, spari in piazza e 6 morti: attentatore ferito. La strage a casa, cosa sappiamo",
+          "evidence": "(Adnkronos) - Un 24enne apre il fuoco dall'auto, la polizia lo neutralizza. Nella sua abitazione trovati i corpi di padre, madre e sorella",
+          "publishedAt": "2026-11-07T23:06:54.000Z",
+          "independentGroup": "adnkronos"
+        },
+        {
+          "id": "645f5b987a2c038f19ac",
+          "url": "https://it.euronews.com/2026/11/07/polonia-spari-sulla-folla-a-cracovia-5-morti-tusk-parla-di-attentato",
+          "publisher": "Euronews Italia",
+          "title": "Polonia, spari sulla folla a Cracovia: almeno 6 morti, Tusk parla di \"attentato\"",
+          "evidence": "Bilancio tragico per una sparatoria in piazza del Mercato a Cracovia: almeno sei morti e quindici feriti. La polizia ha reso noto che l'autore è stato colpito da armi da fuoco degli agenti",
+          "publishedAt": "2026-11-07T15:55:12.000Z",
+          "independentGroup": "euronews"
+        },
+        {
+          "id": "15d89041752fe6b29718",
+          "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+          "publisher": "ANSA",
+          "title": "Candele accese vicino alla piazza principale di Cracovia dopo la strage",
+          "evidence": "Proseguono le indagini. Iniziato il lutto nazionale di due giorni",
+          "publishedAt": "2026-11-07T23:11:39.000Z",
+          "independentGroup": "ansa"
+        }
+      ]
+    }
+  },
+  "script": {
+    "title": "Conclavia Daily · Italia · 8 novembre 2026",
+    "description": "Le notizie dell’8 novembre, dall’incarico di governo in Israele ai carburanti in Italia.\n- Israele: Herzog ha annunciato l’intenzione di affidare a Eisenkot la formazione del governo; il conferimento è previsto oggi alle 17.\n- Cracovia: sei morti nella sparatoria del 7 novembre. Sono iniziati due giorni di lutto nazionale.\n- Stati Uniti: Trump annuncia un ordine di indagini sui democratici, accusandoli di minacciare dirigenti e donatori repubblicani. Le accuse non sono accertate.\n- Iran: Trump riferisce attacchi statunitensi del 6 novembre contro difese aeree e sostiene che i negoziati avanzino.\n- Tajani denuncia la diffusione dei suoi dati nel dark web; indaga la procura di Roma.\n- Gasolio: scaduto lo sconto di 4,9 centesimi al litro, IVA compresa; l’effetto alla pompa può variare.\n- Gaza: piogge e allagamenti colpiscono le tendopoli degli sfollati.\n- Paraguay: Alliana ha giurato come presidente; Peña affronta accuse penali legate alla crisi della banca Ueno.",
+    "sentences": [
+      {
+        "text": "In Polonia sono iniziati due giorni di lutto nazionale dopo la sparatoria di ieri, 7 novembre, nel centro di Cracovia. Sei persone sono state uccise nella piazza del Mercato; ci sono anche numerosi feriti. Un uomo ha aperto il fuoco da un’auto ed è stato colpito dagli agenti. Nella sua abitazione sono stati trovati altri tre corpi, quelli del padre, della madre e della sorella: sono distinti dalle sei vittime della piazza.",
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "speaker": 0,
+        "mood": "empathy",
+        "intensity": 0.65,
+        "sourceIds": [
+          "b6d6e9793ab4ae9835c7",
+          "645f5b987a2c038f19ac",
+          "15d89041752fe6b29718"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Il ministro dell’Interno polacco ha descritto l’assalitore come affascinato dalle ideologie di estrema destra. Le indagini sul contesto e sul movente proseguono; il premier Donald Tusk ha invitato a non speculare. Studenti italiani in viaggio per il percorso della Memoria hanno contattato gli amici, dicendo di stare bene.",
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.5,
+        "sourceIds": [
+          "68dd7461bfaf0f93a5ab",
+          "645f5b987a2c038f19ac",
+          "1d220cbe3dd2cf8c7580"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "flowing"
+        }
+      }
+    ],
+    "cards": [
+      {
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "context": "Sei persone sono state uccise nella sparatoria del 7 novembre nella piazza del Mercato di Cracovia.",
+        "change": "Sono iniziati due giorni di lutto nazionale."
+      }
+    ],
+    "headlines": [
+      {
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "title": "Cracovia, sei morti nella sparatoria: iniziato il lutto nazionale"
+      }
+    ]
+  }
+}

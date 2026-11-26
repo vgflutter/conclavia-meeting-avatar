@@ -1,4 +1,40 @@
+> **Contratto corrente, integrato il 12 novembre per le edizioni dal 13:** usare lo stacco morbido approvato, 0,46 s a gain 1, con margini acustici 0,10/0,54 s. Voce e tempi vengono conservati e riallineati; un raccordo mancante o sovrapposto blocca il master. Le indicazioni di recupero senza stacchi sotto descrivono le edizioni storiche fino al 12. [Integrazione produttiva del 12 novembre](cdaily-news-separators-production-20261112.md).
+
+> **Raccordo approvato all’ascolto — 10 novembre:** tono caldo originale `news-soft-cue-v1.wav`, durata 0,46 s, già al livello approvato (gain 1). Sequenza: fine acustica della voce → circa 0,10 s → suono da solo → circa 0,54 s → nuova voce; nessuna sovrapposizione. Conferma dell’utente: «perfetto aggiorna la doc». [Specifiche, asset e campione approvato](cdaily-voice-direction.md#suono-e-bilanciamento-rivisti--10-novembre-2026). L’integrazione ordinaria è stata completata il 12 per le edizioni dal 13; i master storici restano invariati.
+
 # CDaily — guida riutilizzabile per i video
+
+## Studio petrolio dalle edizioni del 20 novembre 2026
+
+La revisione `cdaily-studio-v1` accompagna l’edizione italiana dall’apertura alla chiusura. Alex è in piedi, con luce calda dal lato delle finestre e il marchio bianco direttamente sul fondale. La regia Combinata continua a legare mood, labiale e gesti alle parole misurate. Titoli e dati hanno uno spazio dedicato a destra in orizzontale e sopra il conduttore in verticale. Un cartello numerico conserva il passaggio approvato con attribuzione, periodo e contesto della misura.
+
+Alla sintesi di una nuova edizione viene salvata la revisione `cdaily-bookends-studio-v1` nel manifest. Le quattro clip fisse precompilate sono verificate contro il registro `config/tg/daily-bookends-studio-v1.json` e unite al corpo dinamico dal produttore Mac. Audio, parole misurate e stacco fra le notizie provengono dal registro sonoro già approvato. La data è pronunciata e inquadrata all’inizio del corpo dinamico. Il video è Full HD a 50 fps in entrambi i formati, con sottotitoli WebVTT.
+
+Il renderer legge la revisione già salvata anche nelle riprese di un job. Le edizioni archiviate con `cdaily-bookends-v1` possono ancora usare la composizione e le clip originali. Per preparare una diversa revisione per le sole nuove edizioni si aggiorna `src/lib/tg/bookend-revision.ts`, conservando i registri richiesti dai manifest precedenti. Le tavole e le coordinate storiche più sotto descrivono la relativa composizione.
+
+> **Recupero tecnico precedente alla scelta sonora — 10 novembre:** respinti la pausa forzata e lo stacco da due secondi. Il recupero applicato agli archivi fino al 12 conserva il take originale continuo fra le notizie; le nuove edizioni dal 13 usano invece lo stacco approvato integrato il 12. Un intervallo fra parole non dimostra che respiri e rilasci siano conclusi. [Cronologia del recupero](cdaily-voice-direction.md#ripristino-della-continuita-dopo-il-rifiuto-dascolto--10-novembre-2026).
+
+> **Recupero installato — 10 novembre:** master continui sostituiti in redazione in 16:9 e 9:16 dopo la conferma esplicita dell’utente, 389,92 s, PCM e video originali conservati, 24 regressioni positive. Nuovo controllo finale AI positivo, stato `needs_review`; l’esito tecnico non costituisce approvazione d’ascolto. [Esito della sostituzione e anteprime](cdaily-voice-direction.md#ripristino-della-continuita-dopo-il-rifiuto-dascolto--10-novembre-2026).
+
+> **Voce esplicita dal writer — 7 novembre; fraseggio ritoccato l’8:** `voice: {tone, pace}` è distinto dal mood del volto, conservato nell’hash e tradotto nei take Alex 2 esistenti. Per i nuovi take soltanto il fraseggio normale è appena più agile (`a touch faster, connected`); ritmo misurato e vivace restano distinti. Sigle, audio pagati e marker incerti restano riutilizzati. [Contratto vocale canonico](cdaily-voice-direction.md#contratto-produttivo-aggiornato--7-novembre-2026).
+
+> **Risintesi reale dell’8 novembre:** corpo completo Alex 2 rigenerato con le nuove istruzioni, stesso testo e score: 5:13,54 → 5:08,18, circa +1,74% di ritmo, senza accelerazione artificiale. Sigle identiche e sette stacchi rimontati sui nuovi tempi. Tre sintesi e due allineamenti ordinari; MP3 e ricevute in `.tg-artifacts/audio-review/2026-11-08/real-voice/`. Requisiti permanenti riportati in `AGENTS.md`; video originali e gate finale invariati. Il risultato non garantisce una percentuale fissa per i futuri testi.
+
+> **Decisione corrente del 7 novembre — massimo otto, durata naturale:** per `italia-events-v3` la selezione giudica rilevanza e valore informativo nella chiamata esistente, senza riempire un obiettivo di 14 candidate. Il bacino tecnico resta più ampio (fino a 18) per prove e riserve; solo candidate che meritano realmente copertura vanno proposte, senza soglie arbitrarie di punteggio. Dopo la corroborazione, `applySourceEditorReview` conserva al massimo le otto prioritarie e mantiene le altre come riserve complete. Cinque notizie valide restano cinque: nessun minimo editoriale o riempimento fino a otto. Eliminati il taglio a 280 secondi e le allocazioni `coverageSeconds` dalle nuove richieste; i campi storici restano leggibili. Il writer sviluppa la scaletta consolidata, con spazio proporzionato alle prove utili e senza target di 650–720/700 parole o cinque minuti. Restano i tetti tecnici di sicurezza già esistenti (master almeno 1 minuto e sotto 10, massimo 1350 parole), A/B sul medesimo hash, recupero, modelli, budget e revisione video finale. Nessuna nuova fase o chiamata. Le indicazioni storiche incompatibili riportate sotto sono superate da questa decisione.
+
+
+> **Costruzione con sigle fisse — attiva dal 6 novembre:** subito dopo l’apertura riutilizzabile, Alex **pronuncia la data dell’edizione all’inizio della parte dinamica**, con la stessa data in grafica, prima della prima notizia. La data resta nel take dinamico, senza una sintesi separata; le sigle rimangono senza data. Riutilizzare gli asset versionati, senza rigenerarne voce o video. Il recupero successivo al rifiuto del 10 resta negli archivi fino al 12; dal 13 gli stacchi approvati sono integrati e verificati acusticamente. [Testi, montaggio, prove e limiti](cdaily-voice-direction.md#apertura-e-chiusura-riutilizzabili--decisione-del-6-novembre).
+
+> **Voce: requisito permanente del 6 novembre.** Leggere la [direzione vocale di Alex 2](cdaily-voice-direction.md) prima di preparare un nuovo take. Mood, intensità e funzione narrativa devono governare anche l’ascolto, con una base viva anche in `attention`. La nuova direzione è implementata e verificata tecnicamente; il confronto audio è disponibile, ma il vantaggio percettivo resta da confermare. Il limite di allineamento del take completo è documentato nella pagina canonica. Un solo audio per entrambi i formati, clock misurato per labiale/gesti/cartelli, nessuna manipolazione di velocità o rigenerazione automatica dei master registrati. Le prove storiche sotto restano tali.
+
+**Review del 27 ottobre — base Combinata approvata:** l’utente ha scelto la
+preview con regia semantica e delivery `conversational` come riferimento.
+La successiva review finale delegata dall’utente ha attivato nel produttore Mac
+il profilo `cdaily-combined-adaptive-v1`, con corpo, viso, audio e labiale
+preservati. [Esito operativo per il 28 ottobre](cdaily-final-av-review-20261027.md).
+Stato, artefatti e limiti della preview precedente in
+[composizione adattiva del 27 ottobre](cdaily-adaptive-composition-20261027.md).
+La review non avvia un master completo e non cambia la pipeline editoriale.
 
 **Conferma del pilota Italia r3, 23 ottobre:** la [base del formato](cdaily-format-foundation.md) conserva il Daily apprezzato dall’utente, media `1876a600e330`, e aggiunge per le prossime puntate la data pronunciata nell’apertura. La [direzione di mood e gesti](cdaily-acting-direction.md) definisce come sviluppare maggiore varietà con prove mute brevi; nuove pose e contatti col volto restano proposte, non animazioni già applicate ai master.
 
@@ -258,7 +294,7 @@ Integrazione successiva richiesta dall'utente: `public/daily-launch/editions/202
 ## Procedura per il prossimo video
 
 1. Leggere questa guida, la [linea editoriale](cdaily-editorial-line.md) e il [flusso](editorial-workflow.md); verificare l'identità: `node scripts/tg/check-video-identity.mjs`.
-2. Aprire un dossier Markdown datato per l'edizione, con scelte/esclusioni, prove, contesto per non esperti e criteri grafici riusati. Scrivere il nuovo copione e il riassunto social obbligatorio (un punto per notizia, circa 80–130 parole entro 1100 caratteri); verificarli insieme. Scegliere lingua, durata e tipo di scena. Riutilizzare `dailyVideoIdentity`; non cambiare l'aspetto per adattare il testo.
+2. Aprire un dossier Markdown datato per l'edizione, con scelte/esclusioni, prove, contesto per non esperti e criteri grafici riusati. Scrivere il nuovo copione e il riassunto social obbligatorio (un punto per notizia, 100–150 parole indicative, fino a circa 180 se necessario, senza minimo obbligatorio; la sola lunghezza non blocca il copione); verificarli insieme. Scegliere lingua, durata e tipo di scena. Riutilizzare `dailyVideoIdentity`; non cambiare l'aspetto per adattare il testo.
 3. Preparare il take vocale con una chiamata creativa esplicita, conservarlo in cache e rivedere pronuncia, ritmo e testo effettivamente letto. I test non chiamano provider a pagamento.
 4. Ricavare i tempi misurati delle parole e PCM/fonemi. Usare cache e autorizzazioni del flusso esistente; non inventare tempi parola per parola. I tempi ASR della presentazione sono approssimati e alcuni anchor sono raggruppati.
 5. Associare mood, intensità e intenzione a più segmenti dello stesso parlato. Pianificare il corpo sulla sequenza completa; rispettare ascolto e silenzio.
@@ -303,3 +339,9 @@ La revisione selezionata successiva è **`36a55a3d4eae`**, 38,84 s. Conserva cop
 Il master audio rimane identico al backup. Entrambi i video decodificano integralmente e mantengono la correlazione audio 0,999934, senza clipping o errori nel player ufficiale. Le verifiche numeriche e i confronti visivi restano entrambi necessari; questa rifinitura non trasforma l'illustrazione in una ripresa umana.
 
 Verifica finale: 139 test del kit e 14 regressioni browser, typecheck, confini/compatibilità, build dei due consumer e lock visivo superati. Revisione indipendente dei master e dei sedici fotogrammi dell'ingresso conversazione: nessun altro difetto materiale rilevato. Le prove sono raccolte in `natural-delivery-20261020/refinement-review.json` e nei file della stessa cartella.
+
+### Leggibilità e inquadratura ferma — 7 novembre 2026
+
+I cartelli convertono i cardinali italiani riconosciuti in cifre raggruppate (`ottomilaseicentoventidue` → `8.622`), riusando la stessa grafia numerica dell’allineamento ASR nel modulo pubblico `speech` del kit. Solo il testo grafico cambia: parlato, timestamp, qualificazioni e perimetro della quantità restano originali; una forma non riconosciuta rimane letterale.
+
+Nel 16:9 adattivo il tratto senza pannello usa un campo medio centrale fisso, più raccolto del precedente quasi identico campo largo. È sostituito il piccolo zoom variabile sovrapposto: restano gli stessi stacchi e finestre di regia, senza nuovi movimenti o inserti. Le scene con cartelli mantengono la composizione laterale; il 9:16 conserva la propria inquadratura. Verificare testa e mani nella geometria effettiva, non soltanto l’assenza di overflow dei testi. Audio, mood, microespressioni, sigle e firma sonora sono riutilizzati. Un’anteprima grafica non modifica retroattivamente i video già in revisione.

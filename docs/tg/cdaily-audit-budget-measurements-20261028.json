@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "provenance": {
+    "jobId": "452ccba568b0747a0479d482",
+    "sessionSha256": "06b29e1600099a8505a934ed778682adca20535e142b1163639a7537252217d6",
+    "providerJournalSha256": "e881cb6e899e3de932c77af9cfb2bb36255f97c67d237f1a331148eb34833b06",
+    "note": "Read-only capture. Research briefs preserved; final A verification briefs and completed B response were not persisted by the old runner."
+  },
+  "limitations": [
+    "Reconstructed A evidence uses preserved prewriter briefs, not the unsaved final verification briefs. Same frozen claims/source excerpts on both sides; byte deltas are an offline structural comparison, not exact old/new provider requests.",
+    "Global proof explanations are synthetic maximum-length transport placeholders. No editorial verdict is fabricated or applied.",
+    "Token ranges are estimates from observed request-byte ratios, not measured usage or certified monetary savings.",
+    "No new paid call. Existing first-run duration is the only real timing measurement; global checks now wait for story results, so runtime must be remeasured."
+  ],
+  "targets": 54,
+  "batches": 10,
+  "rows": [
+    {
+      "batch": 0,
+      "kind": "global",
+      "keys": [
+        "title",
+        "description",
+        "sentence_0",
+        "sentence_24",
+        "sentence_25",
+        "sentence_26"
+      ],
+      "before": {
+        "evidence": 76708,
+        "material": 58973,
+        "schema": 40549
+      },
+      "after": {
+        "evidence": 2,
+        "material": 43005,
+        "schema": 8244
+      },
+      "oldBytes": 176230,
+      "newBytes": 51251,
+      "reductionPercent": 70.91811836804176
+    },
+    {
+      "batch": 1,
+      "kind": "global",
+      "keys": [
+        "sentence_27"
+      ],
+      "before": {
+        "evidence": 76708,
+        "material": 57698,
+        "schema": 7088
+      },
+      "after": {
+        "evidence": 2,
+        "material": 445,
+        "schema": 720
+      },
+      "oldBytes": 141494,
+      "newBytes": 1167,
+      "reductionPercent": 99.17523004509025
+    },
+    {
+      "batch": 2,
+      "kind": "story",
+      "keys": [
+        "headline_0",
+        "context_0",
+        "change_0",
+        "sentence_1",
+        "sentence_2",
+        "sentence_3"
+      ],
+      "before": {
+        "evidence": 10611,
+        "material": 23042,
+        "schema": 8040
+      },
+      "after": {
+        "evidence": 9143,
+        "material": 8453,
+        "schema": 3960
+      },
+      "oldBytes": 41693,
+      "newBytes": 21556,
+      "reductionPercent": 48.298275489890386
+    },
+    {
+      "batch": 3,
+      "kind": "story",
+      "keys": [
+        "headline_1",
+        "context_1",
+        "change_1",
+        "sentence_4",
+        "sentence_5",
+        "sentence_6"
+      ],
+      "before": {
+        "evidence": 10929,
+        "material": 20893,
+        "schema": 7350
+      },
+      "after": {
+        "evidence": 8635,
+        "material": 6638,
+        "schema": 4038
+      },
+      "oldBytes": 39172,
+      "newBytes": 19311,
+      "reductionPercent": 50.70203206371898
+    },
+    {
+      "batch": 4,
+      "kind": "story",
+      "keys": [
+        "headline_2",
+        "context_2",
+        "change_2",
+        "sentence_7",
+        "sentence_8",
+        "sentence_9"
+      ],
+      "before": {
+        "evidence": 7584,
+        "material": 22149,
+        "schema": 6854
+      },
+      "after": {
+        "evidence": 6314,
+        "material": 7933,
+        "schema": 3670
+      },
+      "oldBytes": 36587,
+      "newBytes": 17917,
+      "reductionPercent": 51.02905403558642
+    },
+    {
+      "batch": 5,
+      "kind": "story",
+      "keys": [
+        "headline_3",
+        "context_3",
+        "change_3",
+        "sentence_10",
+        "sentence_11",
+        "sentence_12"
+      ],
+      "before": {
+        "evidence": 10349,
+        "material": 19721,
+        "schema": 6982
+      },
+      "after": {
+        "evidence": 8186,
+        "material": 5650,
+        "schema": 3930
+      },
+      "oldBytes": 37052,
+      "newBytes": 17766,
+      "reductionPercent": 52.05117132678399
+    },
+    {
+      "batch": 6,
+      "kind": "story",
+      "keys": [
+        "headline_4",
+        "context_4",
+        "change_4",
+        "sentence_13",
+        "sentence_14",
+        "sentence_15"
+      ],
+      "before": {
+        "evidence": 8942,
+        "material": 22364,
+        "schema": 6408
+      },
+      "after": {
+        "evidence": 7423,
+        "material": 8468,
+        "schema": 3652
+      },
+      "oldBytes": 37714,
+      "newBytes": 19543,
+      "reductionPercent": 48.181046826112315
+    },
+    {
+      "batch": 7,
+      "kind": "story",
+      "keys": [
+        "headline_5",
+        "context_5",
+        "change_5",
+        "sentence_16",
+        "sentence_17",
+        "sentence_18"
+      ],
+      "before": {
+        "evidence": 11511,
+        "material": 20332,
+        "schema": 7899
+      },
+      "after": {
+        "evidence": 9298,
+        "material": 5930,
+        "schema": 4131
+      },
+      "oldBytes": 39742,
+      "newBytes": 19359,
+      "reductionPercent": 51.28830959690001
+    },
+    {
+      "batch": 8,
+      "kind": "story",
+      "keys": [
+        "headline_6",
+        "context_6",
+        "change_6",
+        "sentence_19",
+        "sentence_20",
+        "sentence_21"
+      ],
+      "before": {
+        "evidence": 6191,
+        "material": 18202,
+        "schema": 4416
+      },
+      "after": {
+        "evidence": 5579,
+        "material": 5001,
+        "schema": 3016
+      },
+      "oldBytes": 28809,
+      "newBytes": 13596,
+      "reductionPercent": 52.80641466208477
+    },
+    {
+      "batch": 9,
+      "kind": "story",
+      "keys": [
+        "headline_7",
+        "context_7",
+        "change_7",
+        "sentence_22",
+        "sentence_23"
+      ],
+      "before": {
+        "evidence": 10850,
+        "material": 20167,
+        "schema": 6069
+      },
+      "after": {
+        "evidence": 8744,
+        "material": 5777,
+        "schema": 3632
+      },
+      "oldBytes": 37086,
+      "newBytes": 18153,
+      "reductionPercent": 51.051609771881566
+    }
+  ],
+  "totals": {
+    "beforeBytes": 615579,
+    "afterBytes": 199619,
+    "reductionPercent": 67.57215564533553,
+    "storyBeforeBytes": 297855,
+    "storyAfterBytes": 147201,
+    "globalBeforeBytes": 317724,
+    "globalAfterBytes": 52418
+  },
+  "real": {
+    "preFactInput": 649268,
+    "executedFactInput": 183827,
+    "executedFactCalls": 7,
+    "totalInput": 833095,
+    "webProviderCalls": 20,
+    "webToolInvocations": 51,
+    "observedFactTokenByteRatios": [
+      0.3076728082107085,
+      0.31846101650285347,
+      0.29326863257434366,
+      0.2716309918601146,
+      0.2789826020474761,
+      0.27526293647454775,
+      0.2744130490121209
+    ]
+  },
+  "searchReuse": {
+    "selectedStories": 8,
+    "exactSpokenClausesMatchingResearchFacts": 0,
+    "spokenClauses": 23,
+    "researchBriefsLackExactQueryReceipts": true,
+    "demonstrablyAvoidableWebCallsInRecordedRun": 0,
+    "finalSearchInput": 153689,
+    "finalSearchTools": 22
+  },
+  "projection": {
+    "tokenPerByteRange": {
+      "low": 0.3,
+      "high": 0.42
+    },
+    "perBatchFixedByteAllowance": 13773,
+    "factInput": {
+      "low": 101205,
+      "high": 141687
+    },
+    "firstCompletePassInput": {
+      "low": 750473,
+      "high": 790955
+    },
+    "oneCorrectionNoNewSearchesInput": {
+      "low": 962235,
+      "high": 1063199
+    },
+    "patchInputAllowance": {
+      "low": 15000,
+      "high": 35000,
+      "measured": false
+    },
+    "inputBudget": 800000,
+    "requestBudget": 80,
+    "modelsEffortUnchanged": true
+  }
+}

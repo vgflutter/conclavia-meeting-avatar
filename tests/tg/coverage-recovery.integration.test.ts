@@ -28,15 +28,15 @@ test('the Mac resumes persisted supplementary research after a lease change with
  assert.equal(interrupted.research,undefined);assert.equal(interrupted.script,undefined);assert.equal(interrupted.approvedAt,undefined);
  await TgRunModel.updateOne({_id:job.id},{$set:{leaseUntil:new Date(Date.now()-1000)}});
  const second=await claimJob(new Date(),job.id);assert.ok(second);assert.notEqual(second.owner,first.owner);
- const result=await recoverDailyCoverage(job.product,{initial:second.run.coverageRecovery,now:()=>new Date(),signal:new AbortController().signal,find:async c=>{assert.equal(c.round,3);assert.equal(c.missing,2);return pool(['e','f']);},verify,save:(coverageRecovery,detail)=>checkpoint(job.id,second.owner,'researching',{coverageRecovery},detail)});
+ const result=await recoverDailyCoverage(job.product,{initial:second.run.coverageRecovery,now:()=>new Date(),signal:new AbortController().signal,find:async c=>{assert.equal(c.round,2);assert.equal(c.missing,2);return pool(['e','f']);},verify,save:(coverageRecovery,detail)=>checkpoint(job.id,second.owner,'researching',{coverageRecovery},detail)});
  await checkpoint(job.id,second.owner,'writing',{research:result},'Minimo raggiunto, nessun audio o pubblicazione');
  const saved=serializeJob(await TgRunModel.findById(job.id).lean().orFail());
- assert.equal(saved.research?.stories.length,6);assert.equal(saved.coverageRecovery?.rounds.length,3);assert.equal(saved.attempts,2);
+ assert.equal(saved.research?.stories.length,6);assert.equal(saved.coverageRecovery?.rounds.length,2);assert.equal(saved.attempts,2);
  assert.equal(saved.textApproval,undefined);assert.equal(saved.approvedAt,undefined);assert.deepEqual(saved.assets,[]);assert.deepEqual(saved.deliveries,[]);
  await TgRunModel.updateOne({_id:job.id},{$set:{state:'blocked'},$unset:{leaseOwner:1,leaseUntil:1}});
  await editorialAction(job.id,{action:'retry',revision:saved.revision,note:'Synthetic explicit request for a fresh selection'});
  const refreshed=await TgRunModel.findById(job.id).lean().orFail();
  assert.equal(refreshed.coverageRecovery,undefined);assert.equal(refreshed.research,undefined);
- assert.equal(refreshed.coverageRecoveryHistory?.length,1);assert.equal(refreshed.coverageRecoveryHistory?.[0].rounds.length,3);
+ assert.equal(refreshed.coverageRecoveryHistory?.length,1);assert.equal(refreshed.coverageRecoveryHistory?.[0].rounds.length,2);
  assert.equal(refreshed.coverageRecoveryHistory?.[0].retained.stories.length,6);
 });

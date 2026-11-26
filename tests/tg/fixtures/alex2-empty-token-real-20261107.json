@@ -1,0 +1,2601 @@
+{
+  "jobId": "6aeebaea3a80c1de325ac3c2",
+  "sourceKey": "80bde887a278377935bdfef4ffaf046fc36d9f109cf3111eac8e8dacda91b29a",
+  "seconds": 103.36,
+  "pcmSha256": "212e2d455cffc9206e611e01783252d8738a2bb29918dba8d094981f362d4149",
+  "text": "Trifone Altieri ha ritirato la disponibilità alla presidenza dell'Anac, l'Autorità nazionale anticorruzione. Il passo indietro è arrivato la sera del 6 novembre, dopo le contestazioni delle opposizioni e a un giorno dal via libera del governo. L'ex deputato della Lega motiva la scelta con ragioni di opportunità politica, istituzionale e personale, ma rivendica di possedere i requisiti per l'incarico. In Cisgiordania sei italiani, quattro attivisti e due giornalisti, sono stati fermati dalle autorità israeliane vicino al villaggio di Kafr Ni'ma. Ambasciata e consolato italiani hanno chiesto il rilascio immediato, chiarimenti sulle circostanze del fermo e assistenza consolare. Per il 7 novembre è previsto l'avvio delle procedure di espulsione: non risulta ancora confermato un rilascio. La Commissione europea contesta in via preliminare a TikTok una violazione della legge europea sui servizi digitali. Al centro c'è il feed «Per Te», il sistema che raccomanda i contenuti: secondo Bruxelles rischia di esporre minori e utenti vulnerabili a contenuti dannosi. TikTok respinge le conclusioni, definendole fondamentalmente inesatte. Se confermate, potrebbero portare a una multa fino al sei per cento del fatturato annuo mondiale: non è una sanzione già decisa. Per la sanità, Agenas ha definito un modello per rinnovare i piani terapeutici in televisita, quando le condizioni cliniche lo consentono. Il documento, aggiornato al 22 ottobre, prevede il controllo delle scadenze con almeno trenta giorni di anticipo e la valutazione dello specialista a distanza. È un riferimento organizzativo per Regioni e aziende sanitarie, non un servizio già disponibile in modo uniforme ovunque; la visita in presenza resta prevista quando necessaria.",
+  "nativePrefix": [
+    {
+      "text": "Trifone",
+      "start": 0.092,
+      "end": 0.412
+    },
+    {
+      "text": "Altieri",
+      "start": 0.532,
+      "end": 1.052
+    },
+    {
+      "text": "ha",
+      "start": 1.092,
+      "end": 1.132
+    },
+    {
+      "text": "ritirato",
+      "start": 1.212,
+      "end": 1.612
+    },
+    {
+      "text": "la",
+      "start": 1.652,
+      "end": 1.692
+    },
+    {
+      "text": "disponibilità",
+      "start": 1.772,
+      "end": 2.572
+    },
+    {
+      "text": "alla",
+      "start": 2.692,
+      "end": 2.812
+    },
+    {
+      "text": "presidenza",
+      "start": 2.892,
+      "end": 3.292
+    },
+    {
+      "text": "dell'Anac,",
+      "start": 3.372,
+      "end": 4.172
+    },
+    {
+      "text": "l'Autorità",
+      "start": 4.199,
+      "end": 4.652
+    },
+    {
+      "text": "nazionale",
+      "start": 4.772,
+      "end": 5.212
+    },
+    {
+      "text": "anticorruzione.",
+      "start": 5.292,
+      "end": 6.452
+    },
+    {
+      "text": "Il",
+      "start": 6.822,
+      "end": 6.902
+    },
+    {
+      "text": "passo",
+      "start": 6.982,
+      "end": 7.195
+    },
+    {
+      "text": "indietro",
+      "start": 7.249,
+      "end": 7.702
+    },
+    {
+      "text": "è",
+      "start": 7.782,
+      "end": 7.822
+    },
+    {
+      "text": "arrivato",
+      "start": 7.862,
+      "end": 8.182
+    },
+    {
+      "text": "la",
+      "start": 8.262,
+      "end": 8.342
+    },
+    {
+      "text": "sera",
+      "start": 8.422,
+      "end": 8.542
+    },
+    {
+      "text": "del",
+      "start": 8.582,
+      "end": 8.742
+    },
+    {
+      "text": "6",
+      "start": 8.822,
+      "end": 8.902
+    },
+    {
+      "text": "novembre,",
+      "start": 8.982,
+      "end": 9.742
+    },
+    {
+      "text": "dopo",
+      "start": 9.782,
+      "end": 9.942
+    },
+    {
+      "text": "le",
+      "start": 9.982,
+      "end": 10.022
+    },
+    {
+      "text": "contestazioni",
+      "start": 10.102,
+      "end": 10.742
+    },
+    {
+      "text": "delle",
+      "start": 10.795,
+      "end": 10.902
+    },
+    {
+      "text": "opposizioni",
+      "start": 10.982,
+      "end": 11.862
+    },
+    {
+      "text": "e",
+      "start": 11.942,
+      "end": 11.982
+    },
+    {
+      "text": "a",
+      "start": 12.022,
+      "end": 12.062
+    },
+    {
+      "text": "un",
+      "start": 12.102,
+      "end": 12.262
+    },
+    {
+      "text": "giorno",
+      "start": 12.302,
+      "end": 12.582
+    },
+    {
+      "text": "dal",
+      "start": 12.662,
+      "end": 12.742
+    },
+    {
+      "text": "via",
+      "start": 12.822,
+      "end": 12.902
+    },
+    {
+      "text": "libera",
+      "start": 12.982,
+      "end": 13.142
+    },
+    {
+      "text": "del",
+      "start": 13.222,
+      "end": 13.302
+    },
+    {
+      "text": "governo.",
+      "start": 13.342,
+      "end": 14.582
+    },
+    {
+      "text": "L'ex",
+      "start": 14.662,
+      "end": 14.902
+    },
+    {
+      "text": "deputato",
+      "start": 14.942,
+      "end": 15.382
+    },
+    {
+      "text": "della",
+      "start": 15.435,
+      "end": 15.542
+    },
+    {
+      "text": "Lega",
+      "start": 15.582,
+      "end": 16.022
+    },
+    {
+      "text": "motiva",
+      "start": 16.102,
+      "end": 16.342
+    },
+    {
+      "text": "la",
+      "start": 16.382,
+      "end": 16.422
+    },
+    {
+      "text": "scelta",
+      "start": 16.502,
+      "end": 16.822
+    },
+    {
+      "text": "con",
+      "start": 16.902,
+      "end": 16.982
+    },
+    {
+      "text": "ragioni",
+      "start": 17.062,
+      "end": 17.382
+    },
+    {
+      "text": "di",
+      "start": 17.422,
+      "end": 17.462
+    },
+    {
+      "text": "opportunità",
+      "start": 17.782,
+      "end": 18.102
+    },
+    {
+      "text": "politica,",
+      "start": 18.262,
+      "end": 18.942
+    },
+    {
+      "text": "istituzionale",
+      "start": 18.982,
+      "end": 19.862
+    },
+    {
+      "text": "e",
+      "start": 19.942,
+      "end": 20.022
+    },
+    {
+      "text": "personale,",
+      "start": 20.262,
+      "end": 21.102
+    },
+    {
+      "text": "ma",
+      "start": 21.142,
+      "end": 21.222
+    },
+    {
+      "text": "rivendica",
+      "start": 21.302,
+      "end": 21.702
+    },
+    {
+      "text": "di",
+      "start": 21.742,
+      "end": 21.782
+    },
+    {
+      "text": "possedere",
+      "start": 21.902,
+      "end": 22.262
+    },
+    {
+      "text": "i",
+      "start": 22.302,
+      "end": 22.342
+    },
+    {
+      "text": "requisiti",
+      "start": 22.422,
+      "end": 22.822
+    },
+    {
+      "text": "per",
+      "start": 22.902,
+      "end": 22.982
+    },
+    {
+      "text": "l'incarico.",
+      "start": 23.022,
+      "end": 24.265
+    },
+    {
+      "text": "In",
+      "start": 24.356,
+      "end": 24.436
+    },
+    {
+      "text": "Cisgiordania",
+      "start": 24.476,
+      "end": 25.316
+    },
+    {
+      "text": "sei",
+      "start": 25.396,
+      "end": 25.556
+    },
+    {
+      "text": "italiani,",
+      "start": 25.636,
+      "end": 26.383
+    },
+    {
+      "text": "quattro",
+      "start": 26.409,
+      "end": 26.596
+    },
+    {
+      "text": "attivisti",
+      "start": 26.676,
+      "end": 27.316
+    },
+    {
+      "text": "e",
+      "start": 27.396,
+      "end": 27.476
+    },
+    {
+      "text": "due",
+      "start": 27.556,
+      "end": 27.636
+    },
+    {
+      "text": "giornalisti,",
+      "start": 27.676,
+      "end": 28.649
+    },
+    {
+      "text": "sono",
+      "start": 28.703,
+      "end": 28.756
+    },
+    {
+      "text": "stati",
+      "start": 28.836,
+      "end": 29.076
+    },
+    {
+      "text": "fermati",
+      "start": 29.156,
+      "end": 29.476
+    },
+    {
+      "text": "dalle",
+      "start": 29.516,
+      "end": 29.636
+    },
+    {
+      "text": "autorità",
+      "start": 29.716,
+      "end": 30.116
+    },
+    {
+      "text": "israeliane",
+      "start": 30.196,
+      "end": 30.836
+    },
+    {
+      "text": "vicino",
+      "start": 30.916,
+      "end": 31.076
+    },
+    {
+      "text": "al",
+      "start": 31.156,
+      "end": 31.236
+    },
+    {
+      "text": "villaggio",
+      "start": 31.276,
+      "end": 31.636
+    },
+    {
+      "text": "di",
+      "start": 31.716,
+      "end": 31.796
+    },
+    {
+      "text": "Kafr",
+      "start": 31.876,
+      "end": 32.196
+    },
+    {
+      "text": "Ni'ma.",
+      "start": 32.276,
+      "end": 33.079
+    },
+    {
+      "text": "Ambasciata",
+      "start": 33.166,
+      "end": 33.646
+    },
+    {
+      "text": "e",
+      "start": 33.686,
+      "end": 33.726
+    },
+    {
+      "text": "consolato",
+      "start": 33.846,
+      "end": 34.206
+    },
+    {
+      "text": "italiani",
+      "start": 34.286,
+      "end": 34.766
+    },
+    {
+      "text": "hanno",
+      "start": 34.846,
+      "end": 35.006
+    },
+    {
+      "text": "chiesto",
+      "start": 35.046,
+      "end": 35.286
+    },
+    {
+      "text": "il",
+      "start": 35.326,
+      "end": 35.406
+    },
+    {
+      "text": "rilascio",
+      "start": 35.486,
+      "end": 35.766
+    },
+    {
+      "text": "immediato,",
+      "start": 35.806,
+      "end": 36.726
+    },
+    {
+      "text": "chiarimenti",
+      "start": 36.766,
+      "end": 37.246
+    },
+    {
+      "text": "sulle",
+      "start": 37.286,
+      "end": 37.486
+    },
+    {
+      "text": "circostanze",
+      "start": 37.606,
+      "end": 38.046
+    },
+    {
+      "text": "del",
+      "start": 38.126,
+      "end": 38.286
+    },
+    {
+      "text": "fermo",
+      "start": 38.406,
+      "end": 38.766
+    },
+    {
+      "text": "e",
+      "start": 38.806,
+      "end": 38.846
+    },
+    {
+      "text": "assistenza",
+      "start": 39.046,
+      "end": 39.486
+    },
+    {
+      "text": "consolare.",
+      "start": 39.606,
+      "end": 40.739
+    },
+    {
+      "text": "Per",
+      "start": 40.793,
+      "end": 40.846
+    },
+    {
+      "text": "il",
+      "start": 40.886,
+      "end": 40.926
+    },
+    {
+      "text": "7",
+      "start": 41.006,
+      "end": 41.246
+    },
+    {
+      "text": "novembre",
+      "start": 41.366,
+      "end": 41.806
+    },
+    {
+      "text": "è",
+      "start": 41.886,
+      "end": 41.926
+    },
+    {
+      "text": "previsto",
+      "start": 41.966,
+      "end": 42.286
+    },
+    {
+      "text": "l'avvio",
+      "start": 42.366,
+      "end": 42.686
+    },
+    {
+      "text": "delle",
+      "start": 42.726,
+      "end": 42.926
+    },
+    {
+      "text": "procedure",
+      "start": 43.126,
+      "end": 43.326
+    },
+    {
+      "text": "di",
+      "start": 43.406,
+      "end": 43.446
+    },
+    {
+      "text": "espulsione:",
+      "start": 43.486,
+      "end": 44.633
+    },
+    {
+      "text": "non",
+      "start": 44.659,
+      "end": 44.686
+    },
+    {
+      "text": "risulta",
+      "start": 44.766,
+      "end": 45.086
+    },
+    {
+      "text": "ancora",
+      "start": 45.206,
+      "end": 45.486
+    },
+    {
+      "text": "confermato",
+      "start": 45.566,
+      "end": 45.966
+    },
+    {
+      "text": "un",
+      "start": 46.046,
+      "end": 46.126
+    },
+    {
+      "text": "rilascio.",
+      "start": 46.246,
+      "end": 47.329
+    },
+    {
+      "text": "La",
+      "start": 47.417,
+      "end": 47.42
+    },
+    {
+      "text": "Commissione",
+      "start": 47.5,
+      "end": 47.86
+    },
+    {
+      "text": "europea",
+      "start": 47.9,
+      "end": 48.46
+    },
+    {
+      "text": "contesta",
+      "start": 48.58,
+      "end": 48.94
+    },
+    {
+      "text": "in",
+      "start": 48.98,
+      "end": 49.02
+    },
+    {
+      "text": "via",
+      "start": 49.1,
+      "end": 49.18
+    },
+    {
+      "text": "preliminare",
+      "start": 49.26,
+      "end": 49.74
+    },
+    {
+      "text": "a",
+      "start": 49.78,
+      "end": 49.82
+    },
+    {
+      "text": "TikTok",
+      "start": 49.9,
+      "end": 50.46
+    },
+    {
+      "text": "una",
+      "start": 50.54,
+      "end": 50.7
+    },
+    {
+      "text": "violazione",
+      "start": 50.78,
+      "end": 51.26
+    },
+    {
+      "text": "della",
+      "start": 51.3,
+      "end": 51.42
+    },
+    {
+      "text": "legge",
+      "start": 51.5,
+      "end": 51.66
+    },
+    {
+      "text": "europea",
+      "start": 51.74,
+      "end": 52.14
+    },
+    {
+      "text": "sui",
+      "start": 52.22,
+      "end": 52.3
+    },
+    {
+      "text": "servizi",
+      "start": 52.38,
+      "end": 52.78
+    },
+    {
+      "text": "digitali.",
+      "start": 53.02,
+      "end": 53.823
+    },
+    {
+      "text": "Al",
+      "start": 53.91,
+      "end": 53.99
+    },
+    {
+      "text": "centro",
+      "start": 54.07,
+      "end": 54.47
+    },
+    {
+      "text": "c'è",
+      "start": 54.51,
+      "end": 54.603
+    },
+    {
+      "text": "il",
+      "start": 54.63,
+      "end": 54.79
+    },
+    {
+      "text": "feed",
+      "start": 54.99,
+      "end": 55.19
+    },
+    {
+      "text": "«Per",
+      "start": 55.23,
+      "end": 55.43
+    },
+    {
+      "text": "Te»,",
+      "start": 55.51,
+      "end": 56.03
+    },
+    {
+      "text": "il",
+      "start": 56.07,
+      "end": 56.15
+    },
+    {
+      "text": "sistema",
+      "start": 56.19,
+      "end": 56.55
+    },
+    {
+      "text": "che",
+      "start": 56.59,
+      "end": 56.63
+    },
+    {
+      "text": "raccomanda",
+      "start": 56.71,
+      "end": 57.11
+    },
+    {
+      "text": "i",
+      "start": 57.15,
+      "end": 57.19
+    },
+    {
+      "text": "contenuti:",
+      "start": 57.31,
+      "end": 58.337
+    },
+    {
+      "text": "secondo",
+      "start": 58.443,
+      "end": 58.59
+    },
+    {
+      "text": "Bruxelles",
+      "start": 58.63,
+      "end": 59.27
+    },
+    {
+      "text": "rischia",
+      "start": 59.35,
+      "end": 59.59
+    },
+    {
+      "text": "di",
+      "start": 59.63,
+      "end": 59.67
+    },
+    {
+      "text": "esporre",
+      "start": 59.75,
+      "end": 60.07
+    },
+    {
+      "text": "minori",
+      "start": 60.15,
+      "end": 60.63
+    },
+    {
+      "text": "e",
+      "start": 60.71,
+      "end": 60.75
+    },
+    {
+      "text": "utenti",
+      "start": 60.79,
+      "end": 61.11
+    },
+    {
+      "text": "vulnerabili",
+      "start": 61.19,
+      "end": 61.83
+    },
+    {
+      "text": "a",
+      "start": 61.91,
+      "end": 61.99
+    },
+    {
+      "text": "contenuti",
+      "start": 62.11,
+      "end": 62.47
+    },
+    {
+      "text": "dannosi.",
+      "start": 62.51,
+      "end": 63.697
+    },
+    {
+      "text": "TikTok",
+      "start": 63.723,
+      "end": 64.23
+    },
+    {
+      "text": "respinge",
+      "start": 64.35,
+      "end": 64.67
+    },
+    {
+      "text": "le",
+      "start": 64.71,
+      "end": 64.79
+    },
+    {
+      "text": "conclusioni,",
+      "start": 64.87,
+      "end": 65.803
+    },
+    {
+      "text": "definendole",
+      "start": 65.857,
+      "end": 66.39
+    },
+    {
+      "text": "fondamentalmente",
+      "start": 66.43,
+      "end": 67.19
+    },
+    {
+      "text": "inesatte.",
+      "start": 67.27,
+      "end": 68.51
+    },
+    {
+      "text": "Se",
+      "start": 68.55,
+      "end": 68.63
+    },
+    {
+      "text": "confermate,",
+      "start": 68.71,
+      "end": 69.563
+    },
+    {
+      "text": "potrebbero",
+      "start": 69.617,
+      "end": 69.99
+    },
+    {
+      "text": "portare",
+      "start": 70.11,
+      "end": 70.31
+    },
+    {
+      "text": "a",
+      "start": 70.35,
+      "end": 70.39
+    },
+    {
+      "text": "una",
+      "start": 70.47,
+      "end": 70.55
+    },
+    {
+      "text": "multa",
+      "start": 70.71,
+      "end": 70.91
+    },
+    {
+      "text": "fino",
+      "start": 70.95,
+      "end": 71.11
+    },
+    {
+      "text": "al",
+      "start": 71.19,
+      "end": 71.27
+    },
+    {
+      "text": "sei",
+      "start": 71.39,
+      "end": 71.51
+    },
+    {
+      "text": "per",
+      "start": 71.59,
+      "end": 71.67
+    },
+    {
+      "text": "cento",
+      "start": 71.75,
+      "end": 72.03
+    },
+    {
+      "text": "del",
+      "start": 72.07,
+      "end": 72.15
+    },
+    {
+      "text": "fatturato",
+      "start": 72.23,
+      "end": 72.63
+    },
+    {
+      "text": "annuo",
+      "start": 72.71,
+      "end": 72.87
+    },
+    {
+      "text": "mondiale:",
+      "start": 72.95,
+      "end": 73.963
+    },
+    {
+      "text": "non",
+      "start": 74.017,
+      "end": 74.07
+    },
+    {
+      "text": "è",
+      "start": 74.15,
+      "end": 74.203
+    },
+    {
+      "text": "una",
+      "start": 74.257,
+      "end": 74.31
+    },
+    {
+      "text": "sanzione",
+      "start": 74.39,
+      "end": 74.79
+    },
+    {
+      "text": "già",
+      "start": 74.83,
+      "end": 74.95
+    },
+    {
+      "text": "decisa.",
+      "start": 75.07,
+      "end": 76.073
+    },
+    {
+      "text": "Per",
+      "start": 76.164,
+      "end": 76.244
+    },
+    {
+      "text": "la",
+      "start": 76.284,
+      "end": 76.324
+    },
+    {
+      "text": "sanità,",
+      "start": 76.404,
+      "end": 77.124
+    },
+    {
+      "text": "Agenas",
+      "start": 77.204,
+      "end": 77.604
+    },
+    {
+      "text": "ha",
+      "start": 77.684,
+      "end": 77.724
+    },
+    {
+      "text": "definito",
+      "start": 77.764,
+      "end": 78.124
+    },
+    {
+      "text": "un",
+      "start": 78.164,
+      "end": 78.244
+    },
+    {
+      "text": "modello",
+      "start": 78.404,
+      "end": 78.724
+    },
+    {
+      "text": "per",
+      "start": 78.764,
+      "end": 78.804
+    },
+    {
+      "text": "rinnovare",
+      "start": 78.884,
+      "end": 79.284
+    },
+    {
+      "text": "i",
+      "start": 79.324,
+      "end": 79.364
+    },
+    {
+      "text": "piani",
+      "start": 79.444,
+      "end": 79.684
+    },
+    {
+      "text": "terapeutici",
+      "start": 79.724,
+      "end": 80.244
+    },
+    {
+      "text": "in",
+      "start": 80.324,
+      "end": 80.404
+    },
+    {
+      "text": "televisita,",
+      "start": 80.524,
+      "end": 81.324
+    },
+    {
+      "text": "quando",
+      "start": 81.364,
+      "end": 81.524
+    },
+    {
+      "text": "le",
+      "start": 81.564,
+      "end": 81.604
+    },
+    {
+      "text": "condizioni",
+      "start": 81.684,
+      "end": 82.084
+    },
+    {
+      "text": "cliniche",
+      "start": 82.164,
+      "end": 82.484
+    },
+    {
+      "text": "lo",
+      "start": 82.524,
+      "end": 82.564
+    },
+    {
+      "text": "consentono.",
+      "start": 82.644,
+      "end": 83.767
+    },
+    {
+      "text": "Il",
+      "start": 83.854,
+      "end": 83.934
+    },
+    {
+      "text": "documento,",
+      "start": 84.294,
+      "end": 84.694
+    },
+    {
+      "text": "aggiornato",
+      "start": 84.734,
+      "end": 85.134
+    },
+    {
+      "text": "al",
+      "start": 85.214,
+      "end": 85.294
+    },
+    {
+      "text": "22",
+      "start": 85.374,
+      "end": 85.694
+    },
+    {
+      "text": "ottobre,",
+      "start": 85.814,
+      "end": 86.534
+    },
+    {
+      "text": "prevede",
+      "start": 86.574,
+      "end": 86.867
+    },
+    {
+      "text": "il",
+      "start": 86.921,
+      "end": 86.974
+    },
+    {
+      "text": "controllo",
+      "start": 87.174,
+      "end": 87.454
+    },
+    {
+      "text": "delle",
+      "start": 87.507,
+      "end": 87.614
+    },
+    {
+      "text": "scadenze",
+      "start": 87.694,
+      "end": 88.174
+    },
+    {
+      "text": "con",
+      "start": 88.254,
+      "end": 88.334
+    },
+    {
+      "text": "almeno",
+      "start": 88.414,
+      "end": 88.734
+    },
+    {
+      "text": "trenta",
+      "start": 88.814,
+      "end": 89.094
+    },
+    {
+      "text": "giorni",
+      "start": 89.134,
+      "end": 89.414
+    },
+    {
+      "text": "di",
+      "start": 89.454,
+      "end": 89.494
+    },
+    {
+      "text": "anticipo",
+      "start": 89.534,
+      "end": 90.334
+    },
+    {
+      "text": "e",
+      "start": 90.414,
+      "end": 90.454
+    },
+    {
+      "text": "la",
+      "start": 90.494,
+      "end": 90.574
+    },
+    {
+      "text": "valutazione",
+      "start": 90.614,
+      "end": 91.134
+    },
+    {
+      "text": "dello",
+      "start": 91.174,
+      "end": 91.294
+    },
+    {
+      "text": "specialista",
+      "start": 91.374,
+      "end": 91.934
+    },
+    {
+      "text": "a",
+      "start": 92.014,
+      "end": 92.094
+    },
+    {
+      "text": "distanza.",
+      "start": 92.134,
+      "end": 93.334
+    },
+    {
+      "text": "È",
+      "start": 93.374,
+      "end": 93.414
+    },
+    {
+      "text": "un",
+      "start": 93.454,
+      "end": 93.494
+    },
+    {
+      "text": "riferimento",
+      "start": 93.534,
+      "end": 94.014
+    },
+    {
+      "text": "organizzativo",
+      "start": 94.134,
+      "end": 94.814
+    },
+    {
+      "text": "per",
+      "start": 94.854,
+      "end": 94.894
+    },
+    {
+      "text": "Regioni",
+      "start": 94.974,
+      "end": 95.454
+    },
+    {
+      "text": "e",
+      "start": 95.534,
+      "end": 95.574
+    },
+    {
+      "text": "aziende",
+      "start": 95.614,
+      "end": 96.014
+    },
+    {
+      "text": "sanitarie,",
+      "start": 96.094,
+      "end": 96.934
+    },
+    {
+      "text": "non",
+      "start": 96.974,
+      "end": 97.054
+    },
+    {
+      "text": "un",
+      "start": 97.134,
+      "end": 97.214
+    },
+    {
+      "text": "servizio",
+      "start": 97.334,
+      "end": 97.694
+    },
+    {
+      "text": "già",
+      "start": 97.774,
+      "end": 97.894
+    },
+    {
+      "text": "disponibile",
+      "start": 97.934,
+      "end": 98.494
+    },
+    {
+      "text": "in",
+      "start": 98.534,
+      "end": 98.574
+    },
+    {
+      "text": "modo",
+      "start": 98.654,
+      "end": 98.814
+    },
+    {
+      "text": "uniforme",
+      "start": 98.894,
+      "end": 99.334
+    },
+    {
+      "text": "ovunque;",
+      "start": 99.374,
+      "end": 100.281
+    },
+    {
+      "text": "la",
+      "start": 100.307,
+      "end": 100.334
+    },
+    {
+      "text": "visita",
+      "start": 100.414,
+      "end": 100.654
+    },
+    {
+      "text": "in",
+      "start": 100.734,
+      "end": 100.814
+    },
+    {
+      "text": "presenza",
+      "start": 100.934,
+      "end": 101.374
+    },
+    {
+      "text": "resta",
+      "start": 101.454,
+      "end": 101.734
+    },
+    {
+      "text": "prevista",
+      "start": 101.774,
+      "end": 102.174
+    },
+    {
+      "text": "quando",
+      "start": 102.214,
+      "end": 102.414
+    }
+  ],
+  "response": {
+    "task": "transcribe",
+    "language": "italian",
+    "duration": 103.36000061035156,
+    "text": "Trifone Altieri ha ritirato la disponibilità alla presidenza dell'ANAC, l'autorità nazionale anticorruzione. Il passo indietro è arrivato la sera del 6 novembre, dopo le contestazioni delle opposizioni, e a un giorno dal via libera del governo. L'ex deputato della Lega motiva la scelta con ragioni di opportunità politica, istituzionale e personale, ma rivendica di possedere i requisiti per l'incarico. In Cisgiordania sei italiani, quattro attivisti e due giornalisti sono stati fermati dalle autorità israeliane vicino al villaggio di Kafr Nimma. Ambasciata e Consolato italiani hanno chiesto il rilascio immediato, chiarimenti sulle circostanze del fermo e assistenza consolare. Per il 7 novembre è previsto l'avvio delle procedure di espulsione. Non risulta ancora confermato un rilascio. La Commissione europea contesta in via preliminare a TikTok una violazione della legge europea sui servizi digitali. Al centro c'è il Feed per te, il sistema che raccomanda i contenuti. Secondo Bruxelles rischia di esporre minori e utenti vulnerabili a contenuti dannosi. TikTok respinge le conclusioni, definendole fondamentalmente inesatte. Se confermate, potrebbero portare a una multa fino al 6% del fatturato annuo mondiale. Non è una sanzione già decisa. Per la sanità, Agenas ha definito un modello per rinnovare i piani terapeutici in televisita, quando le condizioni cliniche lo consentono. Il documento, aggiornato al 22 ottobre, prevede il controllo delle scadenze con almeno 30 giorni di anticipo e la valutazione dello specialista a distanza. È un riferimento organizzativo per regioni e aziende sanitarie, non un servizio già disponibile in modo uniforme ovunque. La visita in presenza resta prevista quando necessaria.",
+    "words": [
+      {
+        "word": "Trifone",
+        "start": 0,
+        "end": 0.41999998688697815
+      },
+      {
+        "word": "Altieri",
+        "start": 0.41999998688697815,
+        "end": 0.9200000166893005
+      },
+      {
+        "word": "ha",
+        "start": 0.9200000166893005,
+        "end": 1.1799999475479126
+      },
+      {
+        "word": "ritirato",
+        "start": 1.1799999475479126,
+        "end": 1.559999942779541
+      },
+      {
+        "word": "la",
+        "start": 1.559999942779541,
+        "end": 1.8200000524520874
+      },
+      {
+        "word": "disponibilità",
+        "start": 1.8200000524520874,
+        "end": 2.5
+      },
+      {
+        "word": "alla",
+        "start": 2.5,
+        "end": 2.799999952316284
+      },
+      {
+        "word": "presidenza",
+        "start": 2.799999952316284,
+        "end": 3.299999952316284
+      },
+      {
+        "word": "dell",
+        "start": 3.299999952316284,
+        "end": 3.619999885559082
+      },
+      {
+        "word": "ANAC",
+        "start": 3.619999885559082,
+        "end": 3.9200000762939453
+      },
+      {
+        "word": "l",
+        "start": 4.28000020980835,
+        "end": 4.380000114440918
+      },
+      {
+        "word": "autorità",
+        "start": 4.380000114440918,
+        "end": 4.599999904632568
+      },
+      {
+        "word": "nazionale",
+        "start": 4.599999904632568,
+        "end": 5.199999809265137
+      },
+      {
+        "word": "anticorruzione",
+        "start": 5.199999809265137,
+        "end": 6.179999828338623
+      },
+      {
+        "word": "Il",
+        "start": 6.940000057220459,
+        "end": 6.940000057220459
+      },
+      {
+        "word": "passo",
+        "start": 6.940000057220459,
+        "end": 7.159999847412109
+      },
+      {
+        "word": "indietro",
+        "start": 7.159999847412109,
+        "end": 7.599999904632568
+      },
+      {
+        "word": "è",
+        "start": 7.599999904632568,
+        "end": 7.880000114440918
+      },
+      {
+        "word": "arrivato",
+        "start": 7.880000114440918,
+        "end": 8.140000343322754
+      },
+      {
+        "word": "la",
+        "start": 8.140000343322754,
+        "end": 8.380000114440918
+      },
+      {
+        "word": "sera",
+        "start": 8.380000114440918,
+        "end": 8.479999542236328
+      },
+      {
+        "word": "del",
+        "start": 8.479999542236328,
+        "end": 8.720000267028809
+      },
+      {
+        "word": "6",
+        "start": 8.720000267028809,
+        "end": 8.960000038146973
+      },
+      {
+        "word": "novembre",
+        "start": 8.960000038146973,
+        "end": 9.380000114440918
+      },
+      {
+        "word": "dopo",
+        "start": 9.859999656677246,
+        "end": 9.920000076293945
+      },
+      {
+        "word": "le",
+        "start": 9.920000076293945,
+        "end": 10.119999885559082
+      },
+      {
+        "word": "contestazioni",
+        "start": 10.119999885559082,
+        "end": 10.680000305175781
+      },
+      {
+        "word": "delle",
+        "start": 10.680000305175781,
+        "end": 10.920000076293945
+      },
+      {
+        "word": "opposizioni",
+        "start": 10.920000076293945,
+        "end": 11.600000381469727
+      },
+      {
+        "word": "e",
+        "start": 11.920000076293945,
+        "end": 12.039999961853027
+      },
+      {
+        "word": "a",
+        "start": 12.039999961853027,
+        "end": 12.15999984741211
+      },
+      {
+        "word": "un",
+        "start": 12.15999984741211,
+        "end": 12.5
+      },
+      {
+        "word": "giorno",
+        "start": 12.5,
+        "end": 12.5
+      },
+      {
+        "word": "dal",
+        "start": 12.5,
+        "end": 12.720000267028809
+      },
+      {
+        "word": "via",
+        "start": 12.720000267028809,
+        "end": 12.9399995803833
+      },
+      {
+        "word": "libera",
+        "start": 12.9399995803833,
+        "end": 13.180000305175781
+      },
+      {
+        "word": "del",
+        "start": 13.180000305175781,
+        "end": 13.34000015258789
+      },
+      {
+        "word": "governo",
+        "start": 13.34000015258789,
+        "end": 13.760000228881836
+      },
+      {
+        "word": "L",
+        "start": 14.640000343322754,
+        "end": 14.680000305175781
+      },
+      {
+        "word": "ex",
+        "start": 14.680000305175781,
+        "end": 14.899999618530273
+      },
+      {
+        "word": "deputato",
+        "start": 14.899999618530273,
+        "end": 15.319999694824219
+      },
+      {
+        "word": "della",
+        "start": 15.319999694824219,
+        "end": 15.539999961853027
+      },
+      {
+        "word": "Lega",
+        "start": 15.539999961853027,
+        "end": 15.84000015258789
+      },
+      {
+        "word": "motiva",
+        "start": 15.84000015258789,
+        "end": 16.34000015258789
+      },
+      {
+        "word": "la",
+        "start": 16.34000015258789,
+        "end": 16.540000915527344
+      },
+      {
+        "word": "scelta",
+        "start": 16.540000915527344,
+        "end": 16.760000228881836
+      },
+      {
+        "word": "con",
+        "start": 16.760000228881836,
+        "end": 17
+      },
+      {
+        "word": "ragioni",
+        "start": 17,
+        "end": 17.299999237060547
+      },
+      {
+        "word": "di",
+        "start": 17.299999237060547,
+        "end": 17.579999923706055
+      },
+      {
+        "word": "opportunità",
+        "start": 17.579999923706055,
+        "end": 18
+      },
+      {
+        "word": "politica",
+        "start": 18,
+        "end": 18.639999389648438
+      },
+      {
+        "word": "istituzionale",
+        "start": 19.15999984741211,
+        "end": 19.760000228881836
+      },
+      {
+        "word": "e",
+        "start": 19.760000228881836,
+        "end": 20.040000915527344
+      },
+      {
+        "word": "personale",
+        "start": 20.040000915527344,
+        "end": 20.639999389648438
+      },
+      {
+        "word": "ma",
+        "start": 21.1200008392334,
+        "end": 21.239999771118164
+      },
+      {
+        "word": "rivendica",
+        "start": 21.239999771118164,
+        "end": 21.639999389648438
+      },
+      {
+        "word": "di",
+        "start": 21.639999389648438,
+        "end": 21.860000610351562
+      },
+      {
+        "word": "possedere",
+        "start": 21.860000610351562,
+        "end": 22.200000762939453
+      },
+      {
+        "word": "i",
+        "start": 22.200000762939453,
+        "end": 22.440000534057617
+      },
+      {
+        "word": "requisiti",
+        "start": 22.440000534057617,
+        "end": 22.799999237060547
+      },
+      {
+        "word": "per",
+        "start": 22.799999237060547,
+        "end": 23.020000457763672
+      },
+      {
+        "word": "l",
+        "start": 23.020000457763672,
+        "end": 23.200000762939453
+      },
+      {
+        "word": "incarico",
+        "start": 23.200000762939453,
+        "end": 23.579999923706055
+      },
+      {
+        "word": "In",
+        "start": 24.100000381469727,
+        "end": 24.440000534057617
+      },
+      {
+        "word": "Cisgiordania",
+        "start": 24.440000534057617,
+        "end": 25.15999984741211
+      },
+      {
+        "word": "sei",
+        "start": 25.15999984741211,
+        "end": 25.520000457763672
+      },
+      {
+        "word": "italiani",
+        "start": 25.520000457763672,
+        "end": 26.040000915527344
+      },
+      {
+        "word": "quattro",
+        "start": 26.600000381469727,
+        "end": 26.6200008392334
+      },
+      {
+        "word": "attivisti",
+        "start": 26.6200008392334,
+        "end": 27.139999389648438
+      },
+      {
+        "word": "e",
+        "start": 27.139999389648438,
+        "end": 27.459999084472656
+      },
+      {
+        "word": "due",
+        "start": 27.459999084472656,
+        "end": 27.6200008392334
+      },
+      {
+        "word": "giornalisti",
+        "start": 27.6200008392334,
+        "end": 28.239999771118164
+      },
+      {
+        "word": "sono",
+        "start": 28.239999771118164,
+        "end": 28.719999313354492
+      },
+      {
+        "word": "stati",
+        "start": 28.719999313354492,
+        "end": 29.059999465942383
+      },
+      {
+        "word": "fermati",
+        "start": 29.059999465942383,
+        "end": 29.399999618530273
+      },
+      {
+        "word": "dalle",
+        "start": 29.399999618530273,
+        "end": 29.639999389648438
+      },
+      {
+        "word": "autorità",
+        "start": 29.639999389648438,
+        "end": 30.040000915527344
+      },
+      {
+        "word": "israeliane",
+        "start": 30.040000915527344,
+        "end": 30.719999313354492
+      },
+      {
+        "word": "vicino",
+        "start": 30.719999313354492,
+        "end": 31.079999923706055
+      },
+      {
+        "word": "al",
+        "start": 31.079999923706055,
+        "end": 31.260000228881836
+      },
+      {
+        "word": "villaggio",
+        "start": 31.260000228881836,
+        "end": 31.600000381469727
+      },
+      {
+        "word": "di",
+        "start": 31.600000381469727,
+        "end": 31.8799991607666
+      },
+      {
+        "word": "Kafr",
+        "start": 31.8799991607666,
+        "end": 32.2400016784668
+      },
+      {
+        "word": "Nimma",
+        "start": 32.2400016784668,
+        "end": 32.779998779296875
+      },
+      {
+        "word": "Ambasciata",
+        "start": 33.31999969482422,
+        "end": 33.58000183105469
+      },
+      {
+        "word": "e",
+        "start": 33.58000183105469,
+        "end": 33.720001220703125
+      },
+      {
+        "word": "Consolato",
+        "start": 33.720001220703125,
+        "end": 34.15999984741211
+      },
+      {
+        "word": "italiani",
+        "start": 34.15999984741211,
+        "end": 34.68000030517578
+      },
+      {
+        "word": "hanno",
+        "start": 34.68000030517578,
+        "end": 34.959999084472656
+      },
+      {
+        "word": "chiesto",
+        "start": 34.959999084472656,
+        "end": 35.2599983215332
+      },
+      {
+        "word": "il",
+        "start": 35.2599983215332,
+        "end": 35.5
+      },
+      {
+        "word": "rilascio",
+        "start": 35.5,
+        "end": 35.70000076293945
+      },
+      {
+        "word": "immediato",
+        "start": 35.70000076293945,
+        "end": 36.31999969482422
+      },
+      {
+        "word": "chiarimenti",
+        "start": 36.91999816894531,
+        "end": 37.2400016784668
+      },
+      {
+        "word": "sulle",
+        "start": 37.2400016784668,
+        "end": 37.459999084472656
+      },
+      {
+        "word": "circostanze",
+        "start": 37.459999084472656,
+        "end": 37.97999954223633
+      },
+      {
+        "word": "del",
+        "start": 37.97999954223633,
+        "end": 38.2599983215332
+      },
+      {
+        "word": "fermo",
+        "start": 38.2599983215332,
+        "end": 38.58000183105469
+      },
+      {
+        "word": "e",
+        "start": 38.58000183105469,
+        "end": 38.880001068115234
+      },
+      {
+        "word": "assistenza",
+        "start": 38.880001068115234,
+        "end": 39.34000015258789
+      },
+      {
+        "word": "consolare",
+        "start": 39.34000015258789,
+        "end": 40
+      },
+      {
+        "word": "Per",
+        "start": 40.720001220703125,
+        "end": 40.81999969482422
+      },
+      {
+        "word": "il",
+        "start": 40.81999969482422,
+        "end": 40.959999084472656
+      },
+      {
+        "word": "7",
+        "start": 40.959999084472656,
+        "end": 41.220001220703125
+      },
+      {
+        "word": "novembre",
+        "start": 41.220001220703125,
+        "end": 41.619998931884766
+      },
+      {
+        "word": "è",
+        "start": 41.619998931884766,
+        "end": 41.880001068115234
+      },
+      {
+        "word": "previsto",
+        "start": 41.880001068115234,
+        "end": 42.220001220703125
+      },
+      {
+        "word": "l",
+        "start": 42.220001220703125,
+        "end": 42.459999084472656
+      },
+      {
+        "word": "avvio",
+        "start": 42.459999084472656,
+        "end": 42.619998931884766
+      },
+      {
+        "word": "delle",
+        "start": 42.619998931884766,
+        "end": 42.86000061035156
+      },
+      {
+        "word": "procedure",
+        "start": 42.86000061035156,
+        "end": 43.2599983215332
+      },
+      {
+        "word": "di",
+        "start": 43.2599983215332,
+        "end": 43.52000045776367
+      },
+      {
+        "word": "espulsione",
+        "start": 43.52000045776367,
+        "end": 44.040000915527344
+      },
+      {
+        "word": "Non",
+        "start": 44.63999938964844,
+        "end": 44.68000030517578
+      },
+      {
+        "word": "risulta",
+        "start": 44.68000030517578,
+        "end": 45.040000915527344
+      },
+      {
+        "word": "ancora",
+        "start": 45.040000915527344,
+        "end": 45.439998626708984
+      },
+      {
+        "word": "confermato",
+        "start": 45.439998626708984,
+        "end": 45.959999084472656
+      },
+      {
+        "word": "un",
+        "start": 45.959999084472656,
+        "end": 46.220001220703125
+      },
+      {
+        "word": "rilascio",
+        "start": 46.220001220703125,
+        "end": 46.540000915527344
+      },
+      {
+        "word": "La",
+        "start": 47.0099983215332,
+        "end": 47.36000061035156
+      },
+      {
+        "word": "Commissione",
+        "start": 47.36000061035156,
+        "end": 47.880001068115234
+      },
+      {
+        "word": "europea",
+        "start": 47.880001068115234,
+        "end": 48.36000061035156
+      },
+      {
+        "word": "contesta",
+        "start": 48.36000061035156,
+        "end": 48.81999969482422
+      },
+      {
+        "word": "in",
+        "start": 48.81999969482422,
+        "end": 49.060001373291016
+      },
+      {
+        "word": "via",
+        "start": 49.060001373291016,
+        "end": 49.13999938964844
+      },
+      {
+        "word": "preliminare",
+        "start": 49.13999938964844,
+        "end": 49.65999984741211
+      },
+      {
+        "word": "a",
+        "start": 49.65999984741211,
+        "end": 49.86000061035156
+      },
+      {
+        "word": "TikTok",
+        "start": 49.86000061035156,
+        "end": 50.2400016784668
+      },
+      {
+        "word": "una",
+        "start": 50.2400016784668,
+        "end": 50.619998931884766
+      },
+      {
+        "word": "violazione",
+        "start": 50.619998931884766,
+        "end": 51.13999938964844
+      },
+      {
+        "word": "della",
+        "start": 51.13999938964844,
+        "end": 51.400001525878906
+      },
+      {
+        "word": "legge",
+        "start": 51.400001525878906,
+        "end": 51.619998931884766
+      },
+      {
+        "word": "europea",
+        "start": 51.619998931884766,
+        "end": 52.119998931884766
+      },
+      {
+        "word": "sui",
+        "start": 52.119998931884766,
+        "end": 52.41999816894531
+      },
+      {
+        "word": "servizi",
+        "start": 52.41999816894531,
+        "end": 52.619998931884766
+      },
+      {
+        "word": "digitali",
+        "start": 52.619998931884766,
+        "end": 53.29999923706055
+      },
+      {
+        "word": "Al",
+        "start": 53.959999084472656,
+        "end": 53.959999084472656
+      },
+      {
+        "word": "centro",
+        "start": 53.959999084472656,
+        "end": 54.279998779296875
+      },
+      {
+        "word": "c",
+        "start": 54.279998779296875,
+        "end": 54.52000045776367
+      },
+      {
+        "word": "è",
+        "start": 54.52000045776367,
+        "end": 54.52000045776367
+      },
+      {
+        "word": "il",
+        "start": 54.52000045776367,
+        "end": 54.70000076293945
+      },
+      {
+        "word": "Feed",
+        "start": 54.70000076293945,
+        "end": 55.02000045776367
+      },
+      {
+        "word": "per",
+        "start": 55.02000045776367,
+        "end": 55.439998626708984
+      },
+      {
+        "word": "te",
+        "start": 55.439998626708984,
+        "end": 55.58000183105469
+      },
+      {
+        "word": "il",
+        "start": 56.02000045776367,
+        "end": 56.20000076293945
+      },
+      {
+        "word": "sistema",
+        "start": 56.20000076293945,
+        "end": 56.400001525878906
+      },
+      {
+        "word": "che",
+        "start": 56.400001525878906,
+        "end": 56.619998931884766
+      },
+      {
+        "word": "raccomanda",
+        "start": 56.619998931884766,
+        "end": 57
+      },
+      {
+        "word": "i",
+        "start": 57,
+        "end": 57.2400016784668
+      },
+      {
+        "word": "contenuti",
+        "start": 57.2400016784668,
+        "end": 57.619998931884766
+      },
+      {
+        "word": "Secondo",
+        "start": 58.41999816894531,
+        "end": 58.540000915527344
+      },
+      {
+        "word": "Bruxelles",
+        "start": 58.540000915527344,
+        "end": 59.02000045776367
+      },
+      {
+        "word": "rischia",
+        "start": 59.02000045776367,
+        "end": 59.47999954223633
+      },
+      {
+        "word": "di",
+        "start": 59.47999954223633,
+        "end": 59.70000076293945
+      },
+      {
+        "word": "esporre",
+        "start": 59.70000076293945,
+        "end": 60
+      },
+      {
+        "word": "minori",
+        "start": 60,
+        "end": 60.459999084472656
+      },
+      {
+        "word": "e",
+        "start": 60.459999084472656,
+        "end": 60.779998779296875
+      },
+      {
+        "word": "utenti",
+        "start": 60.779998779296875,
+        "end": 61.02000045776367
+      },
+      {
+        "word": "vulnerabili",
+        "start": 61.02000045776367,
+        "end": 61.68000030517578
+      },
+      {
+        "word": "a",
+        "start": 61.68000030517578,
+        "end": 62.060001373291016
+      },
+      {
+        "word": "contenuti",
+        "start": 62.060001373291016,
+        "end": 62.34000015258789
+      },
+      {
+        "word": "dannosi",
+        "start": 62.34000015258789,
+        "end": 63.08000183105469
+      },
+      {
+        "word": "TikTok",
+        "start": 63.7400016784668,
+        "end": 64.05999755859375
+      },
+      {
+        "word": "respinge",
+        "start": 64.05999755859375,
+        "end": 64.55999755859375
+      },
+      {
+        "word": "le",
+        "start": 64.55999755859375,
+        "end": 64.73999786376953
+      },
+      {
+        "word": "conclusioni",
+        "start": 64.73999786376953,
+        "end": 65.44000244140625
+      },
+      {
+        "word": "definendole",
+        "start": 65.83999633789062,
+        "end": 66.36000061035156
+      },
+      {
+        "word": "fondamentalmente",
+        "start": 66.36000061035156,
+        "end": 67.12000274658203
+      },
+      {
+        "word": "inesatte",
+        "start": 67.12000274658203,
+        "end": 67.69999694824219
+      },
+      {
+        "word": "Se",
+        "start": 68.5,
+        "end": 68.55999755859375
+      },
+      {
+        "word": "confermate",
+        "start": 68.55999755859375,
+        "end": 69.13999938964844
+      },
+      {
+        "word": "potrebbero",
+        "start": 69.55999755859375,
+        "end": 69.81999969482422
+      },
+      {
+        "word": "portare",
+        "start": 69.81999969482422,
+        "end": 70.19999694824219
+      },
+      {
+        "word": "a",
+        "start": 70.19999694824219,
+        "end": 70.33999633789062
+      },
+      {
+        "word": "una",
+        "start": 70.33999633789062,
+        "end": 70.55999755859375
+      },
+      {
+        "word": "multa",
+        "start": 70.55999755859375,
+        "end": 70.83999633789062
+      },
+      {
+        "word": "fino",
+        "start": 70.83999633789062,
+        "end": 71
+      },
+      {
+        "word": "al",
+        "start": 71,
+        "end": 71.18000030517578
+      },
+      {
+        "word": "6",
+        "start": 71.18000030517578,
+        "end": 71.44000244140625
+      },
+      {
+        "word": "",
+        "start": 71.44000244140625,
+        "end": 71.9000015258789
+      },
+      {
+        "word": "del",
+        "start": 71.9000015258789,
+        "end": 72.12000274658203
+      },
+      {
+        "word": "fatturato",
+        "start": 72.12000274658203,
+        "end": 72.5199966430664
+      },
+      {
+        "word": "annuo",
+        "start": 72.5199966430664,
+        "end": 72.86000061035156
+      },
+      {
+        "word": "mondiale",
+        "start": 72.86000061035156,
+        "end": 73.31999969482422
+      },
+      {
+        "word": "Non",
+        "start": 73.94000244140625,
+        "end": 73.9800033569336
+      },
+      {
+        "word": "è",
+        "start": 73.9800033569336,
+        "end": 74.13999938964844
+      },
+      {
+        "word": "una",
+        "start": 74.13999938964844,
+        "end": 74.33999633789062
+      },
+      {
+        "word": "sanzione",
+        "start": 74.33999633789062,
+        "end": 74.62000274658203
+      },
+      {
+        "word": "già",
+        "start": 74.62000274658203,
+        "end": 74.9000015258789
+      },
+      {
+        "word": "decisa",
+        "start": 74.9000015258789,
+        "end": 75.26000213623047
+      },
+      {
+        "word": "Per",
+        "start": 75.81999969482422,
+        "end": 76.13999938964844
+      },
+      {
+        "word": "la",
+        "start": 76.13999938964844,
+        "end": 76.33999633789062
+      },
+      {
+        "word": "sanità",
+        "start": 76.33999633789062,
+        "end": 76.63999938964844
+      },
+      {
+        "word": "Agenas",
+        "start": 77.0999984741211,
+        "end": 77.44000244140625
+      },
+      {
+        "word": "ha",
+        "start": 77.44000244140625,
+        "end": 77.69999694824219
+      },
+      {
+        "word": "definito",
+        "start": 77.69999694824219,
+        "end": 78
+      },
+      {
+        "word": "un",
+        "start": 78,
+        "end": 78.23999786376953
+      },
+      {
+        "word": "modello",
+        "start": 78.23999786376953,
+        "end": 78.5199966430664
+      },
+      {
+        "word": "per",
+        "start": 78.5199966430664,
+        "end": 78.77999877929688
+      },
+      {
+        "word": "rinnovare",
+        "start": 78.77999877929688,
+        "end": 79.16000366210938
+      },
+      {
+        "word": "i",
+        "start": 79.16000366210938,
+        "end": 79.5199966430664
+      },
+      {
+        "word": "piani",
+        "start": 79.5199966430664,
+        "end": 79.5199966430664
+      },
+      {
+        "word": "terapeutici",
+        "start": 79.5199966430664,
+        "end": 80.18000030517578
+      },
+      {
+        "word": "in",
+        "start": 80.18000030517578,
+        "end": 80.36000061035156
+      },
+      {
+        "word": "televisita",
+        "start": 80.36000061035156,
+        "end": 80.9000015258789
+      },
+      {
+        "word": "quando",
+        "start": 81.30000305175781,
+        "end": 81.4000015258789
+      },
+      {
+        "word": "le",
+        "start": 81.4000015258789,
+        "end": 81.55999755859375
+      },
+      {
+        "word": "condizioni",
+        "start": 81.55999755859375,
+        "end": 81.94000244140625
+      },
+      {
+        "word": "cliniche",
+        "start": 81.94000244140625,
+        "end": 82.36000061035156
+      },
+      {
+        "word": "lo",
+        "start": 82.36000061035156,
+        "end": 82.55999755859375
+      },
+      {
+        "word": "consentono",
+        "start": 82.55999755859375,
+        "end": 83.12000274658203
+      },
+      {
+        "word": "Il",
+        "start": 83.77999877929688,
+        "end": 83.83999633789062
+      },
+      {
+        "word": "documento",
+        "start": 83.83999633789062,
+        "end": 84.55999755859375
+      },
+      {
+        "word": "aggiornato",
+        "start": 84.76000213623047,
+        "end": 85.08000183105469
+      },
+      {
+        "word": "al",
+        "start": 85.08000183105469,
+        "end": 85.18000030517578
+      },
+      {
+        "word": "22",
+        "start": 85.18000030517578,
+        "end": 85.58000183105469
+      },
+      {
+        "word": "ottobre",
+        "start": 85.58000183105469,
+        "end": 86.31999969482422
+      },
+      {
+        "word": "prevede",
+        "start": 86.58000183105469,
+        "end": 86.69999694824219
+      },
+      {
+        "word": "il",
+        "start": 86.69999694824219,
+        "end": 87
+      },
+      {
+        "word": "controllo",
+        "start": 87,
+        "end": 87.31999969482422
+      },
+      {
+        "word": "delle",
+        "start": 87.31999969482422,
+        "end": 87.5199966430664
+      },
+      {
+        "word": "scadenze",
+        "start": 87.5199966430664,
+        "end": 88
+      },
+      {
+        "word": "con",
+        "start": 88,
+        "end": 88.22000122070312
+      },
+      {
+        "word": "almeno",
+        "start": 88.22000122070312,
+        "end": 88.54000091552734
+      },
+      {
+        "word": "30",
+        "start": 88.54000091552734,
+        "end": 89.04000091552734
+      },
+      {
+        "word": "giorni",
+        "start": 89.04000091552734,
+        "end": 89.30000305175781
+      },
+      {
+        "word": "di",
+        "start": 89.30000305175781,
+        "end": 89.55999755859375
+      },
+      {
+        "word": "anticipo",
+        "start": 89.55999755859375,
+        "end": 89.9800033569336
+      },
+      {
+        "word": "e",
+        "start": 89.9800033569336,
+        "end": 90.36000061035156
+      },
+      {
+        "word": "la",
+        "start": 90.36000061035156,
+        "end": 90.5
+      },
+      {
+        "word": "valutazione",
+        "start": 90.5,
+        "end": 90.9800033569336
+      },
+      {
+        "word": "dello",
+        "start": 90.9800033569336,
+        "end": 91.22000122070312
+      },
+      {
+        "word": "specialista",
+        "start": 91.22000122070312,
+        "end": 91.76000213623047
+      },
+      {
+        "word": "a",
+        "start": 91.76000213623047,
+        "end": 92.04000091552734
+      },
+      {
+        "word": "distanza",
+        "start": 92.04000091552734,
+        "end": 92.94000244140625
+      },
+      {
+        "word": "È",
+        "start": 93.27999877929688,
+        "end": 93.31999969482422
+      },
+      {
+        "word": "un",
+        "start": 93.31999969482422,
+        "end": 93.5
+      },
+      {
+        "word": "riferimento",
+        "start": 93.5,
+        "end": 93.86000061035156
+      },
+      {
+        "word": "organizzativo",
+        "start": 93.86000061035156,
+        "end": 94.5999984741211
+      },
+      {
+        "word": "per",
+        "start": 94.5999984741211,
+        "end": 94.86000061035156
+      },
+      {
+        "word": "regioni",
+        "start": 94.86000061035156,
+        "end": 95.27999877929688
+      },
+      {
+        "word": "e",
+        "start": 95.27999877929688,
+        "end": 95.55999755859375
+      },
+      {
+        "word": "aziende",
+        "start": 95.55999755859375,
+        "end": 95.81999969482422
+      },
+      {
+        "word": "sanitarie",
+        "start": 95.81999969482422,
+        "end": 96.44000244140625
+      },
+      {
+        "word": "non",
+        "start": 96.91999816894531,
+        "end": 96.95999908447266
+      },
+      {
+        "word": "un",
+        "start": 96.95999908447266,
+        "end": 97.18000030517578
+      },
+      {
+        "word": "servizio",
+        "start": 97.18000030517578,
+        "end": 97.5199966430664
+      },
+      {
+        "word": "già",
+        "start": 97.5199966430664,
+        "end": 97.80000305175781
+      },
+      {
+        "word": "disponibile",
+        "start": 97.80000305175781,
+        "end": 98.31999969482422
+      },
+      {
+        "word": "in",
+        "start": 98.31999969482422,
+        "end": 98.69999694824219
+      },
+      {
+        "word": "modo",
+        "start": 98.69999694824219,
+        "end": 98.69999694824219
+      },
+      {
+        "word": "uniforme",
+        "start": 98.69999694824219,
+        "end": 99.22000122070312
+      },
+      {
+        "word": "ovunque",
+        "start": 99.22000122070312,
+        "end": 99.63999938964844
+      },
+      {
+        "word": "La",
+        "start": 100.16000366210938,
+        "end": 100.30000305175781
+      },
+      {
+        "word": "visita",
+        "start": 100.30000305175781,
+        "end": 100.54000091552734
+      },
+      {
+        "word": "in",
+        "start": 100.54000091552734,
+        "end": 100.80000305175781
+      },
+      {
+        "word": "presenza",
+        "start": 100.80000305175781,
+        "end": 101.18000030517578
+      },
+      {
+        "word": "resta",
+        "start": 101.18000030517578,
+        "end": 101.62000274658203
+      },
+      {
+        "word": "prevista",
+        "start": 101.62000274658203,
+        "end": 101.9800033569336
+      },
+      {
+        "word": "quando",
+        "start": 101.9800033569336,
+        "end": 102.26000213623047
+      },
+      {
+        "word": "necessaria",
+        "start": 102.26000213623047,
+        "end": 102.91999816894531
+      }
+    ],
+    "usage": {
+      "type": "duration",
+      "seconds": 104
+    }
+  }
+}

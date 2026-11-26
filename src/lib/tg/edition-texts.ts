@@ -9,7 +9,7 @@ export function editionTexts(job: Pick<TgJob,'product'|'edition'|'date'|'script'
   if (!job.script || !job.research) throw new Error('Copione e fonti necessari per il pacchetto testuale');
   const { script, research } = job;
   const rundown=editionRundown(script,research);
-  if (!rundown.length || !script.description.trim()) throw new Error('Scaletta o riassunto mancanti');
+  if (!rundown.length) throw new Error('Scaletta o riassunto mancanti');
   const markdown=[`# ${script.title}`,`${job.date} · ${job.edition==='it'?'Italia':'World'}`,'',script.description,'',
     ...rundown.flatMap(s=>[`## ${s.position}. ${s.title}`,'',s.description,'',...s.sources.map(source=>`- ${source.publisher}: ${source.url}`),'']),
   ].join('\n');

@@ -186,7 +186,8 @@ async function main(){
   let research:TgResearch|undefined,feedback='Prefer six to eight well corroborated items across Italian public life, economy, society and knowledge. Exclude routine forecasts, celebrity schedules and filler. A major global exception is allowed, but do not invent its Italian impact.';
   if(product.editorialProfile==='italia-morning-v2'){
    let initial:CoverageRecoveryState|undefined;try{initial=await json<CoverageRecoveryState>('coverage-recovery');}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
-   research=await researchAndCorroborateEdition(product,new Date(),JSON.stringify(history),signal,(key,generate)=>cached('evidence-story-v1-'+key,generate),{initial,deadline:new Date(editionSlot(product,date).closesAt),save:async(state,detail)=>{stage='coverage-recovery';await json('coverage-recovery',state);await json('coverage-round-'+state.rounds.length+'-'+state.rounds.at(-1)!.status,state);console.log(JSON.stringify({stage,detail}));}});
+   const close=editionSlot(product,date).closesAt;
+   research=await researchAndCorroborateEdition(product,new Date(),JSON.stringify(history),signal,(key,generate)=>cached('evidence-story-v1-'+key,generate),{initial,...(close?{deadline:new Date(close)}:{}),save:async(state,detail)=>{stage='coverage-recovery';await json('coverage-recovery',state);await json('coverage-round-'+state.rounds.length+'-'+state.rounds.at(-1)!.status,state);console.log(JSON.stringify({stage,detail}));}});
    const briefing:TgScript={title:'Ricerca completata',description:'',sentences:research.stories.flatMap(s=>s.facts.map(f=>({...f,storyId:s.id,speaker:0 as const,mood:'attention' as const,intensity:.3})))};
    await json('evidence',await retrieve(research,briefing));
   }

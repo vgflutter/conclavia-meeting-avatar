@@ -1,0 +1,281 @@
+{
+  "rows": [
+    {
+      "operation": "tg_freshness_audit",
+      "effort": "medium",
+      "model": "gpt-5.4",
+      "inputBytes": 126521,
+      "schemaBytes": 26242,
+      "instructionBytes": 8504,
+      "wireBytes": 164691,
+      "targetKeys": [],
+      "freshnessStories": 8
+    },
+    {
+      "operation": "tg_independent_audit",
+      "effort": "low",
+      "model": "gpt-5.4",
+      "inputBytes": 19697,
+      "schemaBytes": 3960,
+      "instructionBytes": 9773,
+      "wireBytes": 34202,
+      "targetKeys": [
+        "headline_0",
+        "context_0",
+        "change_0",
+        "sentence_1",
+        "sentence_2",
+        "sentence_3"
+      ],
+      "freshnessStories": 0
+    },
+    {
+      "operation": "tg_independent_audit",
+      "effort": "low",
+      "model": "gpt-5.4",
+      "inputBytes": 17374,
+      "schemaBytes": 4038,
+      "instructionBytes": 9773,
+      "wireBytes": 31847,
+      "targetKeys": [
+        "headline_1",
+        "context_1",
+        "change_1",
+        "sentence_4",
+        "sentence_5",
+        "sentence_6"
+      ],
+      "freshnessStories": 0
+    },
+    {
+      "operation": "tg_independent_audit",
+      "effort": "low",
+      "model": "gpt-5.4",
+      "inputBytes": 16348,
+      "schemaBytes": 3670,
+      "instructionBytes": 9773,
+      "wireBytes": 30510,
+      "targetKeys": [
+        "headline_2",
+        "context_2",
+        "change_2",
+        "sentence_7",
+        "sentence_8",
+        "sentence_9"
+      ],
+      "freshnessStories": 0
+    },
+    {
+      "operation": "tg_independent_audit",
+      "effort": "low",
+      "model": "gpt-5.4",
+      "inputBytes": 15937,
+      "schemaBytes": 3930,
+      "instructionBytes": 9773,
+      "wireBytes": 30315,
+      "targetKeys": [
+        "headline_3",
+        "context_3",
+        "change_3",
+        "sentence_10",
+        "sentence_11",
+        "sentence_12"
+      ],
+      "freshnessStories": 0
+    },
+    {
+      "operation": "tg_independent_audit",
+      "effort": "low",
+      "model": "gpt-5.4",
+      "inputBytes": 17992,
+      "schemaBytes": 3652,
+      "instructionBytes": 9773,
+      "wireBytes": 32133,
+      "targetKeys": [
+        "headline_4",
+        "context_4",
+        "change_4",
+        "sentence_13",
+        "sentence_14",
+        "sentence_15"
+      ],
+      "freshnessStories": 0
+    },
+    {
+      "operation": "tg_independent_audit",
+      "effort": "low",
+      "model": "gpt-5.4",
+      "inputBytes": 17329,
+      "schemaBytes": 4131,
+      "instructionBytes": 9773,
+      "wireBytes": 31879,
+      "targetKeys": [
+        "headline_5",
+        "context_5",
+        "change_5",
+        "sentence_16",
+        "sentence_17",
+        "sentence_18"
+      ],
+      "freshnessStories": 0
+    },
+    {
+      "operation": "tg_independent_audit",
+      "effort": "low",
+      "model": "gpt-5.4",
+      "inputBytes": 12681,
+      "schemaBytes": 3016,
+      "instructionBytes": 9773,
+      "wireBytes": 26078,
+      "targetKeys": [
+        "headline_6",
+        "context_6",
+        "change_6",
+        "sentence_19",
+        "sentence_20",
+        "sentence_21"
+      ],
+      "freshnessStories": 0
+    },
+    {
+      "operation": "tg_independent_audit",
+      "effort": "low",
+      "model": "gpt-5.4",
+      "inputBytes": 16622,
+      "schemaBytes": 3632,
+      "instructionBytes": 9773,
+      "wireBytes": 30666,
+      "targetKeys": [
+        "headline_7",
+        "context_7",
+        "change_7",
+        "sentence_22",
+        "sentence_23"
+      ],
+      "freshnessStories": 0
+    },
+    {
+      "operation": "tg_independent_audit",
+      "effort": "low",
+      "model": "gpt-5.4",
+      "inputBytes": 32099,
+      "schemaBytes": 4793,
+      "instructionBytes": 9773,
+      "wireBytes": 48716,
+      "targetKeys": [
+        "title",
+        "description",
+        "sentence_0",
+        "sentence_24",
+        "sentence_25",
+        "sentence_26"
+      ],
+      "freshnessStories": 0
+    },
+    {
+      "operation": "tg_independent_audit",
+      "effort": "low",
+      "model": "gpt-5.4",
+      "inputBytes": 3155,
+      "schemaBytes": 720,
+      "instructionBytes": 9773,
+      "wireBytes": 13949,
+      "targetKeys": [
+        "sentence_27"
+      ],
+      "freshnessStories": 0
+    }
+  ],
+  "calls": 11,
+  "targets": 54,
+  "freshnessChecks": 8,
+  "bytes": {
+    "input": 295755,
+    "schema": 61784,
+    "instructions": 106234,
+    "wire": 474986
+  },
+  "modelEfforts": [
+    [
+      "gpt-5.4",
+      "medium"
+    ],
+    [
+      "gpt-5.4",
+      "low"
+    ],
+    [
+      "gpt-5.4",
+      "low"
+    ],
+    [
+      "gpt-5.4",
+      "low"
+    ],
+    [
+      "gpt-5.4",
+      "low"
+    ],
+    [
+      "gpt-5.4",
+      "low"
+    ],
+    [
+      "gpt-5.4",
+      "low"
+    ],
+    [
+      "gpt-5.4",
+      "low"
+    ],
+    [
+      "gpt-5.4",
+      "low"
+    ],
+    [
+      "gpt-5.4",
+      "low"
+    ],
+    [
+      "gpt-5.4",
+      "low"
+    ]
+  ],
+  "sourceFiles": {
+    "agents.ts": {
+      "lines": 292,
+      "bytes": 58648,
+      "sha256": "06dc241cdb8fed09239b9e39c14fc3855907150f9428c4124278a488c2e1f054"
+    },
+    "audit-context.ts": {
+      "lines": 104,
+      "bytes": 8410,
+      "sha256": "147fb03711c7845560a761bfc92efb80ca6c516ea8fd47a3e9e134bb93671633"
+    },
+    "evidence-cache.ts": {
+      "lines": 66,
+      "bytes": 4289,
+      "sha256": "c1338e15e84c99418adb59ccf8b007378ba38d7d2eca6a7c7f1d3b0212d6243f"
+    },
+    "production-runner.ts": {
+      "lines": 87,
+      "bytes": 8870,
+      "sha256": "2cc610d62dc7791038e0e042599e6055908bb9b0fb566ebf4dd93ebadc32228c"
+    },
+    "coverage-recovery.ts": {
+      "lines": 106,
+      "bytes": 9256,
+      "sha256": "455f225cfe7c402af4835709b0f389a622fc82028b700a233b6a3d4f1a04712d"
+    },
+    "narrative-policy.ts": {
+      "lines": 42,
+      "bytes": 9456,
+      "sha256": "f3d14c346e72e6b2a82db6d0a7c0c27cfc60994dbc1a02f2cdf97f590f77b3a4"
+    },
+    "types.ts": {
+      "lines": 96,
+      "bytes": 8297,
+      "sha256": "c702a07f93efcf973c3869acdead13b4b709365ad2945865cbd5d130c770c145"
+    }
+  }
+}

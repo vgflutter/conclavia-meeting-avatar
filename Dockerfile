@@ -14,7 +14,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=avatar-kit src /workspace/conclavia-avatar-kit/src
 COPY --from=avatar-kit assets /workspace/conclavia-avatar-kit/assets
 COPY . .
-RUN npm run build
+# Tracing may include public files in standalone; copy them once in the runner.
+RUN npm run build \
+  && rm -rf .next/standalone/conclavia-meeting-avatar/public
 
 FROM node:22-alpine AS runner
 WORKDIR /app/conclavia-meeting-avatar

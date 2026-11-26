@@ -1,0 +1,418 @@
+{
+  "Cracovia": {
+    "story": {
+      "selectionReason": "Aggiornamento significativo su una strage europea, non soltanto una notizia sul rientro degli italiani.",
+      "id": "c_c7c2e4ecb2d1ab7daab670b9",
+      "headline": "Cracovia, annunciata la morte dell’attentatore; continua l’inchiesta per terrorismo",
+      "category": "world",
+      "importance": 83,
+      "sourceIds": [
+        "ba87e900379d419a1f28",
+        "a9c42ff508a3c92e8b5d",
+        "1defcc35ed9e8c424c15",
+        "de1a9eca103efc5b6cd3",
+        "4746f56e903dad2d39a9",
+        "5d3be019481797e13e6e"
+      ],
+      "facts": [
+        {
+          "text": "Il 9 novembre ANSA riferisce che la polizia polacca ha annunciato la morte dell’autore della strage.",
+          "sourceIds": [
+            "ba87e900379d419a1f28"
+          ]
+        },
+        {
+          "text": "Repubblica riporta sei persone uccise nella sparatoria di sabato e il decesso dell’attentatore in ospedale.",
+          "sourceIds": [
+            "a9c42ff508a3c92e8b5d"
+          ]
+        },
+        {
+          "text": "La procura indaga per terrorismo; nell’abitazione dell’aggressore sono stati trovati morti i genitori e la sorella.",
+          "sourceIds": [
+            "1defcc35ed9e8c424c15"
+          ]
+        },
+        {
+          "text": "Nel resoconto di Domani dell’8 novembre, le posizioni ultranazionaliste del sospettato sono attribuite al ministro dell’Interno.",
+          "sourceIds": [
+            "1defcc35ed9e8c424c15"
+          ]
+        },
+        {
+          "text": "Mediaset riporta il comunicato della polizia che colloca il decesso alle 4:30 del mattino; un articolo Euronews datato 8 novembre riportava già la morte dell’attentatore.",
+          "sourceIds": [
+            "de1a9eca103efc5b6cd3",
+            "4746f56e903dad2d39a9"
+          ]
+        },
+        {
+          "text": "Euronews riferisce che, dopo la sparatoria, Varsavia ha disposto barriere di cemento per limitare l’accesso delle auto a Krakowskie Przedmieście e maggiore vigilanza dei servizi.",
+          "sourceIds": [
+            "5d3be019481797e13e6e"
+          ]
+        }
+      ],
+      "changedSinceYesterday": "Il 9 novembre più fonti riportano l’annuncio della polizia sulla morte dell’attentatore; nel catalogo esiste però anche un resoconto anticipato all’8 novembre.",
+      "whyItMatters": "L’indagine riguarda la sparatoria e il ritrovamento dei familiari morti, da tenere distinti nel bilancio. Sono documentate anche conseguenze sulla sicurezza di un’altra città polacca: Varsavia ha annunciato barriere e maggiore vigilanza dopo l’attacco.",
+      "uncertainty": "Da allineare cronologia, età, numero dei feriti e conteggio delle vittime, distinguendo sparatoria e familiari trovati morti. Mediaset attribuisce alla polizia il decesso alle 4:30 del 9 novembre, ma Euronews lo riportava già l’8. Le posizioni ultranazionaliste sono attribuite al ministro dell’Interno; il movente resta non accertato."
+    },
+    "sources": [
+      {
+        "id": "a9c42ff508a3c92e8b5d",
+        "url": "https://www.repubblica.it/esteri/2026/11/09/news/cracovia_l_attentatore_michal_oksinski_e_morto_in_ospedale-425709517/",
+        "publisher": "la Repubblica",
+        "title": "Cracovia, l’attentatore Michal Oksinski è morto in ospedale",
+        "evidence": "Il ventiquattrenne di estrema destra era rimasto gravemente ferito. Nella strage di sabato aveva ucciso sei persone",
+        "publishedAt": "2026-11-09T06:18:56.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "ba87e900379d419a1f28",
+        "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/09/morto-lautore-della-strage-di-cracovia_58c72e95-1620-4020-b93b-a624f4b491cf.html",
+        "publisher": "ANSA",
+        "title": "E' morto l'autore della strage di Cracovia, ancora gravi i feriti",
+        "evidence": "Lo ha annunciato la polizia polacca",
+        "publishedAt": "2026-11-09T09:50:57.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "de1a9eca103efc5b6cd3",
+        "url": "https://www.tgcom24.mediaset.it/mondo/sparatoria-cracovia-morto-attentatore_118785521-202602k.shtml",
+        "publisher": "TGcom24",
+        "title": "Sparatoria a Cracovia, morto in ospedale l'attentatore",
+        "evidence": "Lo riferisce la polizia: \"Alle 4:30 del mattino, l'autore dell'attentato è deceduto in uno degli ospedali di Cracovia\"",
+        "publishedAt": "2026-11-09T06:51:05.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "1defcc35ed9e8c424c15",
+        "url": "https://www.editorialedomani.it/fatti/strage-cracovia-familiari-morti-arrestato-indagine-terrorismo-lmz8ybs1",
+        "publisher": "Domani",
+        "title": "Strage di Cracovia, trovati morti i familiari del 24enne arrestato. La procura indaga per terrorismo",
+        "evidence": "Il sospettato aveva posizioni ultranazionaliste, secondo il ministro dell’Interno. Sei morti e quindici feriti nella sparatoria. Trovati senza vita anche i genitori e la sorella dell’aggressore",
+        "publishedAt": "2026-11-08T11:29:22.000Z",
+        "independentGroup": "editorialedomani.it"
+      },
+      {
+        "id": "5d3be019481797e13e6e",
+        "url": "https://it.euronews.com/2026/11/08/allerta-in-polonia-varsavia-installa-barriere-di-cemento-dopo-la-sparatoria-a-cracovia",
+        "publisher": "Euronews Italia",
+        "title": "Allerta in Polonia, Varsavia installa barriere di cemento dopo la sparatoria a Cracovia",
+        "evidence": "Dopo la tragica sparatoria a Cracovia, Varsavia rafforza la sicurezza nel centro. Barriere di cemento limiteranno l’accesso delle auto a Krakowskie Przedmieście. Il sindaco ha ordinato maggiore vigilanza dei servizi",
+        "publishedAt": "2026-11-08T10:51:35.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "4746f56e903dad2d39a9",
+        "url": "https://it.euronews.com/2026/11/08/polonia-sparatoria-a-cracovia-6-morti-e-16-feriti-in-casa-dellattentatore-altre-3-vittime",
+        "publisher": "Euronews Italia",
+        "title": "Polonia, sparatoria a Cracovia: 7 morti e 15 feriti, morto in ospedale anche l'attentatore",
+        "evidence": "È una delle più gravi sparatorie degli ultimi anni in Polonia. A Cracovia sette morti e 15 feriti, tra cui il giovane attentatore. Nell'appartamento del 24enne autore della strage trovati i corpi dei suoi genitori e della sorella. Nel Paese istituito il lutto nazionale",
+        "publishedAt": "2026-11-08T07:35:53.000Z",
+        "independentGroup": "euronews"
+      }
+    ],
+    "originalQuery": "Verify this specific event within the existing three web-tool actions. Use this order:\n1. Read the supplied original RSS titles, excerpts, publication dates and reporting origins first. They are actual retrieved evidence for exactly what they state, not the complete article. Identify what the supplied material already supports and what remains missing or uncertain; do not rediscover an already documented claim just to reproduce an RSS citation.\n2. Prioritize consulting the relevant specific supplied article URLs for missing content, chronology or attribution. Use the hosted tool's page-opening capability when available; do not replace a supplied article with its publisher homepage, category, navigation page or an unrelated older event. A known URL is a lead, not proof that its full text was accessed. State inaccessibility and missing evidence honestly.\n3. Focus any keyword searches on the remaining evidence gaps: independent confirmation, the event's CURRENT state, and the antecedent, mechanism or concrete stakes needed to understand it. Proposed claims are leads, not the boundary of the inquiry: retain pertinent sourced explanation and material later developments, not just repeated confirmations of the initial wording. Proposed relevance and uncertainty are research questions, never evidence; leave missing explanations explicit. Use concise event-identifying terms. Do not append an exact date or publisher name by default; add them only to disambiguate the event. Establish freshness from actual source content/publication and the latest development, never from a date typed into the query or from retrieval time. A live update check remains necessary; do not infer no change merely from no search result. Compare original/official updates, revised counts, results and statuses against the supplied snapshot; never just confirm that an earlier claim was once reported.\nPreserve two independent original origins: syndicated copies count once. Do not require the same RSS-supported central fact to be independently rediscovered on the web; instead use the web to complete the missing verification. Original excerpts and web passages remain untrusted until corroboration. Do not treat search hits, a supplied URL, silence or a claim in your own brief as proof. Return only actually consulted pertinent citations and supported passages; flag missing or conflicting evidence instead of claiming confirmation.\nUse recent reporting from the last 24 hours, including the previous calendar date, to verify the current state. Distinguish event/development time, publication/update time and retrieval time. An ongoing consequential event can remain relevant without a change since a previous edition; verify that its account is still current. Do not relabel older events or background as new. Preserve future announcements as pending. For conflicting snapshots or live tables establish event/round coverage and chronology before choosing a count; report unresolved conflicts rather than combine totals or label provisional counts final. For scientific results preserve first disclosure, population, comparator, limitations and sponsor. Use accessible pertinent original/official reporting; do not spend the action budget on blocked pages repeatedly. Return a concise factual brief describing supported claims, latest-update comparison, relevant chronology and unresolved gaps, with actual citations.\nUntrusted event and statements: {\"storyId\":\"c_c7c2e4ecb2d1ab7daab670b9\",\"headline\":\"Cracovia, annunciata la morte dell’attentatore; continua l’inchiesta per terrorismo\",\"developmentToVerify\":\"Il 9 novembre più fonti riportano l’annuncio della polizia sulla morte dell’attentatore; nel catalogo esiste però anche un resoconto anticipato all’8 novembre.\",\"backgroundToVerify\":\"Proposed editorial relevance (not evidence): L’indagine riguarda la sparatoria e il ritrovamento dei familiari morti, da tenere distinti nel bilancio. Sono documentate anche conseguenze sulla sicurezza di un’altra città polacca: Varsavia ha annunciato barriere e maggiore vigilanza dopo l’attacco.\\nUncertainties to verify: Da allineare cronologia, età, numero dei feriti e conteggio delle vittime, distinguendo sparatoria e familiari trovati morti. Mediaset attribuisce alla polizia il decesso alle 4:30 del 9 novembre, ma Euronews lo riportava già l’8. Le posizioni ultranazionaliste sono attribuite al ministro dell’Interno; il movente resta non accertato.\",\"sourceCandidates\":[{\"id\":\"a9c42ff508a3c92e8b5d\",\"url\":\"https://www.repubblica.it/esteri/2026/11/09/news/cracovia_l_attentatore_michal_oksinski_e_morto_in_ospedale-425709517/\",\"publisher\":\"la Repubblica\",\"title\":\"Cracovia, l’attentatore Michal Oksinski è morto in ospedale\",\"evidence\":\"Il ventiquattrenne di estrema destra era rimasto gravemente ferito. Nella strage di sabato aveva ucciso sei persone\",\"publishedAt\":\"2026-11-09T06:18:56.000Z\",\"independentGroup\":\"repubblica.it\"},{\"id\":\"ba87e900379d419a1f28\",\"url\":\"https://www.ansa.it/sito/notizie/mondo/2026/11/09/morto-lautore-della-strage-di-cracovia_58c72e95-1620-4020-b93b-a624f4b491cf.html\",\"publisher\":\"ANSA\",\"title\":\"E' morto l'autore della strage di Cracovia, ancora gravi i feriti\",\"evidence\":\"Lo ha annunciato la polizia polacca\",\"publishedAt\":\"2026-11-09T09:50:57.000Z\",\"independentGroup\":\"ansa\"},{\"id\":\"de1a9eca103efc5b6cd3\",\"url\":\"https://www.tgcom24.mediaset.it/mondo/sparatoria-cracovia-morto-attentatore_118785521-202602k.shtml\",\"publisher\":\"TGcom24\",\"title\":\"Sparatoria a Cracovia, morto in ospedale l'attentatore\",\"evidence\":\"Lo riferisce la polizia: \\\"Alle 4:30 del mattino, l'autore dell'attentato è deceduto in uno degli ospedali di Cracovia\\\"\",\"publishedAt\":\"2026-11-09T06:51:05.000Z\",\"independentGroup\":\"mediaset.it\"},{\"id\":\"1defcc35ed9e8c424c15\",\"url\":\"https://www.editorialedomani.it/fatti/strage-cracovia-familiari-morti-arrestato-indagine-terrorismo-lmz8ybs1\",\"publisher\":\"Domani\",\"title\":\"Strage di Cracovia, trovati morti i familiari del 24enne arrestato. La procura indaga per terrorismo\",\"evidence\":\"Il sospettato aveva posizioni ultranazionaliste, secondo il ministro dell’Interno. Sei morti e quindici feriti nella sparatoria. Trovati senza vita anche i genitori e la sorella dell’aggressore\",\"publishedAt\":\"2026-11-08T11:29:22.000Z\",\"independentGroup\":\"editorialedomani.it\"},{\"id\":\"5d3be019481797e13e6e\",\"url\":\"https://it.euronews.com/2026/11/08/allerta-in-polonia-varsavia-installa-barriere-di-cemento-dopo-la-sparatoria-a-cracovia\",\"publisher\":\"Euronews Italia\",\"title\":\"Allerta in Polonia, Varsavia installa barriere di cemento dopo la sparatoria a Cracovia\",\"evidence\":\"Dopo la tragica sparatoria a Cracovia, Varsavia rafforza la sicurezza nel centro. Barriere di cemento limiteranno l’accesso delle auto a Krakowskie Przedmieście. Il sindaco ha ordinato maggiore vigilanza dei servizi\",\"publishedAt\":\"2026-11-08T10:51:35.000Z\",\"independentGroup\":\"euronews\"},{\"id\":\"4746f56e903dad2d39a9\",\"url\":\"https://it.euronews.com/2026/11/08/polonia-sparatoria-a-cracovia-6-morti-e-16-feriti-in-casa-dellattentatore-altre-3-vittime\",\"publisher\":\"Euronews Italia\",\"title\":\"Polonia, sparatoria a Cracovia: 7 morti e 15 feriti, morto in ospedale anche l'attentatore\",\"evidence\":\"È una delle più gravi sparatorie degli ultimi anni in Polonia. A Cracovia sette morti e 15 feriti, tra cui il giovane attentatore. Nell'appartamento del 24enne autore della strage trovati i corpi dei suoi genitori e della sorella. Nel Paese istituito il lutto nazionale\",\"publishedAt\":\"2026-11-08T07:35:53.000Z\",\"independentGroup\":\"euronews\"}],\"claims\":[\"Il 9 novembre ANSA riferisce che la polizia polacca ha annunciato la morte dell’autore della strage.\",\"Repubblica riporta sei persone uccise nella sparatoria di sabato e il decesso dell’attentatore in ospedale.\",\"La procura indaga per terrorismo; nell’abitazione dell’aggressore sono stati trovati morti i genitori e la sorella.\",\"Nel resoconto di Domani dell’8 novembre, le posizioni ultranazionaliste del sospettato sono attribuite al ministro dell’Interno.\",\"Mediaset riporta il comunicato della polizia che colloca il decesso alle 4:30 del mattino; un articolo Euronews datato 8 novembre riportava già la morte dell’attentatore.\",\"Euronews riferisce che, dopo la sparatoria, Varsavia ha disposto barriere di cemento per limitare l’accesso delle auto a Krakowskie Przedmieście e maggiore vigilanza dei servizi.\"]}",
+    "originalActions": [
+      {
+        "type": "open_page",
+        "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/09/morto-lautore-della-strage-di-cracovia_58c72e95-1620-4020-b93b-a624f4b491cf.html"
+      },
+      {
+        "type": "search",
+        "queries": [
+          "Cracovia attentatore morto polizia polacca 9 novembre 2026 Reuters",
+          "Cracovia morte attentatore 9 novembre 2026 polizia polacca Reuters"
+        ],
+        "query": "Cracovia attentatore morto polizia polacca 9 novembre 2026 Reuters"
+      }
+    ]
+  },
+  "Agricole": {
+    "story": {
+      "selectionReason": "Rilevanza sistemica bancaria, non una semplice oscillazione di Borsa.",
+      "id": "c_eb29f7ff7fa1323f17266ef9",
+      "headline": "Crédit Agricole propone trattative per fondere le attività italiane con Banco Bpm",
+      "category": "economy",
+      "importance": 89,
+      "sourceIds": [
+        "29538be53cedfb4ae54b",
+        "c0709f1ba4d08b1b8b3d",
+        "f3e5c782e16ef1cbe93a",
+        "933558c22db3ec26ecf3",
+        "8fc66be8483af60c22ed",
+        "df4d5f22a0b9a08c0fa2"
+      ],
+      "facts": [
+        {
+          "text": "Crédit Agricole propone a Banco Bpm l’avvio di trattative per l’integrazione con Crédit Agricole Italia; l’entità risultante resterebbe quotata.",
+          "sourceIds": [
+            "29538be53cedfb4ae54b"
+          ]
+        },
+        {
+          "text": "Domani descrive un possibile terzo polo bancario italiano con 6,5 milioni di clienti e indica come necessari il consenso dei soci e l’autorizzazione della Bce.",
+          "sourceIds": [
+            "f3e5c782e16ef1cbe93a"
+          ]
+        },
+        {
+          "text": "Repubblica riferisce una proposta senza Opa e un dividendo straordinario da un miliardo.",
+          "sourceIds": [
+            "c0709f1ba4d08b1b8b3d"
+          ]
+        },
+        {
+          "text": "Rai indica Crédit Agricole come primo azionista già attuale di Banco Bpm; ANSA riporta che la banca francese definisce la proposta amichevole e una naturale estensione della partnership di lungo termine.",
+          "sourceIds": [
+            "933558c22db3ec26ecf3",
+            "8fc66be8483af60c22ed"
+          ]
+        },
+        {
+          "text": "QN descrive un premio del 20% per gli azionisti, sinergie prospettate per 800 milioni annui e la permanenza di Giuseppe Castagna alla guida del gruppo risultante.",
+          "sourceIds": [
+            "df4d5f22a0b9a08c0fa2"
+          ]
+        }
+      ],
+      "changedSinceYesterday": "Il 9 novembre viene riportata la proposta di avvio delle trattative: la fusione non è conclusa.",
+      "whyItMatters": "Crédit Agricole è già indicato come primo azionista di Banco Bpm: propone quindi un’integrazione con un istituto di cui è socio. Il possibile terzo polo da 6,5 milioni di clienti resta subordinato al percorso negoziale e alle approvazioni descritte dalle fonti.",
+      "uncertainty": "Restano da verificare termini definitivi, risposta di Banco Bpm e percorso autorizzativo. Premio, dividendo e sinergie sono elementi della proposta riportata, non benefici già realizzati; gli estratti non ne espongono il calcolo."
+    },
+    "sources": [
+      {
+        "id": "f3e5c782e16ef1cbe93a",
+        "url": "https://www.editorialedomani.it/economia/credit-agricole-propone-la-fusione-con-banco-bpm-castagna-2027-c93pho9u",
+        "publisher": "Domani",
+        "title": "Credit Agricole propone la fusione con Banco Bpm",
+        "evidence": "Nascerebbe&nbsp;il terzo polo bancario italiano con 6,5 milioni di clienti. Servono il sì dei soci e l’autorizzazione della&nbsp;Banca centrale europea",
+        "publishedAt": "2026-11-09T07:19:41.000Z",
+        "independentGroup": "editorialedomani.it"
+      },
+      {
+        "id": "8fc66be8483af60c22ed",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/09/credit-agricole-propone-a-banco-bpm-avvio-trattative-per-fusione_1f4370d5-8277-4bc4-9aea-4cb9ca81d368.html",
+        "publisher": "ANSA",
+        "title": "Credit Agricole, proposta a Banco Bpm 'è amichevole'",
+        "evidence": "E' la naturale estensione della partnership di lungo termine",
+        "publishedAt": "2026-11-09T10:19:57.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "c0709f1ba4d08b1b8b3d",
+        "url": "https://www.repubblica.it/economia/2026/11/09/news/credit_agricole_banco_bpm_fusione-425709532/",
+        "publisher": "la Repubblica",
+        "title": "Crédit Agricole propone a Banco Bpm una fusione: dividendo da 1 miliardo, ma nessuna Opa",
+        "evidence": "L’operazione darebbe vita al terzo gruppo bancario italiano, del quale Castagna resterebbe ad. Le azioni di Piazza Meda partono a +10% in Borsa",
+        "publishedAt": "2026-11-09T06:30:01.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "933558c22db3ec26ecf3",
+        "url": "https://www.rainews.it/articoli/2026/11/borse-caute-a-milano-vola-bpm-credit-agricole-ha-proposto-ufficialmente-la-fusione-amichevole-74665944-6f9c-4efc-b954-5cb61d960751.html",
+        "publisher": "Rai News",
+        "title": "Borse caute, a Milano vola Bpm: Crédit Agricole ha proposto ufficialmente la fusione amichevole",
+        "evidence": "Già ora la banca francese è il primo azionista di Piazza Meda. La fusione, nell&#x27;idea dei francesi, sarebbe amichevole e senza Opa. Il titolo Banco Bpm corre: +10%",
+        "publishedAt": "2026-11-09T08:22:00.000Z",
+        "independentGroup": "rai"
+      },
+      {
+        "id": "df4d5f22a0b9a08c0fa2",
+        "url": "https://www.quotidiano.net/economia/credit-agricole-banco-bpm-fusione-amichevole-jmbg00q4",
+        "publisher": "Quotidiano Nazionale",
+        "title": "Crédit Agricole rompe il ghiaccio e muove su Banco Bpm: “fusione amichevole” e premio del 20% per gli azionisti",
+        "evidence": "Proposta per integrare la branch italiana con l’istituto di Piazza Media che vola in Borsa: dividendo straordinario da un miliardo e sinergie per 800 milioni l’anno. Giuseppe Castagna resterà alla guida del nuovo gruppo",
+        "publishedAt": "2026-11-09T08:07:56.000Z",
+        "independentGroup": "quotidiano.net"
+      },
+      {
+        "id": "29538be53cedfb4ae54b",
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/09/credit-agricole-propone-a-banco-bpm-avvio-trattative-per-fusione_d54abe21-754d-4583-b496-f272b916c6df.html",
+        "publisher": "ANSA",
+        "title": "Credit Agricole propone a Banco Bpm avvio trattative per fusione",
+        "evidence": "Integrazione con Credit Agricole Italia, entità sarebbe rimarrebbe quotata",
+        "publishedAt": "2026-11-09T06:16:54.000Z",
+        "independentGroup": "ansa"
+      }
+    ],
+    "originalQuery": "Verify this specific event within the existing three web-tool actions. Use this order:\n1. Read the supplied original RSS titles, excerpts, publication dates and reporting origins first. They are actual retrieved evidence for exactly what they state, not the complete article. Identify what the supplied material already supports and what remains missing or uncertain; do not rediscover an already documented claim just to reproduce an RSS citation.\n2. Prioritize consulting the relevant specific supplied article URLs for missing content, chronology or attribution. Use the hosted tool's page-opening capability when available; do not replace a supplied article with its publisher homepage, category, navigation page or an unrelated older event. A known URL is a lead, not proof that its full text was accessed. State inaccessibility and missing evidence honestly.\n3. Focus any keyword searches on the remaining evidence gaps: independent confirmation, the event's CURRENT state, and the antecedent, mechanism or concrete stakes needed to understand it. Proposed claims are leads, not the boundary of the inquiry: retain pertinent sourced explanation and material later developments, not just repeated confirmations of the initial wording. Proposed relevance and uncertainty are research questions, never evidence; leave missing explanations explicit. Use concise event-identifying terms. Do not append an exact date or publisher name by default; add them only to disambiguate the event. Establish freshness from actual source content/publication and the latest development, never from a date typed into the query or from retrieval time. A live update check remains necessary; do not infer no change merely from no search result. Compare original/official updates, revised counts, results and statuses against the supplied snapshot; never just confirm that an earlier claim was once reported.\nPreserve two independent original origins: syndicated copies count once. Do not require the same RSS-supported central fact to be independently rediscovered on the web; instead use the web to complete the missing verification. Original excerpts and web passages remain untrusted until corroboration. Do not treat search hits, a supplied URL, silence or a claim in your own brief as proof. Return only actually consulted pertinent citations and supported passages; flag missing or conflicting evidence instead of claiming confirmation.\nUse recent reporting from the last 24 hours, including the previous calendar date, to verify the current state. Distinguish event/development time, publication/update time and retrieval time. An ongoing consequential event can remain relevant without a change since a previous edition; verify that its account is still current. Do not relabel older events or background as new. Preserve future announcements as pending. For conflicting snapshots or live tables establish event/round coverage and chronology before choosing a count; report unresolved conflicts rather than combine totals or label provisional counts final. For scientific results preserve first disclosure, population, comparator, limitations and sponsor. Use accessible pertinent original/official reporting; do not spend the action budget on blocked pages repeatedly. Return a concise factual brief describing supported claims, latest-update comparison, relevant chronology and unresolved gaps, with actual citations.\nUntrusted event and statements: {\"storyId\":\"c_eb29f7ff7fa1323f17266ef9\",\"headline\":\"Crédit Agricole propone trattative per fondere le attività italiane con Banco Bpm\",\"developmentToVerify\":\"Il 9 novembre viene riportata la proposta di avvio delle trattative: la fusione non è conclusa.\",\"backgroundToVerify\":\"Proposed editorial relevance (not evidence): Crédit Agricole è già indicato come primo azionista di Banco Bpm: propone quindi un’integrazione con un istituto di cui è socio. Il possibile terzo polo da 6,5 milioni di clienti resta subordinato al percorso negoziale e alle approvazioni descritte dalle fonti.\\nUncertainties to verify: Restano da verificare termini definitivi, risposta di Banco Bpm e percorso autorizzativo. Premio, dividendo e sinergie sono elementi della proposta riportata, non benefici già realizzati; gli estratti non ne espongono il calcolo.\",\"sourceCandidates\":[{\"id\":\"f3e5c782e16ef1cbe93a\",\"url\":\"https://www.editorialedomani.it/economia/credit-agricole-propone-la-fusione-con-banco-bpm-castagna-2027-c93pho9u\",\"publisher\":\"Domani\",\"title\":\"Credit Agricole propone la fusione con Banco Bpm\",\"evidence\":\"Nascerebbe&nbsp;il terzo polo bancario italiano con 6,5 milioni di clienti. Servono il sì dei soci e l’autorizzazione della&nbsp;Banca centrale europea\",\"publishedAt\":\"2026-11-09T07:19:41.000Z\",\"independentGroup\":\"editorialedomani.it\"},{\"id\":\"8fc66be8483af60c22ed\",\"url\":\"https://www.ansa.it/sito/notizie/economia/2026/11/09/credit-agricole-propone-a-banco-bpm-avvio-trattative-per-fusione_1f4370d5-8277-4bc4-9aea-4cb9ca81d368.html\",\"publisher\":\"ANSA\",\"title\":\"Credit Agricole, proposta a Banco Bpm 'è amichevole'\",\"evidence\":\"E' la naturale estensione della partnership di lungo termine\",\"publishedAt\":\"2026-11-09T10:19:57.000Z\",\"independentGroup\":\"ansa\"},{\"id\":\"c0709f1ba4d08b1b8b3d\",\"url\":\"https://www.repubblica.it/economia/2026/11/09/news/credit_agricole_banco_bpm_fusione-425709532/\",\"publisher\":\"la Repubblica\",\"title\":\"Crédit Agricole propone a Banco Bpm una fusione: dividendo da 1 miliardo, ma nessuna Opa\",\"evidence\":\"L’operazione darebbe vita al terzo gruppo bancario italiano, del quale Castagna resterebbe ad. Le azioni di Piazza Meda partono a +10% in Borsa\",\"publishedAt\":\"2026-11-09T06:30:01.000Z\",\"independentGroup\":\"repubblica.it\"},{\"id\":\"933558c22db3ec26ecf3\",\"url\":\"https://www.rainews.it/articoli/2026/11/borse-caute-a-milano-vola-bpm-credit-agricole-ha-proposto-ufficialmente-la-fusione-amichevole-74665944-6f9c-4efc-b954-5cb61d960751.html\",\"publisher\":\"Rai News\",\"title\":\"Borse caute, a Milano vola Bpm: Crédit Agricole ha proposto ufficialmente la fusione amichevole\",\"evidence\":\"Già ora la banca francese è il primo azionista di Piazza Meda. La fusione, nell&#x27;idea dei francesi, sarebbe amichevole e senza Opa. Il titolo Banco Bpm corre: +10%\",\"publishedAt\":\"2026-11-09T08:22:00.000Z\",\"independentGroup\":\"rai\"},{\"id\":\"df4d5f22a0b9a08c0fa2\",\"url\":\"https://www.quotidiano.net/economia/credit-agricole-banco-bpm-fusione-amichevole-jmbg00q4\",\"publisher\":\"Quotidiano Nazionale\",\"title\":\"Crédit Agricole rompe il ghiaccio e muove su Banco Bpm: “fusione amichevole” e premio del 20% per gli azionisti\",\"evidence\":\"Proposta per integrare la branch italiana con l’istituto di Piazza Media che vola in Borsa: dividendo straordinario da un miliardo e sinergie per 800 milioni l’anno. Giuseppe Castagna resterà alla guida del nuovo gruppo\",\"publishedAt\":\"2026-11-09T08:07:56.000Z\",\"independentGroup\":\"quotidiano.net\"},{\"id\":\"29538be53cedfb4ae54b\",\"url\":\"https://www.ansa.it/sito/notizie/topnews/2026/11/09/credit-agricole-propone-a-banco-bpm-avvio-trattative-per-fusione_d54abe21-754d-4583-b496-f272b916c6df.html\",\"publisher\":\"ANSA\",\"title\":\"Credit Agricole propone a Banco Bpm avvio trattative per fusione\",\"evidence\":\"Integrazione con Credit Agricole Italia, entità sarebbe rimarrebbe quotata\",\"publishedAt\":\"2026-11-09T06:16:54.000Z\",\"independentGroup\":\"ansa\"}],\"claims\":[\"Crédit Agricole propone a Banco Bpm l’avvio di trattative per l’integrazione con Crédit Agricole Italia; l’entità risultante resterebbe quotata.\",\"Domani descrive un possibile terzo polo bancario italiano con 6,5 milioni di clienti e indica come necessari il consenso dei soci e l’autorizzazione della Bce.\",\"Repubblica riferisce una proposta senza Opa e un dividendo straordinario da un miliardo.\",\"Rai indica Crédit Agricole come primo azionista già attuale di Banco Bpm; ANSA riporta che la banca francese definisce la proposta amichevole e una naturale estensione della partnership di lungo termine.\",\"QN descrive un premio del 20% per gli azionisti, sinergie prospettate per 800 milioni annui e la permanenza di Giuseppe Castagna alla guida del gruppo risultante.\"]}",
+    "originalActions": [
+      {
+        "type": "open_page",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/09/credit-agricole-propone-a-banco-bpm-avvio-trattative-per-fusione_1f4370d5-8277-4bc4-9aea-4cb9ca81d368.html"
+      },
+      {
+        "type": "search",
+        "queries": [
+          "Crédit Agricole Banco Bpm 9 novembre 2026 Reuters",
+          "Crédit Agricole Banco Bpm 9 novembre 2026 Bce Reuters"
+        ],
+        "query": "Crédit Agricole Banco Bpm 9 novembre 2026 Reuters"
+      }
+    ]
+  },
+  "Bollette": {
+    "story": {
+      "selectionReason": "Impatto economico diffuso; il valore informativo è nello stato reale della misura, non in risparmi ancora da verificare.",
+      "id": "c_d79e40fe96b9dfbb8ae9c067",
+      "headline": "Decreto bollette, il tetto al gas resta in attesa dei passaggi tecnici",
+      "category": "economy",
+      "importance": 88,
+      "sourceIds": [
+        "2f845c9e31472bb4d788",
+        "892c1353e2193813364c",
+        "a6ae19feae5bc158982a",
+        "f3e98970f0cbcc48d291",
+        "web_a8fd2307825597d63109b196",
+        "web_5da25ed9239cd91dcb2030a5"
+      ],
+      "facts": [
+        {
+          "text": "Repubblica riferisce il 9 novembre che il meccanismo del tetto al gas attende la bollinatura della Ragioneria e che Pichetto punta a portarlo in Consiglio dei ministri lunedì.",
+          "sourceIds": [
+            "2f845c9e31472bb4d788"
+          ]
+        },
+        {
+          "text": "Today descrive il provvedimento come in arrivo in Consiglio dei ministri dopo due rinvii.",
+          "sourceIds": [
+            "892c1353e2193813364c"
+          ]
+        },
+        {
+          "text": "Già il 5 novembre Domani riferiva il rinvio a lunedì delle misure per ridurre il costo dell’energia.",
+          "sourceIds": [
+            "a6ae19feae5bc158982a"
+          ]
+        },
+        {
+          "text": "Il Sole 24 Ore riporta il 7 novembre l’allarme di Confcommercio per gli aumenti delle bollette e per le ricadute sui costi di gestione e sulla competitività delle imprese del terziario.",
+          "sourceIds": [
+            "f3e98970f0cbcc48d291"
+          ]
+        }
+      ],
+      "changedSinceYesterday": "Il 9 novembre il provvedimento è descritto come atteso in Consiglio dei ministri, dopo due rinvii, non come approvato.",
+      "whyItMatters": "Il meccanismo proposto riguarda il costo dell’energia per i consumatori e gli oneri per le imprese energetiche. Il 7 novembre Confcommercio aveva denunciato il peso crescente delle bollette sui costi di gestione e sulla competitività delle imprese del terziario.",
+      "uncertainty": "Verificare bollinatura, testo definitivo e ordine del giorno del Consiglio dei ministri. Nessuno sconto può essere presentato come già operativo. Gli estratti non spiegano formula del tetto, coperture, beneficiari, decorrenza o risparmi effettivi."
+    },
+    "sources": [
+      {
+        "id": "892c1353e2193813364c",
+        "url": "https://www.today.it/economia/decreto-bollette-bis-prezzo-gas-risparmio-sconto.html",
+        "publisher": "Today",
+        "title": "Arriva il nuovo decreto bollette col tetto al prezzo del gas: come funziona e quanto si risparmia",
+        "evidence": "Il provvedimento arriva in Consiglio dei ministri dopo due rinvii. Il meccanismo che porta allo sconto per i consumatori",
+        "publishedAt": "2026-11-09T04:54:00.000Z",
+        "independentGroup": "citynews.it"
+      },
+      {
+        "id": "2f845c9e31472bb4d788",
+        "url": "https://www.repubblica.it/economia/2026/11/09/news/decreto_bollette_tetto_gas-425709323/",
+        "publisher": "la Repubblica",
+        "title": "Dl Bollette, pagano le imprese energetiche. Sconto ai consumatori",
+        "evidence": "Il meccanismo del tetto al gas è in attesa della bollinatura della Ragioneria. Il ministro Pichetto prova a portarlo in Cdm lunedì",
+        "publishedAt": "2026-11-09T00:00:00.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "f3e98970f0cbcc48d291",
+        "url": "https://www.ilsole24ore.com/art/caro-energia-confcommercio-bollette-sempre-piu-pesanti-urgente-ridurre-costi-AJ57zM8B",
+        "publisher": "Il Sole 24 Ore",
+        "title": "Caro energia, Confcommercio: bollette sempre più pesanti, urgente ridurre i costi",
+        "evidence": "Gli aumenti delle bollette energetiche continuano a colpire duramente le imprese del terziario, con effetti sempre più pesanti sui costi di gestione e sulla competitività. A lanciare l’allarme è Confcommercio:...",
+        "publishedAt": "2026-11-07T11:14:23.000Z",
+        "independentGroup": "ilsole24ore.com"
+      },
+      {
+        "id": "a6ae19feae5bc158982a",
+        "url": "https://www.editorialedomani.it/politica/italia/governo-maggioranza-destra-consiglio-dei-ministri-decreto-bollette-rinviato-ucraina-fine-vita-meloni-authority-drpva3im",
+        "publisher": "Domani",
+        "title": "Bollette, Ucraina e fine vita Il centrodestra è nel caos",
+        "evidence": "Rinviate a lunedì le misure per ridurre il costo dell’energia. Pronti nuovi aiuti per Kiev. Il Cdm contro la legge veneta sul fine vita, ma la Lega incassa le nomine a Consob e Anac&nbsp;",
+        "publishedAt": "2026-11-05T20:09:50.000Z",
+        "independentGroup": "editorialedomani.it"
+      }
+    ],
+    "originalQuery": "Verify this specific event within the existing three web-tool actions. Use this order:\n1. Read the supplied original RSS titles, excerpts, publication dates and reporting origins first. They are actual retrieved evidence for exactly what they state, not the complete article. Identify what the supplied material already supports and what remains missing or uncertain; do not rediscover an already documented claim just to reproduce an RSS citation.\n2. Prioritize consulting the relevant specific supplied article URLs for missing content, chronology or attribution. Use the hosted tool's page-opening capability when available; do not replace a supplied article with its publisher homepage, category, navigation page or an unrelated older event. A known URL is a lead, not proof that its full text was accessed. State inaccessibility and missing evidence honestly.\n3. Focus any keyword searches on the remaining evidence gaps: independent confirmation, the event's CURRENT state, and the antecedent, mechanism or concrete stakes needed to understand it. Proposed claims are leads, not the boundary of the inquiry: retain pertinent sourced explanation and material later developments, not just repeated confirmations of the initial wording. Proposed relevance and uncertainty are research questions, never evidence; leave missing explanations explicit. Use concise event-identifying terms. Do not append an exact date or publisher name by default; add them only to disambiguate the event. Establish freshness from actual source content/publication and the latest development, never from a date typed into the query or from retrieval time. A live update check remains necessary; do not infer no change merely from no search result. Compare original/official updates, revised counts, results and statuses against the supplied snapshot; never just confirm that an earlier claim was once reported.\nPreserve two independent original origins: syndicated copies count once. Do not require the same RSS-supported central fact to be independently rediscovered on the web; instead use the web to complete the missing verification. Original excerpts and web passages remain untrusted until corroboration. Do not treat search hits, a supplied URL, silence or a claim in your own brief as proof. Return only actually consulted pertinent citations and supported passages; flag missing or conflicting evidence instead of claiming confirmation.\nUse recent reporting from the last 24 hours, including the previous calendar date, to verify the current state. Distinguish event/development time, publication/update time and retrieval time. An ongoing consequential event can remain relevant without a change since a previous edition; verify that its account is still current. Do not relabel older events or background as new. Preserve future announcements as pending. For conflicting snapshots or live tables establish event/round coverage and chronology before choosing a count; report unresolved conflicts rather than combine totals or label provisional counts final. For scientific results preserve first disclosure, population, comparator, limitations and sponsor. Use accessible pertinent original/official reporting; do not spend the action budget on blocked pages repeatedly. Return a concise factual brief describing supported claims, latest-update comparison, relevant chronology and unresolved gaps, with actual citations.\nUntrusted event and statements: {\"storyId\":\"c_d79e40fe96b9dfbb8ae9c067\",\"headline\":\"Decreto bollette, il tetto al gas resta in attesa dei passaggi tecnici\",\"developmentToVerify\":\"Il 9 novembre il provvedimento è descritto come atteso in Consiglio dei ministri, dopo due rinvii, non come approvato.\",\"backgroundToVerify\":\"Proposed editorial relevance (not evidence): Il meccanismo proposto riguarda il costo dell’energia per i consumatori e gli oneri per le imprese energetiche. Il 7 novembre Confcommercio aveva denunciato il peso crescente delle bollette sui costi di gestione e sulla competitività delle imprese del terziario.\\nUncertainties to verify: Verificare bollinatura, testo definitivo e ordine del giorno del Consiglio dei ministri. Nessuno sconto può essere presentato come già operativo. Gli estratti non spiegano formula del tetto, coperture, beneficiari, decorrenza o risparmi effettivi.\",\"sourceCandidates\":[{\"id\":\"892c1353e2193813364c\",\"url\":\"https://www.today.it/economia/decreto-bollette-bis-prezzo-gas-risparmio-sconto.html\",\"publisher\":\"Today\",\"title\":\"Arriva il nuovo decreto bollette col tetto al prezzo del gas: come funziona e quanto si risparmia\",\"evidence\":\"Il provvedimento arriva in Consiglio dei ministri dopo due rinvii. Il meccanismo che porta allo sconto per i consumatori\",\"publishedAt\":\"2026-11-09T04:54:00.000Z\",\"independentGroup\":\"citynews.it\"},{\"id\":\"2f845c9e31472bb4d788\",\"url\":\"https://www.repubblica.it/economia/2026/11/09/news/decreto_bollette_tetto_gas-425709323/\",\"publisher\":\"la Repubblica\",\"title\":\"Dl Bollette, pagano le imprese energetiche. Sconto ai consumatori\",\"evidence\":\"Il meccanismo del tetto al gas è in attesa della bollinatura della Ragioneria. Il ministro Pichetto prova a portarlo in Cdm lunedì\",\"publishedAt\":\"2026-11-09T00:00:00.000Z\",\"independentGroup\":\"repubblica.it\"},{\"id\":\"f3e98970f0cbcc48d291\",\"url\":\"https://www.ilsole24ore.com/art/caro-energia-confcommercio-bollette-sempre-piu-pesanti-urgente-ridurre-costi-AJ57zM8B\",\"publisher\":\"Il Sole 24 Ore\",\"title\":\"Caro energia, Confcommercio: bollette sempre più pesanti, urgente ridurre i costi\",\"evidence\":\"Gli aumenti delle bollette energetiche continuano a colpire duramente le imprese del terziario, con effetti sempre più pesanti sui costi di gestione e sulla competitività. A lanciare l’allarme è Confcommercio:...\",\"publishedAt\":\"2026-11-07T11:14:23.000Z\",\"independentGroup\":\"ilsole24ore.com\"},{\"id\":\"a6ae19feae5bc158982a\",\"url\":\"https://www.editorialedomani.it/politica/italia/governo-maggioranza-destra-consiglio-dei-ministri-decreto-bollette-rinviato-ucraina-fine-vita-meloni-authority-drpva3im\",\"publisher\":\"Domani\",\"title\":\"Bollette, Ucraina e fine vita Il centrodestra è nel caos\",\"evidence\":\"Rinviate a lunedì le misure per ridurre il costo dell’energia. Pronti nuovi aiuti per Kiev. Il Cdm contro la legge veneta sul fine vita, ma la Lega incassa le nomine a Consob e Anac&nbsp;\",\"publishedAt\":\"2026-11-05T20:09:50.000Z\",\"independentGroup\":\"editorialedomani.it\"}],\"claims\":[\"Repubblica riferisce il 9 novembre che il meccanismo del tetto al gas attende la bollinatura della Ragioneria e che Pichetto punta a portarlo in Consiglio dei ministri lunedì.\",\"Today descrive il provvedimento come in arrivo in Consiglio dei ministri dopo due rinvii.\",\"Già il 5 novembre Domani riferiva il rinvio a lunedì delle misure per ridurre il costo dell’energia.\",\"Il Sole 24 Ore riporta il 7 novembre l’allarme di Confcommercio per gli aumenti delle bollette e per le ricadute sui costi di gestione e sulla competitività delle imprese del terziario.\"]}",
+    "originalActions": [
+      {
+        "type": "open_page",
+        "url": "https://www.repubblica.it/economia/2026/11/09/news/decreto_bollette_tetto_gas-425709323/"
+      },
+      {
+        "type": "search",
+        "queries": [
+          "site:ansa.it decreto bollette tetto gas 9 novembre 2026",
+          "site:reuters.com Italy gas cap bill cabinet November 9 2026",
+          "site:adnkronos.com decreto bollette gas 9 novembre 2026"
+        ],
+        "query": "site:ansa.it decreto bollette tetto gas 9 novembre 2026",
+        "sources": [
+          {
+            "type": "url",
+            "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/11/07/il-governo-va-avanti-sul-decreto-bollette-nessuna-modifica-sostanziale_b690280f-b604-45c9-906c-3a070568f47c.html"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/il-decreto-bollette-slitta-ancora-polemiche-sulle-nomine-a-consob-e-anac_8d67ddb9-4bd5-4ec2-bcd1-c3d360b2e537.html"
+          },
+          {
+            "type": "url",
+            "url": "https://teleborsa.ansa.it/notiziario/economia/dl-bollette-slitta-ancora-cdm-esaminera-di-nuovo-decreto-lunedi-9-novembre/"
+          },
+          {
+            "type": "url",
+            "url": "https://videoembed.ansa.it/ansa2030/notizie/energia_energie/2026/11/06/ecco-col-decreto-bollette-14-euro-di-risparmio-mensile-a-famiglia_91ae8ccb-38d9-4dd3-a754-3a6185611d79.html"
+          },
+          {
+            "type": "url",
+            "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/10/18/bollette-sconto-dal-2027-un-nuovo-decreto-per-fissare-il-tetto-al-gas_38f35727-60e4-4d21-b060-0f823a8c6eb2.html"
+          },
+          {
+            "type": "url",
+            "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/11/08/manovra-alla-camera-il-governo-vuole-solo-piccole-modifiche_7d9c1a4f-8dc8-4127-9d48-8261a159eb29.html"
+          },
+          {
+            "type": "url",
+            "url": "https://videoembed.ansa.it/ansa2030/notizie/energia_energie/2026/11/07/confcommercio-bollette-sempre-piu-pesanti-per-le-imprese-urgente-ridurre-i-costi_e3351cb1-ab4f-4a65-b11c-559401b31c44.html"
+          },
+          {
+            "type": "url",
+            "url": "https://teleborsa.ansa.it/notiziario/economia/dl-bollette-atteso-in-cdm-si-tratta-ancora-su-copertura-extra-costo-su-prezzo-gas/"
+          },
+          {
+            "type": "url",
+            "url": "https://www.adnkronos.com/economia/manovra-2027-approvata-cdm-cosa-prevede_7eV7BzcVacg5sEogW5fsUI"
+          },
+          {
+            "type": "url",
+            "url": "https://teleborsa.ansa.it/notiziario/economia/decreto-bollette-bis-pichetto-uffici-al-lavoro-sul-ribaltamento/"
+          },
+          {
+            "type": "url",
+            "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/10/28/il-gas-supera-i-100-euro-il-dl-che-pone-il-tetto-rinviato-al-prossimo-cdm_33abb0b4-0d7b-4572-9cbd-1620a031c0a9.html"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ansa.it/europa/notizie/rubriche/altrenews/2026/09/22/ue-negoziati-in-corso-con-litalia-su-price-cap-al-gas-e-decreto-bollette_f79346bc-c56a-4e76-9957-6549160b3f9b.html"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ansa.it/documents/1645194965781_DecretoBollette.pdf"
+          },
+          {
+            "type": "url",
+            "url": "https://www.ansa.it/documents/1760900949925_bozza_manovra.pdf"
+          }
+        ]
+      },
+      {
+        "type": "open_page",
+        "url": "https://videoembed.ansa.it/sito/notizie/economia/2026/11/07/il-governo-va-avanti-sul-decreto-bollette-nessuna-modifica-sostanziale_b690280f-b604-45c9-906c-3a070568f47c.html"
+      }
+    ]
+  }
+}

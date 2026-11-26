@@ -2,7 +2,7 @@
   "version": 1,
   "firstEditionDate": "2026-10-24",
   "productionDriver": "launchd",
-  "editorialModel": "gpt-5.4",
+  "editorialModel": "gpt-5.4-mini",
   "publicationDriver": "chatgpt-work",
   "product": {
     "edition": "it",
@@ -12,9 +12,8 @@
     "presenters": 1,
     "productionStandard": "cdaily-v1",
     "productionMode": "full",
-    "textReviewMode": "manual",
-    "productionTime": "07:30",
-    "publishTime": "08:15",
+    "textReviewMode": "ai",
+    "productionTime": "06:30",
     "timezone": "Europe/Rome",
     "enabled": true,
     "automatic": true,
@@ -26,6 +25,6 @@
       "spotify"
     ],
     "siteFirst": true,
-    "editorialProfile": "italia-morning-v2"
+    "editorialProfile": "italia-events-v3"
   }
 }

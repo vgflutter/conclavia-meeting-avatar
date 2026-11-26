@@ -1,0 +1,769 @@
+{
+  "provenance": {
+    "jobId": "f724ad8bfeac4521005e2aeb",
+    "scriptSha256": "e150fb562c50c6f254584dd44cfef84242bfe51471e57725930e274430512efe",
+    "note": "Exact saved script, source ledger, story metadata and raw patch responses. Dossier/report/reserves omitted only from this offline patch-boundary fixture, never promoted as new A/B approval."
+  },
+  "product": {
+    "edition": "it",
+    "name": "Conclavia Daily · Italia",
+    "language": "it",
+    "seconds": 300,
+    "presenters": 1,
+    "editorialProfile": "italia-events-v3",
+    "textReviewMode": "manual",
+    "siteFirst": true,
+    "productionMode": "full",
+    "productionStandard": "cdaily-v1",
+    "productionTime": "06:45",
+    "publicationDriver": "chatgpt-work",
+    "publishTime": "08:15",
+    "timezone": "Europe/Rome",
+    "enabled": true,
+    "automatic": true,
+    "platforms": [
+      "youtube",
+      "instagram",
+      "tiktok",
+      "spotify"
+    ]
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "9ffd1824cd7570cbdae5",
+        "url": "https://www.agi.it/cronaca/news/2026-11-05/allarme-bomba-voli-italia-dirottati-39889129/",
+        "publisher": "AGI",
+        "title": "Massima allerta nei cieli: allarmi bomba su 25 voli europei, sei interessano gli scali italiani",
+        "evidence": "AGI -&nbsp; Aerei scortati dai caccia, voli deviati, passeggeri fatti scendere e velivoli perquisiti dagli artificieri. Una nuova ondata di falsi allarmi bomba ha coinvolto almeno 25 voli in Europa , facendo scattare dispositivi di sicurezza in diversi Paesi e spingendo la Commissione europea ad attivare il meccanismo di condivisione delle informazioni sulla sicurezza aerea. Nessun ordigno è stato trovato e non sono stati individuati i responsabili. L'emergenza si fa ancora più pesante per l'Italia: oltre a un&nbsp; volo Milano-Varsavia dirottato in Austria e ai due aerei diretti a Roma, fonti qualificate confermano altri due allarmi bomba su voli arrivati all'aeroporto di Milano Malpensa. Un aereo è stato scortato all'aeroporto di Roma Fiumicino dai jet dell'Aeronautica militare italiana, mentre un volo da Varsavia a Bruxelles è atterrato dopo una \"potenziale minaccia alla sicurezza\". I",
+        "publishedAt": "2026-11-05T17:11:19.000Z",
+        "independentGroup": "agi"
+      },
+      {
+        "id": "96849e69efe55d77a4ad",
+        "url": "https://www.open.online/2026/11/05/cpr-nuova-direttiva-piantedosi-visita-medica-trattenimento/",
+        "publisher": "Open",
+        "title": "Cpr, arriva una nuova direttiva. Piantedosi: Il parere medico non salverà più dal trattenimento",
+        "evidence": "L'obiettivo del ministro dell'Interno è quello di «garantire la massima tutela della salute dei migranti evitando, allo stesso tempo, che valutazioni influenzate solo da pregiudizi ideologici ostacolino le procedure di rimpatrio». E questa non è l'unica novità L'articolo Cpr, arriva una nuova direttiva. Piantedosi: Il parere medico non salverà più dal trattenimento proviene da Open.",
+        "publishedAt": "2026-11-05T17:51:35.000Z",
+        "independentGroup": "open.online"
+      },
+      {
+        "id": "ae2a6dcbaaa9d540670d",
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/05/piantedosi-il-parere-medico-non-sara-vincolante-per-evitare-il-cpr_72c62fe8-08dc-4099-89a8-5e6d931b4809.html",
+        "publisher": "ANSA",
+        "title": "Piantedosi: 'Il parere medico non sarà vincolante per evitare il Cpr'",
+        "evidence": "'La nuova direttiva evita valutazioni influenzate solo da pregiudizi ideologici'",
+        "publishedAt": "2026-11-05T17:50:07.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "626c2cda41c24fadc43f",
+        "url": "https://www.istat.it/comunicato-stampa/commercio-al-dettaglio-settembre-2026/",
+        "publisher": "Istat",
+        "title": "Commercio al dettaglio &#8211; Settembre 2026",
+        "evidence": "A settembre 2026 le vendite al dettaglio aumentano dello 0,1% su agosto e dell'1,6% su base annua",
+        "publishedAt": "2026-11-05T09:01:06.000Z",
+        "independentGroup": "istat.it"
+      },
+      {
+        "id": "dccf643340948e3c601a",
+        "url": "https://www.tgcom24.mediaset.it/politica/fine-vita-governo-impugna-legge-veneto_118635589-202602k.shtml",
+        "publisher": "TGcom24",
+        "title": "Il governo impugna la legge del Veneto sul fine vita, Zaia: \"Rivendico la scelta\"",
+        "evidence": "La legge era stata approvata dal Consiglio regionale a guida leghista a settembre",
+        "publishedAt": "2026-11-05T17:42:03.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "7b08fa8c8d67970e59ba",
+        "url": "https://www.ilsole24ore.com/art/fine-vita-governo-impugna-legge-veneto-salvini-non-vota-cdm-calderoli-contrario-AJHFDG6B",
+        "publisher": "Il Sole 24 Ore",
+        "title": "Fine vita, il governo impugna la legge del Veneto: Salvini non vota in Cdm, Calderoli contrario",
+        "evidence": "Il governo ha deciso di impugnare la legge sul fine vita del Veneto , prima Regione amministrata dal centrodestra (il governatore è il leghista Alberto Stefani) a dare il...",
+        "publishedAt": "2026-11-05T17:24:39.000Z",
+        "independentGroup": "ilsole24ore.com"
+      },
+      {
+        "id": "aa54fa95a7c7bd9cfe86",
+        "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/05/nuova-ondata-di-allarmi-bomba-sui-voli-segnalati-da-una-mail-in-italiano._746dfd38-9293-4c05-b2a2-c4fd0d609e5c.html",
+        "publisher": "ANSA",
+        "title": "Nuova ondata di allarmi bomba sui voli, segnalati da una mail in italiano. Informative alle procure",
+        "evidence": "Almeno 18 casi in Europa, otto tra Malpensa, Fiumicino e Malpensa. Due aerei sono stati dirottati",
+        "publishedAt": "2026-11-05T17:37:47.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "f4398d44638d749ef6f0",
+        "url": "https://www.rainews.it/video/2026/11/santiago-pena-presidente-paraguay-dimissioni-scandalo-ueno-bank-7a2d3ccb-fe6c-4989-8b5f-cd3bd261eade.html",
+        "publisher": "Rai News",
+        "title": "Santiago Peña, il presidente del Paraguay, annuncia le dimissioni",
+        "evidence": "Con un video su X il capo dello Stato, vicino al procedimento di impeachment, decide di lasciare la carica. Al centro dei fatti la bancarotta di Ueno Bank",
+        "publishedAt": "2026-11-05T17:07:00.000Z",
+        "independentGroup": "rai"
+      },
+      {
+        "id": "2da03f79deeed98aa327",
+        "url": "https://www.repubblica.it/esteri/2026/11/05/news/paraguay_senza_piu_soldi_in_banca_per_il_crac_della_ueno-425701871/",
+        "publisher": "la Repubblica",
+        "title": "Incubo Paraguay, mezzo Paese si sveglia senza più soldi in banca. Il presidente si dimette",
+        "evidence": "Bloccati conti e carte, impossibile ritirare i soldi o effettuare pagamenti a causa del crac della Ueno. C’è chi potrebbe aver perso tutto. Il passo indietro di Peña, che rischiava l’impeachment",
+        "publishedAt": "2026-11-05T15:23:36.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "f14b918671cdb9b5a2b4",
+        "url": "https://www.adnkronos.com/internazionale/esteri/hegseth-usa-dimissioni-impeachment_3S9FWbKaNAuhihEzQYtsrU",
+        "publisher": "Adnkronos",
+        "title": "Usa, deputato Gop: \"Hegseth può scegliere tra dimissioni e impeachment\"",
+        "evidence": "(Adnkronos) - Per Trump deve rimanere al suo posto, ma conferma sia le lamentele di alleati che una possibile nomina a senatore",
+        "publishedAt": "2026-11-05T17:33:19.000Z",
+        "independentGroup": "adnkronos"
+      },
+      {
+        "id": "e40bf3981d934d78e769",
+        "url": "https://www.adnkronos.com/politica/crosetto-ucraina-italia-armi_4HJuS9jOUdnirN0JGcdvMA",
+        "publisher": "Adnkronos",
+        "title": "Ucraina, Crosetto: \"Pronto nuovo pacchetto di aiuti, Italia rispetta i patti\"",
+        "evidence": "(Adnkronos) - Il ministro al Senato: \"La nostra volontà di raggiungere la pace viene resa più facile dalla possibilità che ha l'Ucraina di resistere\"",
+        "publishedAt": "2026-11-05T17:26:15.000Z",
+        "independentGroup": "adnkronos"
+      },
+      {
+        "id": "a55b00db3b6a5f36cfe9",
+        "url": "https://www.open.online/2026/11/05/ucraina-crosetto-rilancia-aiuti-sfida-lega/",
+        "publisher": "Open",
+        "title": "Ucraina, Crosetto rilancia sugli aiuti e sfida la Lega: «Se era giusto prima, perché è ingiusto adesso?»",
+        "evidence": "Il nuovo pacchetto sarà discusso al Copasir la prossima settimana. Il ministro annuncia la volontà di prorogarli oltre il 2026: «Il governo manterrà la linea». E sugli attacchi ibridi: «C'è qualcuno che ha interesse ad alimentare tensioni» L'articolo Ucraina, Crosetto rilancia sugli aiuti e sfida la Lega: «Se era giusto prima, perché è ingiusto adesso?» proviene da Open.",
+        "publishedAt": "2026-11-05T16:48:28.000Z",
+        "independentGroup": "open.online"
+      },
+      {
+        "id": "a41d64438abb68e20569",
+        "url": "https://www.adnkronos.com/internazionale/esteri/ucraina-italia-armi-crosetto-news_784xxorvvsciPoVwztacjK",
+        "publisher": "Adnkronos",
+        "title": "Ucraina, Crosetto: \"Pronto nuovo pacchetto di aiuti\". Il 10 novembre audizione al Copasir",
+        "evidence": "(Adnkronos) - Il ministro al Senato: \"La nostra volontà di raggiungere la pace viene resa più facile dalla possibilità che ha l'Ucraina di resistere\"",
+        "publishedAt": "2026-11-05T17:01:00.000Z",
+        "independentGroup": "adnkronos"
+      },
+      {
+        "id": "d6c2021a1d3dbc5de35a",
+        "url": "https://www.ilfattoquotidiano.it/2026/11/05/carrello-spesa-vendite-calo-inflazione-notizie/8562041/",
+        "publisher": "Il Fatto Quotidiano",
+        "title": "Con l&#8217;inflazione il carrello della spesa si svuota: a settembre aumenta il valore delle vendite ma le quantità diminuiscono",
+        "evidence": "Con i prezzi alle stelle l’unico modo per risparmiare è ridurre le quantità, anche di cibo. E il carrello della spesa che piano piano si svuota sempre di più. E&#8217; quel che emerge dai dati Istat sulle vendite al dettaglio di settembre, in pratica la fotografia dei consumi degli italiani di fronte ad un’inflazione che [&#8230;] L'articolo Con l&#8217;inflazione il carrello della spesa si svuota: a settembre aumenta il valore delle vendite ma le quantità diminuiscono proviene da Il Fatto Quotidiano .",
+        "publishedAt": "2026-11-05T16:37:34.000Z",
+        "independentGroup": "ilfattoquotidiano.it"
+      },
+      {
+        "id": "b8d2eb67e9e917ba8887",
+        "url": "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/2026/11/05/midterm-i-repubblicani-scaricano-hegseth-possibile-avvio-dellimpeachment.-vance-lavora-alla_41c6d3d5-6a37-40d2-8014-42eb277efc2c.html",
+        "publisher": "ANSA",
+        "title": "Midterm: i repubblicani scaricano Hegseth, Trump a Abc news: 'Intendo mantenerlo al suo posto' - LIVEBLOG",
+        "evidence": "Dopo la disfatta alle elezioni è resa dei conti nei repubblicani. Vance lavora alla 'nuova destra'",
+        "publishedAt": "2026-11-05T17:00:53.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "7df2b5da6e1e5eab49f4",
+        "url": "https://it.euronews.com/2026/11/05/allarme-bomba-sui-voli-dublino-roma-helsinki-roma-e-milano-varsavia",
+        "publisher": "Euronews Italia",
+        "title": "Allarme bomba su almeno 25 aerei in Europa: dirottamenti e bonifiche su vari scali, nessun esplosivo a bordo",
+        "evidence": "Almeno 25 voli dirottati o fatti atterrare in emergenza per allarme bomba, 8 coinvolgono l'Italia. Al momento le autorità bulgare, polacche, ceche, spagnole e italiane non hanno trovato a bordo nessun esplosivo. In vari scali, tra cui Fiumicino, la minaccia rivendicata dallo \"Stato maschile\"",
+        "publishedAt": "2026-11-05T10:11:35.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "069cdb5d675daad8674a",
+        "url": "https://it.euronews.com/2026/11/05/trump-perde-il-congresso-cosa-cambia-per-leuropa-dopo-le-midterm",
+        "publisher": "Euronews Italia",
+        "title": "Trump perde il Congresso: cosa cambia per l’Europa dopo le midterm",
+        "evidence": "I Democratici conquistano il Congresso Usa, segno del rifiuto di Trump. Hacker attaccano banca del sangue francese e frigoriferi di supermercati, alimentando timori di guerra ibrida. Con Reza Pahlavi, voce dell'opposizione iraniana.",
+        "publishedAt": "2026-11-05T07:04:23.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "web_48c1e82afd26a25ae20be9d5",
+        "url": "https://apnews.com/article/eccea1c9a64808b5cd7e6e1d5542084f",
+        "title": "https://apnews.com/article/eccea1c9a64808b5cd7e6e1d5542084f",
+        "publisher": "AP News",
+        "publishedAt": "2026-11-05T15:52:28Z",
+        "evidence": "“Paraguay's lower house voted unanimously Thursday to impeach President Santiago Peña just minutes after he announced his resignation” … “Vice President Pedro Alliana is set to take office as his replacement.”",
+        "independentGroup": "apnews.com"
+      }
+    ],
+    "stories": [
+      {
+        "coverageSeconds": 35,
+        "selectionReason": "Priorità per portata transnazionale e conseguenze immediate; evitare di trasformare le ipotesi investigative in attribuzioni certe.",
+        "id": "c_614f8ae25eb7c8ef263726b0",
+        "headline": "Allarmi bomba sui voli europei, coinvolti anche gli aeroporti italiani",
+        "category": "society",
+        "importance": 94,
+        "sourceIds": [
+          "9ffd1824cd7570cbdae5",
+          "aa54fa95a7c7bd9cfe86",
+          "7df2b5da6e1e5eab49f4"
+        ],
+        "facts": [
+          {
+            "text": "AGI riferisce il 5 novembre di 25 voli europei interessati, sei collegati agli scali italiani.",
+            "sourceIds": [
+              "9ffd1824cd7570cbdae5"
+            ]
+          },
+          {
+            "text": "ANSA segnala informative alle procure e una mail di minaccia in italiano.",
+            "sourceIds": [
+              "aa54fa95a7c7bd9cfe86"
+            ]
+          },
+          {
+            "text": "Euronews riporta deviazioni e bonifiche, senza esplosivi trovati nei casi descritti nell'aggiornamento delle 10:11 UTC.",
+            "sourceIds": [
+              "7df2b5da6e1e5eab49f4"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Il 5 novembre le fonti segnalano minacce, deviazioni e controlli su numerosi voli. I conteggi pubblicati durante la giornata divergono.",
+        "whyItMatters": "L'ondata interessa sicurezza e mobilità dei passeggeri in più Paesi, compresa l'Italia.",
+        "uncertainty": "Da accertare numero definitivo dei voli, autenticità delle rivendicazioni e responsabilità. L'assenza di esplosivi riportata al mattino non certifica tutti i casi successivi."
+      },
+      {
+        "coverageSeconds": 35,
+        "selectionReason": "Conseguenze internazionali elevate e posizione attuale significativa, senza presentare una crisi politica come un avvicendamento già avvenuto.",
+        "id": "c_00c5075bfbc13bad2a5e6cf3",
+        "headline": "Dopo le elezioni americane, Trump difende Hegseth dalle pressioni repubblicane",
+        "category": "world",
+        "importance": 93,
+        "sourceIds": [
+          "069cdb5d675daad8674a",
+          "b8d2eb67e9e917ba8887",
+          "f14b918671cdb9b5a2b4"
+        ],
+        "facts": [
+          {
+            "text": "Euronews presenta il risultato delle elezioni come una perdita del Congresso per Trump.",
+            "sourceIds": [
+              "069cdb5d675daad8674a"
+            ]
+          },
+          {
+            "text": "ANSA riferisce che Trump intende mantenere Hegseth al suo posto nonostante le pressioni repubblicane.",
+            "sourceIds": [
+              "b8d2eb67e9e917ba8887"
+            ]
+          },
+          {
+            "text": "Adnkronos riporta la richiesta di un deputato repubblicano di scegliere tra dimissioni e impeachment.",
+            "sourceIds": [
+              "f14b918671cdb9b5a2b4"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Le fonti del 5 novembre descrivono la perdita del Congresso da parte di Trump e il confronto successivo sul capo del Pentagono; il voto risale al 3 novembre.",
+        "whyItMatters": "Il nuovo equilibrio del Congresso e la posizione della guida della Difesa riguardano anche gli alleati europei.",
+        "uncertainty": "Servono risultati elettorali definitivi, composizione delle due Camere e verifica diretta delle dichiarazioni. Non risultano dimissioni confermate di Hegseth."
+      },
+      {
+        "coverageSeconds": 25,
+        "selectionReason": "Aggiornamento concreto sulla politica di difesa italiana; mantenuto distinto dalle iniziative diplomatiche.",
+        "id": "c_02ee8fc2022cac1d1d0bf9ac",
+        "headline": "Crosetto annuncia pronto un nuovo pacchetto di aiuti all'Ucraina",
+        "category": "world",
+        "importance": 91,
+        "sourceIds": [
+          "e40bf3981d934d78e769",
+          "a55b00db3b6a5f36cfe9",
+          "a41d64438abb68e20569"
+        ],
+        "facts": [
+          {
+            "text": "Crosetto dichiara pronto un nuovo pacchetto di aiuti e richiama il rispetto dei patti italiani.",
+            "sourceIds": [
+              "e40bf3981d934d78e769"
+            ]
+          },
+          {
+            "text": "Adnkronos indica il 10 novembre per l'audizione al Copasir.",
+            "sourceIds": [
+              "a41d64438abb68e20569"
+            ]
+          },
+          {
+            "text": "Open riferisce anche la volontà del ministro di prorogare gli aiuti.",
+            "sourceIds": [
+              "a55b00db3b6a5f36cfe9"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Il 5 novembre il ministro riferisce in Senato che il pacchetto è pronto; l'audizione al Copasir è annunciata per il 10 novembre.",
+        "whyItMatters": "Riguarda il sostegno italiano a un Paese in guerra e gli impegni con gli alleati.",
+        "uncertainty": "Contenuto, valore, autorizzazioni e consegne non sono documentati negli estratti. La disponibilità annunciata non equivale all'invio."
+      },
+      {
+        "coverageSeconds": 25,
+        "selectionReason": "Conseguenze finanziarie e istituzionali nazionali; non riprendere come dato accertato la formula giornalistica «mezzo Paese».",
+        "id": "c_a148c6942582d9fc50b53aa1",
+        "headline": "Paraguay, annunciate le dimissioni di Peña nella crisi di Ueno Bank",
+        "category": "world",
+        "importance": 89,
+        "sourceIds": [
+          "f4398d44638d749ef6f0",
+          "2da03f79deeed98aa327",
+          "web_48c1e82afd26a25ae20be9d5"
+        ],
+        "facts": [
+          {
+            "text": "Rai riferisce che Peña ha annunciato le dimissioni con un video su X, mentre era vicino a un procedimento di impeachment.",
+            "sourceIds": [
+              "f4398d44638d749ef6f0"
+            ]
+          },
+          {
+            "text": "Repubblica descrive conti e carte bloccati e impossibilità di prelevare o pagare nella crisi di Ueno.",
+            "sourceIds": [
+              "2da03f79deeed98aa327"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Le pubblicazioni del 5 novembre riferiscono l'annuncio delle dimissioni del presidente e il blocco dell'accesso ai conti nella crisi bancaria.",
+        "whyItMatters": "Una crisi finanziaria si accompagna a una crisi della presidenza, con conseguenze sui risparmiatori e sulla continuità istituzionale.",
+        "uncertainty": "Da verificare formalizzazione delle dimissioni, successione, dimensione dei conti bloccati e distinzione tra indisponibilità dei depositi e perdite definitive."
+      },
+      {
+        "coverageSeconds": 25,
+        "selectionReason": "Conseguenza diretta sui diritti e sulle procedure; le diverse riprese delle dichiarazioni non provano da sole indipendenza informativa.",
+        "id": "c_69351233d82e16fe5c3d3d1b",
+        "headline": "Nuova direttiva sui Cpr: Piantedosi annuncia pareri medici non vincolanti",
+        "category": "society",
+        "importance": 87,
+        "sourceIds": [
+          "ae2a6dcbaaa9d540670d",
+          "96849e69efe55d77a4ad"
+        ],
+        "facts": [
+          {
+            "text": "ANSA riporta la dichiarazione di Piantedosi secondo cui il parere medico non sarà vincolante per evitare il Cpr.",
+            "sourceIds": [
+              "ae2a6dcbaaa9d540670d"
+            ]
+          },
+          {
+            "text": "Open riferisce l'arrivo di una nuova direttiva e la finalità dichiarata dal ministro di tutelare la salute evitando abusi.",
+            "sourceIds": [
+              "96849e69efe55d77a4ad"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Il 5 novembre viene riportata una nuova direttiva del ministero dell'Interno sulla valutazione medica per il trattenimento.",
+        "whyItMatters": "Incide sul rapporto tra tutela della salute, valutazioni cliniche e privazione della libertà dei migranti.",
+        "uncertainty": "Occorre acquisire il testo per stabilire ambito, decorrenza, garanzie e limiti. Le motivazioni politiche del ministro vanno attribuite."
+      },
+      {
+        "coverageSeconds": 25,
+        "selectionReason": "Decisione istituzionale con conseguenze sui diritti; il dissenso nella maggioranza resta secondario rispetto al contenuto giuridico.",
+        "id": "c_e7c4fd7772f780410d0ac314",
+        "headline": "Il governo impugna la legge veneta sul fine vita",
+        "category": "society",
+        "importance": 86,
+        "sourceIds": [
+          "dccf643340948e3c601a",
+          "7b08fa8c8d67970e59ba"
+        ],
+        "facts": [
+          {
+            "text": "Mediaset riferisce l'impugnazione governativa e ricorda l'approvazione regionale di settembre.",
+            "sourceIds": [
+              "dccf643340948e3c601a"
+            ]
+          },
+          {
+            "text": "Il Sole 24 Ore riporta che Salvini non ha votato in Consiglio dei ministri e Calderoli si è espresso contro.",
+            "sourceIds": [
+              "7b08fa8c8d67970e59ba"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Il 5 novembre è riportata la decisione del governo di impugnare la legge regionale, approvata a settembre.",
+        "whyItMatters": "Riguarda accesso al suicidio assistito, competenze regionali e garanzie per i pazienti.",
+        "uncertainty": "Da verificare motivi del ricorso e disposizioni contestate. L'impugnazione non va descritta come annullamento della legge."
+      },
+      {
+        "coverageSeconds": 20,
+        "selectionReason": "Dato nazionale utile sulle condizioni economiche delle famiglie; distinguere fonte statistica e interpretazione giornalistica.",
+        "id": "c_eee8e6f7bc48c86ef294c6d4",
+        "headline": "Commercio, a settembre cresce il valore delle vendite ma calano le quantità",
+        "category": "economy",
+        "importance": 80,
+        "sourceIds": [
+          "626c2cda41c24fadc43f",
+          "d6c2021a1d3dbc5de35a"
+        ],
+        "facts": [
+          {
+            "text": "Istat indica vendite al dettaglio in valore in aumento dello 0,1% su agosto e dell'1,6% su base annua.",
+            "sourceIds": [
+              "626c2cda41c24fadc43f"
+            ]
+          },
+          {
+            "text": "Il Fatto Quotidiano riporta una diminuzione delle quantità a fronte dell'aumento del valore delle vendite.",
+            "sourceIds": [
+              "d6c2021a1d3dbc5de35a"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Il 5 novembre Istat pubblica i dati riferiti a settembre 2026: non sono una misura dei consumi di novembre.",
+        "whyItMatters": "Il confronto tra valore e quantità aiuta a leggere la situazione dei consumi senza confondere maggiore spesa con maggiori acquisti.",
+        "uncertainty": "Da acquisire le tavole complete per quantificare i volumi e distinguere i comparti; non dedurre una causa unica dai soli titoli."
+      }
+    ],
+    "collectedAt": "2026-11-05T17:54:00.372Z",
+    "searchCalls": 0,
+    "warnings": [
+      "c_3cc50bb6d2a953a14782dad0: riserva corroborata non inclusa dal writer nel racconto; non è uno scarto fattuale",
+      "c_ddab93f12751e4977cbca3eb: riserva corroborata non inclusa dal writer nel racconto; non è uno scarto fattuale",
+      "c_53bdd7b9cffaf2df1926b059: riserva corroborata non inclusa dal writer nel racconto; non è uno scarto fattuale",
+      "c_a08433835b507c16abbe6676: riserva corroborata non inclusa dal writer nel racconto; non è uno scarto fattuale",
+      "c_397251c1390f90ffa805da04: riserva corroborata non inclusa dal writer nel racconto; non è uno scarto fattuale",
+      "c_1b761619d9aaf1dedc43d70c: riserva corroborata non inclusa dal writer nel racconto; non è uno scarto fattuale",
+      "c_b345ad855eab60ee6e877cdb: riserva corroborata non inclusa dal writer nel racconto; non è uno scarto fattuale"
+    ]
+  },
+  "script": {
+    "title": "Voli sotto minaccia, aiuti all’Ucraina e crisi bancaria in Paraguay",
+    "description": "Il punto del 5 novembre, tra sicurezza dei voli, politica internazionale e decisioni italiane.\n• Allarmi bomba su voli europei, anche in Italia: nei casi descritti da Euronews non sono stati trovati esplosivi; proseguono le indagini.\n• Negli Stati Uniti, Trump difende Hegseth dalle pressioni di esponenti repubblicani che ne chiedono l’uscita.\n• Crosetto annuncia un pacchetto di aiuti all’Ucraina predisposto e un’audizione al Copasir il 10 novembre.\n• In Paraguay, Peña annuncia le dimissioni nella crisi di Ueno Bank, con conti e carte bloccati.\n• Piantedosi annuncia che un parere medico negativo non sarà più vincolante per evitare il trattenimento nei Cpr.\n• Il governo impugna la legge veneta sul fine vita, approvata a settembre.\n• Istat: a settembre le vendite crescono in valore rispetto a un anno prima, ma le quantità diminuiscono.",
+    "cards": [
+      {
+        "storyId": "c_614f8ae25eb7c8ef263726b0",
+        "context": "Gli allarmi bomba hanno coinvolto voli in diversi Paesi europei, Italia compresa.",
+        "change": "ANSA riferisce di informative alle procure per gli episodi italiani."
+      },
+      {
+        "storyId": "c_00c5075bfbc13bad2a5e6cf3",
+        "context": "Esponenti repubblicani chiedono l’uscita di Hegseth dalla guida del Pentagono.",
+        "change": "Trump ha detto ad ABC News che intende mantenerlo al suo posto."
+      },
+      {
+        "storyId": "c_02ee8fc2022cac1d1d0bf9ac",
+        "context": "Crosetto ha annunciato che è stato predisposto un nuovo pacchetto di aiuti all’Ucraina.",
+        "change": "Il ministro sarà ascoltato al Copasir il 10 novembre."
+      },
+      {
+        "storyId": "c_a148c6942582d9fc50b53aa1",
+        "context": "La crisi di Ueno Bank ha lasciato clienti con conti e carte bloccati.",
+        "change": "Peña ha annunciato le dimissioni con un video su X."
+      },
+      {
+        "storyId": "c_69351233d82e16fe5c3d3d1b",
+        "context": "Piantedosi ha annunciato una nuova direttiva per i Centri di permanenza per il rimpatrio.",
+        "change": "Secondo il ministro, un parere medico negativo non sarà più vincolante per evitare il trattenimento."
+      },
+      {
+        "storyId": "c_e7c4fd7772f780410d0ac314",
+        "context": "Il Consiglio regionale del Veneto aveva approvato la legge sul fine vita a settembre.",
+        "change": "Il governo ha deciso di impugnare la legge."
+      },
+      {
+        "storyId": "c_eee8e6f7bc48c86ef294c6d4",
+        "context": "I dati Istat pubblicati il 5 novembre riguardano le vendite al dettaglio di settembre.",
+        "change": "Su base annua il valore sale dell’1,6 per cento, mentre le quantità diminuiscono."
+      }
+    ],
+    "headlines": [
+      {
+        "storyId": "c_614f8ae25eb7c8ef263726b0",
+        "title": "Allarmi bomba sui voli europei, coinvolta anche l’Italia"
+      },
+      {
+        "storyId": "c_00c5075bfbc13bad2a5e6cf3",
+        "title": "Trump difende Hegseth dalle pressioni repubblicane"
+      },
+      {
+        "storyId": "c_02ee8fc2022cac1d1d0bf9ac",
+        "title": "Crosetto annuncia un nuovo pacchetto di aiuti all’Ucraina"
+      },
+      {
+        "storyId": "c_a148c6942582d9fc50b53aa1",
+        "title": "Paraguay, Peña annuncia le dimissioni nella crisi di Ueno Bank"
+      },
+      {
+        "storyId": "c_69351233d82e16fe5c3d3d1b",
+        "title": "Cpr, Piantedosi annuncia pareri medici negativi non più vincolanti"
+      },
+      {
+        "storyId": "c_e7c4fd7772f780410d0ac314",
+        "title": "Il governo impugna la legge veneta sul fine vita"
+      },
+      {
+        "storyId": "c_eee8e6f7bc48c86ef294c6d4",
+        "title": "Vendite di settembre: cresce il valore, quantità in calo su base annua"
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. Oggi è il cinque novembre.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      },
+      {
+        "text": "Una nuova ondata di allarmi bomba ha coinvolto oggi voli in diversi Paesi europei, compresa l’Italia. Ci sono state deviazioni, atterraggi d’emergenza e controlli sugli aerei. Tra le rotte interessate figurano Dublino-Roma, Helsinki-Roma e Milano-Varsavia.",
+        "storyId": "c_614f8ae25eb7c8ef263726b0",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.55,
+        "sourceIds": [
+          "aa54fa95a7c7bd9cfe86",
+          "7df2b5da6e1e5eab49f4"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Nei casi descritti dall’aggiornamento di Euronews, le autorità di Italia, Bulgaria, Polonia, Cechia e Spagna non hanno trovato esplosivi a bordo. Questo è l’esito dei controlli riportati, non un bilancio definitivo di tutti gli allarmi della giornata. Anche il conteggio complessivo dei voli coinvolti diverge tra gli aggiornamenti.",
+        "storyId": "c_614f8ae25eb7c8ef263726b0",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.4,
+        "sourceIds": [
+          "aa54fa95a7c7bd9cfe86",
+          "7df2b5da6e1e5eab49f4"
+        ],
+        "intent": "contrast"
+      },
+      {
+        "text": "Per gli episodi italiani, ANSA riferisce di messaggi di minaccia inviati via email agli aeroporti e di informative alle procure. Le responsabilità sono ancora da accertare.",
+        "storyId": "c_614f8ae25eb7c8ef263726b0",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.4,
+        "sourceIds": [
+          "aa54fa95a7c7bd9cfe86"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Negli Stati Uniti, dopo le elezioni di metà mandato, il confronto interno ai repubblicani investe Pete Hegseth, alla guida del Pentagono. Donald Trump ha detto ad ABC News che intende mantenerlo al suo posto, mentre alcuni esponenti del suo partito ne chiedono l’uscita.",
+        "storyId": "c_00c5075bfbc13bad2a5e6cf3",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.5,
+        "sourceIds": [
+          "b8d2eb67e9e917ba8887",
+          "f14b918671cdb9b5a2b4"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Il deputato repubblicano Thomas Massie sostiene che Hegseth debba scegliere tra dimissioni e impeachment, cioè una procedura parlamentare di messa in stato d’accusa. È una richiesta politica: non è l’annuncio di dimissioni, né di una procedura già avviata.",
+        "storyId": "c_00c5075bfbc13bad2a5e6cf3",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.4,
+        "sourceIds": [
+          "f14b918671cdb9b5a2b4",
+          "b8d2eb67e9e917ba8887"
+        ],
+        "intent": "contrast"
+      },
+      {
+        "text": "Sul sostegno italiano all’Ucraina, il ministro della Difesa Guido Crosetto ha annunciato in Senato che è stato predisposto un nuovo pacchetto di aiuti. Il ministro sarà ascoltato il 10 novembre dal Copasir, il comitato parlamentare che vigila sulla sicurezza della Repubblica.",
+        "storyId": "c_02ee8fc2022cac1d1d0bf9ac",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.5,
+        "sourceIds": [
+          "e40bf3981d934d78e769",
+          "a41d64438abb68e20569",
+          "a55b00db3b6a5f36cfe9"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Crosetto ha ribadito che l’Italia rispetterà i patti con gli alleati. Nella sua valutazione, la possibilità dell’Ucraina di resistere rende più facile raggiungere la pace. Ha anche espresso l’intenzione di proporre una proroga degli aiuti oltre il 2026: non è ancora una decisione approvata. Non sono stati precisati contenuto e valore del pacchetto, né le consegne.",
+        "storyId": "c_02ee8fc2022cac1d1d0bf9ac",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.4,
+        "sourceIds": [
+          "e40bf3981d934d78e769",
+          "a55b00db3b6a5f36cfe9"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "In Paraguay, la crisi di Ueno Bank ha lasciato clienti con conti e carte bloccati, impossibilitati a prelevare o effettuare pagamenti. In questo contesto il presidente Santiago Peña ha annunciato le dimissioni con un video su X.",
+        "storyId": "c_a148c6942582d9fc50b53aa1",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.5,
+        "sourceIds": [
+          "2da03f79deeed98aa327",
+          "f4398d44638d749ef6f0"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Secondo Associated Press, pochi minuti dopo l’annuncio la Camera bassa ha votato all’unanimità per metterlo in stato d’accusa. L’agenzia indica il vicepresidente Pedro Alliana come destinato a sostituirlo. Il blocco dell’accesso ai conti è documentato; non è invece accertato quanto i depositanti abbiano eventualmente perso in via definitiva.",
+        "storyId": "c_a148c6942582d9fc50b53aa1",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.4,
+        "sourceIds": [
+          "web_48c1e82afd26a25ae20be9d5",
+          "2da03f79deeed98aa327"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "In Italia, il ministro dell’Interno Matteo Piantedosi ha annunciato una nuova direttiva per i Centri di permanenza per il rimpatrio, i Cpr. Secondo il ministro, i migranti continueranno a essere visitati dai medici delle aziende sanitarie locali, ma un eventuale parere negativo non sarà più vincolante per impedirne il trattenimento.",
+        "storyId": "c_69351233d82e16fe5c3d3d1b",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.45,
+        "sourceIds": [
+          "ae2a6dcbaaa9d540670d",
+          "96849e69efe55d77a4ad"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Piantedosi presenta la misura come un modo per tutelare la salute senza ostacolare i rimpatri con valutazioni che definisce ideologiche. Restano da chiarire, nel testo integrale della direttiva, decorrenza, limiti ed eventuali eccezioni.",
+        "storyId": "c_69351233d82e16fe5c3d3d1b",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.35,
+        "sourceIds": [
+          "ae2a6dcbaaa9d540670d",
+          "96849e69efe55d77a4ad"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Il governo ha inoltre deciso di impugnare la legge del Veneto sul fine vita, approvata dal Consiglio regionale a settembre. Nella maggioranza emergono posizioni diverse: Salvini non ha partecipato al voto in Consiglio dei ministri e il ministro per gli Affari regionali Calderoli si è espresso contro l’impugnazione.",
+        "storyId": "c_e7c4fd7772f780410d0ac314",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.45,
+        "sourceIds": [
+          "dccf643340948e3c601a",
+          "7b08fa8c8d67970e59ba"
+        ],
+        "intent": "explain"
+      },
+      {
+        "text": "Infine, i dati Istat pubblicati oggi fotografano le vendite al dettaglio di settembre. Rispetto ad agosto, il valore è salito dello 0,1 per cento, mentre le quantità sono rimaste stabili. Rispetto a settembre 2025, il valore è aumentato dell’1,6 per cento, ma i volumi sono diminuiti sia negli alimentari sia nei prodotti non alimentari. L’aumento degli incassi, quindi, non corrisponde a un aumento delle quantità vendute.",
+        "storyId": "c_eee8e6f7bc48c86ef294c6d4",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.4,
+        "sourceIds": [
+          "626c2cda41c24fadc43f",
+          "d6c2021a1d3dbc5de35a"
+        ],
+        "intent": "contrast"
+      },
+      {
+        "text": "Fonti e approfondimenti su daily.conclavia.me.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.35,
+        "sourceIds": [],
+        "intent": "explain"
+      },
+      {
+        "text": "Scrivici nei commenti cosa vuoi approfondire:",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.64,
+        "sourceIds": [],
+        "intent": "point-down",
+        "gestureWord": "commenti"
+      },
+      {
+        "text": "partiamo dalle tue domande.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.55,
+        "sourceIds": [],
+        "intent": "invite"
+      },
+      {
+        "text": "Segui Conclavia Daily. Ciao a tutti, a domani!",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.44,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "baseSha256": "e150fb562c50c6f254584dd44cfef84242bfe51471e57725930e274430512efe",
+      "changes": [
+        {
+          "target": "sentence_4",
+          "after": "Negli Stati Uniti, dopo le elezioni di metà mandato, il confronto interno ai repubblicani investe Pete Hegseth, alla guida del Pentagono. Alcuni esponenti del suo partito ne chiedono l’uscita dopo la sconfitta elettorale, mentre Donald Trump ha detto ad ABC News che intende mantenerlo al suo posto."
+        },
+        {
+          "target": "sentence_5",
+          "after": "Il deputato repubblicano Thomas Massie sostiene che Hegseth debba scegliere tra dimissioni e impeachment, cioè una procedura parlamentare di messa in stato d’accusa, proprio dopo la disfatta elettorale dei repubblicani. È una richiesta politica: non è l’annuncio di dimissioni, né di una procedura già avviata."
+        },
+        {
+          "target": "sentence_8",
+          "after": "In Paraguay, la crisi di Ueno Bank ha lasciato clienti con conti e carte bloccati, impossibilitati a prelevare o effettuare pagamenti. Con lo scandalo bancario e mentre si avvicinava un procedimento di impeachment, il presidente Santiago Peña ha annunciato le dimissioni con un video su X."
+        },
+        {
+          "target": "sentence_9",
+          "after": "Secondo Associated Press, pochi minuti dopo l’annuncio la Camera bassa ha votato all’unanimità per metterlo in stato d’accusa. L’agenzia indica il vicepresidente Pedro Alliana come destinato a sostituirlo. Il blocco dell’accesso ai conti è documentato; non è invece accertato quanto i depositanti abbiano eventualmente perso in via definitiva."
+        },
+        {
+          "target": "sentence_12",
+          "after": "Il governo ha inoltre deciso di impugnare la legge del Veneto, che disciplina procedure e tempi per l’assistenza sanitaria regionale al suicidio medicalmente assistito, approvata dal Consiglio regionale a settembre. Nella maggioranza emergono posizioni diverse: Salvini non ha partecipato al voto in Consiglio dei ministri e il ministro per gli Affari regionali Calderoli si è espresso contro l’impugnazione."
+        }
+      ]
+    },
+    {
+      "baseSha256": "e150fb562c50c6f254584dd44cfef84242bfe51471e57725930e274430512efe",
+      "changes": [
+        {
+          "target": "sentence_4",
+          "after": "Negli Stati Uniti, dopo la disfatta repubblicana alle elezioni di metà mandato, il confronto interno investe Pete Hegseth, alla guida del Pentagono. Donald Trump ha detto ad ABC News che intende mantenerlo al suo posto, mentre alcuni esponenti del suo partito ne chiedono l’uscita."
+        },
+        {
+          "target": "sentence_5",
+          "after": "Il deputato repubblicano Thomas Massie sostiene che Hegseth debba scegliere tra dimissioni e impeachment, cioè una procedura parlamentare di messa in stato d’accusa, nel quadro delle pressioni nate dopo la sconfitta elettorale. È una richiesta politica: non è l’annuncio di dimissioni, né di una procedura già avviata."
+        },
+        {
+          "target": "sentence_8",
+          "after": "In Paraguay, la crisi di Ueno Bank ha lasciato clienti con conti e carte bloccati, impossibilitati a prelevare o effettuare pagamenti. Peña è indicato vicino a un procedimento di impeachment legato a questa vicenda, e in questo contesto ha annunciato le dimissioni con un video su X."
+        },
+        {
+          "target": "sentence_9",
+          "after": "Secondo Associated Press, pochi minuti dopo l’annuncio la Camera bassa ha votato all’unanimità per metterlo in stato d’accusa. L’agenzia indica il vicepresidente Pedro Alliana come destinato a sostituirlo. Il blocco dell’accesso ai conti è documentato; non è invece accertato quanto i depositanti abbiano eventualmente perso in via definitiva."
+        },
+        {
+          "target": "sentence_12",
+          "after": "Il governo ha inoltre deciso di impugnare la legge del Veneto sul fine vita, che disciplina procedure e tempi per l’assistenza sanitaria regionale al suicidio medicalmente assistito, approvata dal Consiglio regionale a settembre. Nella maggioranza emergono posizioni diverse: Salvini non ha partecipato al voto in Consiglio dei ministri e il ministro per gli Affari regionali Calderoli si è espresso contro l’impugnazione."
+        }
+      ]
+    }
+  ],
+  "issues": [
+    "sentence_4: Non viene spiegato perché sia chiesta la rimozione di Hegseth. Il riferimento alle elezioni colloca temporalmente lo scontro, ma non ne chiarisce l’oggetto: aggiungere la motivazione documentata delle richieste, attribuendola a chi le formula.",
+    "sentence_5: Non viene spiegato perché sia chiesta la rimozione di Hegseth. Il riferimento alle elezioni colloca temporalmente lo scontro, ma non ne chiarisce l’oggetto: aggiungere la motivazione documentata delle richieste, attribuendola a chi le formula.",
+    "sentence_8: La crisi bancaria e le dimissioni presidenziali sono accostate senza spiegare il rapporto documentato fra Peña e la vicenda. «In questo contesto» non consente di capire perché una crisi bancaria sfoci nella sua uscita e nella messa in stato d’accusa. Occorre esplicitare il nesso accertato, oppure distinguere gli eventi se il collegamento non è stabilito.",
+    "sentence_9: La crisi bancaria e le dimissioni presidenziali sono accostate senza spiegare il rapporto documentato fra Peña e la vicenda. «In questo contesto» non consente di capire perché una crisi bancaria sfoci nella sua uscita e nella messa in stato d’accusa. Occorre esplicitare il nesso accertato, oppure distinguere gli eventi se il collegamento non è stabilito.",
+    "sentence_12: «Sul fine vita» identifica un ambito, ma non spiega che cosa disponga la legge impugnata. Il pubblico conosce le divisioni nella maggioranza senza poter capire quale decisione concreta sia contestata. Aggiungere il contenuto essenziale della norma e il motivo dichiarato dell’impugnazione, sulla base delle informazioni disponibili."
+  ]
+}

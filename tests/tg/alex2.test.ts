@@ -8,7 +8,9 @@ import {alex2Passages,assembleAlex2Take,recordAlex2Passages,type Alex2Passage} f
 import {dailyClosing,dailyGreeting} from '../../src/lib/tg/editorial';
 import {dailyScriptDepthIssues} from '../../src/lib/tg/script-depth';
 import {validMasterClock} from '../../src/lib/tg/media-contract';
-import {tgSpeechPlan} from '../../src/lib/tg/speech-plan';
+import {alex2AudioTags,tgSpeechPlan} from '../../src/lib/tg/speech-plan';
+import {createHash} from 'node:crypto';
+import {alex2ConfigDigest} from '../../src/lib/tg/alex2-config';
 import {TG_PRODUCTS} from '../../src/lib/tg/config';
 import {mediaCheckIssues} from '../../src/lib/tg/final-review-policy';
 import {synthesize} from '../../src/lib/tg/media';
@@ -22,6 +24,47 @@ function passage(sentences:TgSentence[]):Alex2Passage{
   for(const w of words)for(let i=Math.ceil(w.start*24000);i<Math.floor(w.end*24000);i++)pcm.writeInt16LE(Math.round(Math.sin(i*.2)*5000),i*2);
   return {sentences,words,pcm};
 }
+
+test('existing semantic moods direct voice without random variation, extra passages or changes to the script',()=>{
+  const lines=[{...sentence('È un fatto grave.'),mood:'empathy' as const},{...sentence('Resta da chiarire.'),mood:'empathy' as const},sentence('Spieghiamo i dati.'),{...sentence('Che cosa cambia?'),mood:'curiosity' as const}];
+  const original=JSON.stringify(lines),tags=alex2AudioTags(lines),joined=lines.map(s=>s.text).join(' ');
+  assert.equal(alex2Passages(lines).length,1);assert.equal(tags.length,3);assert.match(tags[0].tag,/serious, gentle/);
+  assert.equal(joined.slice(tags[1].offset),'Spieghiamo i dati. Che cosa cambia?');assert.match(tags[2].tag,/curious/);
+  assert.deepEqual(alex2AudioTags(lines),tags);assert.equal(JSON.stringify(lines),original);
+});
+
+test('historical plain takes remain reusable and their attempt markers cannot be bypassed by new direction',async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),'daily-old-direction-')),original=globalThis.fetch;
+  const values={ELEVENLABS_API_KEY:'synthetic-test-key',TG_IT_ELEVENLABS_VOICE_ID:'synthetic-voice-id',TG_ELEVENLABS_MODEL_ID:'eleven_v4',TG_ARTIFACT_DIR:directory};
+  const saved=Object.fromEntries(Object.keys(values).map(k=>[k,process.env[k]]));Object.assign(process.env,values);
+  globalThis.fetch=async(_url,init)=>{assert.notEqual(init?.method,'POST','No repeated paid synthesis');return Response.json({voice_id:values.TG_IT_ELEVENLABS_VOICE_ID,name:'Alex 2 - daily'});};
+  try{
+    const lines=[sentence('Ciao Daily.')],id='9'.repeat(24),old=passage(lines),config=alex2Config();
+    const key=createHash('sha256').update(JSON.stringify({version:1,config:alex2ConfigDigest(config),text:'Ciao Daily.',previousText:undefined,nextText:undefined})).digest('hex');
+    const cache=path.join(directory,id,'.speech','alex2');await (await import('node:fs/promises')).mkdir(cache,{recursive:true});
+    await writeFile(path.join(cache,key+'.pcm'),old.pcm);
+    await writeFile(path.join(cache,key+'.json'),JSON.stringify({pcmSha256:createHash('sha256').update(old.pcm).digest('hex'),words:old.words}));
+    const replay=await recordAlex2Passages(id,lines,AbortSignal.timeout(5000));assert.deepEqual(replay[0].pcm,old.pcm);assert.deepEqual(replay[0].words,old.words);
+    await rm(path.join(cache,key+'.json'));await writeFile(path.join(cache,key+'.attempt.json'),'{}');
+    await assert.rejects(recordAlex2Passages(id,lines,AbortSignal.timeout(5000)),/già iniziata/u);
+  }finally{globalThis.fetch=original;for(const [k,v]of Object.entries(saved))if(v===undefined)delete process.env[k];else process.env[k]=v;await rm(directory,{recursive:true,force:true});}
+});
+
+test('same words with different mood use different directed cache keys, while identical direction is synthesized once',async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),'daily-directed-cache-')),original=globalThis.fetch;
+  const values={ELEVENLABS_API_KEY:'synthetic-test-key',TG_IT_ELEVENLABS_VOICE_ID:'synthetic-voice-id',TG_ELEVENLABS_MODEL_ID:'eleven_v4',TG_ARTIFACT_DIR:directory};
+  const saved=Object.fromEntries(Object.keys(values).map(k=>[k,process.env[k]]));Object.assign(process.env,values);const requests:string[]=[];
+  globalThis.fetch=async(_url,init)=>{
+    if(init?.method!=='POST')return Response.json({voice_id:values.TG_IT_ELEVENLABS_VOICE_ID,name:'Alex 2 - daily'});
+    const directed=JSON.parse(String(init.body)).text as string;requests.push(directed);const chars=[...directed.replace(/\[[a-z, -]+\] /gu,'')];
+    return Response.json({audio_base64:Buffer.alloc(48000).toString('base64'),alignment:{characters:chars,character_start_times_seconds:chars.map((_,i)=>i*.04),character_end_times_seconds:chars.map((_,i)=>(i+1)*.04)}});
+  };
+  try{
+    const lines=[sentence('Ciao Daily.')],changed=[{...lines[0],mood:'empathy' as const}],id='8'.repeat(24);
+    for(const copy of [lines,lines,changed,changed])await recordAlex2Passages(id,copy,AbortSignal.timeout(5000));
+    assert.equal(requests.length,2);assert.equal(requests[0],`[${alex2AudioTags(lines)[0].tag}] Ciao Daily.`);assert.equal(requests[1],`[${alex2AudioTags(changed)[0].tag}] Ciao Daily.`);
+  }finally{globalThis.fetch=original;for(const [k,v]of Object.entries(saved))if(v===undefined)delete process.env[k];else process.env[k]=v;await rm(directory,{recursive:true,force:true});}
+});
 
 test('private Alex 2 status exposes booleans, requires explicit model and cannot choose another casting',()=>{
   const env={ELEVENLABS_API_KEY:'synthetic-secret',TG_IT_ELEVENLABS_VOICE_ID:'synthetic-voice-id',TG_ELEVENLABS_MODEL_ID:'eleven_v4'};
@@ -38,7 +81,7 @@ test('moods remain clauses within a connected story; actual intro pause and comm
   const closing=dailyClosing('it');
   assert.equal(alex2Passages([...intro,...body,...closing]).length,3);
   const take=assembleAlex2Take([passage(intro),passage(body),passage(closing)],'2026-10-24');
-  assert.ok(Math.abs(take.cues[2].start-take.cues[1].end-2)<1/24000);
+  assert.ok(Math.abs(take.cues[2].start-take.cues[1].end-.5)<1/24000);
   assert.ok(take.cues.every(c=>c.alignment==='word'));
   assert.deepEqual(take.cues.map(c=>c.text),[...intro,...body,...closing].map(c=>c.text));
   const cue=take.cues.find(c=>c.intent==='point-down')!, word=take.words.find(w=>w.text==='commenti')!;
@@ -46,6 +89,23 @@ test('moods remain clauses within a connected story; actual intro pause and comm
   assert.equal(cue.choreography?.strokes[0].kind,'point-down');
   assert.ok(cue.levels!.some(level=>level>0));
   assert.ok(take.cues[3].choreography,'semantic acting survives the mood change');
+});
+
+test('story changes preserve the complete connected body PCM, including releases and breaths between measured words',()=>{
+  const intro=passage([sentence('Una introduzione.','intro')]);
+  const body=passage([sentence('Un primo servizio.','a'),sentence('Un altro servizio.','b')]);
+  // Nonzero samples in the word-free gap model a release/breath that must
+  // never be split by a forced two-second pause at a story ID change.
+  for(let i=0;i<body.pcm.length/2;i++)body.pcm.writeInt16LE(500+(i%137),i*2);
+  const take=assembleAlex2Take([intro,body,passage(dailyClosing('it'))],'2026-11-10');
+  const words=take.words.slice(intro.words.length,intro.words.length+body.words.length);
+  const offset=words[0].start-body.words[0].start,first=Math.round(offset*24000)*2;
+  assert.deepEqual(take.pcm.subarray(first,first+body.pcm.length),body.pcm);
+  for(let i=0;i<words.length;i++){
+    assert.ok(Math.abs(words[i].start-body.words[i].start-offset)<1/24000);
+    assert.ok(Math.abs(words[i].end-body.words[i].end-offset)<1/24000);
+  }
+  assert.ok(take.cues[2].start-take.cues[1].end<.1);
 });
 
 test('a short multi-story bulletin is stopped before it can be mistaken for the explained Daily',()=>{
@@ -76,7 +136,7 @@ test('the production synthesis route preserves natural speed, the editorial targ
   globalThis.fetch=async(_url,init)=>{
     if(init?.method!=='POST')return Response.json({voice_id:values.TG_IT_ELEVENLABS_VOICE_ID,name:'Alex 2 - daily'});
     calls++;
-    const text=JSON.parse(String(init.body)).text as string,chars=[...text],seconds=text.length>1000?185:8;
+    const text=(JSON.parse(String(init.body)).text as string).replace(/\[[a-z, -]+\] /gu,''),chars=[...text],seconds=text.length>1000?185:8;
     const pcm=Buffer.alloc(seconds*48000);
     for(let i=2400;i<pcm.length/2-2400;i++)pcm.writeInt16LE(Math.round(Math.sin(i*.2)*5000),i*2);
     const step=(seconds-.3)/chars.length;
@@ -105,7 +165,7 @@ test('completed takes reuse PCM and timing; changed cache or uncertain paid call
     assert.ok(String(url).startsWith('https://api.elevenlabs.io/'));
     if(init?.method!=='POST')return Response.json({voice_id:values.TG_IT_ELEVENLABS_VOICE_ID,name:'Alex 2 - daily'});
     paid++;if(fail)throw Error('uncertain result');
-    const text=JSON.parse(String(init?.body)).text as string,chars=[...text];
+    const text=(JSON.parse(String(init?.body)).text as string).replace(/\[[a-z, -]+\] /gu,''),chars=[...text];
     return Response.json({audio_base64:Buffer.alloc(48000).toString('base64'),alignment:{characters:chars,character_start_times_seconds:chars.map((_,i)=>i*.02),character_end_times_seconds:chars.map((_,i)=>(i+1)*.02)}});
   };
   try{

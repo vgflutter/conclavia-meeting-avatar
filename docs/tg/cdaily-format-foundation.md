@@ -1,5 +1,9 @@
 # CDaily — basi del formato giornaliero
 
+> **Voce fondamentale per ogni puntata — decisione del 6 novembre:** adottare come requisito stabile la [direzione vocale di Alex 2](cdaily-voice-direction.md). Mood nell’intonazione, intensità nell’accento, fraseggio naturale anche senza cambio emotivo; niente lettura uniforme, ritmo casuale o minuti riempiti con silenzi. La direzione è implementata; il beneficio all’ascolto resta da confermare sul confronto conservato e sulle future puntate. L’aggiornamento non cambia il formato, il copione approvato o il calendario.
+
+> **Profilo corrente dal 29 ottobre: `italia-events-v3`.** Circa cinque minuti, nessuna quota nazionale/di categoria o numero obbligatorio di notizie; due origini, attualità, A/B e OK manuale invariati. Le vecchie numerosità nelle sezioni storiche sottostanti non governano le nuove edizioni. Fonte operativa: [entrata rapida](cdaily-quick-start.md) e [policy di selezione](cdaily-selection-policy-20261025.md). Le operazioni Daily già richieste e quelle ordinarie sono autorizzate entro i budget configurati: nessun consenso economico intermedio ripetuto.
+
 > **Aggiornamento del 25 ottobre — decisione corrente:** [testo prima del video, limite sotto dieci minuti e verifica manuale configurabile](cdaily-editorial-standard-20261025.md). Il Mac parte alle 07:30. Nel percorso completo (`productionMode: full`), `textReviewMode: manual` aggiunge l’OK esplicito dell’utente dopo AI A/B e prima della voce; `ai` prosegue automaticamente dopo gli stessi controlli. La verifica manuale è attualmente attiva. `productionMode: editorial` resta un arresto tecnico separato. Work distribuisce solo un pacchetto effettivamente approvato e rilasciato sul sito.
 
 
@@ -27,7 +31,9 @@ Conservare i master approvati. Le nuove regole di apertura e recitazione si appl
 
 ## 2. Apertura: pronunciare la data dell’edizione
 
-Formula di base:
+**Aggiornamento del 6 novembre, con sigle riutilizzabili:** la sigla fissa presenta Alex e il programma; il primo parlato della **parte dinamica** pronuncia «Oggi è il [giorno] [mese] [anno]», con la stessa data in grafica, e passa alla prima notizia. La data viene dall’edizione approvata, non dal momento della riproduzione. Non ripetere il saluto della sigla né creare una sintesi TTS dedicata alla data. [Testi approvati, costruzione e stato effettivo](cdaily-voice-direction.md#apertura-e-chiusura-riutilizzabili--decisione-del-6-novembre).
+
+Formula precedente senza sigle separate, conservata come riferimento storico:
 
 > Ciao, questo è Conclavia Daily. Oggi è il **[giorno] [mese]**. [Due o tre anticipazioni brevi dei temi reali.] [Pausa pulita di due secondi.] [Prima notizia.]
 
@@ -44,7 +50,7 @@ Regole operative:
 - Se si prepara un’edizione per il giorno successivo, aggiornare la ricerca e rivalutare la scaletta prima della registrazione. Una nuova data non rende fresche notizie vecchie.
 - Le date dei fatti restano distinte dalla data del Daily. Il voto del 22 può essere raccontato il 23 dichiarandone correttamente il giorno e motivandone l’attualità.
 - Apertura accogliente ma breve: saluto, data e orientamento. Le anticipazioni non devono diventare l’elenco completo ripetuto subito dopo.
-- Conservare lo **stacco reale di 2 s** prima della prima notizia, misurato sull’audio finale. Durante la pausa l’avatar respira e recupera, con labbra ferme e senza effetto sonoro.
+- Lo **stacco reale di 2 s** appartiene ai take storici: le nuove edizioni usano la pausa corrente di **0,5 s**, misurata sull’audio finale, senza allungarla per effetti sonori. Durante la pausa l’avatar respira e recupera con labbra ferme; gli asset già prodotti conservano i propri tempi.
 
 Nessuna nuova registrazione viene generata per inserire la data nel master già approvato in questa revisione documentale.
 
@@ -117,7 +123,7 @@ Il progetto punta a una filiera operativa AI con revisione AI separata. Stato, e
 - Dossier Markdown datato: scelta delle notizie, escluse, contesto, fonti, cutoff, confronto col pubblicato, controlli AI, scaletta e direzione della recitazione.
 - Copione e manifesto congelati; take originale, trasformazioni documentate e tempi reali delle parole.
 - Video nei due formati, copertine, sottotitoli e prove tecniche/visive.
-- **Riassunto social autonomo di 80–130 parole, massimo 1100 caratteri**, con tutte le notizie nell’ordine del video e senza nuovi fatti. Salvato in `description` e `social-summary.txt`; attribuzioni e link si aggiungono senza riscrivere i fatti dopo la verifica.
+- **Riassunto social autonomo di 100–150 parole indicative, fino a circa 180 se utile; nessun minimo obbligatorio né blocco del copione per la sola lunghezza**, con tutte le notizie nell’ordine del video e senza nuovi fatti. Salvato in `description` e `social-summary.txt`; attribuzioni e link si aggiungono senza riscrivere i fatti dopo la verifica.
 - Registro di pubblicazione, ricevute dei singoli canali e rettifiche collegate all’edizione.
 
 ## 9. Che cosa è approvato e che cosa resta da realizzare

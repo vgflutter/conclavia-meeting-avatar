@@ -1,3 +1,4 @@
+import {resumeEditorialJob} from '../../src/lib/tg/store';
 /** Daily production controller. No secrets in this file or its status output.
  * The existing application runtime loads its own .env.local normally. */
 import { readFile, mkdir, writeFile, rename, symlink, readlink, unlink } from 'node:fs/promises';
@@ -11,12 +12,20 @@ import { localEditionDate } from '../../src/lib/tg/schedule';
 import { alex2ConfigStatus } from '../../src/lib/tg/alex2-config';
 import { alex2SynthesisVerified } from '../../src/lib/tg/alex2-proof';
 import {macProductionStage} from '../../src/lib/tg/mac-production-stage';
+import {exhaustedDailyRecovery} from '../../src/lib/tg/technical-retry';
+import {releaseCopyCorrectionPlan} from '../../src/lib/tg/release-freshness';
 
 class DailyAgentStop extends Error {}
 const root=path.resolve(fileURLToPath(new URL('../..',import.meta.url)));
 const stateDir=path.join(root,'.daily-agent');
 const args=process.argv.slice(2),command=args[0]??'status';
 const dryRun=args.includes('--dry-run');
+const recoveryArgs=args.filter(arg=>arg.startsWith('--retry-openai=')||arg.startsWith('--resume-interrupted=')||arg.startsWith('--recover-release='));
+const [recoveryFlag,recoveryJob]=recoveryArgs[0]?.split('=')??[];
+const creditTopUpConfirmed=args.includes('--resume-after-credit-topup');
+const schemaFixConfirmed=args.includes('--resume-after-schema-fix');
+const budgetChangeConfirmed=args.includes('--resume-after-budget-change');
+const editorialPatchFile=args.find(a=>a.startsWith('--editorial-patch='))?.slice('--editorial-patch='.length);
 const output=(value:unknown)=>console.log(JSON.stringify(value,null,2));
 const env={...process.env};
 const now=new Date();
@@ -58,14 +67,21 @@ function runtimeReadiness(){return {
 };}
 function validDate(value:string){return /^\d{4}-\d{2}-\d{2}$/u.test(value)&&Number.isFinite(Date.parse(value+'T12:00:00Z'))&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;}
 async function main(){
+  if(recoveryFlag&&(recoveryArgs.length!==1||!/^[a-f0-9]{24}$/u.test(recoveryJob??'')||recoveryArgs[0]!==`${recoveryFlag}=${recoveryJob}`||!['preflight','tick'].includes(command)||args.includes('--resume-editorial')||args.some(arg=>arg.startsWith('--commission='))))throw new DailyAgentStop('La ripresa straordinaria richiede il job esplicito e il produttore Mac');
+  if(budgetChangeConfirmed&&(command!=='run'||!args.includes('--resume-editorial')))throw new DailyAgentStop('La modifica del budget richiede run --resume-editorial --resume-after-budget-change');
+  if(schemaFixConfirmed&&(command!=='run'||!args.includes('--resume-editorial')))throw new DailyAgentStop('La correzione dello schema richiede run --resume-editorial --resume-after-schema-fix');
+  if(creditTopUpConfirmed&&(command!=='run'||!args.includes('--resume-editorial')))throw new DailyAgentStop('La ricarica confermata richiede run --resume-editorial --resume-after-credit-topup');
+  if(editorialPatchFile&&recoveryFlag!=='--recover-release'&&(command!=='run'||!args.includes('--resume-editorial')))throw new DailyAgentStop('La patch richiede una ripresa editoriale esplicita');
   const configured=parseAgentSchedule(JSON.parse(await readFile(path.join(root,'config/tg/daily-agent.json'),'utf8')));
   if(command==='plan')return output({source:'config/tg/daily-agent.json (preview)',plan:configured,calendar:agentCalendar(configured,now),runtime:runtimeReadiness()});
   if(command==='configure'){
     if(dryRun)return output({action:'configure',plan:configured});
     await database();const {TgEditionModel}=await import('../../src/models/tg/TgEdition');
     const current=await TgEditionModel.findOne({edition:configured.product.edition}).lean().orFail();
-    const fields=['productionTime','publishTime','productionMode','productionStandard','editorialProfile','publicationDriver','siteFirst','enabled','automatic','textReviewMode'] as const;
-    const product=parseProduct({...current.product,...Object.fromEntries(fields.map(k=>[k,configured.product[k]]))});
+    const fields=['productionTime','productionMode','productionStandard','editorialProfile','publicationDriver','siteFirst','enabled','automatic','textReviewMode'] as const;
+    // Older newsroom and publisher builds still need the stored field to read
+    // the product. The open Daily slot never uses it as a release time.
+    const product=parseProduct({...current.product,...Object.fromEntries(fields.map(k=>[k,configured.product[k]])),publishTime:configured.product.publishTime??current.product.publishTime});
     const result=await TgEditionModel.updateOne({_id:current._id,revision:current.revision},{$set:{product,updatedAt:now},$inc:{revision:1}});
     if(result.modifiedCount!==1)throw new DailyAgentStop('Configurazione cambiata durante il salvataggio');
     return output({configured:true,edition:configured.product.edition,productionTime:configured.product.productionTime,publishTime:configured.product.publishTime,timezone:configured.product.timezone,publicationDriver:configured.publicationDriver,productionMode:product.productionMode??'full',textReviewMode:product.textReviewMode??'ai'});
@@ -113,9 +129,12 @@ async function main(){
     const loaded=service?(await spawnCommand('/bin/launchctl',['print',service])).code===0:false;
     const controller=databaseStatus==='connected'?(await (await import('../../src/lib/tg/runtime-readiness')).productionRuntime()).controller:undefined;
     const {TgRunModel}=await import('../../src/models/tg/TgRun');
-    const current=databaseStatus==='connected'?await TgRunModel.findOne({edition:plan.product.edition,date:localEditionDate(now,plan.product.timezone)}).select('date state issues product.productionMode product.textReviewMode').lean():undefined;
-    return output({at:now.toISOString(),database:databaseStatus,plan,calendar:agentCalendar(plan,now),decision:agentDecision(plan,now),
-      currentEdition:current?{date:current.date,state:current.state,issues:current.issues,mode:current.product.productionMode,textReviewMode:current.product.textReviewMode}:undefined,
+    const current=databaseStatus==='connected'?await TgRunModel.findOne({edition:plan.product.edition,date:localEditionDate(now,plan.product.timezone)}).select('date state issues editorialRecovery product.productionMode product.textReviewMode').lean():undefined;
+    const decision=agentDecision(plan,now);
+    const {publishTime,...product}=plan.product;
+    const visiblePlan=decision.slot.scheduledAt?{...plan,product:{...product,publishTime}}:{...plan,product};
+    return output({at:now.toISOString(),database:databaseStatus,plan:visiblePlan,calendar:agentCalendar(plan,now),decision,
+      currentEdition:current?{date:current.date,state:current.state,issues:current.issues,mode:current.product.productionMode,textReviewMode:current.product.textReviewMode,editorialRecovery:current.editorialRecovery}:undefined,
       timer:{scope:'local',loaded,installation:await localState('installation.json'),lastTick:await localState('last-tick.json'),lastProduction:await localState('last-production.json'),lastError:await localState('last-error.json')},runtime:{...runtimeReadiness(),productionController:controller}});
   }
   if(!['tick','run','publish','package','channels','preflight'].includes(command))throw new DailyAgentStop('Comandi: plan, status, configure, install, persist, uninstall, tick, run, package, channels, preflight, publish. Aggiungere --dry-run per anteprima senza effetti.');
@@ -123,20 +142,25 @@ async function main(){
   if(!dryRun)plan=await effectivePlan(configured);
   const commissioned=args.find(a=>a.startsWith('--commission='))?.slice(13);
   if(commissioned&&!dryRun){if(!['preflight','tick','run'].includes(command))throw new DailyAgentStop('Comando non previsto per la commissione');plan=await commissionedPlan(plan,commissioned);}
-  const decision=agentDecision(plan,now),requested=args.find(a=>a.startsWith('--date='))?.slice(7)??'today';
+  const {TgRunModel}=await import('../../src/models/tg/TgRun');
+  const {serializeJob}=await import('../../src/lib/tg/store');
+  const existing= dryRun?undefined:await TgRunModel.findOne({edition:plan.product.edition,date:localEditionDate(now,plan.product.timezone)}).lean();
+  const jobForPreflight=existing?serializeJob(existing):undefined;
+  const decision=agentDecision(plan,now,jobForPreflight),requested=args.find(a=>a.startsWith('--date='))?.slice(7)??'today';
   const date=requested==='today'?localEditionDate(now,plan.product.timezone):requested;
   if(!validDate(date)||date!==decision.date)throw new DailyAgentStop('Il runner opera solo sull’edizione di oggi nel fuso configurato; nessuna notizia riciclata o produzione retrodatata');
   if(dryRun)return output({action:command,date,decision,mutation:false,runtime:runtimeReadiness()});
+  const followUpPatch=recoveryFlag==='--recover-release'&&editorialPatchFile?JSON.parse(await readFile(path.resolve(root,editorialPatchFile),'utf8')):undefined;
+  if(recoveryJob&&(jobForPreflight?.id!==recoveryJob||!(recoveryFlag==='--recover-release'?releaseCopyCorrectionPlan(jobForPreflight,now,true,followUpPatch)
+    :exhaustedDailyRecovery(jobForPreflight,now,recoveryFlag==='--resume-interrupted'?'interrupted':'openai'))))throw new DailyAgentStop('Job odierno non idoneo alla ripresa richiesta');
   if(command==='preflight'){
     const {productionRuntime,readinessWithRuntime}=await import('../../src/lib/tg/runtime-readiness');
     const {publicationControl}=await import('../../src/lib/tg/newsroom');
     const runtime=await productionRuntime();
-    const {TgRunModel}=await import('../../src/models/tg/TgRun');
-    const {serializeJob}=await import('../../src/lib/tg/store');
-    const record=await TgRunModel.findOne({edition:plan.product.edition,date}).lean();
-    const job=record?serializeJob(record):undefined;
+    const job=jobForPreflight;
+    const pending=recoveryJob&&job?{...job,state:'researching' as const}:job;
     return output({at:now.toISOString(),edition:plan.product.edition,mode:job?.product.productionMode??plan.product.productionMode??'full',decision,
-      stage:macProductionStage(plan.product,job,now),currentEdition:job?{date:job.date,state:job.state,textReviewMode:job.product.textReviewMode,issues:job.issues}:undefined,
+      stage:macProductionStage(plan.product,pending,now),currentEdition:job?{date:job.date,state:job.state,textReviewMode:job.product.textReviewMode,issues:job.issues}:undefined,
       runtime,readiness:readinessWithRuntime(plan.product,runtime),distribution:await publicationControl(),mutations:false,providerGeneration:false});
   }
   if(command==='channels'){
@@ -151,16 +175,20 @@ async function main(){
     if(!plan.product.automatic||plan.product.publicationDriver!=='chatgpt-work'||plan.product.productionStandard!=='cdaily-v1')throw new DailyAgentStop('Configurazione non autonoma CDaily/Work: applicare il piano deliberato prima di avviare la produzione');
     if(!process.env.OPENAI_API_KEY)throw new DailyAgentStop('Ricerca AI non configurata; nessuna sintesi o pubblicazione avviata');
     const {queueEdition}=await import('../../src/lib/tg/store');
-    const run=await queueEdition(plan.product,now,date);
-    const {TgRunModel}=await import('../../src/models/tg/TgRun');
-    const {serializeJob}=await import('../../src/lib/tg/store');
+    const run=existing??await queueEdition(plan.product,now,date);
     const id=run._id.toString();
     // Frozen edition settings are never overwritten by a later GUI change.
     if(run.product.productionStandard!=='cdaily-v1'||run.product.publicationDriver!=='chatgpt-work')throw new DailyAgentStop('Edizione esistente con un altro contratto: non sovrascrivere o pubblicare automaticamente');
-    if(!['queued','researching','writing','verifying','voicing','rendering','reviewing'].includes(run.state))return output({action:'existing',job:id,date,state:run.state,issues:run.issues});
+    if(args.includes('--resume-editorial')){
+      if(command!=='run')throw new DailyAgentStop('La ripresa editoriale richiede run');
+      const patch=editorialPatchFile?JSON.parse(await readFile(path.resolve(root,editorialPatchFile),'utf8')):undefined;
+      await resumeEditorialJob(id,now,{creditTopUpConfirmed,schemaFixConfirmed,budgetChangeConfirmed,patch});
+      run.state='queued';
+    }
+    if(!recoveryJob&&!['queued','researching','writing','verifying','voicing','rendering','reviewing'].includes(run.state))return output({action:'existing',job:id,date,state:run.state,issues:run.issues});
     const controllerBeat=setInterval(()=>void TgControllerModel.updateOne({key:'daily-production'},{$set:{heartbeatAt:new Date(),driver:'launchd',mode:plan.product.productionMode??'full'}}).catch(()=>undefined),30000);
     let result:{code:number;stdout:string};
-    try{result=await spawnCommand(process.execPath,['--conditions=react-server','--import','tsx','scripts/tg/worker.ts','--once',`--job=${id}`,'--no-schedule','--no-publish','--approved-daily'],{inherit:true,environment:{...env,...(plan.editorialModel?{PODCAST_OPENAI_MODEL:plan.editorialModel}:{}),TG_WORKER_ENABLED:'true',TG_AI_ENABLED:'true',PODCAST_AI_ENABLED:'true',TG_AUTOMATIC_REVIEW_ENABLED:'true'}});}
+    try{result=await spawnCommand(process.execPath,['--conditions=react-server','--import','tsx','scripts/tg/worker.ts','--once',`--job=${id}`,'--no-schedule','--no-publish','--approved-daily',...(recoveryFlag?[recoveryFlag]:[]),...(followUpPatch?['--editorial-patch='+path.resolve(root,editorialPatchFile!)]:[])],{inherit:true,environment:{...env,...(plan.editorialModel?{PODCAST_OPENAI_MODEL:plan.editorialModel,TG_RESEARCH_MODEL:plan.editorialModel}:{}),TG_WORKER_ENABLED:'true',TG_AI_ENABLED:'true',PODCAST_AI_ENABLED:'true',TG_AUTOMATIC_REVIEW_ENABLED:'true',...(args.includes('--resume-editorial')?{TG_EDITORIAL_ONLY:'true',PODCAST_SPEECH_ENABLED:'false',TG_PUBLISH_ENABLED:'false'}:{})}});}
     finally{clearInterval(controllerBeat);}
     const latest=await TgRunModel.findById(id).lean().orFail();
     const job=serializeJob(latest);
@@ -168,8 +196,6 @@ async function main(){
     await TgControllerModel.updateOne({key:'daily-production'},{$set:{lastDate:date,lastState:job.state,lastFinishedAt:new Date()}});
     await writeState('last-production.json',report);return output(report);
   }
-  const {TgRunModel}=await import('../../src/models/tg/TgRun');
-  const {serializeJob}=await import('../../src/lib/tg/store');
   const record=await TgRunModel.findOne({edition:plan.product.edition,date}).lean();
   if(!record)throw new DailyAgentStop('Edizione non ancora creata: non pubblicare altri video al suo posto');
   const job=serializeJob(record);
@@ -185,7 +211,8 @@ async function main(){
   }
   if(job.state==='published')return output({job:job.id,date:job.date,state:'published',alreadyPublished:true,deliveries:job.deliveries});
   if(process.env.TG_PUBLISH_ENABLED!=='true')throw new DailyAgentStop('Invii reali disabilitati nel runtime: nessuna pubblicazione eseguita');
-  if(!decision.due||now.getTime()<Date.parse(decision.slot.scheduledAt))throw new DailyAgentStop('Fuori finestra di pubblicazione Work');
+  if(job.product.siteFirst)throw new DailyAgentStop('Il produttore Mac carica il pacchetto sul sito dopo i controlli');
+  if(!decision.due||!decision.slot.scheduledAt||now.getTime()<Date.parse(decision.slot.scheduledAt))throw new DailyAgentStop('Fuori finestra di pubblicazione Work');
   if(!['ready','publishing','published'].includes(job.state)||!auditIsCurrent(job,now)||!approvalIsBound(job))throw new DailyAgentStop('Edizione senza approvazione AI attuale e pacchetto vincolato: nessun invio');
   const {publishReadyTg}=await import('../../src/lib/tg/publishing');
   await publishReadyTg(AbortSignal.timeout(10*60000),undefined,{driver:'chatgpt-work',edition:job.edition,date:job.date,jobId:job.id});

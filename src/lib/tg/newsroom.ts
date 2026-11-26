@@ -1,14 +1,15 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
+import {stat} from 'node:fs/promises';
+import path from 'node:path';
 import { TgRunModel } from '@/models/tg/TgRun';
 import { TgDeliveryModel } from '@/models/tg/TgDelivery';
 import { TgPublicationControlModel } from '@/models/tg/TgPublicationControl';
-import { inspectArtifact } from './artifacts';
-import { createEditorialApproval, approvalIsBound, auditIsCurrent } from './review';
+import { inspectArtifact,jobDirectory } from './artifacts';
+import { createEditorialApproval, createAiApproval,createConfirmedAiApproval,approvalIsBound, auditIsBound, auditIsCurrent } from './review';
 import { serializeJob } from './store';
 import {createManualTextApproval} from './text-approval';
 import {loadPublishedHistory} from './history';
-import {freshnessIsCurrent} from './freshness';
 import type { TgJob } from './types';
 
 export class TgNewsroomError extends Error { constructor(message:string, public status=409) {super(message);} }
@@ -31,11 +32,19 @@ export async function authoritativeJob(id:string) {
   const job=serializeJob(record);
   const receipts=await TgDeliveryModel.find({jobId:id}).select('+remoteSession').lean();
   job.deliveries=receipts.map(r=>({platform:r.platform as TgJob['product']['platforms'][number],state:r.state,remoteId:r.remoteId,url:r.url,issue:r.issue,attempts:r.attempts,nextAttemptAt:r.nextAttemptAt?.toISOString(),resumable:Boolean(r.remoteSession)&&r.platform==='youtube'}));
-  return job;
+  // Read-only UI projection; never persisted as a replacement reviewer verdict.
+  let aiMediaConfirmable=false;
+  if(job.state==='needs_review'&&job.product.automatic&&job.product.siteFirst){
+    try{
+      createAiApproval(job);
+      aiMediaConfirmable=(await Promise.all(['landscape.mp4','portrait.mp4','audio.mp3','captions.vtt','manifest.json'].map(async name=>{const asset=job.assets.find(a=>a.name===name);if(!asset)return false;const file=await stat(path.join(jobDirectory(id),name));return file.isFile()&&file.size===asset.bytes;}))).every(Boolean);
+    }catch{/* Missing, stale or unavailable packages cannot be confirmed here. */}
+  }
+  return {...job,editorialVerified:auditIsBound(job),aiMediaConfirmable};
 }
 /** The same publication lease protects review decisions and external dispatch. */
 export async function editorialAction(id:string,body:Record<string,unknown>) {
-  if(!['approve-text','approve','reject','withdraw','retry','reverify','reconcile','cancel'].includes(String(body.action)))throw new TgNewsroomError('Azione non valida',400);
+  if(!['approve-text','approve','approve-ai-media','reject','withdraw','retry','reverify','reconcile','cancel'].includes(String(body.action)))throw new TgNewsroomError('Azione non valida',400);
   if(!Number.isInteger(body.revision) || Number(body.revision)<0)throw new TgNewsroomError('Ricarica l’edizione prima di decidere');
   const owner=randomUUID(),now=new Date();
   const record=await TgRunModel.findOneAndUpdate({_id:id,$and:[
@@ -53,11 +62,20 @@ export async function editorialAction(id:string,body:Record<string,unknown>) {
     if(body.action==='approve-text') {
       if(deliveries.length||job.approvedAt||job.sitePublication)throw new TgNewsroomError('Edizione già in distribuzione');
       let textApproval;try{textApproval=createManualTextApproval(job,body,now);}catch(error){throw new TgNewsroomError((error as Error).message);}
-      if(!freshnessIsCurrent(job,now,await loadPublishedHistory(job.edition,job.date,now)))throw new TgNewsroomError('Archivio delle uscite cambiato: ripetere il controllo editoriale');
+      if(!auditIsBound(job,now,await loadPublishedHistory(job.edition,job.date,now)))throw new TgNewsroomError('Verifiche non più riferibili al pacchetto o archivio delle uscite cambiato');
       // Keep every prior attempt and editorial repair. The next Mac tick rechecks
       // A/B, evidence and this exact receipt before any paid media operation.
       set={textApproval,state:'queued',issues:[]};unset={nextProductionAttemptAt:1};
       detail=`Testo e score confermati esplicitamente da ${textApproval.reviewer}; ripresa accodata sul Mac, senza approvazione dei media`;
+    } else if(body.action==='approve-ai-media') {
+      if(deliveries.length)throw new TgNewsroomError('Questa edizione ha già ricevute di distribuzione');
+      let approval;try{approval=createConfirmedAiApproval(job,body,now);}catch(error){throw new TgNewsroomError((error as Error).message);}
+      if(!auditIsBound(job,now,await loadPublishedHistory(job.edition,job.date,now)))throw new TgNewsroomError('Verifiche non più riferibili al pacchetto o archivio delle uscite cambiato');
+      for(const asset of job.assets){
+        let actual;try{actual=await inspectArtifact(id,asset.name);}catch{throw new TgNewsroomError('Media non disponibili in questa Redazione: usa quella sul Mac che conserva i file');}
+        if(actual.sha256!==asset.sha256||actual.bytes!==asset.bytes)throw new TgNewsroomError('Il file video è cambiato: serve una nuova verifica');
+      }
+      set={...approval,state:'ready',issues:[]};detail=`Conferma manuale dei media di ${reviewer}; controlli AI conservati, destinazione sito e pacchetto congelati`;
     } else if(body.action==='approve') {
       if(deliveries.length)throw new TgNewsroomError('Questa edizione ha già ricevute di distribuzione');
       let approval;try{approval=createEditorialApproval(job,body,now);}catch(error){throw new TgNewsroomError((error as Error).message);}
@@ -96,7 +114,7 @@ export async function editorialAction(id:string,body:Record<string,unknown>) {
         if(body.action==='reverify'&&!job.script)throw new TgNewsroomError('Non c’è un copione da verificare');
         set={state:'queued',attempts:job.state==='editorial_ready'?job.attempts:0,issues:body.action==='retry'?[...job.issues,note].slice(-5):[]};
         unset={audit:1,scriptReview:1,textApproval:1,review:1,finalReview:1,approvedAt:1,publicationPlan:1,nextProductionAttemptAt:1};
-        if(body.action==='retry'&&(job.state==='blocked'||job.state==='failed'&&job.product.editorialProfile==='italia-morning-v2')){
+        if(body.action==='retry'&&(job.state==='blocked'||job.state==='failed'&&['italia-morning-v2','italia-events-v3'].includes(job.product.editorialProfile??''))){
           unset={...unset,research:1,script:1,manifest:1,coverageRecovery:1};set.assets=[];set.editorialRepairs=0;set.durationRepairs=0;
           if(job.coverageRecovery)set.coverageRecoveryHistory=[...(record.coverageRecoveryHistory??[]),job.coverageRecovery];
         }

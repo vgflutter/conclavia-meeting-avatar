@@ -1,0 +1,47 @@
+CONCLAVIA DAILY — VERIFICA CONCLUSIVA SOL, 4 NOVEMBRE 2026
+
+DECISIONE PER IL 5 NOVEMBRE: GPT-5.4 MANTENUTO.
+
+Non è dimostrata una superiorità giornalistica di GPT-5.4. Sol rimane il candidato più informativo osservato e la sua scrittura costa meno. La validazione con recupero non è eseguibile attraverso gli ingressi produttivi attuali alle condizioni richieste. Nessun nuovo meccanismo creato, nessuna scadenza prorogata, nessun reset.
+
+IMPEDIMENTO ESATTO
+- Sol è un artefatto del confronto, non un checkpoint di un job privato distinto. Il job sorgente 58409951e9dd0ba870d7404a è invece la baseline GPT-5.4, editorial_ready.
+- Il permesso privato originale è scaduto il 3 novembre 2026 alle 21:29:32 CET. Invocando produceTg su una copia in memoria, con orologio reale e nessuna porta esterna disponibile, il controllo di pipeline.ts:47 rifiuta il permesso con Prova editoriale privata non isolata. Zero operazioni esterne, zero checkpoint, originale invariato.
+- scripts/tg/private-editorial.ts:17 rifiuta opzioni; il comando daily:test crea un nuovo job soltanto per una produzione da zero. Non dispone di importazione di copione/dossier, validazione soltanto o ripresa.
+- createPrivateEditorialJob in src/lib/tg/private-editorial.ts:18 lega la data al giorno reale, e le righe 24–32 rendono immutabili data e permesso. Non è disponibile un ingresso che trasferisca in una nuova sessione il copione del 3 novembre mantenendone correttamente l’identità storica. Non ho creato un job del 4 con il vecchio oggi, né retrodatato now.
+- editorial-workshop.ts è un laboratorio differente: non usa runProductionJob e non fornisce patch/recupero produttivo alla chiamata produceTg; il ramo di correzione può richiamare writeEdition. Non è il recupero ordinario richiesto e non lo uso come sostituto.
+
+RILIEVI ORIGINALI
+B: falso positivo dimostrato. Il payload ricevuto contiene date=2026-11-03 e il saluto applicativo Oggi è il tre novembre. La risposta grezza contesta proprio una possibile incoerenza tra questi due elementi uguali. Non è un errore introdotto da Sol; non ho però trasformato passed:false in passed:true.
+
+A, voli: rilievo non conclusivo come prova di falsità. Il writer aveva il titolo TGcom24 che afferma due aerei scortati e il passaggio web Open che attribuisce la scorta ai due aeroplani. Anche nella richiesta effettiva di A questa prova era presente come retained evidence. Il nuovo brief di ricerca preferisce ANSA e afferma che la seconda scorta non è confermata nei risultati più recenti: A riprende questa conclusione. Il controllo diretto odierno conferma che Open afferma i due, TGcom24 lo afferma nel titolo e Rai usa Scortati dai caccia; il resoconto ANSA attribuito all’Aeronautica descrive specificamente Dublino. Non ho trovato nei testi letti una smentita esplicita di Lisbona o una rettifica che ritiri le altre notizie. Documentare un volo non equivale a escluderne un altro.
+Questo non certifica automaticamente che entrambe le scorte siano avvenute: non è stata dimostrata l’indipendenza originaria di tutte le riprese né risolto definitivamente lo scarto tra titoli, resoconti e comunicazione ufficiale. Sol non ha inventato l’affermazione rispetto al dossier; il confronto non permette di certificarla oltre quel materiale. Non ho annullato il negativo di A, ripetuto il giudizio per ottenere un positivo o corretto manualmente il testo.
+
+CONFRONTO EDITORIALE E LIMITI
+GPT-5.4: 637 parole, writer 66,077 s, circa 4:33 a 140 parole/minuto.
+Sol: 697 parole, writer 42,854 s, circa 4:59; più dettagli pertinenti sui cyberattacchi, effetto politico del controllo del Congresso, code e maltempo dai RSS ANSA, termine offerte e richiesta sindacale ex Ilva, platea/prezzo del gas. Perde Guam e numero/date dei nove Paesi cyber: non ogni omissione è un peggioramento.
+Astra già disponibile: 654 parole, writer 50,022 s, circa 4:40; recupera contesto politico, dettagli cyber e gas, ma perde le 91 denunce di settembre che Sol mantiene.
+Tutti omettono il corretto perimetro del dato Inail. Sol aggiunge due dosi nel richiamo al morbillo: non era esplicito nei passaggi congelati individuati; conferma successiva nelle nuove prove, non recupero dimostrato dall’input originale. Antonio Gozzi è un altro completamento non esplicito nell’input, confermato dopo dalla lettura della pagina Rai. Nessuna bozza va dichiarata impeccabile sulla sola base di A/B.
+Non esiste un Sol finale dopo recupero: il testo è rimasto invariato, senza nuove approvazioni. Non confronto una correzione ipotetica con le altre bozze.
+
+COSTO E RISULTATO DELLA PRESENTE VERIFICA
+Nuove chiamate a pagamento: 0. Costo aggiuntivo: 0 USD. Correzioni: 0. Nuovi A/B: non eseguiti. Durata del recupero: non misurabile perché non avviato; eseguiti lettura dei contratti/artefatti, prova locale di ammissione e controlli operativi. Le quattro letture HTTP dirette delle fonti non sono chiamate API LLM.
+I costi storici sotto non sono nuove spese. Writer+verifica Sol e Astra includono un rinnovo web che la baseline riutilizzava; non sono confronti di costo perfettamente equivalenti.
+gpt54Writer: 0.129255000 USD
+gpt54ABJudgments: 0.192076500 USD
+gpt54WriterAndABExcludingPreviouslyCollectedEvidence: 0.321331500 USD
+gpt54WholeEdition: 0.843965450 USD
+solWriter: 0.107463500 USD
+solVerificationIncludingEvidenceRenewal: 0.494184000 USD
+solWriterAndVerification: 0.601647500 USD
+solWriterAndABExcludingEvidenceRenewal: 0.358183000 USD
+astraWriter: 0.531117500 USD
+astraVerificationIncludingEvidenceRenewal: 0.509662250 USD
+astraWriterAndVerification: 1.040779750 USD
+
+OPERATIVITÀ VERIFICATA
+La funzione reale writeEdition è stata eseguita con fetch interamente simulato e risposta conservata: modello effettivo gpt-5.4, effort low, massimo output 20.000; modello condiviso invariato gpt-5.4-mini. Bozza conservata prima della validazione. Nessun provider chiamato. File di scelta: src/lib/tg/agents.ts, solo override Daily. Nessuna modifica produttiva, quindi nessun adeguamento di cost accounting o reload necessario; GPT-5.4 è già riconosciuto dal contatore esistente.
+mac-agent status legge il backend reale: connesso, tre servizi launchd caricati, produzione ogni 60 secondi, ultimo exit 0. Prossimo avvio 2026-11-05T05:45:00Z = 5 novembre 06:45 Europe/Rome. L’edizione ordinaria del 4 risulta editorial_ready, senza rilievi correnti; nessun intervento effettuato su quel job. Gate testo manuale e revisione media manuale mantenuti, autopubblicazione sito/social disattivata. Mac attualmente in AC Power, batteria 94% in carica. Non è una garanzia contro futuri scollegamenti, logout o guasti.
+
+VERDETTO
+GPT-5.4 resta la scelta operativa per continuità, non il vincitore dimostrato per qualità. Non è possibile completare il confronto dopo recupero con i percorsi attuali senza creare il meccanismo che l’incarico vieta. Mi fermo come richiesto, senza nuovi esperimenti o proposte di sviluppo.

@@ -9,17 +9,17 @@ import {dailyScriptDepthIssues} from '../../src/lib/tg/script-depth';
 import {minimumDailySeconds,candidateRange} from '../../src/lib/tg/editorial-profile';
 
 const now=new Date('2026-10-25T06:00:00Z');
-test('the new coverage profile survives configuration and rejects five-item editions without reinterpreting legacy snapshots',()=>{
+test('the new coverage profile survives configuration and accepts shorter verified editions without reinterpreting legacy snapshots',()=>{
  const job=editorialFixture(now),legacy={...job.product},product=parseProduct({...legacy,edition:'it',language:'it',editorialProfile:'italia-morning-v2'});
- assert.equal(product.editorialProfile,'italia-morning-v2');assert.deepEqual(dailyStoryRange(product),{min:6,max:9});
+ assert.equal(product.editorialProfile,'italia-morning-v2');assert.deepEqual(dailyStoryRange(product),{min:3,max:9});
  assert.deepEqual(dailyStoryRange(legacy),{min:5,max:9});assert.doesNotThrow(()=>requireDailyCoverage(legacy,job.research!));
- assert.throws(()=>requireDailyCoverage(product,job.research!),/da 6 a 9/u);
+ assert.doesNotThrow(()=>requireDailyCoverage(product,job.research!));
  const stories=[...job.research!.stories,{...job.research!.stories[0],id:'sixth'}];
  assert.doesNotThrow(()=>requireDailyCoverage(product,{stories}));
  assert.throws(()=>requireDailyCoverage(product,{stories},job.script!),/tutte le 6/u);
- assert.equal(minimumDailySeconds(product),270);assert.equal(minimumDailySeconds(legacy),180);
+ assert.equal(minimumDailySeconds(product),60);assert.equal(minimumDailySeconds(legacy),180);
  assert.deepEqual(candidateRange(product),{min:6,target:14,max:18});
- assert.match(dailyWritingStructure(product),/5–7/u);assert.match(dailyWritingStructure(product),/4:30/u);
+ assert.match(dailyWritingStructure(product),/four to five/u);assert.match(dailyWritingStructure(product),/at least one minute/u);
  assert.throws(()=>parseProduct({...product,edition:'world',language:'en'}),/Configurazione/u);
  assert.throws(()=>parseProduct({...product,productionStandard:undefined}),/Configurazione/u);
 });
@@ -41,10 +41,14 @@ test('one corroborated scientific exception may be admitted without fabricating 
  assert.deepEqual(applySourceEditorReview(research,{...checks,'sci-1':{...check,fresh:false}},product).stories.map(s=>s.id),['sci-2','domestic-2','domestic-3']);
  assert.deepEqual(applySourceEditorReview(research,{...checks,sport:{...check,scope:'italy',italyFocus:true}},product).stories.map(s=>s.id),['sci-1','sport','domestic-2','domestic-3']);
 });
-test('the new written depth floor rejects short copy without stretching legacy editions',()=>{
+test('the broad profile does not force a word floor; per-story depth and maximum remain blocking',()=>{
  const job=editorialFixture(now);job.script!.sentences=job.script!.sentences.filter(s=>['intro','outro',job.research!.stories[0].id,job.research!.stories[1].id,job.research!.stories[2].id].includes(s.storyId));
  assert.ok(!dailyScriptDepthIssues(job.product,job.script!).some(s=>s.startsWith('Copione di')));
- assert.ok(dailyScriptDepthIssues({...job.product,editorialProfile:'italia-morning-v2'},job.script!).some(s=>s.startsWith('Copione di')));
+ const broad={...job.product,editorialProfile:'italia-morning-v2' as const};
+ assert.ok(!dailyScriptDepthIssues(broad,job.script!).some(s=>s.startsWith('Copione di')));
+ const short=structuredClone(job.script!);short.sentences[1].text='Solo un titolo.';
+ short.sentences=short.sentences.filter((s,i)=>s.storyId!==short.sentences[1].storyId||i===1);
+ assert.deepEqual(dailyScriptDepthIssues(broad,short),[]);
 });
 
 test('the final selection keeps Italy in the majority and reserves excess global stories without falsifying their evidence verdict',()=>{

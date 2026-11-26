@@ -1,6 +1,6 @@
 import { parseProduct } from './config';
-import { addCalendarDays, editionSlot, localEditionDate } from './schedule';
-import type { TgProduct } from './types';
+import { addCalendarDays, editionHasStarted, editionSlot, localEditionDate,slotHasClosed } from './schedule';
+import type { TgJob, TgProduct } from './types';
 
 export interface DailyAgentSchedule {
   version:1; firstEditionDate:string; product:TgProduct;
@@ -23,9 +23,10 @@ export function agentCalendar(plan:DailyAgentSchedule,now:Date,days=7) {
   const first=today<plan.firstEditionDate?plan.firstEditionDate:today;
   return Array.from({length:days},(_,i)=>editionSlot(plan.product,addCalendarDays(first,i)));
 }
-export function agentDecision(plan:DailyAgentSchedule,now:Date) {
+export function agentDecision(plan:DailyAgentSchedule,now:Date,existing?:TgJob) {
   const date=localEditionDate(now,plan.product.timezone),slot=editionSlot(plan.product,date);
+  const continuing=!!existing&&existing.date===date&&existing.edition===plan.product.edition&&editionHasStarted(existing);
   const reason=!plan.product.enabled?'disabled':date<plan.firstEditionDate?'before_first_edition':
-    now.getTime()<Date.parse(slot.prepareAt)?'before_production':now.getTime()>Date.parse(slot.closesAt)?'closed':'due';
-  return {date,slot,reason,due:reason==='due'};
+    now.getTime()<Date.parse(slot.prepareAt)?'before_production':slotHasClosed(slot,now)&&!continuing?'closed':'due';
+  return {date,slot,reason,due:reason==='due',continuing};
 }

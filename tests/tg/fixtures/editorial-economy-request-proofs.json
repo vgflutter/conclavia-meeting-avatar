@@ -1,0 +1,26 @@
+{
+  "negative-10": {
+    "instructions": "919221ac0cbdf01d42b66e3e29ed9723695841a43650ea1918eb2d8f6aa2f80d",
+    "input": "4335203b167bb22092108a5e4c666f25fa7fbaeabf64de11265848b4b9ff3bc7",
+    "schema": "2f799bf6eccd0c9a56bae0efed0404bf1b4b9109812831ce8d0723b9e90a94cf",
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "maxOutputTokens": 3000
+  },
+  "negative-14": {
+    "instructions": "919221ac0cbdf01d42b66e3e29ed9723695841a43650ea1918eb2d8f6aa2f80d",
+    "input": "547aba5dd357a693c8536a373ba90a84ea6851c93b9a832f0294662c571185bc",
+    "schema": "8f164ede30f1c4cc945fb1ec8db50b33e4cb11f22135d37d00275ea14455cd66",
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "maxOutputTokens": 3000
+  },
+  "edition-14": {
+    "instructions": "919221ac0cbdf01d42b66e3e29ed9723695841a43650ea1918eb2d8f6aa2f80d",
+    "input": "e92334af56e2b19665359420f910676a43f4d363775f27ad7324ff58e0857941",
+    "schema": "8f164ede30f1c4cc945fb1ec8db50b33e4cb11f22135d37d00275ea14455cd66",
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "maxOutputTokens": 3000
+  }
+}

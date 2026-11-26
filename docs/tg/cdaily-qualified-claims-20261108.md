@@ -1,0 +1,24 @@
+# Qualificazioni, provenienza e cautele — 8 novembre 2026
+
+Intervento circoscritto sul job conservato `6af00c6d3a80c1de325ac3c4`, senza modificarlo e senza chiamate LLM. Fixture: `tests/tg/fixtures/qualifications-real-20261108.json`; conserva copione, fonti, passaggi e giudizi originali, omettendo il catalogo operativo e le ricevute web duplicate.
+
+## Riscontri effettivi
+
+- **Israele:** il fatto proposto dice «secondo il profilo pubblicato da Rai». Il relativo RSS parla del sostegno di almeno 61 parlamentari. Il parlato perde l'attribuzione e dice «Per riuscire [...] dovrà ottenere [...] almeno 61». A lo approva con `e21` e `e19`; B approva il testo integrale. Non è un numero inventato dal writer né un taglio dell'adapter: è un'affermazione riportata diventata un requisito incondizionato. Le regole generali sull'unità e sul periodo dei numeri non esplicitavano questa distinzione di portata.
+- Il controllo pubblico separato conferma il problema: [Basic Law: The Government, art. 13(d)](https://m.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawTheGovernment.pdf) dispone la fiducia; [Basic Law: The Knesset, art. 25](https://www.gov.il/apps/elections/elections-knesset-19/eng/law/BasicLawKnesset_eng.html) prevede di regola la maggioranza dei votanti. [IDI, spiegazione del 3 novembre](https://en.idi.org.il/articles/67022) distingue espressamente maggioranza semplice iniziale e 61 favorevoli. Queste verifiche diagnostiche non vengono inserite retroattivamente nel dossier né trasformate in una regola speciale su Israele.
+- **Gaza:** 700mila persone e circa 70mila tende sono realmente nell'RSS e nel passaggio web di Repubblica. Il testo mantiene l'attribuzione al giornale; l'assenza di una conferma indipendente non dimostra che siano numeri falsi. I passaggi consegnati al writer non identificano il primo autore della stima. [Reuters, 7 novembre](https://www.internazionale.it/ultime-notizie-reuters/2026/11/07/heavy-rain-floods-tents-housing-gaza-displaced-people-aid-shortages-hamper-response) attribuisce le 70mila tende all'ufficio stampa del governo di Gaza guidato da Hamas, ma questo passaggio non era nel dossier della run. Non può diventare una fonte che A avrebbe già visto; non dimostra da solo l'origine o la falsità delle 700mila persone.
+- **Cautele:** writer e B chiedevano già di evitare ripetizioni e chiusure di incertezza obbligatorie. B ha effettivamente letto tutti i 22 elementi e restituito suggerimenti advisory, senza blocchi. Non viene aggiunto un controllo sulle cautele e non vengono promossi quei consigli a errori sostanziali.
+
+## Modifica minima
+
+1. In `DAILY_NARRATIVE_POLICY` sostituito il paragrafo sulla provenienza: preservare portata e autore della stima/accusa/interpretazione, anche attraverso fonti intermedie; non inventare un'origine assente, non trasformare un obiettivo pratico in un requisito legale assoluto. La qualifica sta dove serve, senza una seconda chiusura generica. Eliminata dal paragrafo la ripetizione sulle transizioni, già disciplinate sopra: 671 → 653 caratteri.
+2. In `judgeEdition` sostituita la frase già presente su unità/periodo con il medesimo criterio su portata e attribuzione. Nessun obbligo universale di fonte primaria per ogni numero, nessun campo o validator aggiunto. Cache della sola richiesta A `edition-complete-v8-spoken-continuity` → `edition-complete-v9-qualified-claims`, per non riutilizzare una risposta prodotta con istruzioni diverse.
+3. B, schema, modelli, budget, runner e gate invariati. Non è stata riscritta alcuna notizia storica.
+
+## Verifiche e limite della prova
+
+`tests/tg/qualifications-real.test.ts`: quattro regressioni offline verificano la perdita effettiva di attribuzione nell'originale, il trasporto integrale a writer/A delle prove datate e delle istruzioni correnti, la propagazione di un giudizio A sostanzialmente negativo sul suo hash e la distinzione B tra advisory e incomprensione bloccante. Il giudizio negativo del test è dichiaratamente simulato: **non dimostra che il modello individuerà sempre il difetto**.
+
+Trenta regressioni mirate passano, comprese continuità del parlato, annunci futuri, hash, prove del writer e A/B. Estendendo a `audit-context.test.ts` emerge un fallimento estraneo: un'asserzione storica confronta `facts` con la proiezione già esistente `proposedFacts`; questo intervento non modifica né `reviewEvidence` né `factBatchContext` e non aggiorna quel fixture per nasconderlo. Log: `.tg-artifacts/editorial-qualifications-20261108/`.
+
+Non esisteva un difetto deterministico di omissione dei target A/B. La perdita semantica di qualificazione è corretta nel contratto esistente, ma la sua affidabilità effettiva e l'eventuale riduzione delle cautele richiedono la run reale autorizzata. Nessuna promessa di eliminare tutti gli errori generativi sulla base dei mock.

@@ -1,0 +1,68 @@
+{
+  "provenance": {
+    "jobId": "7d40a17f0d0264d8b7049efd",
+    "artifact": "initial-corroboration.json",
+    "checkedAt": "2026-11-08T20:35:40.000Z"
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "0dc16a01a6032297d4ec",
+        "url": "https://www.editorialedomani.it/politica/italia/tajani-lo-voi-dark-web-hacker-dati-sensibili-tbem84sl",
+        "publisher": "Domani",
+        "title": "Sul dark web i dati sensibili di Tajani e Lo Voi. Il ministro: «Non mi farò intimidire»",
+        "evidence": "Scoperto un collettivo filorusso che offre denaro a chi fornisce numeri e indirizzi di personaggi «ostili a Mosca», dal ministro degli Esteri al procuratore di Roma. In alcuni casi i loro dati già diffusi sul dark web. La solidarietà di Meloni, che però attacca l’opposizione",
+        "publishedAt": "2026-11-07T11:13:41.000Z",
+        "independentGroup": "editorialedomani.it"
+      },
+      {
+        "id": "01cdb3d9f296084505cd",
+        "url": "https://www.ansa.it/sito/notizie/mondo/2026/11/07/taglia-degli-hacker-sul-dark-web-su-tajani-e-lo-voi.-cyberattacco-alla_2902e339-ba05-423b-b761-27735ead1323.html",
+        "publisher": "ANSA",
+        "title": "Taglia degli hacker sul dark web su Tajani e Lo Voi. Cyberattacco alla Galleria del Brennero",
+        "evidence": "Solidarietà di Meloni al ministro. Hacker russi mettono 'taglia' su 18 nomi. Mosca: 'Non c'entriamo'",
+        "publishedAt": "2026-11-07T20:07:19.000Z",
+        "independentGroup": "ansa"
+      }
+    ],
+    "stories": [
+      {
+        "selectionReason": "Conseguenza nazionale diretta; la polemica sulla foto falsa non costituisce il nucleo della notizia.",
+        "id": "tajani-dati",
+        "headline": "Dati di Tajani sul dark web, minacce anche ad altri esponenti delle istituzioni",
+        "category": "society",
+        "importance": 84,
+        "sourceIds": [
+          "01cdb3d9f296084505cd",
+          "0dc16a01a6032297d4ec"
+        ],
+        "facts": [
+          {
+            "text": "ANSA del 7 novembre riferisce di una taglia informatica su Tajani e Lo Voi e di 18 nomi presi di mira, riportando la smentita di Mosca.",
+            "sourceIds": [
+              "01cdb3d9f296084505cd"
+            ]
+          },
+          {
+            "text": "Domani riferisce che un collettivo filorusso offre denaro per numeri e indirizzi di persone definite ostili a Mosca e che alcuni dati sono già diffusi.",
+            "sourceIds": [
+              "0dc16a01a6032297d4ec"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Le fonti del 7 novembre riportano la diffusione dei dati e le richieste di informazioni a pagamento; l’episodio resta attuale.",
+        "whyItMatters": "Sono coinvolte sicurezza personale e protezione delle istituzioni italiane, non soltanto una controversia sui social.",
+        "uncertainty": "Verificare autenticità, provenienza e ampiezza dei dati. L’attribuzione a gruppi filorussi non prova una regia del governo russo; Mosca nega il coinvolgimento."
+      }
+    ],
+    "collectedAt": "2026-11-08T09:37:02.891Z",
+    "searchCalls": 0,
+    "warnings": [
+      "paraguay: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "cop31: riserva corroborata oltre il massimo editoriale di otto notizie, dopo le candidate prioritarie; non è uno scarto fattuale",
+      "ucraina [corroboration]: La vittima a Odessa non è corroborata da due origini indipendenti: ANSA dà il titolo, ma la seconda fonte disponibile parla di raid e di un morto altrove senza confermare quel dettaglio geografico.",
+      "usa-giustizia [corroboration]: Manca una seconda origine indipendente che confermi l’ordine/annuncio con lo stesso nucleo fattuale; le fonti disponibili sembrano dipendere dalla stessa dichiarazione politica.",
+      "manovra-fisco [corroboration]: Le soglie Irpef e la revisione della perequazione sono supportate solo da snippet/riferimenti non pienamente verificabili qui; manca una seconda origine indipendente che confermi il nucleo delle misure."
+    ]
+  }
+}

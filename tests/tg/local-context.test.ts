@@ -12,6 +12,7 @@ test('the local handoff and size report run with network denied and retain the d
   await mkdir(path.join(root,'config/tg'),{recursive:true});await mkdir(path.join(root,'docs/tg'),{recursive:true});
   await writeFile(path.join(root,'config/tg/daily-agent.json'),await readFile('config/tg/daily-agent.json'));
   await writeFile(path.join(root,'docs/tg/cdaily-editorial-standard-20261025.md'),'Synthetic local policy fixture.');
+  await writeFile(path.join(root,'docs/tg/cdaily-quick-start.md'),await readFile('docs/tg/cdaily-quick-start.md'));
   const j=editorialFixture(now),directory=path.join(root,'.tg-artifacts/editorial/2026-10-25');await mkdir(directory,{recursive:true});
   const data=j.research!.stories.map(s=>({storyId:s.id,brief:('A complete evidence paragraph '+s.id+' ').repeat(100),sources:[{url:'https://www.rainews.it/'+s.id,title:s.headline}]}));
   await writeFile(path.join(directory,'session.json'),JSON.stringify(j));
@@ -27,6 +28,8 @@ test('the local handoff and size report run with network denied and retain the d
   assert.equal(report.networkCalls,0);assert.equal(report.providerCalls,0);assert.equal(report.mediaGenerated,false);
   const contextFile=path.join(root,report.contextFile),context=await readFile(contextFile,'utf8');
   assert.match(context,/venticinque ottobre/u);assert.match(context,/commenti/u);assert.match(context,/manual/u);
+  assert.match(context,/entro 72 ore/u);assert.match(context,/selettore → arricchimento → ricerca\/corroborazione/u);
+  assert.match(context,/voice \{tone, pace\}/u);assert.doesNotMatch(context,/entro (?:24|36) ore/u);
   assert.equal((await stat(contextFile)).mode&0o777,0o600);
   assert.ok(report.measurement.afterCharacters<report.measurement.beforeCharacters);
   assert.equal(report.measurement.targets,j.script!.sentences.length+2);

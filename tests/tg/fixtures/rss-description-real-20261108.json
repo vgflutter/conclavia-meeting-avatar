@@ -1,0 +1,90 @@
+{
+  "provenance": {
+    "jobId": "6af00c6d3a80c1de325ac3c4",
+    "at": "2026-11-08T05:45:18.824Z",
+    "requestSha256": "3b2b8fb477d3206e9dd396993d1ce69e819e884d10a712413d6db176bb4e6ffd",
+    "ledgerSha256": "1da76230fdd736662110f402622e42f5e756e4b9406cd4df11bde967763f2151",
+    "originalRefs": 968,
+    "originalNonemptyExcerpts": 200,
+    "availableDescriptions": 878,
+    "titleOnlyRecords": 90,
+    "artificiallyEmpty": 678,
+    "rawFeedNote": "Raw XML samples were read separately; they confirm empty descriptions exist but do not reconstruct the morning feed byte for byte."
+  },
+  "examples": [
+    {
+      "handle": "s261",
+      "source": {
+        "id": "5fe016ad482725101520",
+        "publisher": "Il Sole 24 Ore",
+        "independentGroup": "ilsole24ore.com",
+        "url": "https://www.ilsole24ore.com/art/ex-ilva-spenta-l-area-caldo-slitta-tavolo-la-cigs-AJXAVo7B",
+        "title": "Ex Ilva, spenta l’area a caldo. Slitta il tavolo per la Cigs",
+        "evidence": "Tutto spento. Dopo 62 anni di attività, l’ex Ilva ieri ha disattivato anche l’ultimo altoforno in preriscaldo, il 2 - l’1 e il 4 erano stati spenti già in settimana...",
+        "publishedAt": "2026-11-06T19:27:32.000Z",
+        "feedId": "sole24ore-economia"
+      },
+      "originalRow": "s261\t11\t6T19:27:32\tEx Ilva, spenta l’area a caldo. Slitta il tavolo per la Cigs\t"
+    },
+    {
+      "handle": "s489",
+      "source": {
+        "id": "bbe33a6ab9b91a1f9539",
+        "publisher": "Libero",
+        "independentGroup": "liberoquotidiano.it",
+        "url": "https://www.liberoquotidiano.it/news/tv-news/49545504/ex-ilva-fumarola-no-a-spezzatino-e-a-lavoratori-di-serie-b/",
+        "title": "Ex Ilva, Fumarola: no a spezzatino e a lavoratori di serie B",
+        "evidence": "HEADLINE ONLY; no article body retrieved: Ex Ilva, Fumarola: no a spezzatino e a lavoratori di serie B",
+        "publishedAt": "2026-11-07T11:44:00.000Z",
+        "feedId": "libero"
+      },
+      "originalRow": "s489\t13\t7T11:44:00\tEx Ilva, Fumarola: no a spezzatino e a lavoratori di serie B\t"
+    },
+    {
+      "handle": "s722",
+      "source": {
+        "id": "6e048e1ce55abf61c09a",
+        "publisher": "ANSA",
+        "independentGroup": "ansa",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/06/ex-ilva-spenta-larea-a-caldo.-tavolo-sulla-cigs-aggiornato-al-10-novembre_ff5c4603-24e6-416c-9a44-ddcb5ec4c51c.html",
+        "title": "Ex Ilva, spenta l'area a caldo. Tavolo sulla cigs aggiornato al 10 novembre",
+        "evidence": "Dopo il vertice i sindacati chiedono chiarimenti. Domenica termine per le offerte",
+        "publishedAt": "2026-11-06T18:44:27.000Z",
+        "feedId": "ansa-cronaca"
+      },
+      "originalRow": "s722\t2\t6T18:44:27\tEx Ilva, spenta l'area a caldo. Tavolo sulla cigs aggiornato al 10 novembre\t"
+    }
+  ],
+  "feeds": [
+    {
+      "id": "tgcom24",
+      "url": "https://www.tgcom24.mediaset.it/rss/homepage.xml",
+      "capturedAt": "2026-11-08T08:59:52.691Z",
+      "xml": "<rss><channel><item><title>Buenos Aires, migliaia in piazza per il Pride alla vigilia dell&apos;arrivo del Papa</title><link>https://www.tgcom24.mediaset.it/2026/video/buenos-aires-migliaia-in-piazza-per-il-pride-alla-vigilia-dell-arrivo-del-papa_118726102-02k.shtml</link><description/><enclosure url=\"https://img-prod.tgcom24.mediaset.it/images/2026/11/08/055851405-e1afa7a9-98ae-47e9-9fbf-b096ab62615f.jpg\" type=\"image/jpeg\"/><pubDate>Sun, 08 Nov 2026 06:03:00 GMT</pubDate><guid isPermaLink=\"false\">kolumbus:tgcom24:118726102</guid></item></channel></rss>"
+    },
+    {
+      "id": "libero",
+      "url": "https://www.liberoquotidiano.it/rss.xml",
+      "capturedAt": "2026-11-08T08:59:52.697Z",
+      "xml": "<rss><channel><item><title><![CDATA[Alluvione di Firenze, Mattarella: Proteggere ambiente e sicurezza delle comunità è impegno comune]]></title>\n            <link>https://www.liberoquotidiano.it/news/video-news-by-vista/49546808/alluvione-di-firenze-mattarella-proteggere-ambiente-e-sicurezza-delle-comunita-e-impegno-comune/</link>\n            <description><![CDATA[]]></description>\n            <pubDate>2026-11-07T17:12:41Z</pubDate>\n            <category>Video by Vista</category>\n            <dc:creator></dc:creator>\n            <guid isPermaLink=\"false\">kolumbus:liberoquotidiano:49546808</guid><enclosure url=\"https://media.liberoquotidiano.it/2EMpTIKNnhUE3LXO7pUWkN4MVoMraCL6uPorEPiAIp0/width:800/quality:90/aW1hZ2VzLzIwMjYvMTEvMDcvMTg0ODE0NTkyLWNjNzdiNjY1LTg2YWYtNGJhMi04NjMyLTc3ZDY0OWU5NmJkNS5qcGc.webp\" type=\"image/jpeg\" length=\"1\" /><dc:date>2026-11-07T17:12:41Z</dc:date></item></channel></rss>"
+    },
+    {
+      "id": "domani",
+      "url": "https://www.editorialedomani.it/rss",
+      "capturedAt": "2026-11-08T08:59:52.702Z",
+      "xml": "<rss><channel><item>\n            <title>Salvini rilancia, all’Anac vuole la sua avvocata</title>\n            <link>https://www.editorialedomani.it/politica/italia/salvini-rilancia-allanac-vuole-la-sua-avvocata-aitervvy</link>\n            <description></description>\n            <pubDate>Sun, 08 Nov 2026 05:00:00 GMT</pubDate>\n            <guid>https://www.editorialedomani.it/politica/italia/salvini-rilancia-allanac-vuole-la-sua-avvocata-aitervvy</guid>\n            <enclosure url=\"https://immagini.editorialedomani.it/version/c:NWQ1MjI2MDMtN2E3Yi00:OTMzZGQ2NDMtY2NmMy00/salvini-lascia-tribunale-senza-sentire-deposizione-sacerdote.jpg?w=900\" type=\"image/jpeg\" length=\"0\"/>\n            <category>Italia</category>\n            <dc:creator>Stefano Iannaccone</dc:creator>\n        </item></channel></rss>"
+    },
+    {
+      "id": "qn",
+      "url": "https://www.quotidiano.net/rss",
+      "capturedAt": "2026-11-08T08:59:52.872Z",
+      "xml": "<rss><channel><item>\n                <title>Giappone, terremoto di magnitudo 5.7: il momento della scossa</title>\n                <link>https://www.quotidiano.net/video/reel/giappone-terremoto-di-magnitudo-57-il-momento-della-scossa-ny0vo6zz</link>\n                <description></description>\n                <pubDate>Sun, 08 Nov 2026 08:51:02 GMT</pubDate>\n                <guid>https://www.quotidiano.net/video/reel/giappone-terremoto-di-magnitudo-57-il-momento-della-scossa-ny0vo6zz</guid>\n                <enclosure url=\"https://www.quotidiano.net/og/qn.jpg\" type=\"image/jpeg\" length=\"0\"/>\n                <category>Reel</category>\n                \n                <media:content url=\"https://www.quotidiano.net/og/qn.jpg\" type=\"image/jpeg\" medium=\"image\" width=\"1200\"/>\n        </item></channel></rss>"
+    },
+    {
+      "id": "ansa-home",
+      "url": "https://www.ansa.it/sito/ansait_rss.xml",
+      "capturedAt": "2026-11-08T08:59:52.813Z",
+      "xml": "<rss><channel><item>\n\t\t<title><![CDATA[Sconfitta]]></title>\n\t\t<description><![CDATA[]]></description>\n\t\t<link>https://www.ansa.it/sito/podcast/la_parola_della_settimana/2026/11/07/sconfitta_41eaf25f-8a1d-4314-b603-83a497d8f626.html</link>\n        <pubDate>Sat, 7 Nov 2026 07:43:49 +0100</pubDate>\n\t\t<guid>https://www.ansa.it/sito/podcast/la_parola_della_settimana/2026/11/07/sconfitta_41eaf25f-8a1d-4314-b603-83a497d8f626.html</guid>\n\t</item></channel></rss>"
+    }
+  ]
+}

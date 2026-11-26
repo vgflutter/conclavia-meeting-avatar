@@ -1,0 +1,1705 @@
+{
+  "provenance": {
+    "jobId": "4d7bcaedb2f6eb1dee0edc61",
+    "manifestSha256": "f45dc042ec3a8f1b4be029c6d312440279a15fc9f0874bff23b27ffb987c27c7",
+    "originalCards": []
+  },
+  "manifest": {
+    "version": 1,
+    "product": {
+      "name": "Conclavia Daily · Italia",
+      "edition": "it"
+    },
+    "date": "2026-11-07",
+    "seconds": 286,
+    "cues": [
+      {
+        "text": "A Taranto, tutti gli impianti dell’area a caldo dell’ex Ilva sono spenti dalla mattina del 6 novembre, come ha confermato il direttore generale di Acciaierie d’Italia in amministrazione straordinaria. Il confronto al ministero del Lavoro sulla cassa integrazione straordinaria si è invece concluso senza un’intesa ed è stato rinviato a martedì 10 novembre.",
+        "storyId": "c_81d07514448bfcabdbc62655",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.55,
+        "sourceIds": [
+          "6e048e1ce55abf61c09a",
+          "85290a6de53cf8bfd426"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        },
+        "start": 148.65300000000002,
+        "end": 168.73700000000002
+      },
+      {
+        "text": "La richiesta dell’azienda riguarda fino a 8.622 lavoratori: è il massimo indicato per la cassa integrazione, non il numero di persone coinvolte nello spegnimento. I sindacati chiedono chiarimenti sulle garanzie salariali e sull’organizzazione del lavoro. La durata della fermata non è definita.",
+        "storyId": "c_81d07514448bfcabdbc62655",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [
+          "6e048e1ce55abf61c09a"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "thoughtful",
+          "pace": "measured"
+        },
+        "start": 168.876,
+        "end": 186.623
+      },
+      {
+        "text": "In Serbia, i risultati definitivi delle elezioni del 25 ottobre assegnano 140 seggi alla Lista studentesca e 103 alla lista di Aleksandar Vučić. I risultati sono stati adottati il 5 novembre; il 6 novembre sono stati assegnati i mandati. Si apre così il percorso per la formazione del nuovo governo.",
+        "storyId": "c_47d75a487074514a46f2e0af",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.55,
+        "sourceIds": [
+          "73699d0d9d8c9086dcb5",
+          "web_305c1ef59ba58b52cbf71619"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        },
+        "start": 219.596,
+        "end": 239.412
+      },
+      {
+        "text": "Il nuovo Parlamento dovrà insediarsi entro trenta giorni. Da quel momento, riferisce Open, il movimento studentesco avrà novanta giorni per formare il governo: il risultato elettorale è definitivo, ma il nuovo esecutivo deve ancora nascere.",
+        "storyId": "c_47d75a487074514a46f2e0af",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [
+          "73699d0d9d8c9086dcb5"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "measured"
+        },
+        "start": 239.55200000000002,
+        "end": 254.223
+      }
+    ],
+    "sources": [
+      {
+        "id": "73699d0d9d8c9086dcb5",
+        "url": "https://www.open.online/2026/11/07/elezioni-serbia-governo-studenti-premier-ue-russia-interviste/",
+        "publisher": "Open",
+        "title": "Serbia, parte la transizione di governo. La Lista studentesca a Open: «Prima dobbiamo fare pulizia in casa, poi penseremo a Ue e Russia»",
+        "publishedAt": "2026-11-07T11:14:01.000Z",
+        "independentGroup": "open.online"
+      },
+      {
+        "id": "85290a6de53cf8bfd426",
+        "url": "https://ilmanifesto.it/ex-ilva-i-sindacati-nessuna-intesa-sulla-cassa-integrazione",
+        "publisher": "il manifesto",
+        "title": "Ex Ilva, i sindacati: nessuna intesa sulla cassa integrazione",
+        "publishedAt": "2026-11-06T23:01:00.000Z",
+        "independentGroup": "ilmanifesto.it"
+      },
+      {
+        "id": "6e048e1ce55abf61c09a",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/06/ex-ilva-spenta-larea-a-caldo.-tavolo-sulla-cigs-aggiornato-al-10-novembre_ff5c4603-24e6-416c-9a44-ddcb5ec4c51c.html",
+        "publisher": "ANSA",
+        "title": "Ex Ilva, spenta l'area a caldo. Tavolo sulla cigs aggiornato al 10 novembre",
+        "publishedAt": "2026-11-06T18:44:27.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "web_305c1ef59ba58b52cbf71619",
+        "url": "https://www.srbija.gov.rs/vest/en/290895/mandates-allocated-to-members-of-the-new-parliamentary-convocation.php",
+        "title": "https://www.srbija.gov.rs/vest/en/290895/mandates-allocated-to-members-of-the-new-parliamentary-convocation.php",
+        "publisher": "Government of Serbia",
+        "publishedAt": "2026-11-06T00:00:00Z",
+        "independentGroup": "srbija.gov.rs"
+      }
+    ],
+    "stories": [
+      {
+        "selectionReason": "La conseguenza produttiva e occupazionale merita spazio autonomo rispetto alle dichiarazioni generali sulla politica industriale.",
+        "id": "c_81d07514448bfcabdbc62655",
+        "headline": "Ex Ilva, spenta l’area a caldo: rinviato il confronto sulla cassa",
+        "category": "economy",
+        "importance": 88,
+        "sourceIds": [
+          "6e048e1ce55abf61c09a",
+          "85290a6de53cf8bfd426"
+        ],
+        "facts": [
+          {
+            "text": "ANSA riferisce il 6 novembre che l'area a caldo dell'ex Ilva è stata spenta e che il tavolo sulla cassa integrazione riprenderà il 10 novembre.",
+            "sourceIds": [
+              "6e048e1ce55abf61c09a"
+            ]
+          },
+          {
+            "text": "I sindacati dichiarano che non è stata raggiunta un'intesa sulla cassa integrazione.",
+            "sourceIds": [
+              "85290a6de53cf8bfd426"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Il confronto sulla cassa integrazione è rinviato al 10 novembre.",
+        "whyItMatters": "L’area a caldo dell’ex Ilva è spenta dalla mattina del 6 novembre.",
+        "uncertainty": "Da verificare perimetro degli impianti, durata della fermata e lavoratori coinvolti; il catalogo non consente di quantificarli."
+      },
+      {
+        "selectionReason": "Un esito elettorale con possibile ricambio di governo merita la riserva anche con corroborazione ancora interamente da stabilire.",
+        "id": "c_47d75a487074514a46f2e0af",
+        "headline": "Serbia, 140 seggi alla Lista studentesca",
+        "category": "world",
+        "importance": 83,
+        "sourceIds": [
+          "73699d0d9d8c9086dcb5",
+          "web_305c1ef59ba58b52cbf71619"
+        ],
+        "facts": [
+          {
+            "text": "Secondo Open, i risultati ufficiali delle elezioni serbe del 25 ottobre assegnano 140 seggi alla Lista studentesca e 103 a Vučić.",
+            "sourceIds": [
+              "73699d0d9d8c9086dcb5"
+            ]
+          },
+          {
+            "text": "L'articolo del 7 novembre riferisce l'avvio della transizione di governo.",
+            "sourceIds": [
+              "73699d0d9d8c9086dcb5"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "I mandati sono stati assegnati il 6 novembre.",
+        "whyItMatters": "Le elezioni serbe del 25 ottobre assegnano 140 seggi alla Lista studentesca e 103 alla lista di Vučić.",
+        "uncertainty": "Una sola origine disponibile. Verificare data della proclamazione, attribuzione dei seggi e passaggi effettivi della formazione del governo."
+      }
+    ]
+  },
+  "words": [
+    {
+      "text": "A",
+      "start": 148.65300000000002,
+      "end": 148.693
+    },
+    {
+      "text": "Taranto,",
+      "start": 148.733,
+      "end": 149.37300000000002
+    },
+    {
+      "text": "tutti",
+      "start": 149.53300000000002,
+      "end": 149.773
+    },
+    {
+      "text": "gli",
+      "start": 149.81300000000002,
+      "end": 149.853
+    },
+    {
+      "text": "impianti",
+      "start": 149.93300000000002,
+      "end": 150.333
+    },
+    {
+      "text": "dell’area",
+      "start": 150.386,
+      "end": 150.733
+    },
+    {
+      "text": "a",
+      "start": 150.773,
+      "end": 150.81300000000002
+    },
+    {
+      "text": "caldo",
+      "start": 150.893,
+      "end": 151.133
+    },
+    {
+      "text": "dell’ex",
+      "start": 151.173,
+      "end": 151.53300000000002
+    },
+    {
+      "text": "Ilva",
+      "start": 151.613,
+      "end": 152.013
+    },
+    {
+      "text": "sono",
+      "start": 152.133,
+      "end": 152.25300000000001
+    },
+    {
+      "text": "spenti",
+      "start": 152.333,
+      "end": 152.733
+    },
+    {
+      "text": "dalla",
+      "start": 152.786,
+      "end": 152.893
+    },
+    {
+      "text": "mattina",
+      "start": 152.933,
+      "end": 153.293
+    },
+    {
+      "text": "del",
+      "start": 153.37300000000002,
+      "end": 153.453
+    },
+    {
+      "text": "6",
+      "start": 153.53300000000002,
+      "end": 153.613
+    },
+    {
+      "text": "novembre,",
+      "start": 153.693,
+      "end": 154.453
+    },
+    {
+      "text": "come",
+      "start": 154.493,
+      "end": 154.573
+    },
+    {
+      "text": "ha",
+      "start": 154.613,
+      "end": 154.65300000000002
+    },
+    {
+      "text": "confermato",
+      "start": 154.733,
+      "end": 155.133
+    },
+    {
+      "text": "il",
+      "start": 155.213,
+      "end": 155.293
+    },
+    {
+      "text": "direttore",
+      "start": 155.413,
+      "end": 155.693
+    },
+    {
+      "text": "generale",
+      "start": 155.773,
+      "end": 156.173
+    },
+    {
+      "text": "di",
+      "start": 156.213,
+      "end": 156.25300000000001
+    },
+    {
+      "text": "Acciaierie",
+      "start": 156.333,
+      "end": 156.81300000000002
+    },
+    {
+      "text": "d’Italia",
+      "start": 156.866,
+      "end": 157.37300000000002
+    },
+    {
+      "text": "in",
+      "start": 157.453,
+      "end": 157.53300000000002
+    },
+    {
+      "text": "amministrazione",
+      "start": 157.573,
+      "end": 158.25300000000001
+    },
+    {
+      "text": "straordinaria.",
+      "start": 158.333,
+      "end": 159.81300000000002
+    },
+    {
+      "text": "Il",
+      "start": 159.853,
+      "end": 159.933
+    },
+    {
+      "text": "confronto",
+      "start": 160.013,
+      "end": 160.36
+    },
+    {
+      "text": "al",
+      "start": 160.386,
+      "end": 160.413
+    },
+    {
+      "text": "ministero",
+      "start": 160.493,
+      "end": 160.893
+    },
+    {
+      "text": "del",
+      "start": 160.933,
+      "end": 160.973
+    },
+    {
+      "text": "Lavoro",
+      "start": 161.013,
+      "end": 161.37300000000002
+    },
+    {
+      "text": "sulla",
+      "start": 161.413,
+      "end": 161.613
+    },
+    {
+      "text": "cassa",
+      "start": 161.65300000000002,
+      "end": 161.853
+    },
+    {
+      "text": "integrazione",
+      "start": 161.933,
+      "end": 162.413
+    },
+    {
+      "text": "straordinaria",
+      "start": 162.493,
+      "end": 163.453
+    },
+    {
+      "text": "si",
+      "start": 163.53300000000002,
+      "end": 163.56
+    },
+    {
+      "text": "è",
+      "start": 163.586,
+      "end": 163.613
+    },
+    {
+      "text": "invece",
+      "start": 163.65300000000002,
+      "end": 163.933
+    },
+    {
+      "text": "concluso",
+      "start": 164.013,
+      "end": 164.493
+    },
+    {
+      "text": "senza",
+      "start": 164.613,
+      "end": 164.81300000000002
+    },
+    {
+      "text": "un’intesa",
+      "start": 164.853,
+      "end": 165.693
+    },
+    {
+      "text": "ed",
+      "start": 165.773,
+      "end": 165.853
+    },
+    {
+      "text": "è",
+      "start": 165.933,
+      "end": 165.96
+    },
+    {
+      "text": "stato",
+      "start": 165.98600000000002,
+      "end": 166.09300000000002
+    },
+    {
+      "text": "rinviato",
+      "start": 166.173,
+      "end": 166.733
+    },
+    {
+      "text": "a",
+      "start": 166.81300000000002,
+      "end": 166.893
+    },
+    {
+      "text": "martedì",
+      "start": 167.013,
+      "end": 167.453
+    },
+    {
+      "text": "10",
+      "start": 167.53300000000002,
+      "end": 167.773
+    },
+    {
+      "text": "novembre.",
+      "start": 167.853,
+      "end": 168.73700000000002
+    },
+    {
+      "text": "La",
+      "start": 168.876,
+      "end": 168.90300000000002
+    },
+    {
+      "text": "richiesta",
+      "start": 168.983,
+      "end": 169.303
+    },
+    {
+      "text": "dell’azienda",
+      "start": 169.33,
+      "end": 170.103
+    },
+    {
+      "text": "riguarda",
+      "start": 170.183,
+      "end": 170.50300000000001
+    },
+    {
+      "text": "fino",
+      "start": 170.583,
+      "end": 170.743
+    },
+    {
+      "text": "a",
+      "start": 170.823,
+      "end": 170.90300000000002
+    },
+    {
+      "text": "8.622",
+      "start": 170.983,
+      "end": 172.423
+    },
+    {
+      "text": "lavoratori:",
+      "start": 172.46300000000002,
+      "end": 173.583
+    },
+    {
+      "text": "è",
+      "start": 173.62300000000002,
+      "end": 173.663
+    },
+    {
+      "text": "il",
+      "start": 173.703,
+      "end": 173.863
+    },
+    {
+      "text": "massimo",
+      "start": 173.983,
+      "end": 174.183
+    },
+    {
+      "text": "indicato",
+      "start": 174.263,
+      "end": 174.743
+    },
+    {
+      "text": "per",
+      "start": 174.78300000000002,
+      "end": 174.823
+    },
+    {
+      "text": "la",
+      "start": 174.90300000000002,
+      "end": 174.983
+    },
+    {
+      "text": "cassa",
+      "start": 175.023,
+      "end": 175.223
+    },
+    {
+      "text": "integrazione,",
+      "start": 175.303,
+      "end": 176.383
+    },
+    {
+      "text": "non",
+      "start": 176.423,
+      "end": 176.583
+    },
+    {
+      "text": "il",
+      "start": 176.663,
+      "end": 176.743
+    },
+    {
+      "text": "numero",
+      "start": 176.863,
+      "end": 176.983
+    },
+    {
+      "text": "di",
+      "start": 177.06300000000002,
+      "end": 177.143
+    },
+    {
+      "text": "persone",
+      "start": 177.263,
+      "end": 177.543
+    },
+    {
+      "text": "coinvolte",
+      "start": 177.663,
+      "end": 178.023
+    },
+    {
+      "text": "nello",
+      "start": 178.06300000000002,
+      "end": 178.183
+    },
+    {
+      "text": "spegnimento.",
+      "start": 178.263,
+      "end": 179.06300000000002
+    },
+    {
+      "text": "I",
+      "start": 179.143,
+      "end": 179.223
+    },
+    {
+      "text": "sindacati",
+      "start": 179.263,
+      "end": 179.78300000000002
+    },
+    {
+      "text": "chiedono",
+      "start": 179.863,
+      "end": 180.103
+    },
+    {
+      "text": "chiarimenti",
+      "start": 180.183,
+      "end": 180.743
+    },
+    {
+      "text": "sulle",
+      "start": 180.78300000000002,
+      "end": 180.983
+    },
+    {
+      "text": "garanzie",
+      "start": 181.06300000000002,
+      "end": 181.383
+    },
+    {
+      "text": "salariali",
+      "start": 181.46300000000002,
+      "end": 182.103
+    },
+    {
+      "text": "e",
+      "start": 182.183,
+      "end": 182.263
+    },
+    {
+      "text": "sull’organizzazione",
+      "start": 182.316,
+      "end": 183.143
+    },
+    {
+      "text": "del",
+      "start": 183.183,
+      "end": 183.223
+    },
+    {
+      "text": "lavoro.",
+      "start": 183.303,
+      "end": 184.263
+    },
+    {
+      "text": "La",
+      "start": 184.303,
+      "end": 184.34300000000002
+    },
+    {
+      "text": "durata",
+      "start": 184.423,
+      "end": 184.663
+    },
+    {
+      "text": "della",
+      "start": 184.743,
+      "end": 184.90300000000002
+    },
+    {
+      "text": "fermata",
+      "start": 184.943,
+      "end": 185.543
+    },
+    {
+      "text": "non",
+      "start": 185.623,
+      "end": 185.703
+    },
+    {
+      "text": "è",
+      "start": 185.743,
+      "end": 185.78300000000002
+    },
+    {
+      "text": "definita.",
+      "start": 185.863,
+      "end": 186.623
+    },
+    {
+      "text": "In",
+      "start": 219.596,
+      "end": 219.649
+    },
+    {
+      "text": "Serbia,",
+      "start": 219.769,
+      "end": 220.329
+    },
+    {
+      "text": "i",
+      "start": 220.36900000000003,
+      "end": 220.409
+    },
+    {
+      "text": "risultati",
+      "start": 220.449,
+      "end": 220.929
+    },
+    {
+      "text": "definitivi",
+      "start": 221.00900000000001,
+      "end": 221.489
+    },
+    {
+      "text": "delle",
+      "start": 221.529,
+      "end": 221.729
+    },
+    {
+      "text": "elezioni",
+      "start": 221.849,
+      "end": 222.209
+    },
+    {
+      "text": "del",
+      "start": 222.289,
+      "end": 222.36900000000003
+    },
+    {
+      "text": "25",
+      "start": 222.449,
+      "end": 222.849
+    },
+    {
+      "text": "ottobre",
+      "start": 222.929,
+      "end": 223.649
+    },
+    {
+      "text": "assegnano",
+      "start": 223.80900000000003,
+      "end": 224.289
+    },
+    {
+      "text": "140",
+      "start": 224.409,
+      "end": 225.00900000000001
+    },
+    {
+      "text": "seggi",
+      "start": 225.089,
+      "end": 225.489
+    },
+    {
+      "text": "alla",
+      "start": 225.56900000000002,
+      "end": 225.649
+    },
+    {
+      "text": "Lista",
+      "start": 225.769,
+      "end": 225.889
+    },
+    {
+      "text": "studentesca",
+      "start": 225.969,
+      "end": 226.849
+    },
+    {
+      "text": "e",
+      "start": 226.929,
+      "end": 227.00900000000001
+    },
+    {
+      "text": "103",
+      "start": 227.089,
+      "end": 227.649
+    },
+    {
+      "text": "alla",
+      "start": 227.729,
+      "end": 227.889
+    },
+    {
+      "text": "lista",
+      "start": 228.00900000000001,
+      "end": 228.12900000000002
+    },
+    {
+      "text": "di",
+      "start": 228.209,
+      "end": 228.24900000000002
+    },
+    {
+      "text": "Aleksandar",
+      "start": 228.289,
+      "end": 228.769
+    },
+    {
+      "text": "Vučić.",
+      "start": 228.849,
+      "end": 230.00900000000001
+    },
+    {
+      "text": "I",
+      "start": 230.049,
+      "end": 230.089
+    },
+    {
+      "text": "risultati",
+      "start": 230.12900000000002,
+      "end": 230.769
+    },
+    {
+      "text": "sono",
+      "start": 230.849,
+      "end": 230.929
+    },
+    {
+      "text": "stati",
+      "start": 231.00900000000001,
+      "end": 231.169
+    },
+    {
+      "text": "adottati",
+      "start": 231.24900000000002,
+      "end": 231.649
+    },
+    {
+      "text": "il",
+      "start": 231.729,
+      "end": 231.889
+    },
+    {
+      "text": "5",
+      "start": 231.969,
+      "end": 232.12900000000002
+    },
+    {
+      "text": "novembre;",
+      "start": 232.209,
+      "end": 233.12900000000002
+    },
+    {
+      "text": "il",
+      "start": 233.169,
+      "end": 233.24900000000002
+    },
+    {
+      "text": "6",
+      "start": 233.329,
+      "end": 233.409
+    },
+    {
+      "text": "novembre",
+      "start": 233.529,
+      "end": 233.889
+    },
+    {
+      "text": "sono",
+      "start": 233.969,
+      "end": 234.12900000000002
+    },
+    {
+      "text": "stati",
+      "start": 234.169,
+      "end": 234.36900000000003
+    },
+    {
+      "text": "assegnati",
+      "start": 234.449,
+      "end": 234.849
+    },
+    {
+      "text": "i",
+      "start": 234.889,
+      "end": 234.929
+    },
+    {
+      "text": "mandati.",
+      "start": 235.089,
+      "end": 236.049
+    },
+    {
+      "text": "Si",
+      "start": 236.089,
+      "end": 236.12900000000002
+    },
+    {
+      "text": "apre",
+      "start": 236.209,
+      "end": 236.36900000000003
+    },
+    {
+      "text": "così",
+      "start": 236.489,
+      "end": 236.662
+    },
+    {
+      "text": "il",
+      "start": 236.716,
+      "end": 236.769
+    },
+    {
+      "text": "percorso",
+      "start": 236.849,
+      "end": 237.24900000000002
+    },
+    {
+      "text": "per",
+      "start": 237.329,
+      "end": 237.409
+    },
+    {
+      "text": "la",
+      "start": 237.449,
+      "end": 237.489
+    },
+    {
+      "text": "formazione",
+      "start": 237.56900000000002,
+      "end": 238.049
+    },
+    {
+      "text": "del",
+      "start": 238.12900000000002,
+      "end": 238.209
+    },
+    {
+      "text": "nuovo",
+      "start": 238.289,
+      "end": 238.449
+    },
+    {
+      "text": "governo.",
+      "start": 238.529,
+      "end": 239.412
+    },
+    {
+      "text": "Il",
+      "start": 239.55200000000002,
+      "end": 239.579
+    },
+    {
+      "text": "nuovo",
+      "start": 239.61900000000003,
+      "end": 239.81900000000002
+    },
+    {
+      "text": "Parlamento",
+      "start": 239.899,
+      "end": 240.459
+    },
+    {
+      "text": "dovrà",
+      "start": 240.539,
+      "end": 240.699
+    },
+    {
+      "text": "insediarsi",
+      "start": 240.81900000000002,
+      "end": 241.339
+    },
+    {
+      "text": "entro",
+      "start": 241.419,
+      "end": 241.739
+    },
+    {
+      "text": "trenta",
+      "start": 241.81900000000002,
+      "end": 242.05900000000003
+    },
+    {
+      "text": "giorni.",
+      "start": 242.139,
+      "end": 243.05900000000003
+    },
+    {
+      "text": "Da",
+      "start": 243.099,
+      "end": 243.179
+    },
+    {
+      "text": "quel",
+      "start": 243.25900000000001,
+      "end": 243.339
+    },
+    {
+      "text": "momento,",
+      "start": 243.579,
+      "end": 244.006
+    },
+    {
+      "text": "riferisce",
+      "start": 244.032,
+      "end": 244.459
+    },
+    {
+      "text": "Open,",
+      "start": 244.539,
+      "end": 245.20600000000002
+    },
+    {
+      "text": "il",
+      "start": 245.23200000000003,
+      "end": 245.25900000000001
+    },
+    {
+      "text": "movimento",
+      "start": 245.339,
+      "end": 245.739
+    },
+    {
+      "text": "studentesco",
+      "start": 245.81900000000002,
+      "end": 246.459
+    },
+    {
+      "text": "avrà",
+      "start": 246.539,
+      "end": 246.81900000000002
+    },
+    {
+      "text": "novanta",
+      "start": 246.859,
+      "end": 247.25900000000001
+    },
+    {
+      "text": "giorni",
+      "start": 247.339,
+      "end": 247.659
+    },
+    {
+      "text": "per",
+      "start": 247.739,
+      "end": 247.81900000000002
+    },
+    {
+      "text": "formare",
+      "start": 247.899,
+      "end": 248.139
+    },
+    {
+      "text": "il",
+      "start": 248.219,
+      "end": 248.299
+    },
+    {
+      "text": "governo:",
+      "start": 248.339,
+      "end": 249.299
+    },
+    {
+      "text": "il",
+      "start": 249.339,
+      "end": 249.419
+    },
+    {
+      "text": "risultato",
+      "start": 249.49900000000002,
+      "end": 249.81900000000002
+    },
+    {
+      "text": "elettorale",
+      "start": 249.899,
+      "end": 250.459
+    },
+    {
+      "text": "è",
+      "start": 250.539,
+      "end": 250.579
+    },
+    {
+      "text": "definitivo,",
+      "start": 250.61900000000003,
+      "end": 251.539
+    },
+    {
+      "text": "ma",
+      "start": 251.579,
+      "end": 251.659
+    },
+    {
+      "text": "il",
+      "start": 251.699,
+      "end": 251.739
+    },
+    {
+      "text": "nuovo",
+      "start": 251.779,
+      "end": 251.979
+    },
+    {
+      "text": "esecutivo",
+      "start": 252.05900000000003,
+      "end": 252.699
+    },
+    {
+      "text": "deve",
+      "start": 252.739,
+      "end": 252.859
+    },
+    {
+      "text": "ancora",
+      "start": 252.93900000000002,
+      "end": 253.25900000000001
+    },
+    {
+      "text": "nascere.",
+      "start": 253.299,
+      "end": 254.223
+    }
+  ],
+  "finalRun": {
+    "provenance": {
+      "jobId": "dc047176a29d99951e846554",
+      "manifestSha256": "1bc3319870fcf458a5295514d745b431898781db80a5735f6c42eee74d5a8eda"
+    },
+    "manifest": {
+      "version": 1,
+      "product": {
+        "name": "Conclavia Daily · Italia",
+        "edition": "it"
+      },
+      "date": "2026-11-07",
+      "seconds": 303.6,
+      "cues": [
+        {
+          "text": "All’ex Ilva tutti gli impianti dell’area a caldo risultano spenti. La conferma è arrivata il 6 novembre dal direttore generale di Acciaierie d’Italia, durante il confronto con i sindacati al ministero del Lavoro. Lo spegnimento non equivale a un annuncio di chiusura definitiva: durata e cause della fermata non sono precisate.",
+          "storyId": "c_049ca6c3502151dba7fbb629",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.56,
+          "sourceIds": [
+            "6e048e1ce55abf61c09a",
+            "5fe016ad482725101520"
+          ],
+          "intent": "explain",
+          "voice": {
+            "tone": "engaged",
+            "pace": "flowing"
+          },
+          "start": 189.216,
+          "end": 207.459
+        },
+        {
+          "text": "Il tavolo sulla cassa integrazione straordinaria è stato aggiornato al 10 novembre. La richiesta presentata dall’azienda il 17 ottobre riguarda un massimo di ottomilaseicentoventidue lavoratori: è il perimetro della richiesta, non il numero di persone già collocate in cassa. Domenica 8 novembre scade intanto il termine per le offerte vincolanti per l’ex Ilva.",
+          "storyId": "c_049ca6c3502151dba7fbb629",
+          "speaker": 0,
+          "mood": "curiosity",
+          "intensity": 0.53,
+          "sourceIds": [
+            "6e048e1ce55abf61c09a",
+            "5fe016ad482725101520"
+          ],
+          "intent": "explain",
+          "voice": {
+            "tone": "engaged",
+            "pace": "measured"
+          },
+          "start": 207.65300000000002,
+          "end": 228.75
+        }
+      ],
+      "sources": [
+        {
+          "id": "5fe016ad482725101520",
+          "url": "https://www.ilsole24ore.com/art/ex-ilva-spenta-l-area-caldo-slitta-tavolo-la-cigs-AJXAVo7B",
+          "publisher": "Il Sole 24 Ore",
+          "title": "Ex Ilva, spenta l’area a caldo. Slitta il tavolo per la Cigs",
+          "publishedAt": "2026-11-06T19:27:32.000Z",
+          "independentGroup": "ilsole24ore.com"
+        },
+        {
+          "id": "6e048e1ce55abf61c09a",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/06/ex-ilva-spenta-larea-a-caldo.-tavolo-sulla-cigs-aggiornato-al-10-novembre_ff5c4603-24e6-416c-9a44-ddcb5ec4c51c.html",
+          "publisher": "ANSA",
+          "title": "Ex Ilva, spenta l'area a caldo. Tavolo sulla cigs aggiornato al 10 novembre",
+          "publishedAt": "2026-11-06T18:44:27.000Z",
+          "independentGroup": "ansa"
+        }
+      ],
+      "stories": [
+        {
+          "selectionReason": "Conseguenza industriale e occupazionale sostanziale, superiore al valore informativo delle sole dichiarazioni sindacali.",
+          "id": "c_049ca6c3502151dba7fbb629",
+          "headline": "Ex Ilva, area a caldo spenta: tavolo sulla cassa al 10 novembre",
+          "category": "economy",
+          "importance": 88,
+          "sourceIds": [
+            "6e048e1ce55abf61c09a",
+            "5fe016ad482725101520"
+          ],
+          "facts": [
+            {
+              "text": "ANSA riferisce il 6 novembre che l'area a caldo dell'ex Ilva è spenta e che il tavolo sulla Cigs è aggiornato al 10 novembre.",
+              "sourceIds": [
+                "6e048e1ce55abf61c09a"
+              ]
+            },
+            {
+              "text": "Il Sole 24 Ore riporta nella stessa giornata lo spegnimento dell'area a caldo e il rinvio del confronto sulla cassa integrazione.",
+              "sourceIds": [
+                "5fe016ad482725101520"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Il tavolo sulla cassa integrazione straordinaria è stato aggiornato al 10 novembre.",
+          "whyItMatters": "Il 6 novembre è stato confermato lo spegnimento degli impianti dell’area a caldo dell’ex Ilva.",
+          "uncertainty": "Da accertare cause, durata prevista, perimetro della fermata e numero dei lavoratori coinvolti. I titoli non stabiliscono una chiusura definitiva."
+        }
+      ]
+    },
+    "words": [
+      {
+        "text": "All’ex",
+        "start": 189.216,
+        "end": 189.53600000000003
+      },
+      {
+        "text": "Ilva",
+        "start": 189.616,
+        "end": 190.01600000000002
+      },
+      {
+        "text": "tutti",
+        "start": 190.056,
+        "end": 190.25600000000003
+      },
+      {
+        "text": "gli",
+        "start": 190.29600000000002,
+        "end": 190.336
+      },
+      {
+        "text": "impianti",
+        "start": 190.41600000000003,
+        "end": 190.73600000000002
+      },
+      {
+        "text": "dell’area",
+        "start": 190.81600000000003,
+        "end": 191.13600000000002
+      },
+      {
+        "text": "a",
+        "start": 191.216,
+        "end": 191.29600000000002
+      },
+      {
+        "text": "caldo",
+        "start": 191.41600000000003,
+        "end": 191.69600000000003
+      },
+      {
+        "text": "risultano",
+        "start": 191.776,
+        "end": 192.17600000000002
+      },
+      {
+        "text": "spenti.",
+        "start": 192.25600000000003,
+        "end": 193.17600000000002
+      },
+      {
+        "text": "La",
+        "start": 193.216,
+        "end": 193.29600000000002
+      },
+      {
+        "text": "conferma",
+        "start": 193.37600000000003,
+        "end": 193.69600000000003
+      },
+      {
+        "text": "è",
+        "start": 193.73600000000002,
+        "end": 193.776
+      },
+      {
+        "text": "arrivata",
+        "start": 193.89600000000002,
+        "end": 194.096
+      },
+      {
+        "text": "il",
+        "start": 194.17600000000002,
+        "end": 194.336
+      },
+      {
+        "text": "6",
+        "start": 194.37600000000003,
+        "end": 194.41600000000003
+      },
+      {
+        "text": "novembre",
+        "start": 194.57600000000002,
+        "end": 194.97600000000003
+      },
+      {
+        "text": "dal",
+        "start": 195.056,
+        "end": 195.13600000000002
+      },
+      {
+        "text": "direttore",
+        "start": 195.216,
+        "end": 195.616
+      },
+      {
+        "text": "generale",
+        "start": 195.776,
+        "end": 196.096
+      },
+      {
+        "text": "di",
+        "start": 196.13600000000002,
+        "end": 196.17600000000002
+      },
+      {
+        "text": "Acciaierie",
+        "start": 196.25600000000003,
+        "end": 196.656
+      },
+      {
+        "text": "d’Italia,",
+        "start": 196.69600000000003,
+        "end": 197.50900000000001
+      },
+      {
+        "text": "durante",
+        "start": 197.56300000000002,
+        "end": 197.69600000000003
+      },
+      {
+        "text": "il",
+        "start": 197.776,
+        "end": 197.85600000000002
+      },
+      {
+        "text": "confronto",
+        "start": 197.93600000000004,
+        "end": 198.336
+      },
+      {
+        "text": "con",
+        "start": 198.37600000000003,
+        "end": 198.41600000000003
+      },
+      {
+        "text": "i",
+        "start": 198.45600000000002,
+        "end": 198.49600000000004
+      },
+      {
+        "text": "sindacati",
+        "start": 198.53600000000003,
+        "end": 198.97600000000003
+      },
+      {
+        "text": "al",
+        "start": 199.056,
+        "end": 199.13600000000002
+      },
+      {
+        "text": "ministero",
+        "start": 199.17600000000002,
+        "end": 199.57600000000002
+      },
+      {
+        "text": "del",
+        "start": 199.616,
+        "end": 199.69600000000003
+      },
+      {
+        "text": "Lavoro.",
+        "start": 199.73600000000002,
+        "end": 200.616
+      },
+      {
+        "text": "Lo",
+        "start": 200.656,
+        "end": 200.73600000000002
+      },
+      {
+        "text": "spegnimento",
+        "start": 200.81600000000003,
+        "end": 201.37600000000003
+      },
+      {
+        "text": "non",
+        "start": 201.41600000000003,
+        "end": 201.45600000000002
+      },
+      {
+        "text": "equivale",
+        "start": 201.616,
+        "end": 202.01600000000002
+      },
+      {
+        "text": "a",
+        "start": 202.043,
+        "end": 202.06900000000002
+      },
+      {
+        "text": "un",
+        "start": 202.096,
+        "end": 202.17600000000002
+      },
+      {
+        "text": "annuncio",
+        "start": 202.25600000000003,
+        "end": 202.57600000000002
+      },
+      {
+        "text": "di",
+        "start": 202.616,
+        "end": 202.656
+      },
+      {
+        "text": "chiusura",
+        "start": 202.73600000000002,
+        "end": 203.056
+      },
+      {
+        "text": "definitiva:",
+        "start": 203.13600000000002,
+        "end": 204.13600000000002
+      },
+      {
+        "text": "durata",
+        "start": 204.17600000000002,
+        "end": 204.656
+      },
+      {
+        "text": "e",
+        "start": 204.73600000000002,
+        "end": 204.81600000000003
+      },
+      {
+        "text": "cause",
+        "start": 204.89600000000002,
+        "end": 205.13600000000002
+      },
+      {
+        "text": "della",
+        "start": 205.216,
+        "end": 205.37600000000003
+      },
+      {
+        "text": "fermata",
+        "start": 205.45600000000002,
+        "end": 206.01600000000002
+      },
+      {
+        "text": "non",
+        "start": 206.13600000000002,
+        "end": 206.25600000000003
+      },
+      {
+        "text": "sono",
+        "start": 206.37600000000003,
+        "end": 206.49600000000004
+      },
+      {
+        "text": "precisate.",
+        "start": 206.57600000000002,
+        "end": 207.459
+      },
+      {
+        "text": "Il",
+        "start": 207.65300000000002,
+        "end": 207.70600000000002
+      },
+      {
+        "text": "tavolo",
+        "start": 207.74600000000004,
+        "end": 208.026
+      },
+      {
+        "text": "sulla",
+        "start": 208.079,
+        "end": 208.18600000000004
+      },
+      {
+        "text": "cassa",
+        "start": 208.26600000000002,
+        "end": 208.42600000000002
+      },
+      {
+        "text": "integrazione",
+        "start": 208.50600000000003,
+        "end": 209.06600000000003
+      },
+      {
+        "text": "straordinaria",
+        "start": 209.14600000000002,
+        "end": 209.94600000000003
+      },
+      {
+        "text": "è",
+        "start": 210.026,
+        "end": 210.05300000000003
+      },
+      {
+        "text": "stato",
+        "start": 210.079,
+        "end": 210.26600000000002
+      },
+      {
+        "text": "aggiornato",
+        "start": 210.346,
+        "end": 210.74600000000004
+      },
+      {
+        "text": "al",
+        "start": 210.82600000000002,
+        "end": 210.98600000000002
+      },
+      {
+        "text": "10",
+        "start": 211.06600000000003,
+        "end": 211.22600000000003
+      },
+      {
+        "text": "novembre.",
+        "start": 211.306,
+        "end": 212.306
+      },
+      {
+        "text": "La",
+        "start": 212.346,
+        "end": 212.38600000000002
+      },
+      {
+        "text": "richiesta",
+        "start": 212.42600000000002,
+        "end": 212.82600000000002
+      },
+      {
+        "text": "presentata",
+        "start": 212.98600000000002,
+        "end": 213.306
+      },
+      {
+        "text": "dall’azienda",
+        "start": 213.346,
+        "end": 213.866
+      },
+      {
+        "text": "il",
+        "start": 213.906,
+        "end": 213.94600000000003
+      },
+      {
+        "text": "17",
+        "start": 214.026,
+        "end": 214.50600000000003
+      },
+      {
+        "text": "ottobre",
+        "start": 214.62600000000003,
+        "end": 215.22600000000003
+      },
+      {
+        "text": "riguarda",
+        "start": 215.30600000000004,
+        "end": 215.66600000000003
+      },
+      {
+        "text": "un",
+        "start": 215.70600000000002,
+        "end": 215.786
+      },
+      {
+        "text": "massimo",
+        "start": 215.94600000000003,
+        "end": 216.26600000000002
+      },
+      {
+        "text": "di",
+        "start": 216.30600000000004,
+        "end": 216.346
+      },
+      {
+        "text": "ottomilaseicentoventidue",
+        "start": 216.42600000000002,
+        "end": 217.94600000000003
+      },
+      {
+        "text": "lavoratori:",
+        "start": 218.026,
+        "end": 219.026
+      },
+      {
+        "text": "è",
+        "start": 219.06600000000003,
+        "end": 219.11900000000003
+      },
+      {
+        "text": "il",
+        "start": 219.173,
+        "end": 219.22600000000003
+      },
+      {
+        "text": "perimetro",
+        "start": 219.30600000000004,
+        "end": 219.70600000000002
+      },
+      {
+        "text": "della",
+        "start": 219.75900000000001,
+        "end": 219.866
+      },
+      {
+        "text": "richiesta,",
+        "start": 219.94600000000003,
+        "end": 220.70600000000002
+      },
+      {
+        "text": "non",
+        "start": 220.74600000000004,
+        "end": 220.906
+      },
+      {
+        "text": "il",
+        "start": 220.94600000000003,
+        "end": 220.98600000000002
+      },
+      {
+        "text": "numero",
+        "start": 221.06600000000003,
+        "end": 221.30600000000004
+      },
+      {
+        "text": "di",
+        "start": 221.346,
+        "end": 221.38600000000002
+      },
+      {
+        "text": "persone",
+        "start": 221.54600000000002,
+        "end": 221.866
+      },
+      {
+        "text": "già",
+        "start": 221.94600000000003,
+        "end": 222.06600000000003
+      },
+      {
+        "text": "collocate",
+        "start": 222.10600000000002,
+        "end": 222.50600000000003
+      },
+      {
+        "text": "in",
+        "start": 222.586,
+        "end": 222.66600000000003
+      },
+      {
+        "text": "cassa.",
+        "start": 222.70600000000002,
+        "end": 223.733
+      },
+      {
+        "text": "Domenica",
+        "start": 223.75900000000001,
+        "end": 224.10600000000002
+      },
+      {
+        "text": "8",
+        "start": 224.22600000000003,
+        "end": 224.346
+      },
+      {
+        "text": "novembre",
+        "start": 224.466,
+        "end": 224.906
+      },
+      {
+        "text": "scade",
+        "start": 224.98600000000002,
+        "end": 225.22600000000003
+      },
+      {
+        "text": "intanto",
+        "start": 225.346,
+        "end": 225.62600000000003
+      },
+      {
+        "text": "il",
+        "start": 225.70600000000002,
+        "end": 225.786
+      },
+      {
+        "text": "termine",
+        "start": 225.906,
+        "end": 226.18600000000004
+      },
+      {
+        "text": "per",
+        "start": 226.26600000000002,
+        "end": 226.346
+      },
+      {
+        "text": "le",
+        "start": 226.38600000000002,
+        "end": 226.42600000000002
+      },
+      {
+        "text": "offerte",
+        "start": 226.54600000000002,
+        "end": 226.82600000000002
+      },
+      {
+        "text": "vincolanti",
+        "start": 226.906,
+        "end": 227.466
+      },
+      {
+        "text": "per",
+        "start": 227.54600000000002,
+        "end": 227.62600000000003
+      },
+      {
+        "text": "l’ex",
+        "start": 227.66600000000003,
+        "end": 227.94600000000003
+      },
+      {
+        "text": "Ilva.",
+        "start": 228.026,
+        "end": 228.75
+      }
+    ]
+  }
+}

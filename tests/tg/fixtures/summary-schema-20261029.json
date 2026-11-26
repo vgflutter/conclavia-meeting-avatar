@@ -1,0 +1,1152 @@
+{
+  "provenance": {
+    "jobId": "6ae2dd673a80c1de325ac382",
+    "capturedAt": "2026-10-29T06:53:00Z",
+    "kind": "original-unapproved-technical-failure"
+  },
+  "job": {
+    "edition": "it",
+    "date": "2026-10-29",
+    "state": "failed",
+    "product": {
+      "edition": "it",
+      "name": "Conclavia Daily · Italia",
+      "language": "it",
+      "seconds": 300,
+      "presenters": 1,
+      "editorialProfile": "italia-morning-v2",
+      "textReviewMode": "manual",
+      "siteFirst": true,
+      "productionMode": "full",
+      "productionStandard": "cdaily-v1",
+      "productionTime": "06:45",
+      "publicationDriver": "chatgpt-work",
+      "publishTime": "08:15",
+      "timezone": "Europe/Rome",
+      "enabled": true,
+      "automatic": true,
+      "platforms": [
+        "youtube",
+        "instagram",
+        "tiktok",
+        "spotify"
+      ]
+    },
+    "script": {
+      "title": "Conclavia Daily Italia — 29 ottobre 2026",
+      "description": "Stamattina in Italia: manovra, giustizia, scioperi e sanità.\n• Il Cdm ha approvato il ddl bilancio 2027 da circa 26 miliardi: fra i punti riportati, Irpef fino a 55mila euro, sanità e misure per giovani e famiglie, ma ora il testo passa al Parlamento.\n• La gip di Milano non ha convalidato il fermo di Youssef Siher e, secondo le motivazioni riportate, non risultano dimostrati piano eversivo e istigazione alla violenza nei termini contestati.\n• Per il 30 ottobre resta annunciata la protesta di Usb e Cobas, con trasporti ancora incerti.\n• Palazzo Chigi dice che è prorogata di dodici mesi l’emergenza per gli interventi legati all’Ucraina.\n• Istat segnala prezzi alla produzione in forte crescita, spinti dall’energia.\n• La Camera ha approvato in prima lettura il ddl sulle professioni sanitarie.\n• Per l’ictus, ANSA parla di circa 100mila casi l’anno e i dati ISS richiamano l’ipertensione non controllata.\n• Sul caso Fakir emergono nuovi elementi da consulenza e bodycam.",
+      "cards": [
+        {
+          "storyId": "c_d675b926a198507ba1afa8dc",
+          "context": "Il bilancio 2027 viene approvato dal governo prima del passaggio parlamentare.",
+          "change": "Il Cdm ha dato il via libera a una manovra da circa 26 miliardi."
+        },
+        {
+          "storyId": "c_bd76d48b5daba681d97d44a2",
+          "context": "La decisione riguarda la convalida del fermo e la custodia cautelare chiesta dalla procura.",
+          "change": "La gip non ha convalidato il fermo e non ha disposto misure cautelari."
+        },
+        {
+          "storyId": "c_b8da1eaeef7f1a4580e7a602",
+          "context": "La protesta del 30 ottobre riguarda sindacati di base e manifestazioni studentesche.",
+          "change": "Rai riferisce che alcuni trasporti sono esclusi, ma Usb dice che andrà avanti."
+        },
+        {
+          "storyId": "c_67c2cc22df9bbc28a0b26c3a",
+          "context": "Nel governo restano sensibilità diverse sul sostegno italiano a Kiev.",
+          "change": "Palazzo Chigi dice che l’emergenza per gli interventi legati all’Ucraina è prorogata."
+        },
+        {
+          "storyId": "c_545d8fb22a220ade9766290a",
+          "context": "I prezzi alla produzione misurano i costi a monte per industria e costruzioni.",
+          "change": "A settembre l’industria segna +2,9% sul mese e +13,8% sull’anno."
+        },
+        {
+          "storyId": "c_283f9e533aa983d2e36de673",
+          "context": "Il ddl sulle professioni sanitarie interviene su responsabilità, formazione e ordini.",
+          "change": "La Camera lo ha approvato in prima lettura e ora passa al Senato."
+        },
+        {
+          "storyId": "c_cd1722db06a0192666c3b8ee",
+          "context": "La Giornata mondiale dell’ictus porta nuovi richiami su prevenzione e sintomi.",
+          "change": "ANSA riporta 100mila casi l’anno e l’ISS segnala ipertensione spesso non controllata."
+        },
+        {
+          "storyId": "c_3dfc7245665672eccaabbced",
+          "context": "Fakir morì a Bologna a luglio dopo essere stato immobilizzato durante un intervento di polizia.",
+          "change": "Sono emersi una consulenza della procura e un video bodycam diffuso dalla stampa."
+        }
+      ],
+      "headlines": [
+        {
+          "storyId": "c_d675b926a198507ba1afa8dc",
+          "title": "Manovra 2027, via libera del Cdm: testo da circa 26 miliardi"
+        },
+        {
+          "storyId": "c_bd76d48b5daba681d97d44a2",
+          "title": "Siher libero, la gip spiega la scarcerazione e sale lo scontro"
+        },
+        {
+          "storyId": "c_b8da1eaeef7f1a4580e7a602",
+          "title": "Sciopero del 30 ottobre: trasporti contestati, novembre già carico"
+        },
+        {
+          "storyId": "c_67c2cc22df9bbc28a0b26c3a",
+          "title": "Ucraina, prorogata l’emergenza per gli interventi italiani"
+        },
+        {
+          "storyId": "c_545d8fb22a220ade9766290a",
+          "title": "Istat: prezzi alla produzione in forte aumento, spinta dall’energia"
+        },
+        {
+          "storyId": "c_283f9e533aa983d2e36de673",
+          "title": "Sanità, sì della Camera al ddl: resta il nodo dei radiati no vax"
+        },
+        {
+          "storyId": "c_cd1722db06a0192666c3b8ee",
+          "title": "Ictus, nuovi dati su casi e ipertensione non controllata"
+        },
+        {
+          "storyId": "c_3dfc7245665672eccaabbced",
+          "title": "Caso Fakir, perizia e bodycam riaprono il confronto sulla morte"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. Oggi è il ventinove ottobre.",
+          "storyId": "intro",
+          "speaker": 0,
+          "mood": "agreement",
+          "intensity": 0.45,
+          "sourceIds": [],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "Ieri sera il Consiglio dei ministri ha approvato il disegno di legge di bilancio per il 2027, che il governo presenta come una manovra da circa 26 miliardi di euro.",
+          "storyId": "c_d675b926a198507ba1afa8dc",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.74,
+          "sourceIds": [
+            "1781dac667cbb54aa721",
+            "050aa1a87fa349490c9b",
+            "c177cd2bf30a7f661522"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Tra le misure riportate da più fonti ci sono l’allargamento del secondo scaglione Irpef al 33 per cento fino a 55 mila euro, interventi su affitti e occupazione, e altri strumenti rivolti a giovani e famiglie.",
+          "storyId": "c_d675b926a198507ba1afa8dc",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.7,
+          "sourceIds": [
+            "3bcf18b9c72a9c338445",
+            "c177cd2bf30a7f661522",
+            "f730488105fc28682903"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Nel pacchetto vengono indicati anche sanità e bollo auto, ma qui il punto da tenere fermo è questo: siamo ancora al testo approvato dal governo, non alla legge definitiva, quindi dettagli e applicazione possono cambiare nel passaggio parlamentare.",
+          "storyId": "c_d675b926a198507ba1afa8dc",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.52,
+          "sourceIds": [
+            "1781dac667cbb54aa721",
+            "3bcf18b9c72a9c338445",
+            "ca60e79558f58f02435a"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "A Milano Youssef Siher è tornato libero: la gip Tiziana Landoni non ha convalidato il fermo e non ha disposto misure cautelari.",
+          "storyId": "c_bd76d48b5daba681d97d44a2",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.73,
+          "sourceIds": [
+            "ea9ec061d39e11060864",
+            "e16d00b5f24197b2b7bb",
+            "780fa50a5289d410ec12"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Secondo le motivazioni riportate nelle ultime ore, la giudice non considera dimostrato un piano eversivo e non vede, nei termini contestati dalla procura, una istigazione alla violenza.",
+          "storyId": "c_bd76d48b5daba681d97d44a2",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.68,
+          "sourceIds": [
+            "1ae65bfa3c37a03fbbee",
+            "08f98c8aaa86af5adc85",
+            "ea9ec061d39e11060864"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "La decisione, per come viene riportata, riguarda fermo e misure cautelari. Sul piano politico lo scontro si è allargato subito: Giorgia Meloni l’ha definita una decisione vergognosa, mentre l’Associazione nazionale magistrati ha parlato di delegittimazione dei giudici.",
+          "storyId": "c_bd76d48b5daba681d97d44a2",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.64,
+          "sourceIds": [
+            "e16d00b5f24197b2b7bb",
+            "ea9ec061d39e11060864"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Per venerdì 30 ottobre resta annunciata una giornata di protesta con iniziative di Usb e Cobas, e con manifestazioni studentesche in varie città.",
+          "storyId": "c_b8da1eaeef7f1a4580e7a602",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.67,
+          "sourceIds": [
+            "6ad863fa806e3ddad32e",
+            "5ba338faf89f6b280d83"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Il punto più incerto riguarda i trasporti: Rai News riferisce che la commissione di garanzia ha escluso bus, treni e trasporto marittimo dal perimetro dello sciopero, ma Usb invita comunque a fermarsi.",
+          "storyId": "c_b8da1eaeef7f1a4580e7a602",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.61,
+          "sourceIds": [
+            "5ba338faf89f6b280d83"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Quindi i disagi reali vanno verificati servizio per servizio. Intanto Adnkronos descrive novembre come un mese fitto di scioperi fra trasporti e pubblica amministrazione, con un riferimento centrale allo sciopero generale del 20 novembre.",
+          "storyId": "c_b8da1eaeef7f1a4580e7a602",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.58,
+          "sourceIds": [
+            "7359f9cd0f251114b1e4"
+          ],
+          "intent": "reassure"
+        },
+        {
+          "text": "Sempre dal Consiglio dei ministri, Palazzo Chigi dice che è stata prorogata di dodici mesi l’emergenza già dichiarata per gli interventi all’estero collegati alla guerra in Ucraina.",
+          "storyId": "c_67c2cc22df9bbc28a0b26c3a",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.65,
+          "sourceIds": [
+            "1781dac667cbb54aa721",
+            "ccc3501fc0c7f0cb6198"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Nelle comunicazioni successive, Meloni ha ribadito che la linea del governo sul sostegno a Kiev non cambia, pur riconoscendo sensibilità diverse nella maggioranza.",
+          "storyId": "c_67c2cc22df9bbc28a0b26c3a",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.61,
+          "sourceIds": [
+            "bca48783870d5dbb1bb5",
+            "c5b501f9188e10b5a2df"
+          ],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "Il punto da non confondere è questo: la proroga viene presentata come lo strumento che consente di continuare il sostegno e gli aiuti, ma non equivale da sola all’annuncio di un nuovo pacchetto già approvato.",
+          "storyId": "c_67c2cc22df9bbc28a0b26c3a",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.53,
+          "sourceIds": [
+            "ccc3501fc0c7f0cb6198",
+            "c5b501f9188e10b5a2df"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Sull’economia reale, Istat segnala una nuova accelerazione dei prezzi alla produzione: a settembre l’industria segna più 2,9 per cento sul mese e più 13,8 su base annua.",
+          "storyId": "c_545d8fb22a220ade9766290a",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.69,
+          "sourceIds": [
+            "dbd405a0b91a27104491"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "L’indicazione più netta è che la spinta arriva soprattutto dall’energia, quindi da costi che si formano a monte della vendita al dettaglio.",
+          "storyId": "c_545d8fb22a220ade9766290a",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.61,
+          "sourceIds": [
+            "dbd405a0b91a27104491",
+            "5ff23236dcaf6dee837a"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Nelle costruzioni il quadro è diverso: prezzi degli edifici meno 0,1 per cento sul mese e più 3,2 sull’anno. È un dato importante perché misura la pressione sui costi delle imprese, ma da solo non dice quanto e quando quella pressione arriverà ai consumatori.",
+          "storyId": "c_545d8fb22a220ade9766290a",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.52,
+          "sourceIds": [
+            "dbd405a0b91a27104491"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Alla Camera è passato in prima lettura il ddl delega sulle professioni sanitarie, e ora il testo va al Senato.",
+          "storyId": "c_283f9e533aa983d2e36de673",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.66,
+          "sourceIds": [
+            "99295262bcfe1acbc33a"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Fra i contenuti riportati ci sono tutele penali e civili, regole su formazione e ordini professionali, e una procedura di reiscrizione per sanitari radiati durante l’emergenza Covid.",
+          "storyId": "c_283f9e533aa983d2e36de673",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.63,
+          "sourceIds": [
+            "99295262bcfe1acbc33a",
+            "68119b9d67756e6ffdfa"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Su quest’ultimo punto lo scontro politico è ripartito subito. Quotidiano Sanità segnala che non si tratta di una riammissione automatica, e nelle stesse ore Sergio Mattarella ha richiamato i danni della disinformazione anti-vaccinale.",
+          "storyId": "c_283f9e533aa983d2e36de673",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.58,
+          "sourceIds": [
+            "68119b9d67756e6ffdfa",
+            "42f59cfd09764dc255e3"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Anche per questo il passaggio al Senato conta: il testo non è ancora legge definitiva e la norma resta contestata.",
+          "storyId": "c_283f9e533aa983d2e36de673",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.49,
+          "sourceIds": [
+            "99295262bcfe1acbc33a",
+            "17d48c127c48640babfc"
+          ],
+          "intent": "reflect"
+        },
+        {
+          "text": "Nella Giornata mondiale dell’ictus, ANSA riporta circa centomila casi l’anno in Italia e circa un milione di persone che convivono con gli effetti della malattia.",
+          "storyId": "c_cd1722db06a0192666c3b8ee",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.6,
+          "sourceIds": [
+            "f526303deaaafc154250"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Un altro dato richiamato da Quotidiano Sanità, sulla base del Progetto Cuore dell’Istituto superiore di sanità, è che molti uomini con ipertensione non sanno di averla e che il controllo della pressione resta spesso insufficiente anche tra chi è in trattamento.",
+          "storyId": "c_cd1722db06a0192666c3b8ee",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.57,
+          "sourceIds": [
+            "148da8cf08f2fe2c43ff"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "La novità qui è soprattutto di salute pubblica: nuovi dati e richiami sulla prevenzione, con attenzione al riconoscimento rapido dei sintomi e ai fattori di rischio come pressione alta e troppo sale.",
+          "storyId": "c_cd1722db06a0192666c3b8ee",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.52,
+          "sourceIds": [
+            "f526303deaaafc154250",
+            "148da8cf08f2fe2c43ff"
+          ],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "E poi Bologna, sul caso di Abderrahim Fakir, il quarantaduenne morto a luglio al Pilastro dopo essere stato immobilizzato durante un intervento di polizia.",
+          "storyId": "c_3dfc7245665672eccaabbced",
+          "speaker": 0,
+          "mood": "empathy",
+          "intensity": 0.42,
+          "sourceIds": [
+            "d12e0ee9136ad0e23668",
+            "33c6d0dee8e4129bb675"
+          ],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "Secondo AGI, i consulenti della procura indicano nello schiacciamento del corpo durante l’intervento una concausa della morte.",
+          "storyId": "c_3dfc7245665672eccaabbced",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.63,
+          "sourceIds": [
+            "d12e0ee9136ad0e23668"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Il Fatto Quotidiano ha anche pubblicato un video bodycam che mostrerebbe gli ultimi momenti del fermo e una frase pronunciata da un agente.",
+          "storyId": "c_3dfc7245665672eccaabbced",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.59,
+          "sourceIds": [
+            "33c6d0dee8e4129bb675"
+          ],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "Sono sviluppi rilevanti, ma vanno tenuti distinti dai verdetti: da una parte ci sono le conclusioni dei consulenti e il materiale diffuso dalla stampa, dall’altra l’accertamento di eventuali responsabilità penali, che resta giudiziario.",
+          "storyId": "c_3dfc7245665672eccaabbced",
+          "speaker": 0,
+          "mood": "doubt",
+          "intensity": 0.5,
+          "sourceIds": [
+            "d12e0ee9136ad0e23668",
+            "33c6d0dee8e4129bb675"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Fonti e approfondimenti su daily.conclavia.me.",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.35,
+          "sourceIds": [],
+          "intent": "explain"
+        },
+        {
+          "text": "Scrivici nei commenti cosa vuoi approfondire:",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "curiosity",
+          "intensity": 0.64,
+          "sourceIds": [],
+          "intent": "point-down",
+          "gestureWord": "commenti"
+        },
+        {
+          "text": "partiamo dalle tue domande.",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "agreement",
+          "intensity": 0.55,
+          "sourceIds": [],
+          "intent": "invite"
+        },
+        {
+          "text": "Segui Conclavia Daily. Ciao a tutti, a domani!",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "agreement",
+          "intensity": 0.44,
+          "sourceIds": [],
+          "intent": "acknowledge"
+        }
+      ]
+    },
+    "technicalFailure": {
+      "kind": "permanent",
+      "retryable": false,
+      "statusCode": 400,
+      "code": "invalid_json_schema",
+      "at": "2026-10-29T05:51:01.581Z",
+      "attempt": 1
+    },
+    "issues": [
+      "OpenAI API 400: Invalid schema for response_format 'tg_editorial_patch': In context=('properties', 'changes', 'items', 'anyOf', '0', 'properties', 'before'), \n is not allowed in string literals for structured outputs (strict=true)."
+    ],
+    "attempts": 1,
+    "revision": 9,
+    "editorialRepairs": 0,
+    "durationRepairs": 0,
+    "editorialRecovery": {
+      "version": 1,
+      "patchRequests": 1,
+      "invalidPatches": 0,
+      "reserveRequests": 0,
+      "triedReserves": [],
+      "excludedStoryIds": [],
+      "decisions": [
+        {
+          "at": "2026-10-29T05:51:01.105Z",
+          "action": "patch-request",
+          "reason": "description: sintesi social di 152 parole, massimo 130; riscrivere soltanto la sintesi mantenendo tutte le notizie.",
+          "storyId": null,
+          "replacementId": null,
+          "beforeSha256": "cfda814111aa7dd32087cfb962ceb83d788c425c2afbee0adff79234ee16d252"
+        }
+      ],
+      "notice": {
+        "at": "2026-10-29T05:51:01.646Z",
+        "reason": "OpenAI API 400: Invalid schema for response_format 'tg_editorial_patch': In context=('properties', 'changes', 'items', 'anyOf', '0', 'properties', 'before'), \n is not allowed in string literals for structured outputs (strict=true).",
+        "uncontestedStoryIds": [
+          "c_d675b926a198507ba1afa8dc",
+          "c_bd76d48b5daba681d97d44a2",
+          "c_b8da1eaeef7f1a4580e7a602",
+          "c_67c2cc22df9bbc28a0b26c3a",
+          "c_545d8fb22a220ade9766290a",
+          "c_283f9e533aa983d2e36de673",
+          "c_cd1722db06a0192666c3b8ee",
+          "c_3dfc7245665672eccaabbced"
+        ],
+        "recoverable": false,
+        "secondsRemaining": 6838,
+        "attemptsRemaining": 2,
+        "repairsRemaining": 3,
+        "invalidPatchesRemaining": 2,
+        "assessment": "not-final-approved"
+      }
+    },
+    "events": [
+      {
+        "at": "2026-10-29T05:45:10.700Z",
+        "stage": "queued",
+        "detail": "Edizione accodata; configurazione congelata"
+      },
+      {
+        "at": "2026-10-29T05:45:11.886Z",
+        "stage": "researching",
+        "detail": "Ricerca live, fonti indipendenti e confronto con la settimana"
+      },
+      {
+        "at": "2026-10-29T05:45:11.907Z",
+        "stage": "researching",
+        "detail": "Ricerca 1/3: 0 notizie valide conservate, ne mancano 6"
+      },
+      {
+        "at": "2026-10-29T05:45:13.855Z",
+        "stage": "researching",
+        "detail": "Ricerca 1: catalogo e parametri congelati prima della chiamata; ripresa tecnica sullo stesso giro"
+      },
+      {
+        "at": "2026-10-29T05:46:40.698Z",
+        "stage": "researching",
+        "detail": "Ricerca 1: candidate salvate prima della corroborazione"
+      },
+      {
+        "at": "2026-10-29T05:49:02.894Z",
+        "stage": "researching",
+        "detail": "Copertura raggiunta: 8 notizie; proseguono scrittura e controlli A/B"
+      },
+      {
+        "at": "2026-10-29T05:49:03.020Z",
+        "stage": "writing",
+        "detail": "Fonti raccolte e notizie ordinate per rilevanza"
+      },
+      {
+        "at": "2026-10-29T05:51:01.066Z",
+        "stage": "verifying",
+        "detail": "Copione con fonti e mood per ogni frase"
+      },
+      {
+        "at": "2026-10-29T05:51:01.105Z",
+        "stage": "verifying",
+        "detail": "Richiesta di patch registrata; revisione editoriale non ancora applicata"
+      },
+      {
+        "at": "2026-10-29T05:51:01.646Z",
+        "stage": "failed",
+        "detail": "OpenAI API 400: Invalid schema for response_format 'tg_editorial_patch': In context=('properties', 'changes', 'items', 'anyOf', '0', 'properties', 'before'), \n is not allowed in string literals for structured outputs (strict=true)."
+      }
+    ],
+    "assets": [],
+    "deliveries": [],
+    "createdAt": "2026-10-29T05:45:11.007Z",
+    "updatedAt": "2026-10-29T06:50:03.105Z",
+    "id": "6ae2dd673a80c1de325ac382",
+    "research": {
+      "sources": [
+        {
+          "id": "7359f9cd0f251114b1e4",
+          "url": "https://www.adnkronos.com/economia/scioperi-novembre-calendario-date_5woOoWREizgG7m0j0qlibD",
+          "publisher": "Adnkronos",
+          "title": "Scioperi a novembre, il calendario: tutte le date 'nere' del mese. Dagli aerei ai treni, dalla scuola al trasporto pubblico locale",
+          "evidence": "(Adnkronos) - Mese di forti proteste nei trasporti e nella pubblica amministrazione. La data da segnare è quella dello sciopero generale del 20 novembre, ma si preannunciano disagi anche per altri settori",
+          "publishedAt": "2026-10-29T05:35:48.000Z",
+          "independentGroup": "adnkronos"
+        },
+        {
+          "id": "ccc3501fc0c7f0cb6198",
+          "url": "https://www.ilsole24ore.com/art/kiev-governo-proroga-stato-emergenza-si-possono-inviare-aiuti-all-ucraina-AJGD25wB",
+          "publisher": "Il Sole 24 Ore",
+          "title": "Kiev, il Governo proroga lo stato di emergenza: si possono inviare gli aiuti all’Ucraina",
+          "evidence": "L’indicazione fornita dalla premier Giorgia Meloni nella conferenza stampa dopo il via libera alla manovra. Nota di Palazzo Chigi: «Il Consiglio dei ministri, su proposta del Ministro per la protezione civile e le politiche del mare Nello Musumeci, ha deliberato la proroga, per dodici mesi, dello stato di emergenza già dichiarato per intervento all’estero in conseguenza del perdurare degli accadimenti in atto nel territorio dell’Ucraina»",
+          "publishedAt": "2026-10-28T20:43:40.000Z",
+          "independentGroup": "ilsole24ore.com"
+        },
+        {
+          "id": "6ad863fa806e3ddad32e",
+          "url": "https://www.repubblica.it/economia/2026/10/29/news/sciopero_30_ottobre_treni_aerei_trasporti_orari_motivazioni-425682227/",
+          "publisher": "la Repubblica",
+          "title": "Scioperi del 30 ottobre: l’Italia si ferma, ecco i dettagli e i motivi della protesta",
+          "evidence": "Nella giornata dello stop di USB e Cobas torneranno in piazza anche gli studenti, in tutte le principali città",
+          "publishedAt": "2026-10-29T04:00:00.000Z",
+          "independentGroup": "repubblica.it"
+        },
+        {
+          "id": "1ae65bfa3c37a03fbbee",
+          "url": "https://www.open.online/2026/10/29/youssef-siher-tiziana-landoni-gip-scarcerazione-milano/",
+          "publisher": "Open",
+          "title": "Perché la gip Tiziana Landoni ha scarcerato Youssef Siher",
+          "evidence": "Le motivazioni dell'ordinanza: il piano eversivo non dimostrato, la violenza mai elogiata e il vademecum epurato dalle frasi contro le forze dell'ordine L'articolo Perché la gip Tiziana Landoni ha scarcerato Youssef Siher proviene da Open.",
+          "publishedAt": "2026-10-29T05:03:33.000Z",
+          "independentGroup": "open.online"
+        },
+        {
+          "id": "1781dac667cbb54aa721",
+          "url": "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-195/32973",
+          "publisher": "Governo italiano",
+          "title": "Comunicato stampa del Consiglio dei Ministri n. 195",
+          "evidence": "Il Consiglio dei Ministri si è riunito mercoledì 28 ottobre 2026, alle ore 15.15 a Palazzo Chigi, sotto la presidenza del Presidente Giorgia Meloni. Segretario, il Sottosegretario alla Presidenza Alfredo Mantovano. ٠٠٠٠٠ DDL BILANCIO 2027 Bilancio di previsione dello Stato per l’anno finanziario 2027 e bilancio pluriennale per il triennio 2027-2029 (disegno di legge) Il Consiglio dei Ministri, su proposta del Ministro dell’economia e delle finanze Giancarlo Giorgetti, ha approvato il disegno di legge relativo al bilancio di previsione dello Stato per l’anno finanziario 2027 e al bilancio pluriennale per il triennio 2027-2029. La manovra concentra le risorse sulla tutela del potere d’acquisto di famiglie e lavoratori, in particolare dei più giovani, sul sostegno alla famiglia e alla natalità, sulla sanità, sulla competitività delle imprese e sugli investimenti, con particolare attenzione ",
+          "publishedAt": "2026-10-28T20:40:33.000Z",
+          "independentGroup": "governo.it"
+        },
+        {
+          "id": "ea9ec061d39e11060864",
+          "url": "https://www.agi.it/cronaca/news/2026-10-28/cortei-milano-gip-siher-libero-no-carcere-39745856/",
+          "publisher": "AGI",
+          "title": "Siher torna libero, il giudice non convalida l'arresto. Meloni: \"Decisione vergognosa\"",
+          "evidence": "AGI - La gip di Milano, Tiziana Landoni, ha scarcerato Youssef Siher , accusato di istigazione per delinquere aggravata dalle finalità terroristiche e di partecipazione violenta alle manifestazioni pubbliche per aver creato sui social il “ Movimento 17 ottobre ”.&nbsp;La sezione distrettuale antiterrorismo della Procura chiedeva la custodia cautelare in carcere .&nbsp; Il fermo non è stato convalidato e non sono adottate misure cautelari. Il gip di Milano: \"Siher non ha mai prospettato azioni violente\" &nbsp;\"Nei post e nel comunicato dianzi richiamati l'indagato non prospetta mai il ricorso ad azioni violente o l'adozione di altri comportamenti integranti fattispecie di reato, né il medesimo risulta aver evocato le gravi violenze verificatesi nelle giornate del 17 e 18 ottobre 2026 (da lui neppure menzionate) quale modello di attuazione delle forme di protesta e di mobilitazione collett",
+          "publishedAt": "2026-10-28T14:36:04.000Z",
+          "independentGroup": "agi"
+        },
+        {
+          "id": "42f59cfd09764dc255e3",
+          "url": "https://www.quotidianosanita.it/governo-e-parlamento/vaccini-mattarella-opposizione-pregiudiziale-sintomo-tra-i-piu-sconcertanti-del-nostro-tempo/",
+          "publisher": "Quotidiano Sanità",
+          "title": "Vaccini. Mattarella: &#8220;Opposizione pregiudiziale sintomo tra i più sconcertanti del nostro tempo&#8221;",
+          "evidence": "Nel suo intervento ai Giorni della Ricerca, il Presidente della Repubblica denuncia la diffusione di \"credenze irrazionali e fake news distruttive\". E richiama la necessit&#224; di contrastare chi \"avvelena l'opinione\" di fronte alle vittime che si sarebbero potute evitare. The post Vaccini. Mattarella: &#8220;Opposizione pregiudiziale sintomo tra i più sconcertanti del nostro tempo&#8221; appeared first on Quotidiano Sanità .",
+          "publishedAt": "2026-10-28T13:00:00.000Z",
+          "independentGroup": "quotidianosanita.it"
+        },
+        {
+          "id": "f730488105fc28682903",
+          "url": "https://www.repubblica.it/economia/dossier/manovra-finanziaria-legge-di-bilancio/2026/10/29/news/manovra_flat_tax_100mila_euro_tredicesime_giovani_banche-425683041/",
+          "publisher": "la Repubblica",
+          "title": "Flat tax fino a 100mila euro. Pagano assicurazioni e giochi. Nulla per le tredicesime",
+          "evidence": "Per il ceto medio sgravio massimo di 500 euro all’anno sull’Irpef. Fondi alla salute lontani dai bisogni delle Regioni. Coperture: 700 milioni dai big energetici",
+          "publishedAt": "2026-10-29T00:00:00.000Z",
+          "independentGroup": "repubblica.it"
+        },
+        {
+          "id": "99295262bcfe1acbc33a",
+          "url": "https://www.quotidianosanita.it/governo-e-parlamento/professioni-sanitarie-la-camera-approva-il-ddl-delega-pi-tutele-penali-e-civili-reintegro-sanitari-no-vax-nuove-regole-su-formazione-e-ordini/",
+          "publisher": "Quotidiano Sanità",
+          "title": "Professioni sanitarie. La Camera approva il Ddl delega. Più tutele penali e civili, reintegro sanitari no-vax, nuove regole su formazione e ordini",
+          "evidence": "L'Aula di Montecitorio ha licenziato in prima lettura il testo che ora approda a Palazzo Madama. Confermate le misure sulla responsabilit&#224; professionale, con la punibilit&#224; limitata alla colpa grave, e la norma sulla reiscrizione all'albo dei sanitari radiati durante l'emergenza Covid. Il testo passa al Senato. IL TESTO The post Professioni sanitarie. La Camera approva il Ddl delega. Più tutele penali e civili, reintegro sanitari no-vax, nuove regole su formazione e ordini appeared first on Quotidiano Sanità .",
+          "publishedAt": "2026-10-28T11:00:00.000Z",
+          "independentGroup": "quotidianosanita.it"
+        },
+        {
+          "id": "c5b501f9188e10b5a2df",
+          "url": "https://www.adnkronos.com/politica/manovra-meloni_5wZmgDFyvGiLENVYZoCkCg",
+          "publisher": "Adnkronos",
+          "title": "Manovra, ok Cdm a legge bilancio da 26 miliardi. Meloni: \"Lavoro di squadra, avanti con determinazione\"",
+          "evidence": "(Adnkronos) - La premier incassa la soddisfazione di Tajani e Salvini. Su Ucraina la linea non cambia e torna sulla liberazione di Siher: \"Attacco ai magistrati? No, difendo i servitori dello Stato\"",
+          "publishedAt": "2026-10-28T23:11:57.000Z",
+          "independentGroup": "adnkronos"
+        },
+        {
+          "id": "dbd405a0b91a27104491",
+          "url": "https://www.istat.it/comunicato-stampa/prezzi-alla-produzione-dellindustria-e-delle-costruzioni-settembre-2026/",
+          "publisher": "Istat",
+          "title": "Prezzi alla produzione dell’industria e delle costruzioni &#8211; Settembre 2026",
+          "evidence": "A settembre 2026 i prezzi alla produzione dell'industria crescono del 2,9% su base mensile e del 13,8% in un anno. Prezzi alla produzione delle costruzioni per Edifici -0,1% su base mensile e +3,2% sull'anno",
+          "publishedAt": "2026-10-28T10:00:00.000Z",
+          "independentGroup": "istat.it"
+        },
+        {
+          "id": "f0692ca36b38a3046726",
+          "url": "https://www.tgcom24.mediaset.it/politica/consiglio-dei-ministri-manovra-2027_118254074-202602k.shtml",
+          "publisher": "TGcom24",
+          "title": "Manovra, Meloni: \"Alzata a 55mila la soglia del secondo scaglione Irpef, esenzione bollo auto strutturale, climatizzatori in tutte le scuole\"",
+          "evidence": "Il Consiglio dei ministri ha approvato la legge di bilancio. Vale circa 26 miliardi di euro",
+          "publishedAt": "2026-10-29T00:31:13.000Z",
+          "independentGroup": "mediaset.it"
+        },
+        {
+          "id": "bca48783870d5dbb1bb5",
+          "url": "https://www.ilfattoquotidiano.it/2026/10/28/meloni-con-accanto-salvini-continuiamo-a-sostenere-lucraina/8553416/",
+          "publisher": "Il Fatto Quotidiano",
+          "title": "Meloni (con accanto Salvini): “Continuiamo a sostenere l’Ucraina”",
+          "evidence": "“Penso che il segretario della Lega Salvini abbia tutto il diritto e il dovere di segnalare qual è il sentimento e l&#8217;umore che arriva dalla sua base. Chiaramente l&#8217;orientamento prevalente della sensibilità della maggioranza di governo è che siamo tutti d&#8217;accordo che bisogna costruire pace in Ucraina e l&#8217;orientamento prevalente è che per garantire quella [&#8230;] L'articolo Meloni (con accanto Salvini): “Continuiamo a sostenere l’Ucraina” proviene da Il Fatto Quotidiano .",
+          "publishedAt": "2026-10-28T20:25:52.000Z",
+          "independentGroup": "ilfattoquotidiano.it"
+        },
+        {
+          "id": "e16d00b5f24197b2b7bb",
+          "url": "https://www.ansa.it/sito/notizie/politica/2026/10/28/meloni-dalla-gip-di-milano-una-decisione-vergognosa-su-siher.-lanm-solidarieta_cf22bf4c-c1b3-46ba-b54f-c5e1eb028452.html",
+          "publisher": "ANSA",
+          "title": "Siher torna in libertà, Meloni attacca la gip: 'Una decisione vergognosa. È una mortificazione delle forze dell'ordine'",
+          "evidence": "L'Anm: 'La delegittimazione dei magistrati è il consueto esercizio di intimidazione'",
+          "publishedAt": "2026-10-28T21:03:12.000Z",
+          "independentGroup": "ansa"
+        },
+        {
+          "id": "3bcf18b9c72a9c338445",
+          "url": "https://www.rainews.it/articoli/2026/10/irpef-affitti-sanita-e-bollo-auto-ecco-cosa-prevede-la-manovra-2027-27cc2e08-8cac-455b-8063-a7b54387cb82.html",
+          "publisher": "Rai News",
+          "title": "Irpef, affitti, sanità e bollo auto: ecco cosa prevede la manovra 2027",
+          "evidence": "La legge di Bilancio punta su ceto medio, occupazione e servizi pubblici. Previsti sgravi fiscali, incentivi alle assunzioni e nuove risorse per il Servizio sanitario",
+          "publishedAt": "2026-10-29T05:08:15.000Z",
+          "independentGroup": "rai"
+        },
+        {
+          "id": "ca60e79558f58f02435a",
+          "url": "https://www.ilsole24ore.com/art/stop-bollo-auto-l-estensione-platea-manovra-ma-non-sara-tutti-AJH4XtwB",
+          "publisher": "Il Sole 24 Ore",
+          "title": "Bollo auto, lo stop non si fermerà al 2027: ecco i veicoli esentati",
+          "evidence": "Lo stop al bollo auto, alla fine, verrà esteso con la Manovra. E verrà reso strutturale, come aveva detto sin dall’introduzione della misura (a settembre) la premier Giorgia Meloni, che...",
+          "publishedAt": "2026-10-28T14:56:00.000Z",
+          "independentGroup": "ilsole24ore.com"
+        },
+        {
+          "id": "050aa1a87fa349490c9b",
+          "url": "https://www.governo.it/it/articolo/conferenza-stampa-del-consiglio-dei-ministri-195-lintervento-del-presidente-meloni/32969",
+          "publisher": "Governo italiano",
+          "title": "Conferenza stampa del Consiglio dei Ministri 195, l&#039;intervento del Presidente Meloni",
+          "evidence": "Buongiorno a tutti, grazie di essere qui. Vedo la partecipazione delle grandi occasioni. Poco fa il Consiglio dei Ministri ha approvato la Legge di Bilancio per il 2027. È la quinta di questo Governo, è una Legge di Bilancio che vale complessivamente circa 26 miliardi di euro. Prima di entrare nel merito delle misure principali, voglio dire che, a monte, la filosofia che governa anche questa Manovra di bilancio è stata quella di concentrare le risorse, non moltissime, che avevamo a disposizione sulle stesse priorità alle quali ci siamo dedicati nei quattro anni che sono passati: famiglia, natalità, riduzione delle tasse, tutela del potere d&#039;acquisto, incentivi al lavoro, incentivi alle imprese, salute dei cittadini. Questa Manovra va quindi letta non come un provvedimento a sé stante, ma come un altro tassello di una strategia di medio-lungo termine che ha quindi una logica di legis",
+          "publishedAt": "2026-10-28T17:39:16.000Z",
+          "independentGroup": "governo.it"
+        },
+        {
+          "id": "5f0b6d8a078f86b17cea",
+          "url": "https://www.ilmessaggero.it/politica/youssef_siher_niente_carcere_meloni_vergognoso_cosa_ha_detto-9854815.html",
+          "publisher": "Il Messaggero",
+          "title": "Youssef Siher, il gip non convalida l'arresto. Giorgia Meloni: �Vergognoso, io difendo gli agenti�",
+          "evidence": "ROMA Giorgia Meloni calza l'elmetto e colpisce a muso duro la magistratura, dando vita all'ennesimo scontro con le toghe. Stavolta ad accendere la miccia � la decisione del gip di...",
+          "publishedAt": "2026-10-28T23:11:42.000Z",
+          "independentGroup": "ilmessaggero.it"
+        },
+        {
+          "id": "68119b9d67756e6ffdfa",
+          "url": "https://www.quotidianosanita.it/governo-e-parlamento/il-trucco-della-sanatoria-per-i-no-vax-quello-che-la-politica-promette-e-la-legge-non-concede/",
+          "publisher": "Quotidiano Sanità",
+          "title": "Il “trucco” della sanatoria per i no vax. Quello che la politica promette e la legge non concede",
+          "evidence": "FdI e Lega rivendicano la norma. Futuro Nazionale si prende il merito. Cortocircuito di Forza Italia. Ma l&#8217;articolo 8 della riforma delle professioni sanitarie non cancella le radiazioni: apre una procedura di reiscrizione a condizioni ben precise. The post Il “trucco” della sanatoria per i no vax. Quello che la politica promette e la legge non concede appeared first on Quotidiano Sanità .",
+          "publishedAt": "2026-10-28T10:00:00.000Z",
+          "independentGroup": "quotidianosanita.it"
+        },
+        {
+          "id": "c177cd2bf30a7f661522",
+          "url": "https://www.adnkronos.com/economia/manovra-2027-approvata-cdm-cosa-prevede_7eV7BzcVacg5sEogW5fsUI",
+          "publisher": "Adnkronos",
+          "title": "Manovra, via libera del Cdm. Irpef al 33% fino a 55mila euro, incentivi per affitti ai giovani e fondo previdenziale nuovi nati. Meloni: \"Molto soddisfatta\"",
+          "evidence": "(Adnkronos) - La premier presentando la nuova finanziaria da \"26 miliardi\": \"Non abbiamo fatto promesse che non potevamo mantenere\". Giorgetti: \"E' seria in contesto non favorevole, fiducia investitori\". Slitta il decreto bollette",
+          "publishedAt": "2026-10-28T22:46:00.000Z",
+          "independentGroup": "adnkronos"
+        },
+        {
+          "id": "d12e0ee9136ad0e23668",
+          "url": "https://www.agi.it/cronaca/news/2026-10-27/fakir-schiacciamento-consulenti-39730376/",
+          "publisher": "AGI",
+          "title": "\"Fakir è morto anche per lo schiacciamento del corpo\"",
+          "evidence": "AGI - Lo schiacciamento del corpo di Abderrahim Fakir durante l'intervento della polizia, che lo ha trattenuto a terra, è stata una concausa della sua morte. In assenza di tale schiacciamento, dunque, il suo decesso non si sarebbe verificato. E' quanto hanno stabilito i consulenti della Procura nella relazione in cui indicano, tra i fattori determinanti della morte del 42enne marocchino (deceduto al Pilastro, a Bologna, il 19 luglio 2026, dopo essere stato immobilizzato durante un intervento della polizia) ci sono&nbsp;anche l'assunzione di cocaina - che riduce la capacità polmonare - e le condizioni di salute generale dell'uomo che soffriva di problemi cardiaci. &nbsp; &nbsp; \"I consulenti - riferisce all'AGI l'avvocato che assiste la famiglia di Fakir, Fabio Anselmo -, hanno detto che l'asfissia è stata la causa vera della morte e gli è mancata l'aria perché è stato compresso, era agit",
+          "publishedAt": "2026-10-27T17:51:05.000Z",
+          "independentGroup": "agi"
+        },
+        {
+          "id": "33c6d0dee8e4129bb675",
+          "url": "https://www.ilfattoquotidiano.it/2026/10/28/morte-fakir-video-bodycam-poliziotti-muori-va/8553354/",
+          "publisher": "Il Fatto Quotidiano",
+          "title": "Morte Fakir, la frase del poliziotto davanti al corpo già esanime catturata dalla bodycam: &#8220;Aò? Muori và&#8221; &#124; Video",
+          "evidence": "Sono diversi minuti che il respiro, già flebile di Abderrahim Fakir, si sta spegnendo mentre è ammanettato e faccia a terra. “Lascia tanto non si muove”, dice uno dei due agenti all’altro mentre gli stringono le fascette intorno alle caviglie. Fakir non si muove, non reagisce. Il video della bodycam si inquadra mentre uno dei [&#8230;] L'articolo Morte Fakir, la frase del poliziotto davanti al corpo già esanime catturata dalla bodycam: &#8220;Aò? Muori và&#8221; | Video proviene da Il Fatto Quotidiano .",
+          "publishedAt": "2026-10-28T20:09:42.000Z",
+          "independentGroup": "ilfattoquotidiano.it"
+        },
+        {
+          "id": "5ba338faf89f6b280d83",
+          "url": "https://www.rainews.it/articoli/2026/10/sciopero-del-30-ottobre-nei-trasporti-e-vietato-ma-il-sindacato-va-avanti--b87b6bed-9234-4308-aa4c-11e4bb13369f.html",
+          "publisher": "Rai News",
+          "title": "Sciopero del 30 ottobre, l’Italia si ferma, i motivi della protesta",
+          "evidence": "La commissione di garanzia ha escluso bus, treni e trasporto marittimo ma il sindacato Usb va avanti e invita a scioperare ugualmente",
+          "publishedAt": "2026-10-29T05:00:00.000Z",
+          "independentGroup": "rai"
+        },
+        {
+          "id": "08f98c8aaa86af5adc85",
+          "url": "https://milano.repubblica.it/cronaca/2026/10/29/news/siher_liberato_accuse_procura_smontate_gip-425682812/",
+          "publisher": "la Repubblica",
+          "title": "Ecco perché Siher è stato liberato: i cinque capitoli che smontano le accuse della procura",
+          "evidence": "Per la gip Tiziana Landoni “nessun piano eversivo, la sua era solo disobbedienza civile”",
+          "publishedAt": "2026-10-29T00:00:00.000Z",
+          "independentGroup": "repubblica.it"
+        },
+        {
+          "id": "f526303deaaafc154250",
+          "url": "https://www.ansa.it/canale_saluteebenessere/notizie/sanita/2026/10/28/in-italia-100mila-casi-lanno-di-ictus-come-riconoscerlo_5fd42428-ecca-4a44-a102-408fdaf407ab.html",
+          "publisher": "ANSA",
+          "title": "In Italia 100mila casi l'anno di ictus, come riconoscerlo",
+          "evidence": "Un milione convive con gli effetti. I campanelli di allarme e i fattori di rischio",
+          "publishedAt": "2026-10-28T19:49:22.000Z",
+          "independentGroup": "ansa"
+        },
+        {
+          "id": "780fa50a5289d410ec12",
+          "url": "https://www.rainews.it/video/2026/10/youssef-siher-torna-in-liberta-luscita-dal-carcere-di-san-vittore-c074699e-983e-4d34-ae40-e33f44020003.html",
+          "publisher": "Rai News",
+          "title": "Youssef Siher torna in libertà: l&#x27;uscita dal carcere di San Vittore",
+          "evidence": "L&#x27;uscita di Youssef Siher dal carcere di San Vittore dopo la mancata convalida del suo arresto e l&#x27;ordine di scarcerazione da parte della gip Tiziana Landoni",
+          "publishedAt": "2026-10-29T04:46:00.000Z",
+          "independentGroup": "rai"
+        },
+        {
+          "id": "17d48c127c48640babfc",
+          "url": "https://www.editorialedomani.it/politica/mattarella-no-vax-destra-divisa-monito-ngguztoy",
+          "publisher": "Domani",
+          "title": "Destra in tilt sui No vax. Il monito di Mattarella: «La scienza salva vite»",
+          "evidence": "Il capo dello Stato&nbsp;denuncia i rischi della&nbsp;disinformazione,&nbsp;mentre alla Camera&nbsp;passa la norma sui&nbsp;medici radiati. Ma è scontro&nbsp;di nuovo con Forza Italia",
+          "publishedAt": "2026-10-28T19:37:46.000Z",
+          "independentGroup": "editorialedomani.it"
+        },
+        {
+          "id": "148da8cf08f2fe2c43ff",
+          "url": "https://www.quotidianosanita.it/scienza-e-farmaci/ictus-il-72-degli-uomini-ipertesi-non-sa-di-esserlo-iss-troppo-sale-e-pressione-fuori-controllo/",
+          "publisher": "Quotidiano Sanità",
+          "title": "Ictus. Il 72% degli uomini ipertesi non sa di esserlo, Iss: &#8220;Troppo sale e pressione fuori controllo&#8221;",
+          "evidence": "In Italia il 47% degli uomini e il 34% delle donne tra 35 e 74 anni presenta pressione elevata o assume farmaci antipertensivi, ma tra le persone in trattamento solo il 22% degli uomini e il 34% delle donne ha valori sotto controllo. Preoccupa anche il consumo di sale, superiore alle raccomandazioni OMS per quasi nove uomini su dieci. I dati del Progetto Cuore dell'ISS in occasione della Giornata mondiale dell'ictus del 29 ottobre. The post Ictus. Il 72% degli uomini ipertesi non sa di esserlo, Iss: &#8220;Troppo sale e pressione fuori controllo&#8221; appeared first on Quotidiano Sanità .",
+          "publishedAt": "2026-10-28T06:00:00.000Z",
+          "independentGroup": "quotidianosanita.it"
+        },
+        {
+          "id": "5ff23236dcaf6dee837a",
+          "url": "https://www.ilsole24ore.com/art/dall-energia-spinta-la-corsa-prezzi-produzione-AJPFlxwB",
+          "publisher": "Il Sole 24 Ore",
+          "title": "Dall’energia la spinta per la corsa dei prezzi alla produzione",
+          "evidence": "Sei punti a giugno. Che diventano otto il mese successivo. E poi undici ad agosto, quasi 14 ora. La progressione degli aumenti tendenziali dei prezzi alla produzione rilevati dall’Istat indica...",
+          "publishedAt": "2026-10-28T18:40:29.000Z",
+          "independentGroup": "ilsole24ore.com"
+        }
+      ],
+      "stories": [
+        {
+          "id": "c_d675b926a198507ba1afa8dc",
+          "headline": "Via libera del Cdm alla manovra 2027 da circa 26 miliardi",
+          "category": "economy",
+          "importance": 96,
+          "sourceIds": [
+            "1781dac667cbb54aa721",
+            "3bcf18b9c72a9c338445",
+            "050aa1a87fa349490c9b",
+            "c177cd2bf30a7f661522",
+            "f730488105fc28682903",
+            "f0692ca36b38a3046726",
+            "ca60e79558f58f02435a"
+          ],
+          "facts": [
+            {
+              "text": "Il Consiglio dei ministri ha approvato il disegno di legge di bilancio 2027, indicato dal governo come una manovra da circa 26 miliardi di euro.",
+              "sourceIds": [
+                "1781dac667cbb54aa721",
+                "050aa1a87fa349490c9b",
+                "c177cd2bf30a7f661522"
+              ]
+            },
+            {
+              "text": "Tra le misure riportate da più fonti ci sono l’allargamento del secondo scaglione Irpef al 33% fino a 55mila euro e incentivi su affitti, occupazione e altre misure per giovani e famiglie.",
+              "sourceIds": [
+                "3bcf18b9c72a9c338445",
+                "c177cd2bf30a7f661522",
+                "f730488105fc28682903"
+              ]
+            },
+            {
+              "text": "Il governo ha presentato anche interventi su sanità e bollo auto, ma l’impatto reale dipenderà dall’iter parlamentare e dai testi attuativi.",
+              "sourceIds": [
+                "3bcf18b9c72a9c338445",
+                "f0692ca36b38a3046726",
+                "ca60e79558f58f02435a"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Ieri il Consiglio dei ministri ha approvato il disegno di legge di bilancio 2027 e nella notte sono usciti i primi dettagli convergenti sulle misure fiscali, sanità e aiuti a giovani e famiglie.",
+          "whyItMatters": "È il principale provvedimento economico dell’anno: definisce tasse, spesa pubblica e priorità di governo con effetti su contribuenti, imprese e servizi.",
+          "uncertainty": "Molte misure sono ancora nel testo approvato dal governo e potranno cambiare in Parlamento; alcuni dettagli sulle coperture e sull’attuazione restano da verificare nel testo definitivo."
+        },
+        {
+          "id": "c_bd76d48b5daba681d97d44a2",
+          "headline": "Siher scarcerato, nuovo scontro tra governo e magistratura",
+          "category": "society",
+          "importance": 88,
+          "sourceIds": [
+            "ea9ec061d39e11060864",
+            "e16d00b5f24197b2b7bb",
+            "780fa50a5289d410ec12",
+            "1ae65bfa3c37a03fbbee",
+            "08f98c8aaa86af5adc85",
+            "5f0b6d8a078f86b17cea"
+          ],
+          "facts": [
+            {
+              "text": "La gip di Milano Tiziana Landoni non ha convalidato il fermo di Youssef Siher e non ha disposto misure cautelari.",
+              "sourceIds": [
+                "ea9ec061d39e11060864",
+                "e16d00b5f24197b2b7bb",
+                "780fa50a5289d410ec12"
+              ]
+            },
+            {
+              "text": "Secondo le ricostruzioni pubblicate, la giudice ha escluso che fosse dimostrato un piano eversivo o una istigazione alla violenza nei termini contestati dalla procura.",
+              "sourceIds": [
+                "1ae65bfa3c37a03fbbee",
+                "08f98c8aaa86af5adc85",
+                "ea9ec061d39e11060864"
+              ]
+            },
+            {
+              "text": "Giorgia Meloni ha definito la decisione \"vergognosa\"; l’Anm ha parlato di delegittimazione dei magistrati.",
+              "sourceIds": [
+                "e16d00b5f24197b2b7bb",
+                "ea9ec061d39e11060864",
+                "5f0b6d8a078f86b17cea"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "La gip di Milano non ha convalidato il fermo di Youssef Siher; nella notte e stamattina sono uscite le motivazioni e le reazioni politiche.",
+          "whyItMatters": "Il caso intreccia ordine pubblico, accuse di terrorismo, indipendenza della magistratura e rapporto tra governo e giudici.",
+          "uncertainty": "Le accuse della procura non sono sparite dal dibattito pubblico, ma la giudice ha escluso i presupposti per convalida e custodia cautelare; restano possibili sviluppi giudiziari successivi."
+        },
+        {
+          "id": "c_b8da1eaeef7f1a4580e7a602",
+          "headline": "Sciopero del 30 ottobre e mese di novembre ad alta tensione nei trasporti e nei servizi",
+          "category": "society",
+          "importance": 84,
+          "sourceIds": [
+            "5ba338faf89f6b280d83",
+            "6ad863fa806e3ddad32e",
+            "7359f9cd0f251114b1e4"
+          ],
+          "facts": [
+            {
+              "text": "Per il 30 ottobre è annunciata una giornata di protesta con iniziative di Usb e Cobas e manifestazioni anche studentesche in varie città.",
+              "sourceIds": [
+                "6ad863fa806e3ddad32e",
+                "5ba338faf89f6b280d83"
+              ]
+            },
+            {
+              "text": "Rai News riferisce che la commissione di garanzia ha escluso bus, treni e trasporto marittimo, ma Usb invita comunque a scioperare.",
+              "sourceIds": [
+                "5ba338faf89f6b280d83"
+              ]
+            },
+            {
+              "text": "Adnkronos segnala per novembre un calendario fitto di scioperi che tocca trasporti e pubblica amministrazione, con un riferimento centrale allo sciopero generale del 20 novembre.",
+              "sourceIds": [
+                "7359f9cd0f251114b1e4"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Nelle ultime ore sono stati diffusi i dettagli sullo sciopero del 30 ottobre e sul calendario di novembre, con un nodo nuovo sul divieto nei trasporti contestato da Usb.",
+          "whyItMatters": "Possibili disagi per mobilità, scuola e pubblica amministrazione coinvolgono milioni di persone e imprese.",
+          "uncertainty": "L’effettiva adesione e l’impatto sui singoli servizi restano incerti; la commissione di garanzia ha escluso alcuni comparti dal perimetro dello sciopero, ma il sindacato ha annunciato che andrà avanti."
+        },
+        {
+          "id": "c_67c2cc22df9bbc28a0b26c3a",
+          "headline": "Il governo proroga per un anno lo stato di emergenza per gli interventi italiani in Ucraina",
+          "category": "world",
+          "importance": 80,
+          "sourceIds": [
+            "1781dac667cbb54aa721",
+            "ccc3501fc0c7f0cb6198",
+            "bca48783870d5dbb1bb5",
+            "c5b501f9188e10b5a2df"
+          ],
+          "facts": [
+            {
+              "text": "Il Consiglio dei ministri ha deliberato la proroga di dodici mesi dello stato di emergenza per gli interventi all’estero connessi alla guerra in Ucraina.",
+              "sourceIds": [
+                "ccc3501fc0c7f0cb6198",
+                "1781dac667cbb54aa721"
+              ]
+            },
+            {
+              "text": "Il Sole 24 Ore collega la proroga alla possibilità di continuare a inviare aiuti all’Ucraina.",
+              "sourceIds": [
+                "ccc3501fc0c7f0cb6198"
+              ]
+            },
+            {
+              "text": "Meloni ha ribadito che la linea del governo sul sostegno a Kiev non cambia, pur riconoscendo sensibilità diverse nella maggioranza.",
+              "sourceIds": [
+                "bca48783870d5dbb1bb5",
+                "c5b501f9188e10b5a2df"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "La decisione è stata assunta ieri in Consiglio dei ministri e spiegata nelle comunicazioni successive del governo e della premier.",
+          "whyItMatters": "Tiene aperta la cornice amministrativa e politica per l’invio di aiuti italiani all’Ucraina in una fase in cui nella maggioranza ci sono sensibilità diverse sul dossier.",
+          "uncertainty": "La proroga riguarda lo stato di emergenza e la possibilità di intervento; non equivale di per sé a nuovi aiuti già deliberati né chiarisce il volume futuro del sostegno."
+        },
+        {
+          "id": "c_545d8fb22a220ade9766290a",
+          "headline": "Istat: forte aumento dei prezzi alla produzione a settembre, spinta dall’energia",
+          "category": "economy",
+          "importance": 79,
+          "sourceIds": [
+            "dbd405a0b91a27104491",
+            "5ff23236dcaf6dee837a"
+          ],
+          "facts": [
+            {
+              "text": "Secondo Istat, a settembre 2026 i prezzi alla produzione dell’industria sono saliti del 2,9% sul mese e del 13,8% su base annua.",
+              "sourceIds": [
+                "dbd405a0b91a27104491"
+              ]
+            },
+            {
+              "text": "Il Sole 24 Ore attribuisce all’energia una parte decisiva della nuova accelerazione dei prezzi alla produzione.",
+              "sourceIds": [
+                "5ff23236dcaf6dee837a"
+              ]
+            },
+            {
+              "text": "Per le costruzioni, Istat indica a settembre prezzi degli edifici a -0,1% sul mese e +3,2% sull’anno.",
+              "sourceIds": [
+                "dbd405a0b91a27104491"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Ieri mattina Istat ha diffuso i dati di settembre; nelle ore successive sono arrivate le letture economiche sul peso dell’energia.",
+          "whyItMatters": "I prezzi alla produzione sono un indicatore anticipatore delle pressioni sui costi per imprese e, potenzialmente, sui prezzi finali.",
+          "uncertainty": "Il dato segnala una forte pressione sui costi ma non consente da solo di stimare quanto e quando si trasferirà ai consumatori."
+        },
+        {
+          "id": "c_283f9e533aa983d2e36de673",
+          "headline": "Professioni sanitarie: la Camera approva il ddl delega, resta lo scontro sui sanitari no vax",
+          "category": "society",
+          "importance": 76,
+          "sourceIds": [
+            "99295262bcfe1acbc33a",
+            "17d48c127c48640babfc",
+            "68119b9d67756e6ffdfa",
+            "42f59cfd09764dc255e3"
+          ],
+          "facts": [
+            {
+              "text": "La Camera ha approvato in prima lettura il ddl delega sulle professioni sanitarie, che ora passa al Senato.",
+              "sourceIds": [
+                "99295262bcfe1acbc33a"
+              ]
+            },
+            {
+              "text": "Quotidiano Sanità segnala tra i contenuti tutele penali e civili, regole su formazione e ordini e una procedura di reiscrizione per sanitari radiati durante l’emergenza Covid.",
+              "sourceIds": [
+                "99295262bcfe1acbc33a",
+                "68119b9d67756e6ffdfa"
+              ]
+            },
+            {
+              "text": "Domani collega il voto al nuovo scontro politico sui no vax, mentre Mattarella ha richiamato i rischi della disinformazione anti-vaccinale.",
+              "sourceIds": [
+                "17d48c127c48640babfc",
+                "42f59cfd09764dc255e3"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Ieri la Camera ha approvato in prima lettura il ddl; nelle ore successive sono proseguite analisi e polemiche politiche, anche dopo l’intervento di Mattarella sui vaccini.",
+          "whyItMatters": "Il testo tocca responsabilità professionale, ordini, formazione e una delicata procedura di reiscrizione per sanitari radiati durante l’emergenza Covid.",
+          "uncertainty": "Il ddl non è legge definitiva: deve passare al Senato. La portata concreta della norma sui sanitari radiati è contestata e richiede lettura puntuale del testo."
+        },
+        {
+          "id": "c_cd1722db06a0192666c3b8ee",
+          "headline": "Giornata mondiale dell’ictus: nuovi dati su incidenza e ipertensione non controllata in Italia",
+          "category": "science",
+          "importance": 72,
+          "sourceIds": [
+            "f526303deaaafc154250",
+            "148da8cf08f2fe2c43ff"
+          ],
+          "facts": [
+            {
+              "text": "ANSA riporta che in Italia si registrano circa 100mila casi di ictus l’anno e circa un milione di persone convive con gli effetti della malattia.",
+              "sourceIds": [
+                "f526303deaaafc154250"
+              ]
+            },
+            {
+              "text": "Quotidiano Sanità, citando i dati del Progetto Cuore dell’Iss, segnala che molti uomini ipertesi non sanno di esserlo e che il controllo pressorio resta insufficiente anche tra chi è in trattamento.",
+              "sourceIds": [
+                "148da8cf08f2fe2c43ff"
+              ]
+            },
+            {
+              "text": "Le due fonti insistono su riconoscimento precoce dei sintomi e prevenzione dei fattori di rischio, tra cui ipertensione e consumo eccessivo di sale.",
+              "sourceIds": [
+                "f526303deaaafc154250",
+                "148da8cf08f2fe2c43ff"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Ieri, in vista della Giornata mondiale dell’ictus del 29 ottobre, sono stati diffusi nuovi dati e richiami di salute pubblica.",
+          "whyItMatters": "È un tema di salute pubblica molto esteso in Italia, con ricadute su prevenzione, diagnosi precoce e assistenza.",
+          "uncertainty": "Le fonti parlano di stime e dati epidemiologici generali; non indicano un cambiamento improvviso dell’andamento clinico né sostituiscono indicazioni mediche individuali."
+        },
+        {
+          "id": "c_3dfc7245665672eccaabbced",
+          "headline": "Caso Fakir: nuova perizia e video bodycam rilanciano il dossier sulla morte dopo il fermo",
+          "category": "society",
+          "importance": 71,
+          "sourceIds": [
+            "d12e0ee9136ad0e23668",
+            "33c6d0dee8e4129bb675"
+          ],
+          "facts": [
+            {
+              "text": "Secondo AGI, i consulenti della procura indicano nello schiacciamento del corpo durante l’intervento di polizia una concausa della morte di Abderrahim Fakir.",
+              "sourceIds": [
+                "d12e0ee9136ad0e23668"
+              ]
+            },
+            {
+              "text": "Il Fatto Quotidiano ha pubblicato un video bodycam che mostrerebbe gli ultimi momenti del fermo e una frase pronunciata da un agente davanti al corpo ormai esanime.",
+              "sourceIds": [
+                "33c6d0dee8e4129bb675"
+              ]
+            },
+            {
+              "text": "Il caso riguarda la morte del 42enne marocchino al Pilastro, a Bologna, dopo essere stato immobilizzato durante un intervento di polizia.",
+              "sourceIds": [
+                "d12e0ee9136ad0e23668",
+                "33c6d0dee8e4129bb675"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Nelle ultime 36 ore sono emersi sia il contenuto della consulenza della procura sia nuove immagini bodycam diffuse dalla stampa.",
+          "whyItMatters": "È un caso rilevante per il controllo sull’uso della forza, la trasparenza nelle indagini e il rapporto tra polizia e cittadinanza.",
+          "uncertainty": "Le conclusioni citate provengono da consulenti della procura e da materiale video giornalistico; eventuali responsabilità penali devono ancora essere accertate in sede giudiziaria."
+        }
+      ],
+      "collectedAt": "2026-10-29T05:46:40.768Z",
+      "searchCalls": 0,
+      "warnings": [
+        "c_a20e46e0cf1daf2f8a31937a: The crash itself is clearly real and recent, but the candidate's core package is not stable enough on current evidence: accessible sources conflict on injured totals and, more importantly, on the number and status of Italians involved or missing. The live check explicitly says it could not robustly verify every key claim under the allowed-source set. Admissible only if rewritten more narrowly; this candidate as framed is not sufficiently corroborated.",
+        "c_6ca628efda45a1fde289c4aa: Parts of the claim are supported: higher EU oil-import costs, gas briefly above 100 euros, and energy pressure feeding Italian producer prices. But for this edition it is redundant with the stronger, more official Italy-centred Istat producer-prices story, and it does not add a separately well-documented Italian consequence beyond that overlap. Exclude as a duplicate/secondary angle rather than because the reporting is false."
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "kind": "original-local-synthetic-sound",
+  "file": "assets/tg/daily-bookends-v1/news-soft-cue-v1.wav",
+  "sha256": "4684efe6381fe9035832c649d00302ecf38a206dfdaec88636b345a31d4ea4b1",
+  "sampleRate": 48000,
+  "channels": 2,
+  "encoding": "pcm_s24le",
+  "seconds": 0.46,
+  "playbackGain": 1,
+  "ownership": "Original sound synthesized locally for Conclavia; no external sample, voice, provider call or upstream recording",
+  "sourcePreview": ".tg-artifacts/news-soft-cue-balanced-20261110",
+  "recipeScript": ".tg-artifacts/news-soft-cue-balanced-20261110/preview.mjs",
+  "recipeScriptSha256": "a10d66d0997f724fcdaed684fd8f1fc2a803efbab11ffe0625dae3b565f235d0",
+  "recipe": {
+    "seed": 73921,
+    "frequenciesHz": [
+      196,
+      293.6648,
+      392
+    ],
+    "partialGains": [
+      1,
+      0.31,
+      0.07
+    ],
+    "attackSeconds": 0.025,
+    "releaseStartSeconds": 0.3,
+    "releaseSeconds": 0.16,
+    "exponentialDecaySeconds": 0.26,
+    "sourceGain": 0.18163160803849615
+  },
+  "listeningApproval": {
+    "date": "2026-11-10",
+    "userMessage": "perfetto aggiorna la doc",
+    "receipt": ".tg-artifacts/news-soft-cue-balanced-20261110/listening-approval.json"
+  },
+  "installation": "Integrated on 2026-11-12 for future cdaily-v1 editions dated 2026-11-13 onward; gain 1, measured 0.10/0.54 s voice margins, mandatory acoustic and encoded-audio checks. Completed editions including 12 November remain unchanged.",
+  "productionDocumentation": "docs/tg/cdaily-news-separators-production-20261112.md"
+}

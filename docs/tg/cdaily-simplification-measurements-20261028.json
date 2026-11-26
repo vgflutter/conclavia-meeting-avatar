@@ -1,0 +1,238 @@
+{
+  "snapshot": ".tg-artifacts/6ae18be33a80c1de325ac369/assisted-resume-result.json",
+  "snapshotSha256": "3602000f946d7994802f52a42ee794ca5b6781e573001f87dea0d5f8db399ea6",
+  "scriptSha256": "7980e98456a41c18e5cf8e890be193cf96dfb6bdd3688eead059c00e7ba8a67a",
+  "measurementScope": "Materiale JSON misurato; non include istruzioni/schema/envelope invariati. Live evidence ricostruita dai brief conservati, non il payload originale completo.",
+  "comparisons": [
+    {
+      "name": "writer dossier",
+      "beforeBytes": 86669,
+      "afterBytes": 86083,
+      "savedBytes": 586,
+      "savedPercent": 0.68,
+      "estimatedTokensSavedRange": [
+        117,
+        196
+      ],
+      "tokenEstimateMethod": "Byte UTF-8 / 5–3; non tokenizer né consumo provider"
+    },
+    {
+      "name": "B materiale senza doppio score",
+      "beforeBytes": 130181,
+      "afterBytes": 122755,
+      "savedBytes": 7426,
+      "savedPercent": 5.7,
+      "estimatedTokensSavedRange": [
+        1485,
+        2476
+      ],
+      "tokenEstimateMethod": "Byte UTF-8 / 5–3; non tokenizer né consumo provider"
+    },
+    {
+      "name": "A batch (13) senza selectionReport replicato",
+      "beforeBytes": 918179,
+      "afterBytes": 610118,
+      "savedBytes": 308061,
+      "savedPercent": 33.55,
+      "estimatedTokensSavedRange": [
+        61612,
+        102687
+      ],
+      "tokenEstimateMethod": "Byte UTF-8 / 5–3; non tokenizer né consumo provider"
+    },
+    {
+      "name": "patch locale Lancet, dossier solo slot",
+      "beforeBytes": 101973,
+      "afterBytes": 25362,
+      "savedBytes": 76611,
+      "savedPercent": 75.13,
+      "estimatedTokensSavedRange": [
+        15322,
+        25537
+      ],
+      "tokenEstimateMethod": "Byte UTF-8 / 5–3; non tokenizer né consumo provider"
+    }
+  ],
+  "historicalUsage": {
+    "version": 1,
+    "requests": 36,
+    "inputTokens": 922381,
+    "cachedInputTokens": 126976,
+    "outputTokens": 107949,
+    "providerDurationMs": 1631672,
+    "failures": 1,
+    "usageUnavailable": 1,
+    "byOperation": {
+      "tg_source_selection": {
+        "requests": 2,
+        "inputTokens": 53694,
+        "cachedInputTokens": 0,
+        "outputTokens": 3742,
+        "providerDurationMs": 57456,
+        "failures": 1,
+        "usageUnavailable": 1
+      },
+      "tg_web_evidence": {
+        "requests": 26,
+        "inputTokens": 498778,
+        "cachedInputTokens": 112896,
+        "outputTokens": 47948,
+        "providerDurationMs": 834012,
+        "failures": 0,
+        "usageUnavailable": 0
+      },
+      "tg_research_corroboration": {
+        "requests": 1,
+        "inputTokens": 73761,
+        "cachedInputTokens": 0,
+        "outputTokens": 3685,
+        "providerDurationMs": 42137,
+        "failures": 0,
+        "usageUnavailable": 0
+      },
+      "tg_script": {
+        "requests": 1,
+        "inputTokens": 31958,
+        "cachedInputTokens": 0,
+        "outputTokens": 8929,
+        "providerDurationMs": 106805,
+        "failures": 0,
+        "usageUnavailable": 0
+      },
+      "tg_editorial_patch": {
+        "requests": 2,
+        "inputTokens": 72080,
+        "cachedInputTokens": 0,
+        "outputTokens": 8897,
+        "providerDurationMs": 111972,
+        "failures": 0,
+        "usageUnavailable": 0
+      },
+      "tg_script_review_b": {
+        "requests": 2,
+        "inputTokens": 93643,
+        "cachedInputTokens": 14080,
+        "outputTokens": 13882,
+        "providerDurationMs": 210060,
+        "failures": 0,
+        "usageUnavailable": 0
+      },
+      "tg_freshness_audit": {
+        "requests": 2,
+        "inputTokens": 98467,
+        "cachedInputTokens": 0,
+        "outputTokens": 20866,
+        "providerDurationMs": 269230,
+        "failures": 0,
+        "usageUnavailable": 0
+      }
+    },
+    "activeProductionMs": 728636,
+    "elapsedIncludingPausesMs": 5885636,
+    "phases": [
+      {
+        "operation": "selection",
+        "durationMs": 4159,
+        "startedAt": "2026-10-28T05:45:08.361Z",
+        "finishedAt": "2026-10-28T05:45:12.520Z",
+        "ok": false
+      },
+      {
+        "operation": "production",
+        "durationMs": 4179,
+        "startedAt": "2026-10-28T05:45:08.341Z",
+        "finishedAt": "2026-10-28T05:45:12.520Z",
+        "ok": false
+      },
+      {
+        "operation": "selection",
+        "durationMs": 152962,
+        "startedAt": "2026-10-28T06:56:56.357Z",
+        "finishedAt": "2026-10-28T06:59:29.319Z",
+        "ok": true
+      },
+      {
+        "operation": "writing",
+        "durationMs": 106810,
+        "startedAt": "2026-10-28T06:59:29.357Z",
+        "finishedAt": "2026-10-28T07:01:16.167Z",
+        "ok": true
+      },
+      {
+        "operation": "patch",
+        "durationMs": 73768,
+        "startedAt": "2026-10-28T07:01:16.211Z",
+        "finishedAt": "2026-10-28T07:02:29.979Z",
+        "ok": true
+      },
+      {
+        "operation": "verification-evidence",
+        "durationMs": 38901,
+        "startedAt": "2026-10-28T07:02:30.002Z",
+        "finishedAt": "2026-10-28T07:03:08.903Z",
+        "ok": true
+      },
+      {
+        "operation": "B",
+        "durationMs": 105854,
+        "startedAt": "2026-10-28T07:03:08.907Z",
+        "finishedAt": "2026-10-28T07:04:54.761Z",
+        "ok": true
+      },
+      {
+        "operation": "A",
+        "durationMs": 133311,
+        "startedAt": "2026-10-28T07:03:08.904Z",
+        "finishedAt": "2026-10-28T07:05:22.215Z",
+        "ok": true
+      },
+      {
+        "operation": "patch",
+        "durationMs": 38209,
+        "startedAt": "2026-10-28T07:05:22.276Z",
+        "finishedAt": "2026-10-28T07:06:00.485Z",
+        "ok": false
+      },
+      {
+        "operation": "production",
+        "durationMs": 544153,
+        "startedAt": "2026-10-28T06:56:56.332Z",
+        "finishedAt": "2026-10-28T07:06:00.485Z",
+        "ok": false
+      },
+      {
+        "operation": "verification-evidence",
+        "durationMs": 44301,
+        "startedAt": "2026-10-28T07:20:13.679Z",
+        "finishedAt": "2026-10-28T07:20:57.980Z",
+        "ok": true
+      },
+      {
+        "operation": "B",
+        "durationMs": 104213,
+        "startedAt": "2026-10-28T07:20:57.985Z",
+        "finishedAt": "2026-10-28T07:22:42.198Z",
+        "ok": true
+      },
+      {
+        "operation": "A",
+        "durationMs": 135931,
+        "startedAt": "2026-10-28T07:20:57.981Z",
+        "finishedAt": "2026-10-28T07:23:13.912Z",
+        "ok": true
+      },
+      {
+        "operation": "production",
+        "durationMs": 180304,
+        "startedAt": "2026-10-28T07:20:13.673Z",
+        "finishedAt": "2026-10-28T07:23:13.977Z",
+        "ok": true
+      }
+    ],
+    "webSearchCalls": null,
+    "retryableFailures": 0,
+    "evidenceReuse": 0,
+    "monetaryCost": null,
+    "monetaryCostReason": "Il provider non riporta addebiti o prezzi contrattuali nel diario; nessuna stima presentata come costo reale."
+  }
+}

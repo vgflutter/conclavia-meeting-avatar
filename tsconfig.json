@@ -41,7 +41,19 @@
     ".next-build-onboarding-kit/types/**/*.ts",
     ".next-build-onboarding-kit/dev/types/**/*.ts",
     ".next-build-verify/types/**/*.ts",
-    ".next-build-verify/dev/types/**/*.ts"
+    ".next-build-verify/dev/types/**/*.ts",
+    ".next-production-check-20261104-final/types/**/*.ts",
+    ".next-production-check-20261104-final/dev/types/**/*.ts",
+    ".next-media-gate-check-20261105/types/**/*.ts",
+    ".next-media-gate-check-20261105/dev/types/**/*.ts",
+    ".next-build-review-closure-webpack/types/**/*.ts",
+    ".next-build-review-closure-webpack/dev/types/**/*.ts",
+    ".next-build-audio-review-20261108/types/**/*.ts",
+    ".next-build-audio-review-20261108/dev/types/**/*.ts",
+    ".next-build-alignment-20261110/types/**/*.ts",
+    ".next-build-alignment-20261110/dev/types/**/*.ts",
+    ".next-build-vocal-direction-20261116/types/**/*.ts",
+    ".next-build-vocal-direction-20261116/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

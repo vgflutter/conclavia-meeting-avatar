@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { Buffer } from "node:buffer";
 import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
@@ -28,7 +29,7 @@ function loader({ overrides = {}, env = {}, fetcher = () => { throw new Error("U
       ? load(name.slice(0, name.lastIndexOf("/") + 1) + dependency.replace(/^\.\//, ""))
       : load(dependency);
     runInNewContext(compiled, { module: testModule, exports: testModule.exports, require: localRequire,
-      process: { env }, console, fetch: fetcher, AbortController, AbortSignal, DOMException, TextDecoder, TextEncoder, Response, ReadableStream, setTimeout,
+      process: { env }, console, fetch: fetcher, Buffer, AbortController, AbortSignal, DOMException, TextDecoder, TextEncoder, Response, ReadableStream, setTimeout,
     }, { filename: path });
     return testModule.exports;
   }
@@ -855,4 +856,31 @@ test("Daily JSON controls are opt-in and leave other callers' compact defaults u
   await assert.rejects(provider.generateLlmJson({ ...request, openai: { timeoutMs: 0 } }), /bounded range/);
   await assert.rejects(provider.generateLlmJson({ ...request, openai: { timeoutMs: 300_001 } }), /bounded range/);
   assert.equal(bodies.length, 2, "invalid timeouts cannot reach a provider");
+});
+
+test('Daily incomplete JSON retries only the failed operation once with the explicit bounded cap', async () => {
+  const bodies=[];const events=[];
+  const load=loader({env:{PODCAST_AI_ENABLED:'true',OPENAI_API_KEY:'synthetic-only'},fetcher:async(_url,init)=>{
+    const q=JSON.parse(init.body);bodies.push(q);
+    return Response.json(bodies.length===1?{status:'incomplete',incomplete_details:{reason:'max_output_tokens'},usage:{input_tokens:100,output_tokens:12000},output:[]}:{status:'completed',usage:{input_tokens:100,output_tokens:7},output:[{type:'message',content:[{type:'output_text',text:'{"ok":true}'}]}]});
+  }}),provider=load('@/lib/podcast/llm-provider'),telemetry=load('@/lib/podcast/provider-telemetry');
+  const request={model:'openai-default',instructions:'Frozen fixture',input:'Same copy and evidence',schemaName:'fixture',schema:{},maxOutputTokens:12000,incompleteOutputLimit:20000};
+  const result=await telemetry.withProviderTelemetry(async e=>{events.push(e);},()=>provider.generateLlmJson(request));
+  assert.equal(result.data.ok,true);assert.deepEqual(bodies.map(b=>b.max_output_tokens),[12000,20000]);
+  assert.equal(events.length,2);assert.equal(events[0].ok,false);assert.equal(events[0].outputTokens,12000);assert.equal(events[1].ok,true);
+  assert.deepEqual({...bodies[0],max_output_tokens:0},{...bodies[1],max_output_tokens:0});
+});
+
+test('Daily incomplete recovery is bounded, budget-gated, and never retries credits, refusal or timeout inline', async () => {
+  for(const mode of ['truncated','budget','credits','refusal','timeout']){
+    let calls=0,admissions=0;
+    const load=loader({env:{PODCAST_AI_ENABLED:'true',OPENAI_API_KEY:'synthetic-only'},fetcher:async()=>{
+      calls++;
+      if(mode==='credits')return Response.json({error:{code:'insufficient_quota'}},{status:429});
+      if(mode==='timeout')throw new DOMException('Fixture timeout','TimeoutError');
+      return Response.json({status:'incomplete',incomplete_details:{reason:mode==='refusal'?'content_filter':'max_output_tokens'},usage:{input_tokens:10,output_tokens:12000},output:[]});
+    }}),provider=load('@/lib/podcast/llm-provider'),telemetry=load('@/lib/podcast/provider-telemetry');
+    await assert.rejects(telemetry.withProviderTelemetry(async()=>{},()=>provider.generateLlmJson({model:'openai-default',instructions:'Fixture',input:'same',schemaName:'fixture',schema:{},maxOutputTokens:12000,incompleteOutputLimit:20000}),()=>{admissions++;if(mode==='budget'&&admissions===2)throw Error('Fixture budget denied');}));
+    assert.equal(calls,mode==='truncated'?2:1,mode);assert.equal(admissions,mode==='truncated'||mode==='budget'?2:1,mode);
+  }
 });

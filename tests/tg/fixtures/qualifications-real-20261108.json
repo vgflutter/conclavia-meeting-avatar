@@ -1,0 +1,2416 @@
+{
+  "provenance": {
+    "jobId": "6af00c6d3a80c1de325ac3c4",
+    "scriptSha256": "4be546459492482e1851567b046efc85095dd533ef700a28f6fae20a043a16fd",
+    "checkedAt": "2026-11-08T05:47:45.800Z",
+    "note": "Unmodified dated RSS/passages, script and actual A/B judgements. Operational catalog, raw web receipts and unrelated candidate reports omitted; this fixture does not add primary legal sources to the historical reviewers."
+  },
+  "date": "2026-11-08",
+  "product": {
+    "edition": "it",
+    "name": "Conclavia Daily · Italia",
+    "language": "it",
+    "seconds": 300,
+    "presenters": 1,
+    "editorialProfile": "italia-events-v3",
+    "textReviewMode": "ai",
+    "siteFirst": true,
+    "productionMode": "full",
+    "productionStandard": "cdaily-v1",
+    "productionTime": "06:45",
+    "publicationDriver": "chatgpt-work",
+    "publishTime": "08:15",
+    "timezone": "Europe/Rome",
+    "enabled": true,
+    "automatic": true,
+    "platforms": [
+      "youtube",
+      "instagram",
+      "tiktok",
+      "spotify"
+    ]
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "d89f189a104208d753c9",
+        "url": "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html",
+        "publisher": "Rai News",
+        "title": "Svolta in Israele, a Eisenkot l&#x27;incarico di fare il governo",
+        "evidence": "Il conferimento del mandato oggi alle ore 17:00 presso la residenza presidenziale. Versante Iran: Teheran, ora il nostro esercito è più forte. Rientrano questa mattina gli attivisti fermati in Cisgiordania",
+        "publishedAt": "2026-11-08T05:25:00.000Z",
+        "independentGroup": "rai"
+      },
+      {
+        "id": "0cd86ae575b7403ad503",
+        "url": "https://www.ilsole24ore.com/art/gasolio-fine-taglio-accise-gazzetta-non-c-e-proroga-sconto-AJcvyI8B",
+        "publisher": "Il Sole 24 Ore",
+        "title": "Gasolio, fine del taglio accise: in Gazzetta non c’è la proroga dello sconto",
+        "evidence": "Si torna alle accise ordinarie. Di nuovo. Nella Gazzetta ufficiale di sabato 7 novembre, ultimo giorno di sconto sul prezzo del gasolio , non c’è la proroga del taglio....",
+        "publishedAt": "2026-11-07T12:48:00.000Z",
+        "independentGroup": "ilsole24ore.com"
+      },
+      {
+        "id": "30a30803c0536559ce19",
+        "url": "https://www.governo.it/it/articolo/dichiarazione-del-presidente-del-consiglio-meloni/33050",
+        "publisher": "Governo italiano",
+        "title": "Dichiarazione del Presidente del Consiglio Meloni",
+        "evidence": "Esprimo la mia piena solidarietà al Vice Presidente del Consiglio Antonio Tajani per quanto emerso sull’attività di hacker filorussi e sulla diffusione sul dark web di dati personali che lo riguardano. La messa in vendita di informazioni riservate su esponenti delle istituzioni desta grande preoccupazione e va affrontata con la massima determinazione. Altrettanto preoccupante è la circolazione di immagini false, diffuse anche da esponenti dell’opposizione. La libertà di espressione non può mai diventare terreno di disinformazione. Lingua Italiano Fonte:&nbsp; Il Presidente del Consiglio Tipologia Contenuto:&nbsp; Notizie Governo:&nbsp; Meloni Immagine nella notizia:&nbsp; Posizione della fotografia nell&#039;articolo:&nbsp; Centrata English",
+        "publishedAt": "2026-11-07T10:04:55.000Z",
+        "independentGroup": "governo.it"
+      },
+      {
+        "id": "c6e1560240a2803645a1",
+        "url": "https://www.open.online/2026/11/07/donald-trump-democratici-usa-midterm-impeachment/",
+        "publisher": "Open",
+        "title": "La furia di Trump sui Democratici: «Altro che impeachment, devono finire loro in prigione»",
+        "evidence": "Il presidente Usa rompe la tregua dopo le Midterm e attacca l'opposizione: «Minacciano dirigenti e donatori Repubblicani, ordino indagini immediate» L'articolo La furia di Trump sui Democratici: «Altro che impeachment, devono finire loro in prigione» proviene da Open.",
+        "publishedAt": "2026-11-07T18:18:38.000Z",
+        "independentGroup": "open.online"
+      },
+      {
+        "id": "15d89041752fe6b29718",
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+        "publisher": "ANSA",
+        "title": "Candele accese vicino alla piazza principale di Cracovia dopo la strage",
+        "evidence": "Proseguono le indagini. Iniziato il lutto nazionale di due giorni",
+        "publishedAt": "2026-11-07T23:11:39.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "645f5b987a2c038f19ac",
+        "url": "https://it.euronews.com/2026/11/07/polonia-spari-sulla-folla-a-cracovia-5-morti-tusk-parla-di-attentato",
+        "publisher": "Euronews Italia",
+        "title": "Polonia, spari sulla folla a Cracovia: almeno 6 morti, Tusk parla di \"attentato\"",
+        "evidence": "Bilancio tragico per una sparatoria in piazza del Mercato a Cracovia: almeno sei morti e quindici feriti. La polizia ha reso noto che l'autore è stato colpito da armi da fuoco degli agenti",
+        "publishedAt": "2026-11-07T15:55:12.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "1db8afd1c9374da9a2c9",
+        "url": "https://www.rainews.it/articoli/2026/11/carburanti-scade-lo-sconto-di-49-cent-sulle-accise-del-diesel-rischio-rincari-c2f0e782-44ba-426d-9017-19a5504f37b7.html",
+        "publisher": "Rai News",
+        "title": "Carburanti, scade lo sconto di 4,9 cent su accise del diesel: rischio rincari",
+        "evidence": "L&#x27;ultima proroga dal 28 ottobre al 7 novembre, in Gazzetta ufficiale nessuna ulteriore indicazione su rinnovo",
+        "publishedAt": "2026-11-08T03:08:00.000Z",
+        "independentGroup": "rai"
+      },
+      {
+        "id": "b6d6e9793ab4ae9835c7",
+        "url": "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8",
+        "publisher": "Adnkronos",
+        "title": "Attacco a Cracovia, spari in piazza e 6 morti: attentatore ferito. La strage a casa, cosa sappiamo",
+        "evidence": "(Adnkronos) - Un 24enne apre il fuoco dall'auto, la polizia lo neutralizza. Nella sua abitazione trovati i corpi di padre, madre e sorella",
+        "publishedAt": "2026-11-07T23:06:54.000Z",
+        "independentGroup": "adnkronos"
+      },
+      {
+        "id": "3c4d38232c1dc510a059",
+        "url": "https://www.tgcom24.mediaset.it/mondo/paraguay-restituzione-fondi_118683129-202602k.shtml",
+        "publisher": "TGcom24",
+        "title": "Paraguay, formalizzati i capi di imputazione per Santiago Peña | Pedro Alliana giura come nuovo presidente",
+        "evidence": "Abuso di fiducia in qualità di istigatore e cattiva gestione a fini personali, le accuse nei confronti di Peña. Il vicepresidente Alliana è il successore",
+        "publishedAt": "2026-11-07T21:13:51.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "4890baa1e13bd07e3172",
+        "url": "https://www.rainews.it/articoli/2026/11/chi-e-eisenkot-il-generale-candidato-premier-161780b2-bdc8-4d16-8fee-5cd7397af04d.html",
+        "publisher": "Rai News",
+        "title": "Chi è Eisenkot il generale candidato premier",
+        "evidence": "Si trova ad affrontare il complesso compito di ottenere il sostegno di almeno 61 membri del parlamento in un panorama politico frammentato quanto il Paese stesso",
+        "publishedAt": "2026-11-08T02:43:00.000Z",
+        "independentGroup": "rai"
+      },
+      {
+        "id": "901ba25c9eb56b097629",
+        "url": "https://www.tgcom24.mediaset.it/mondo/israele-herzog-nuovo-governo-incarico-eisenkot-netanyahu_118718193-202602k.shtml",
+        "publisher": "TGcom24",
+        "title": "Israele, Herzog affida il governo a Eisenkot: gli conferirà l'incarico domenica alle 17",
+        "evidence": "Nel corso delle consultazioni, le forze politiche hanno raccomandato al presidente di affidare il compito di formare il governo al leader di Yashar",
+        "publishedAt": "2026-11-07T20:47:03.000Z",
+        "independentGroup": "mediaset.it"
+      },
+      {
+        "id": "aa7fc940cf9a472f72ac",
+        "url": "https://www.ilfattoquotidiano.it/2026/11/07/accise-gasolio-scadenza-prezzi-notizie/8564288/",
+        "publisher": "Il Fatto Quotidiano",
+        "title": "Gasolio, taglio delle accise in scadenza e non c&#8217;è la proroga: da domani i prezzi salgono",
+        "evidence": "In arrivo rincari per il gasolio da domenica 8 novembre. Scade oggi, infatti, il taglio delle accise per 4,9 centesimi al litro (Iva compresa) deciso con il decreto del 28 ottobre scorso che prevedeva &#8220;una riduzione di 632,90 euro per mille litri&#8221;. In Gazzetta ufficiale non è comparsa alcuna indicazione su una proroga: il governo [&#8230;] L'articolo Gasolio, taglio delle accise in scadenza e non c&#8217;è la proroga: da domani i prezzi salgono proviene da Il Fatto Quotidiano .",
+        "publishedAt": "2026-11-07T17:21:29.000Z",
+        "independentGroup": "ilfattoquotidiano.it"
+      },
+      {
+        "id": "a82efa90373a9b239ad3",
+        "url": "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati",
+        "publisher": "Euronews Italia",
+        "title": "Gli USA colpiscono obiettivi in Iran meridionale, Trump parla di progressi nei negoziati",
+        "evidence": "L'esercito statunitense ha effettuato nuovi attacchi aerei contro sistemi di difesa iraniani nel Golfo; Trump parla di 'colpi minori' mentre la diplomazia tenta di evitare una guerra totale.",
+        "publishedAt": "2026-11-07T11:36:48.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "30314047151e2f553dfa",
+        "url": "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/2026/11/07/trump-stiamo-facendo-molti-progressi-con-russia-e-ucraina_e5366c4c-7916-4690-a1c1-0230c8392d39.html",
+        "publisher": "ANSA",
+        "title": "Trump ordina indagini sui dem, il campione di mma rifiuta l'offerta a portavoce",
+        "evidence": "'Altre teste cadranno'. Primi effetti dell'era Miller, pronto ad arrestare i giornalisti",
+        "publishedAt": "2026-11-07T22:02:02.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "a3718ae820d6088db47e",
+        "url": "https://www.repubblica.it/esteri/2026/11/08/news/gaza_piogge_inondazioni_su_tendopoli_ci_lasciano_morire_di_freddo-425707211/",
+        "publisher": "la Repubblica",
+        "title": "Piogge e inondazioni su Gaza: “Ci lasciano morire di freddo”",
+        "evidence": "Una violenta perturbazione ha colpito 700mila persone, allagando i campi profughi e circa 70mila tende degli sfollati",
+        "publishedAt": "2026-11-08T00:00:00.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "93197a82683df249f771",
+        "url": "https://it.euronews.com/2026/11/07/italia-dati-del-ministro-tajani-diffusi-da-hacker-russi-nel-dark-web-condanna-di-meloni",
+        "publisher": "Euronews Italia",
+        "title": "Italia: dati del ministro Tajani diffusi da hacker russi nel dark web, condanna di Meloni",
+        "evidence": "Il ministro degli Esteri denuncia la diffusione dei suoi dati personali nel dark web da parte di hacker russi. Colpiti anche il procuratore di Roma e il capo della Polizia. Dura condanna da parte della premier Meloni",
+        "publishedAt": "2026-11-07T10:31:18.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "68dd7461bfaf0f93a5ab",
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/07/ministro-interni-polacco-il-killer-affascinato-da-ideologie-di-estrema-destra_281128ae-e042-4f84-875d-fccedfa87363.html",
+        "publisher": "ANSA",
+        "title": "Ministro interni polacco, 'il killer affascinato da ideologie di estrema destra'",
+        "evidence": "'Nutriva posizioni molto radicali'",
+        "publishedAt": "2026-11-07T21:39:59.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "cca7a928631eb1faf28a",
+        "url": "https://it.euronews.com/2026/11/07/paraguay-destituito-il-presidente-santiago-pena-e-ai-domiciliari-per-il-crac-di-ueno-bank",
+        "publisher": "Euronews Italia",
+        "title": "Paraguay: destituito il presidente Santiago Peña, è ai domiciliari per il crac di Ueno Bank",
+        "evidence": "Il Senato del Paraguay ha approvato all'unanimità la destituzione del presidente, accusato di irregolarità legate alla banca Ueno. Peña è agli arresti domiciliari mentre migliaia di cittadini chiedono la restituzione dei loro risparmi",
+        "publishedAt": "2026-11-07T07:38:07.000Z",
+        "independentGroup": "euronews"
+      },
+      {
+        "id": "598726067679372e45b0",
+        "url": "https://www.repubblica.it/esteri/2026/11/07/news/trump_ordina_dipartimento_giustizia_indagini_sui_dem_minacce_a_repubblicani-425707327/",
+        "publisher": "la Repubblica",
+        "title": "Trump ordina indagini sui dem: “Ci minacciano”. E chiama i lottatori di MMA nel suo ufficio stampa",
+        "evidence": "Il tycoon ha invitato il wrestler Dana White a fargli da portavoce, ma lui rifiuta. Prima aveva chiesto alla Giustizia di indagare sugli avversari: “Svegliamoci”",
+        "publishedAt": "2026-11-07T18:31:25.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "1d220cbe3dd2cf8c7580",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/07/cracovia-studenti-italiani-siamo-terrorizzati-ma-stiamo-bene_3a497981-0da9-409d-b4f8-53bcda9daad5.html",
+        "publisher": "ANSA",
+        "title": "Cracovia, studenti italiani 'siamo terrorizzati ma stiamo bene'",
+        "evidence": "Due quarte erano partite per il 'Viaggio della Memoria' hanno contattato gli amici",
+        "publishedAt": "2026-11-07T20:33:29.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "3b4b3eb0fa076ea12218",
+        "url": "https://www.quotidiano.net/video/esteri/anche-il-maltempo-su-gaza-campi-allagati-nella-striscia-pnf1tl57",
+        "publisher": "Quotidiano Nazionale",
+        "title": "Anche il maltempo su Gaza, campi allagati nella Striscia",
+        "evidence": "HEADLINE ONLY; no article body retrieved: Anche il maltempo su Gaza, campi allagati nella Striscia",
+        "publishedAt": "2026-11-07T18:08:04.000Z",
+        "independentGroup": "quotidiano.net"
+      },
+      {
+        "id": "0969abf34681395eaf9f",
+        "url": "https://www.liberoquotidiano.it/news/tv-news/49545832/piove-a-gaza-migliaia-di-tende-allagate-questa-non-e-vita-/",
+        "publisher": "Libero",
+        "title": "Piove a Gaza, migliaia di tende allagate: \"Questa non è vita\"",
+        "evidence": "HEADLINE ONLY; no article body retrieved: Piove a Gaza, migliaia di tende allagate: \"Questa non è vita\"",
+        "publishedAt": "2026-11-07T14:08:00.000Z",
+        "independentGroup": "liberoquotidiano.it"
+      },
+      {
+        "id": "8c99d4ea4a2a00b9e32e",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/07/sul-darkweb-taglia-degli-hacker-di-noname057-su-tajani-e-lo-voi_815097c7-140d-4f71-b1e5-270b07f58c28.html",
+        "publisher": "ANSA",
+        "title": "'Sul darkweb taglia degli hacker di Noname057 su Tajani e Lo Voi'",
+        "evidence": "Il Fatto Quotidiano, 'pubblicati dati e chieste notizie a pagamento, indaga procura Roma'",
+        "publishedAt": "2026-11-07T10:02:30.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "web_9c5a9be850a8958464c4597e",
+        "url": "https://apnews.com/article/53ed5d271b9aef6f880aebc133ea6a55",
+        "title": "https://apnews.com/article/53ed5d271b9aef6f880aebc133ea6a55",
+        "publisher": "Associated Press",
+        "publishedAt": "2026-11-06T22:14:38Z",
+        "evidence": "Published date shown in page metadata: \"Date: Fri Nov 6 22:14:38 2026 UTC\". Relevant passage: \"President Donald Trump said the U.S. military on Friday carried out new limited strikes on Iran, targeting an Iranian air defense system.\" The same item adds that Iranian state media reported \"the sound of two explosions in the Suza area of Qeshm Island\" and that Trump described the action as \"minor.\"",
+        "independentGroup": "apnews.com"
+      },
+      {
+        "id": "web_aa4c3330b3505c5ef033d348",
+        "url": "https://www.gazzettaufficiale.it/gazzetta/serie_generale/caricaDettaglio/home?dataPubblicazioneGazzetta=2026-11-07&numeroGazzetta=260",
+        "title": "https://www.gazzettaufficiale.it/gazzetta/serie_generale/caricaDettaglio/home?dataPubblicazioneGazzetta=2026-11-07&numeroGazzetta=260",
+        "publisher": "Gazzetta Ufficiale",
+        "publishedAt": "2026-11-07",
+        "evidence": "series page for the 7 November 2026 issue; the consulted listing showed other acts but no diesel accise proroga was visible in the retrieved content",
+        "independentGroup": "gazzettaufficiale.it"
+      }
+    ],
+    "stories": [
+      {
+        "selectionReason": "Passaggio istituzionale di grande rilievo internazionale, da raccontare senza trasformare l’incarico in un governo già formato.",
+        "id": "c_9dd3c4d5cddc96f18016eea2",
+        "headline": "Israele, Herzog sceglie Eisenkot: il mandato di governo è previsto oggi",
+        "category": "world",
+        "importance": 93,
+        "sourceIds": [
+          "901ba25c9eb56b097629",
+          "d89f189a104208d753c9",
+          "4890baa1e13bd07e3172"
+        ],
+        "facts": [
+          {
+            "text": "Herzog ha scelto Gadi Eisenkot per tentare di formare il governo; il conferimento del mandato è annunciato per domenica 8 novembre alle 17.",
+            "sourceIds": [
+              "901ba25c9eb56b097629",
+              "d89f189a104208d753c9"
+            ]
+          },
+          {
+            "text": "Il compito richiede il sostegno di almeno 61 parlamentari, secondo il profilo pubblicato da Rai.",
+            "sourceIds": [
+              "4890baa1e13bd07e3172"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "La scelta è riportata il 7 novembre; Rai indica il conferimento per l’8 novembre alle 17 presso la residenza presidenziale.",
+        "whyItMatters": "La formazione del governo determina la direzione politica di un Paese centrale nei conflitti regionali.",
+        "uncertainty": "Al momento di questa selezione il conferimento è ancora previsto, non concluso. Non è dimostrata l’esistenza di una maggioranza o di una coalizione concordata."
+      },
+      {
+        "selectionReason": "Gravità della violenza e rilevanza europea giustificano una priorità elevata, indipendentemente dalla presenza italiana.",
+        "id": "c_aeefcdd85d6ce408ba871631",
+        "headline": "Cracovia, sei morti nella sparatoria in centro: indagini sull’assalitore",
+        "category": "world",
+        "importance": 91,
+        "sourceIds": [
+          "b6d6e9793ab4ae9835c7",
+          "645f5b987a2c038f19ac",
+          "68dd7461bfaf0f93a5ab",
+          "1d220cbe3dd2cf8c7580",
+          "15d89041752fe6b29718"
+        ],
+        "facts": [
+          {
+            "text": "Le fonti del 7 novembre riportano sei morti dopo spari sulla folla nel centro di Cracovia.",
+            "sourceIds": [
+              "b6d6e9793ab4ae9835c7",
+              "645f5b987a2c038f19ac"
+            ]
+          },
+          {
+            "text": "Il ministro dell’Interno polacco ha descritto l’assalitore come affascinato da ideologie di estrema destra.",
+            "sourceIds": [
+              "68dd7461bfaf0f93a5ab"
+            ]
+          },
+          {
+            "text": "Un gruppo di studenti italiani presente in piazza ha riferito di stare bene.",
+            "sourceIds": [
+              "1d220cbe3dd2cf8c7580"
+            ]
+          },
+          {
+            "text": "ANSA segnala l’inizio di due giorni di lutto nazionale.",
+            "sourceIds": [
+              "15d89041752fe6b29718"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "La sparatoria è avvenuta il 7 novembre; le notizie serali riportano sei vittime e l’avvio di due giorni di lutto nazionale.",
+        "whyItMatters": "Una strage in una piazza europea molto frequentata, con coinvolgimento di visitatori italiani e implicazioni di sicurezza pubblica.",
+        "uncertainty": "Le fonti divergono su età dell’assalitore e numero dei feriti. I tre corpi trovati nella sua abitazione vanno distinti dal bilancio in piazza; movente e qualificazione giudiziaria restano da verificare."
+      },
+      {
+        "selectionReason": "Il nucleo meritevole è il rapporto tra presidenza, opposizione e giustizia; escluse le indiscrezioni sul portavoce perché secondarie.",
+        "id": "c_ea293d652596771f0329cc02",
+        "headline": "Trump annuncia indagini contro i democratici dopo le elezioni di metà mandato",
+        "category": "world",
+        "importance": 90,
+        "sourceIds": [
+          "30314047151e2f553dfa",
+          "598726067679372e45b0",
+          "c6e1560240a2803645a1"
+        ],
+        "facts": [
+          {
+            "text": "Trump ha annunciato o ordinato indagini contro i democratici, secondo le notizie pubblicate il 7 novembre.",
+            "sourceIds": [
+              "30314047151e2f553dfa",
+              "598726067679372e45b0"
+            ]
+          },
+          {
+            "text": "Il presidente accusa l’opposizione di minacciare esponenti e donatori repubblicani: è la sua motivazione dichiarata, non un’accusa verificata dal catalogo.",
+            "sourceIds": [
+              "c6e1560240a2803645a1"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Le notizie del 7 novembre riportano l’annuncio di indagini contro l’opposizione dopo il risultato elettorale.",
+        "whyItMatters": "L’eventuale impiego della giustizia contro avversari politici coinvolge gli equilibri istituzionali statunitensi.",
+        "uncertainty": "Il catalogo non prova l’apertura di procedimenti né identifica basi giuridiche o atti formali del Dipartimento di giustizia. Le accuse di Trump non sono fatti accertati."
+      },
+      {
+        "selectionReason": "Conseguenze potenzialmente molto ampie: la scarsità di origini impone verifica bloccante, non una retrocessione editoriale automatica.",
+        "id": "c_6cbe3306b145d0623491dcca",
+        "headline": "Nuovi attacchi statunitensi contro difese iraniane nel Golfo",
+        "category": "world",
+        "importance": 89,
+        "sourceIds": [
+          "a82efa90373a9b239ad3",
+          "web_9c5a9be850a8958464c4597e"
+        ],
+        "facts": [
+          {
+            "text": "Euronews riferisce nuovi attacchi aerei statunitensi contro sistemi di difesa iraniani nel Golfo.",
+            "sourceIds": [
+              "a82efa90373a9b239ad3"
+            ]
+          },
+          {
+            "text": "Nella stessa notizia Trump sostiene che vi siano progressi nei negoziati.",
+            "sourceIds": [
+              "a82efa90373a9b239ad3"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Euronews riferisce il 7 novembre di nuovi attacchi aerei e di dichiarazioni di Trump sui negoziati.",
+        "whyItMatters": "Un confronto militare diretto nel Golfo ha rilievo per la sicurezza regionale e internazionale.",
+        "uncertainty": "Un solo riferimento pertinente nel catalogo per questo specifico aggiornamento. Restano da confermare data operativa, obiettivi, danni e vittime; i progressi negoziali sono una dichiarazione di Trump."
+      },
+      {
+        "selectionReason": "Minaccia concreta a esponenti istituzionali italiani, con interesse pubblico superiore alle polemiche partitiche accessorie.",
+        "id": "c_4df5ce6326723835ca9ec40d",
+        "headline": "Dati di Tajani diffusi online, il ministro denuncia minacce degli hacker",
+        "category": "society",
+        "importance": 87,
+        "sourceIds": [
+          "93197a82683df249f771",
+          "8c99d4ea4a2a00b9e32e",
+          "30a30803c0536559ce19"
+        ],
+        "facts": [
+          {
+            "text": "Euronews riferisce il 7 novembre della diffusione nel dark web di dati del ministro Tajani.",
+            "sourceIds": [
+              "93197a82683df249f771"
+            ]
+          },
+          {
+            "text": "ANSA riporta una presunta taglia informatica contro Tajani e Lo Voi attribuita a NoName057.",
+            "sourceIds": [
+              "8c99d4ea4a2a00b9e32e"
+            ]
+          },
+          {
+            "text": "Meloni ha espresso solidarietà a Tajani per quanto emerso sull’attività di hacker filorussi.",
+            "sourceIds": [
+              "30a30803c0536559ce19"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Le fonti del 7 novembre riportano la diffusione dei dati e la risposta pubblica del ministro, con solidarietà della presidente del Consiglio.",
+        "whyItMatters": "La compromissione di informazioni personali di figure istituzionali riguarda sicurezza, intimidazione e protezione dei dati.",
+        "uncertainty": "Attribuzione tecnica, autenticità e ampiezza dei dati richiedono riscontri. Non assimilare automaticamente questo episodio agli attacchi al Brennero o agli allarmi aerei."
+      },
+      {
+        "selectionReason": "Aggiornamento immediato e di utilità nazionale, senza presentare come osservati rincari ancora soltanto possibili.",
+        "id": "c_17fb854aa6195dfe545dba3a",
+        "headline": "Gasolio, scaduto il taglio delle accise: possibile aumento dei prezzi da oggi",
+        "category": "economy",
+        "importance": 85,
+        "sourceIds": [
+          "1db8afd1c9374da9a2c9",
+          "0cd86ae575b7403ad503",
+          "aa7fc940cf9a472f72ac",
+          "web_aa4c3330b3505c5ef033d348"
+        ],
+        "facts": [
+          {
+            "text": "La proroga del taglio delle accise sul diesel copriva il periodo dal 28 ottobre al 7 novembre; Rai non segnala ulteriori rinnovi in Gazzetta.",
+            "sourceIds": [
+              "1db8afd1c9374da9a2c9"
+            ]
+          },
+          {
+            "text": "Lo sconto in scadenza era pari a 4,9 centesimi al litro, secondo Il Fatto Quotidiano.",
+            "sourceIds": [
+              "aa7fc940cf9a472f72ac"
+            ]
+          },
+          {
+            "text": "Il Sole 24 Ore riferisce il ritorno alle accise ordinarie in assenza della proroga.",
+            "sourceIds": [
+              "0cd86ae575b7403ad503"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Lo sconto terminava il 7 novembre; le fonti disponibili all’8 novembre non indicano una nuova proroga in Gazzetta ufficiale.",
+        "whyItMatters": "Il ritorno all’imposizione ordinaria interessa automobilisti e trasporto merci.",
+        "uncertainty": "Controllare gli atti prima della scrittura. L’effetto fiscale non prova un identico aumento immediato a ogni distributore."
+      },
+      {
+        "selectionReason": "Sviluppo umanitario concreto, non una generica ripresa del conflitto; l’indipendenza delle cronache va ancora stabilita.",
+        "id": "c_e8239cf6512326b0cb1f65d5",
+        "headline": "Gaza, piogge e allagamenti colpiscono i campi degli sfollati",
+        "category": "world",
+        "importance": 84,
+        "sourceIds": [
+          "3b4b3eb0fa076ea12218",
+          "a3718ae820d6088db47e",
+          "0969abf34681395eaf9f"
+        ],
+        "facts": [
+          {
+            "text": "Le fonti del 7 novembre riferiscono di campi e tende allagati a Gaza.",
+            "sourceIds": [
+              "3b4b3eb0fa076ea12218",
+              "0969abf34681395eaf9f"
+            ]
+          },
+          {
+            "text": "Repubblica torna su piogge e inondazioni nella Striscia nell’edizione dell’8 novembre.",
+            "sourceIds": [
+              "a3718ae820d6088db47e"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Le notizie del 7 e dell’8 novembre descrivono tende e campi allagati; non stabiliscono l’ora d’inizio dell’episodio.",
+        "whyItMatters": "Il maltempo aggrava le condizioni delle persone che vivono in ripari precari nella Striscia.",
+        "uncertainty": "Da verificare estensione geografica, numero degli sfollati coinvolti e condizioni degli aiuti; evitare bilanci non presenti nelle fonti."
+      },
+      {
+        "selectionReason": "Una successione presidenziale con crisi finanziaria merita spazio internazionale autonomo, pur con cronologia ancora da ricostruire.",
+        "id": "c_627bfe0d410a97ba0e34d308",
+        "headline": "Paraguay, Alliana alla presidenza mentre Peña affronta accuse penali",
+        "category": "world",
+        "importance": 81,
+        "sourceIds": [
+          "3c4d38232c1dc510a059",
+          "cca7a928631eb1faf28a"
+        ],
+        "facts": [
+          {
+            "text": "Mediaset riferisce che Pedro Alliana ha giurato come nuovo presidente del Paraguay.",
+            "sourceIds": [
+              "3c4d38232c1dc510a059"
+            ]
+          },
+          {
+            "text": "La stessa fonte riporta accuse contro Santiago Peña per abuso di fiducia come istigatore e gestione a fini personali.",
+            "sourceIds": [
+              "3c4d38232c1dc510a059"
+            ]
+          },
+          {
+            "text": "Euronews collega gli arresti domiciliari di Peña alla crisi della banca Ueno.",
+            "sourceIds": [
+              "cca7a928631eb1faf28a"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Le notizie del 7 novembre riportano il giuramento di Alliana e accuse formalizzate contro Peña, nel contesto della crisi Ueno.",
+        "whyItMatters": "Il cambio al vertice dello Stato e la crisi bancaria hanno conseguenze istituzionali ed economiche nazionali.",
+        "uncertainty": "Le fonti descrivono diversamente uscita di Peña, destituzione e dimissioni. Verificare sequenza costituzionale e regime di detenzione; le accuse non equivalgono a condanna."
+      }
+    ],
+    "collectedAt": "2026-11-08T05:46:23.105Z",
+    "dossier": [
+      {
+        "storyId": "c_9dd3c4d5cddc96f18016eea2",
+        "brief": "Verifica parziale confermata: le fonti consultate sostengono che il presidente israeliano Isaac Herzog ha comunicato la propria intenzione di affidare a Gadi Eisenkot l’incarico di formare il nuovo governo, con conferimento ufficiale previsto domenica 8 novembre 2026 alle 17 alla residenza presidenziale. Rai News e Tgcom24 convergono su questo punto; Rai News aggiorna la cronologia al 08/11/2026 e specifica che l’annuncio ufficiale è atteso alle 17. Rimane però da verificare in una fonte primaria se il conferimento sia poi effettivamente avvenuto e se l’assetto di sostegno politico sia cambiato rispetto allo snapshot. La seconda affermazione è anch’essa sostanzialmente supportata: Rai e Tgcom24 indicano che servono 61 membri della Knesset; Rai parla di “almeno 61”, Tgcom24 riporta il quadro delle raccomandazioni parlamentari. Non ho trovato nel materiale consultato una smentita, ma il solo profilo biografico non basta a confermare l’esito del mandato.",
+        "sources": [
+          {
+            "url": "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html",
+            "title": "Svolta in Israele, a Eisenkot l'incarico di fare il governo",
+            "publisher": "Rai News",
+            "publishedAt": "2026-11-08T03:09:00+01:00",
+            "independentGroup": "https://www.rai.it",
+            "evidence": "L28-L30: “# Svolta in Israele, a Eisenkot l'incarico di fare il governo … Il conferimento del mandato oggi alle ore 17:00 presso la residenza presidenziale.” L37-L39: “Il presidente Herzog ha comunicato al leader del partito Yashar Eisenkot l'intenzione di affidargli l'incarico di formare il nuovo governo. Oggi alle 17 l'incontro e l'annuncio ufficiale… rappresentano complessivamente 67 membri della Knesset …”"
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:28.573Z"
+      },
+      {
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "brief": "Verifica parziale e con un punto ancora controverso. Il materiale fornito e le fonti consultate confermano che la sparatoria nel centro di Cracovia è avvenuta il 7 novembre 2026, con bilanci aggiornati a sei morti; Adnkronos la colloca attorno alle 15 di sabato 7 novembre e la definisce una sparatoria dalla macchina nella Piazza del Mercato Principale, mentre Euronews la data al 7 novembre con pubblicazione e aggiornamento del pezzo nel pomeriggio dello stesso giorno. ([adnkronos.com](https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8)) Le fonti consultate non confermano però in modo diretto, nel testo visibile, il dettaglio \"15 feriti\" di Euronews; ANSA invece parla di \"una quindicina\" di feriti e di lutto nazionale di due giorni, indicando anche che le bandiere saranno a mezz’asta fino a lunedì. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html)) Sul movente/qualificazione giudiziaria, ANSA e Adnkronos riferiscono che il killer è descritto come affascinato da ideologie di estrema destra o come giovane con posizioni radicali, ma questa resta una descrizione attribuita, non una qualificazione definitiva. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html)) Non ho trovato nel testo consultato una conferma diretta dell’asserto sugli studenti italiani presenti in piazza; la fonte ANSA consultata parla invece di studenti italiani che hanno contattato gli amici e dicono di stare bene, ma il nesso con la piazza non è esplicitato nel passaggio visibile. ([adnkronos.com](https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8))",
+        "sources": [
+          {
+            "url": "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8",
+            "title": "Attacco Cracovia, la doppia strage: chi è l'attentatore, cosa sappiamo",
+            "publisher": "Adnkronos",
+            "publishedAt": "2026-11-08T00:06:00+01:00",
+            "independentGroup": "https://www.adnkronos.com",
+            "evidence": "L64: \"attacco\" avviene \"attorno alle 15 di sabato 7 novembre\"; L64: \"il bilancio è di 6 morti e 16 feriti\"; L68: \"Nella casa dove vive il 24enne vengono trovati altri 3 cadaveri\"; L69: \"Il killer, descritto come un giovane affascinato dalle idee estremiste\"."
+          },
+          {
+            "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+            "title": "Candele accese vicino alla piazza principale di Cracovia dopo la strage - Ultima ora - Ansa.it",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-08T00:10:00+01:00",
+            "independentGroup": "https://www.ansa.it",
+            "evidence": "L276-L278: \"ROMA, 08 novembre 2026, 00:10\" / \"Redazione ANSA\"; L283-L284: \"sono state uccise sei persone e una quindicina sono rimaste ferite\"; \"affascinato dalle ideologie di estrema destra\"; \"Iniziato il lutto nazionale di due giorni\"."
+          },
+          {
+            "url": "https://it.euronews.com/2026/11/07/polonia-spari-sulla-folla-a-cracovia-5-morti-tusk-parla-di-attentato",
+            "title": "Polonia, spari sulla folla a Cracovia: almeno 6 morti, Tusk parla di \"attentato\"",
+            "publisher": "Euronews Italia",
+            "publishedAt": "2026-11-07T16:55:00+01:00",
+            "independentGroup": "https://www.euronews.com",
+            "evidence": "L263-L265: byline \"Di Tomasz Lezon & Euronews\"; \"Pubblicato il 7 novembre 2026 - 16:55 CET\"; L274: la polizia riferisce che l'attentatore è un cittadino polacco; L279-L280: Tusk afferma che la polizia sta esaminando contesto e circostanze e invita a non speculare."
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:31.403Z"
+      },
+      {
+        "storyId": "c_ea293d652596771f0329cc02",
+        "brief": "Verificato: il 7 novembre 2026 Trump ha davvero annunciato di ordinare al Dipartimento di Giustizia indagini contro i democratici, motivando l’azione con la sua accusa — non verificata dal catalogo — che i democratici stessero minacciando dirigenti e donatori repubblicani. Open riporta il post su Truth in cui Trump dice di ordinare indagini immediate; Repubblica conferma la stessa sostanza e ANSA titola sull’ordine di indagini sui dem. Restano però non documentati con prove dirette qui l’eventuale avvio formale di procedimenti, la base giuridica concreta e quali atti del Dipartimento di Giustizia siano stati effettivamente emessi. Una verifica di stato più recente nelle ultime 24 ore non mostra una smentita: Reuters non è stato accessibile, ma AP e altre testate del 7 novembre collocano l’episodio nel contesto post-midterm e un pezzo di RaiNews di oggi lo riprende come sviluppo attuale. Quindi la notizia risulta confermata come annuncio politico, non come procedimento giudiziario dimostrato.",
+        "sources": [
+          {
+            "url": "https://www.rainews.it/maratona/2026/11/dopo-londa-blu-trump-possiamo-collaborare-con-i-dem-c445ff6c-6393-46d9-9dc9-3ffb08b44d4d.html",
+            "title": "https://www.rainews.it/maratona/2026/11/dopo-londa-blu-trump-possiamo-collaborare-con-i-dem-c445ff6c-6393-46d9-9dc9-3ffb08b44d4d.html",
+            "publisher": "RaiNews",
+            "publishedAt": "",
+            "independentGroup": "rainews.it",
+            "evidence": "Titolo e sommario visibili: “Trump ordina indagini sui democratici ‘che minacciano molte persone’...” e riferimento a Reuters nel sommario. Il testo completo non è stato aperto nel turno disponibile."
+          },
+          {
+            "url": "https://www.open.online/2026/11/07/donald-trump-democratici-usa-midterm-impeachment/",
+            "title": "La furia di Trump sui Democratici: «Altro che impeachment, devono finire loro in prigione»",
+            "publisher": "Open",
+            "publishedAt": "2026-11-07T18:18:38.000Z",
+            "independentGroup": "open.online",
+            "evidence": "Il presidente Usa rompe la tregua dopo le Midterm e attacca l'opposizione: «Minacciano dirigenti e donatori Repubblicani, ordino indagini immediate» ... in un lungo post su Truth, il presidente Usa accusa i Dem di minacciare dirigenti e donatori repubblicani, e ordina al Dipartimento di Giustizia di indagare a fondo su quelli che definisce “atti criminali”."
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:36.603Z"
+      },
+      {
+        "storyId": "c_6cbe3306b145d0623491dcca",
+        "brief": "Verified: the supplied Euronews item is a real article published on 7 November 2026, and it does support the core claim that Trump said the U.S. had carried out new limited strikes against an Iranian air-defense system while also saying there had been progress in negotiations. The article’s own text says the strikes were described as limited/minor, names Qeshm Island in southern Iran as the target area, and quotes Trump on both the strike and the talks. What remains unverified from the supplied snapshot is operational detail beyond that: exact military objective, full damage assessment, casualties, and whether the negotiations actually advanced beyond Trump’s statement. A second, independent AP report from the same day confirms the same broad development: Trump said the U.S. had carried out new limited strikes on Iran targeting an air-defense system and AP notes Iranian state media reported explosions on Qeshm Island, but it also says the U.S. military did not immediately comment. No contradiction found in the consulted sources; the unresolved gap is the lack of independent, on-the-record confirmation of damage and the full tactical scope of the strike.",
+        "sources": [
+          {
+            "url": "https://apnews.com/article/53ed5d271b9aef6f880aebc133ea6a55",
+            "title": "https://apnews.com/article/53ed5d271b9aef6f880aebc133ea6a55",
+            "publisher": "Associated Press",
+            "publishedAt": "2026-11-06T22:14:38Z",
+            "independentGroup": "https://apnews.com",
+            "evidence": "Published date shown in page metadata: \"Date: Fri Nov 6 22:14:38 2026 UTC\". Relevant passage: \"President Donald Trump said the U.S. military on Friday carried out new limited strikes on Iran, targeting an Iranian air defense system.\" The same item adds that Iranian state media reported \"the sound of two explosions in the Suza area of Qeshm Island\" and that Trump described the action as \"minor.\""
+          },
+          {
+            "url": "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati",
+            "title": "Gli USA colpiscono obiettivi in Iran meridionale, Trump parla di progressi nei negoziati",
+            "publisher": "Euronews Italia",
+            "publishedAt": "2026-11-07T12:36:48+01:00",
+            "independentGroup": "https://www.euronews.com",
+            "evidence": "Byline: \"Di Peter Barabas & with Euronews Doha and Dubai bureaus\". Published: \"Pubblicato il 7 novembre 2026 - 12:36 CET•Ultimo aggiornamento 14:12\". Relevant passage: \"L'esercito statunitense ha effettuato nuovi attacchi aerei contro sistemi di difesa iraniani nel Golfo; Trump parla di 'colpi minori' mentre la diplomazia tenta di evitare una guerra totale.\" The body adds that the U.S. made \"nuove limitate incursioni aeree nel sud dell'Iran\" and that Trump said the U.S. had made \"molti progressi con l'Iran\" with negotiations ongoing."
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:36.988Z"
+      },
+      {
+        "storyId": "c_4df5ce6326723835ca9ec40d",
+        "brief": "What the supplied snapshot already supports: on 7 November 2026, Euronews reports that Antonio Tajani said his personal data had been spread on the dark web, with the article also saying this had been attributed to Russian-linked hackers and that Giorgia Meloni expressed solidarity. ANSA independently reports that, according to Il Fatto Quotidiano, hackers from Noname057(16) had posted data and requested paid information on Tajani, Francesco Lo Voi and Ivano Gabrielli, and that the Rome prosecutor’s office was investigating. What remains uncertain from the supplied material alone: the precise technical attribution, the full scope of the exposed data, and whether the allegation of a “taglia” is confirmed beyond the reporting chain. Latest checked update within the consulted sources: Euronews and ANSA both place the story on 7 November 2026 and do not show a later correction or contradiction in the consulted text. The government URL could not be opened here because the hosted page returned 403, so its quoted material in the prompt remains unverified on-page in this session.",
+        "sources": [
+          {
+            "url": "https://it.euronews.com/2026/11/07/italia-dati-del-ministro-tajani-diffusi-da-hacker-russi-nel-dark-web-condanna-di-meloni",
+            "title": "Italia: dati del ministro Tajani diffusi da hacker russi nel dark web, condanna di Meloni",
+            "publisher": "Euronews Italia",
+            "publishedAt": "2026-11-07T11:31:00+01:00",
+            "independentGroup": "https://www.euronews.com",
+            "evidence": "Pubblicato il 7 novembre 2026 - 11:31 CET; \"Il ministro degli Esteri e vicepremier italiano Antonio Tajani ha denunciato che i suoi dati personali sono stati diffusi nel dark web.\" \"La notizia era stata anticipata dal quotidiano Il Fatto Quotidiano...\" \"La premier Giorgia Meloni ha espresso solidarietà al ministro.\""
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:37.770Z"
+      },
+      {
+        "storyId": "c_17fb854aa6195dfe545dba3a",
+        "brief": "Supported: the supplied snapshot is broadly confirmed. The Gazzetta Ufficiale text for the relevant decree shows the diesel accise reduction was temporary and set for 28 October 2026 through 7 November 2026, and the publication record for 7 November 2026 contains no sign of an extension in the consulted sources. Rai News states on 7 November that the last extension ran from 28 October to 7 November and that no further renewal appears in the Gazzetta Ufficiale. Il Fatto Quotidiano says the 4.9-cent-per-litre discount expired and that no proroga appeared in the Gazzetta Ufficiale; it also notes the operational effect could vary by distributor. Missing/uncertain: I did not retrieve the full Il Sole 24 Ore article because the URL fetch was blocked, so its exact wording and byline could not be verified directly; however, its claim is consistent with the independent official and news evidence consulted. I found no contrary evidence of a new proroga within the consulted sources.",
+        "sources": [
+          {
+            "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A05715&atto.dataPubblicazioneGazzetta=2026-10-27&atto.tipoProvvedimento=DECRETO",
+            "title": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A05715&atto.dataPubblicazioneGazzetta=2026-10-27&atto.tipoProvvedimento=DECRETO",
+            "publisher": "Gazzetta Ufficiale",
+            "publishedAt": "2026-10-27",
+            "independentGroup": "gazzettaufficiale.it",
+            "evidence": "the period dal 28 ottobre 2026 al 7 novembre 2026"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/gazzetta/serie_generale/caricaDettaglio/home?dataPubblicazioneGazzetta=2026-11-07&numeroGazzetta=260",
+            "title": "https://www.gazzettaufficiale.it/gazzetta/serie_generale/caricaDettaglio/home?dataPubblicazioneGazzetta=2026-11-07&numeroGazzetta=260",
+            "publisher": "Gazzetta Ufficiale",
+            "publishedAt": "2026-11-07",
+            "independentGroup": "gazzettaufficiale.it",
+            "evidence": "series page for the 7 November 2026 issue; the consulted listing showed other acts but no diesel accise proroga was visible in the retrieved content"
+          },
+          {
+            "url": "https://www.rainews.it/articoli/2026/11/carburanti-scade-lo-sconto-di-49-cent-sulle-accise-del-diesel-rischio-rincari-c2f0e782-44ba-426d-9017-19a5504f37b7.html",
+            "title": "Carburanti, scade lo sconto di 4,9 cent su accise del diesel: rischio rincari",
+            "publisher": "Rai News",
+            "publishedAt": "2026-11-07T00:00:00+01:00",
+            "independentGroup": "rai.it",
+            "evidence": "L'ultima proroga dal 28 ottobre al 7 novembre, in Gazzetta ufficiale nessuna ulteriore indicazione su rinnovo"
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:44.677Z"
+      },
+      {
+        "storyId": "c_e8239cf6512326b0cb1f65d5",
+        "brief": "Verified: the supplied material already supports that on 7 November 2026 multiple Italian outlets reported rain and flooding in Gaza, with tents and camps flooded. The Repubblica article published on 8 November 2026 at 01:00 and says a violent weather disturbance hit 700,000 people, flooding refugee camps and about 70,000 tents. Quotidiano Nazionale’s video page from 7 November only confirms the headline-level claim that bad weather flooded camps in the Strip, without article text. Libero’s TMNews/askanews item from 7 November gives fuller detail on the same episode, also citing about 70,000 flooded tents and severe conditions. Missing or still uncertain: exact start time of the episode, precise geographic extent within Gaza, independent first-hand attribution for the damage figures beyond the syndication copy, and whether the aid situation has materially changed since those reports. No contradiction found in the consulted sources.",
+        "sources": [
+          {
+            "url": "https://www.repubblica.it/esteri/2026/11/08/news/gaza_piogge_inondazioni_su_tendopoli_ci_lasciano_morire_di_freddo-425707211/",
+            "title": "Piogge e inondazioni su Gaza: “Ci lasciano morire di freddo”",
+            "publisher": "la Repubblica",
+            "publishedAt": "2026-11-08T01:00:00+01:00",
+            "independentGroup": "https://www.repubblica.it",
+            "evidence": "L19-L29: headline, byline \"di Ruwaida Amer\", claim that a violent disturbance hit 700,000 people and flooded camps and about 70,000 tents; publication time shown as 08 Novembre 2026 alle 01:00."
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:43.501Z"
+      },
+      {
+        "storyId": "c_627bfe0d410a97ba0e34d308",
+        "brief": "Le due fonti consultate supportano il nucleo del fatto: il 7 novembre 2026 il Senato paraguayano ha rimosso Santiago Peña e Pedro Alliana ha prestato giuramento come successore; una delle fonti riporta anche che la procura ha formalizzato capi d’imputazione contro Peña. Euronews aggiunge che Peña è stato posto agli arresti domiciliari in relazione al collasso di Ueno Bank e che le autorità gli contestano sospetti di lesione di fiducia e traffico di influenze. Rimane però una differenza rilevante da chiarire: il materiale fornito e le due pagine lette non coincidono sulla sequenza esatta tra destituzione, dimissioni o uscita dall’incarico, e non ho trovato nei passaggi consultati una conferma indipendente del dettaglio “dimesso” rispetto a “destituito”. Inoltre, la formulazione sulle imputazioni va trattata come accusa, non come condanna.",
+        "sources": [
+          {
+            "url": "https://www.tgcom24.mediaset.it/mondo/paraguay-restituzione-fondi_118683129-202602k.shtml",
+            "title": "Paraguay, formalizzati i capi di imputazione per Santiago Peña | Pedro Alliana giura come nuovo presidente",
+            "publisher": "TGcom24",
+            "publishedAt": "2026-11-07T22:13:51.000Z",
+            "independentGroup": "https://www.mediaset.it",
+            "evidence": "L.35-37: titolo e sommario indicano che i capi di imputazione per Santiago Peña sono stati formalizzati e che Pedro Alliana giura come nuovo presidente. L.61-67: il testo dice che dopo l’approvazione dell’impeachment il Senato ha rimosso Peña dall’incarico, che Alliana ha prestato giuramento e che la procura ha formalizzato accuse contro Peña, tra cui abuso di fiducia e cattiva gestione a fini personali."
+          },
+          {
+            "url": "https://it.euronews.com/2026/11/07/paraguay-destituito-il-presidente-santiago-pena-e-ai-domiciliari-per-il-crac-di-ueno-bank",
+            "title": "Paraguay: destituito il presidente Santiago Peña, è ai domiciliari per il crac di Ueno Bank",
+            "publisher": "Euronews Italia",
+            "publishedAt": "2026-11-07T08:38:00+01:00",
+            "independentGroup": "https://www.euronews.com",
+            "evidence": "L.262-269: byline di Christina Thykjaer con agenzia AP; data di pubblicazione; il testo dice che il Senato ha destituito Peña, che è agli arresti domiciliari per sospetti di lesione di fiducia e traffico di influenze legati al collasso della banca Ueno, e che Pedro Alliana ha assunto la presidenza dopo la destituzione."
+          }
+        ],
+        "retrievedAt": "2026-11-08T05:46:49.022Z"
+      }
+    ]
+  },
+  "script": {
+    "title": "Conclavia Daily · Italia · 8 novembre 2026",
+    "description": "Le notizie dell’8 novembre, dall’incarico di governo in Israele ai carburanti in Italia.\n- Israele: Herzog ha annunciato l’intenzione di affidare a Eisenkot la formazione del governo; il conferimento è previsto oggi alle 17.\n- Cracovia: sei morti nella sparatoria del 7 novembre. Sono iniziati due giorni di lutto nazionale.\n- Stati Uniti: Trump annuncia un ordine di indagini sui democratici, accusandoli di minacciare dirigenti e donatori repubblicani. Le accuse non sono accertate.\n- Iran: Trump riferisce attacchi statunitensi del 6 novembre contro difese aeree e sostiene che i negoziati avanzino.\n- Tajani denuncia la diffusione dei suoi dati nel dark web; indaga la procura di Roma.\n- Gasolio: scaduto lo sconto di 4,9 centesimi al litro, IVA compresa; l’effetto alla pompa può variare.\n- Gaza: piogge e allagamenti colpiscono le tendopoli degli sfollati.\n- Paraguay: Alliana ha giurato come presidente; Peña affronta accuse penali legate alla crisi della banca Ueno.",
+    "cards": [
+      {
+        "storyId": "c_9dd3c4d5cddc96f18016eea2",
+        "context": "Eisenkot dovrà ottenere il sostegno di almeno 61 membri del parlamento israeliano.",
+        "change": "Il conferimento dell’incarico è previsto l’8 novembre alle 17."
+      },
+      {
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "context": "Sei persone sono state uccise nella sparatoria del 7 novembre nella piazza del Mercato di Cracovia.",
+        "change": "Sono iniziati due giorni di lutto nazionale."
+      },
+      {
+        "storyId": "c_ea293d652596771f0329cc02",
+        "context": "Trump accusa i democratici di minacciare dirigenti e donatori repubblicani; le accuse non sono accertate.",
+        "change": "Il 7 novembre ha annunciato di ordinare indagini al Dipartimento di Giustizia."
+      },
+      {
+        "storyId": "c_6cbe3306b145d0623491dcca",
+        "context": "Trump riferisce attacchi statunitensi del 6 novembre contro un sistema di difesa aerea iraniano.",
+        "change": "Il presidente sostiene che ci siano progressi nei negoziati con Teheran."
+      },
+      {
+        "storyId": "c_4df5ce6326723835ca9ec40d",
+        "context": "Tajani ha denunciato la diffusione dei suoi dati personali nel dark web.",
+        "change": "La procura di Roma indaga."
+      },
+      {
+        "storyId": "c_17fb854aa6195dfe545dba3a",
+        "context": "Lo sconto sul gasolio valeva 4,9 centesimi al litro, IVA compresa.",
+        "change": "Dall’8 novembre tornano le accise ordinarie, senza una nuova proroga."
+      },
+      {
+        "storyId": "c_e8239cf6512326b0cb1f65d5",
+        "context": "Piogge e allagamenti hanno colpito le tendopoli degli sfollati a Gaza.",
+        "change": ""
+      },
+      {
+        "storyId": "c_627bfe0d410a97ba0e34d308",
+        "context": "Santiago Peña affronta accuse penali nel contesto della crisi della banca Ueno.",
+        "change": "Pedro Alliana ha giurato come nuovo presidente del Paraguay."
+      }
+    ],
+    "headlines": [
+      {
+        "storyId": "c_9dd3c4d5cddc96f18016eea2",
+        "title": "Israele, previsto oggi alle 17 l’incarico di governo a Eisenkot"
+      },
+      {
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "title": "Cracovia, sei morti nella sparatoria: iniziato il lutto nazionale"
+      },
+      {
+        "storyId": "c_ea293d652596771f0329cc02",
+        "title": "Trump annuncia un ordine di indagini contro i democratici"
+      },
+      {
+        "storyId": "c_6cbe3306b145d0623491dcca",
+        "title": "Iran, Trump riferisce nuovi attacchi USA contro difese aeree"
+      },
+      {
+        "storyId": "c_4df5ce6326723835ca9ec40d",
+        "title": "Tajani denuncia la diffusione dei suoi dati nel dark web"
+      },
+      {
+        "storyId": "c_17fb854aa6195dfe545dba3a",
+        "title": "Gasolio, scaduto lo sconto sulle accise: tornano quelle ordinarie"
+      },
+      {
+        "storyId": "c_e8239cf6512326b0cb1f65d5",
+        "title": "Gaza, piogge e allagamenti nelle tendopoli degli sfollati"
+      },
+      {
+        "storyId": "c_627bfe0d410a97ba0e34d308",
+        "title": "Paraguay, Alliana presidente mentre Peña affronta accuse penali"
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Ciao, sono Alex.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.5,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      },
+      {
+        "text": "Questo è Conclavia Daily: le notizie del giorno, spiegate per capire cosa succede e perché ci riguarda.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [],
+        "intent": "explain"
+      },
+      {
+        "text": "Oggi è il otto novembre 2026.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      },
+      {
+        "text": "In Israele, il presidente Isaac Herzog ha annunciato l’intenzione di affidare a Gadi Eisenkot, leader del partito Yashar, il compito di formare il nuovo governo. Il conferimento ufficiale dell’incarico è previsto per oggi, 8 novembre, alle 17, alla residenza presidenziale: non è quindi un passaggio già concluso.",
+        "storyId": "c_9dd3c4d5cddc96f18016eea2",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.65,
+        "sourceIds": [
+          "901ba25c9eb56b097629",
+          "d89f189a104208d753c9"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Per riuscire, Eisenkot dovrà ottenere il sostegno di almeno 61 membri della Knesset, il parlamento israeliano. Le raccomandazioni espresse durante le consultazioni hanno portato Herzog a scegliere lui, ma la scelta del presidente non equivale ancora a un accordo di coalizione. È quel sostegno parlamentare che Eisenkot dovrà costruire.",
+        "storyId": "c_9dd3c4d5cddc96f18016eea2",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.6,
+        "sourceIds": [
+          "901ba25c9eb56b097629",
+          "4890baa1e13bd07e3172"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "In Polonia sono iniziati due giorni di lutto nazionale dopo la sparatoria di ieri, 7 novembre, nel centro di Cracovia. Sei persone sono state uccise nella piazza del Mercato; ci sono anche numerosi feriti. Un uomo ha aperto il fuoco da un’auto ed è stato colpito dagli agenti. Nella sua abitazione sono stati trovati altri tre corpi, quelli del padre, della madre e della sorella: sono distinti dalle sei vittime della piazza.",
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "speaker": 0,
+        "mood": "empathy",
+        "intensity": 0.65,
+        "sourceIds": [
+          "b6d6e9793ab4ae9835c7",
+          "645f5b987a2c038f19ac",
+          "15d89041752fe6b29718"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Il ministro dell’Interno polacco ha descritto l’assalitore come affascinato dalle ideologie di estrema destra. Le indagini sul contesto e sul movente proseguono; il premier Donald Tusk ha invitato a non speculare. Studenti italiani in viaggio per il percorso della Memoria hanno contattato gli amici, dicendo di stare bene.",
+        "storyId": "c_aeefcdd85d6ce408ba871631",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.5,
+        "sourceIds": [
+          "68dd7461bfaf0f93a5ab",
+          "645f5b987a2c038f19ac",
+          "1d220cbe3dd2cf8c7580"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Negli Stati Uniti, Donald Trump ha annunciato il 7 novembre di ordinare al Dipartimento di Giustizia indagini contro i democratici. In un messaggio sul social Truth, il presidente ha accusato l’opposizione di minacciare dirigenti e donatori repubblicani e ha chiesto indagini immediate su quelli che definisce atti criminali.",
+        "storyId": "c_ea293d652596771f0329cc02",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.65,
+        "sourceIds": [
+          "c6e1560240a2803645a1",
+          "598726067679372e45b0",
+          "30314047151e2f553dfa"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "L’annuncio arriva dopo le elezioni di metà mandato. Le minacce sono un’accusa di Trump, non un fatto accertato. E l’ordine annunciato dal presidente va distinto dall’apertura formale di procedimenti: non sono documentati atti del Dipartimento di Giustizia che ne confermino l’avvio.",
+        "storyId": "c_ea293d652596771f0329cc02",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.55,
+        "sourceIds": [
+          "c6e1560240a2803645a1",
+          "598726067679372e45b0"
+        ],
+        "intent": "contrast",
+        "voice": {
+          "tone": "thoughtful",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Sul fronte iraniano, Trump ha riferito che venerdì 6 novembre gli Stati Uniti hanno condotto nuovi attacchi limitati contro un sistema di difesa aerea dell’Iran. I media statali iraniani hanno segnalato esplosioni sull’isola di Qeshm, nel sud del Paese. Il presidente americano ha definito gli attacchi minori.",
+        "storyId": "c_6cbe3306b145d0623491dcca",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.6,
+        "sourceIds": [
+          "web_9c5a9be850a8958464c4597e",
+          "a82efa90373a9b239ad3"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Nello stesso tempo, Trump sostiene che ci siano stati molti progressi nei negoziati con Teheran. È la sua valutazione dell’andamento dei colloqui. Non sono disponibili conferme indipendenti dei danni o di eventuali vittime degli attacchi; nel resoconto dell’Associated Press, le forze armate statunitensi non avevano fornito un commento immediato.",
+        "storyId": "c_6cbe3306b145d0623491dcca",
+        "speaker": 0,
+        "mood": "doubt",
+        "intensity": 0.5,
+        "sourceIds": [
+          "a82efa90373a9b239ad3",
+          "web_9c5a9be850a8958464c4597e"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "thoughtful",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "In Italia, il ministro degli Esteri Antonio Tajani ha denunciato la diffusione dei suoi dati personali nel dark web. La notizia è emersa il 7 novembre. Secondo quanto riportato dall’ANSA, che cita il Fatto Quotidiano, il gruppo di hacker Noname057 avrebbe pubblicato dati e chiesto informazioni a pagamento anche sul procuratore di Roma Francesco Lo Voi. La procura di Roma indaga.",
+        "storyId": "c_4df5ce6326723835ca9ec40d",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.6,
+        "sourceIds": [
+          "93197a82683df249f771",
+          "8c99d4ea4a2a00b9e32e"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Giorgia Meloni ha espresso solidarietà a Tajani. L’attribuzione tecnica dell’operazione e l’ampiezza dei dati esposti non sono ancora accertate: il collegamento con hacker filorussi resta un’attribuzione riportata nelle denunce e nei resoconti.",
+        "storyId": "c_4df5ce6326723835ca9ec40d",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.45,
+        "sourceIds": [
+          "93197a82683df249f771",
+          "30a30803c0536559ce19"
+        ],
+        "intent": "acknowledge",
+        "voice": {
+          "tone": "serious",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Per chi fa rifornimento di gasolio, da oggi tornano le accise ordinarie. Il taglio temporaneo copriva il periodo dal 28 ottobre al 7 novembre e non risulta una nuova proroga in Gazzetta Ufficiale. Lo sconto valeva 4,9 centesimi al litro, IVA compresa.",
+        "storyId": "c_17fb854aa6195dfe545dba3a",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.6,
+        "sourceIds": [
+          "1db8afd1c9374da9a2c9",
+          "0cd86ae575b7403ad503",
+          "aa7fc940cf9a472f72ac",
+          "web_aa4c3330b3505c5ef033d348"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "brisk"
+        }
+      },
+      {
+        "text": "La fine dello sconto fiscale non significa però che ogni distributore aumenterà subito il prezzo dello stesso importo: l’effetto alla pompa può variare da un impianto all’altro.",
+        "storyId": "c_17fb854aa6195dfe545dba3a",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [
+          "aa7fc940cf9a472f72ac"
+        ],
+        "intent": "contrast",
+        "voice": {
+          "tone": "engaged",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "A Gaza, piogge e allagamenti hanno colpito le tendopoli degli sfollati. I resoconti del 7 e dell’8 novembre mostrano campi invasi dall’acqua. Repubblica riferisce che la perturbazione ha colpito 700 mila persone e allagato circa 70 mila tende: sono cifre riportate dal giornale, senza una conferma indipendente della loro esatta entità. Le persone già sfollate si trovano così a vivere anche con le tende allagate.",
+        "storyId": "c_e8239cf6512326b0cb1f65d5",
+        "speaker": 0,
+        "mood": "empathy",
+        "intensity": 0.65,
+        "sourceIds": [
+          "3b4b3eb0fa076ea12218",
+          "a3718ae820d6088db47e",
+          "0969abf34681395eaf9f"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "In Paraguay, Pedro Alliana ha giurato come nuovo presidente, mentre Santiago Peña affronta accuse penali nel contesto della crisi della banca Ueno. I resoconti del 7 novembre riferiscono la rimozione di Peña da parte del Senato e il passaggio della presidenza al suo vice Alliana.",
+        "storyId": "c_627bfe0d410a97ba0e34d308",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.6,
+        "sourceIds": [
+          "3c4d38232c1dc510a059",
+          "cca7a928631eb1faf28a"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "La procura ha formalizzato accuse che comprendono abuso di fiducia e cattiva gestione a fini personali. Euronews riferisce che Peña è agli arresti domiciliari e che migliaia di cittadini chiedono la restituzione dei risparmi dopo il collasso della banca. Le imputazioni nei suoi confronti non sono una condanna.",
+        "storyId": "c_627bfe0d410a97ba0e34d308",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [
+          "3c4d38232c1dc510a059",
+          "cca7a928631eb1faf28a"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Quale notizia vorresti approfondire?",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [],
+        "intent": "question"
+      },
+      {
+        "text": "Scrivicelo nei commenti.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.6,
+        "sourceIds": [],
+        "intent": "point-down",
+        "gestureWord": "commenti"
+      },
+      {
+        "text": "Trovi le fonti su daily.conclavia.me.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "explain"
+      },
+      {
+        "text": "Grazie di essere stato con noi.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      }
+    ]
+  },
+  "audit": {
+    "scriptSha256": "4be546459492482e1851567b046efc85095dd533ef700a28f6fae20a043a16fd",
+    "passed": true,
+    "issues": [],
+    "checkedAt": "2026-11-08T05:47:45.800Z",
+    "checks": [
+      {
+        "key": "title",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+        ]
+      },
+      {
+        "key": "description",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html",
+          "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+          "https://www.open.online/2026/11/07/donald-trump-democratici-usa-midterm-impeachment/",
+          "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati",
+          "https://it.euronews.com/2026/11/07/italia-dati-del-ministro-tajani-diffusi-da-hacker-russi-nel-dark-web-condanna-di-meloni",
+          "https://www.rainews.it/articoli/2026/11/carburanti-scade-lo-sconto-di-49-cent-sulle-accise-del-diesel-rischio-rincari-c2f0e782-44ba-426d-9017-19a5504f37b7.html",
+          "https://www.repubblica.it/esteri/2026/11/08/news/gaza_piogge_inondazioni_su_tendopoli_ci_lasciano_morire_di_freddo-425707211/",
+          "https://www.tgcom24.mediaset.it/mondo/paraguay-restituzione-fondi_118683129-202602k.shtml"
+        ]
+      },
+      {
+        "key": "headline_0",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html",
+          "https://www.tgcom24.mediaset.it/mondo/israele-herzog-nuovo-governo-incarico-eisenkot-netanyahu_118718193-202602k.shtml"
+        ]
+      },
+      {
+        "key": "headline_1",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+          "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8"
+        ]
+      },
+      {
+        "key": "headline_2",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.open.online/2026/11/07/donald-trump-democratici-usa-midterm-impeachment/",
+          "https://www.repubblica.it/esteri/2026/11/07/news/trump_ordina_dipartimento_giustizia_indagini_sui_dem_minacce_a_repubblicani-425707327/"
+        ]
+      },
+      {
+        "key": "headline_3",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://apnews.com/article/53ed5d271b9aef6f880aebc133ea6a55",
+          "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati"
+        ]
+      },
+      {
+        "key": "headline_4",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://it.euronews.com/2026/11/07/italia-dati-del-ministro-tajani-diffusi-da-hacker-russi-nel-dark-web-condanna-di-meloni",
+          "https://www.ansa.it/sito/notizie/cronaca/2026/11/07/sul-darkweb-taglia-degli-hacker-di-noname057-su-tajani-e-lo-voi_815097c7-140d-4f71-b1e5-270b07f58c28.html"
+        ]
+      },
+      {
+        "key": "headline_5",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/articoli/2026/11/carburanti-scade-lo-sconto-di-49-cent-sulle-accise-del-diesel-rischio-rincari-c2f0e782-44ba-426d-9017-19a5504f37b7.html",
+          "https://www.ilfattoquotidiano.it/2026/11/07/accise-gasolio-scadenza-prezzi-notizie/8564288/"
+        ]
+      },
+      {
+        "key": "headline_6",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.repubblica.it/esteri/2026/11/08/news/gaza_piogge_inondazioni_su_tendopoli_ci_lasciano_morire_di_freddo-425707211/",
+          "https://www.quotidiano.net/video/esteri/anche-il-maltempo-su-gaza-campi-allagati-nella-striscia-pnf1tl57"
+        ]
+      },
+      {
+        "key": "headline_7",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.tgcom24.mediaset.it/mondo/paraguay-restituzione-fondi_118683129-202602k.shtml",
+          "https://it.euronews.com/2026/11/07/paraguay-destituito-il-presidente-santiago-pena-e-ai-domiciliari-per-il-crac-di-ueno-bank"
+        ]
+      },
+      {
+        "key": "context_0",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/articoli/2026/11/chi-e-eisenkot-il-generale-candidato-premier-161780b2-bdc8-4d16-8fee-5cd7397af04d.html",
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+        ]
+      },
+      {
+        "key": "change_0",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html",
+          "https://www.tgcom24.mediaset.it/mondo/israele-herzog-nuovo-governo-incarico-eisenkot-netanyahu_118718193-202602k.shtml"
+        ]
+      },
+      {
+        "key": "context_1",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+          "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8"
+        ]
+      },
+      {
+        "key": "change_1",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html"
+        ]
+      },
+      {
+        "key": "context_2",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.open.online/2026/11/07/donald-trump-democratici-usa-midterm-impeachment/",
+          "https://www.repubblica.it/esteri/2026/11/07/news/trump_ordina_dipartimento_giustizia_indagini_sui_dem_minacce_a_repubblicani-425707327/"
+        ]
+      },
+      {
+        "key": "change_2",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.open.online/2026/11/07/donald-trump-democratici-usa-midterm-impeachment/",
+          "https://www.rainews.it/maratona/2026/11/dopo-londa-blu-trump-possiamo-collaborare-con-i-dem-c445ff6c-6393-46d9-9dc9-3ffb08b44d4d.html"
+        ]
+      },
+      {
+        "key": "context_3",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://apnews.com/article/53ed5d271b9aef6f880aebc133ea6a55",
+          "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati"
+        ]
+      },
+      {
+        "key": "change_3",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati"
+        ]
+      },
+      {
+        "key": "context_4",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://it.euronews.com/2026/11/07/italia-dati-del-ministro-tajani-diffusi-da-hacker-russi-nel-dark-web-condanna-di-meloni",
+          "https://www.ansa.it/sito/notizie/cronaca/2026/11/07/sul-darkweb-taglia-degli-hacker-di-noname057-su-tajani-e-lo-voi_815097c7-140d-4f71-b1e5-270b07f58c28.html"
+        ]
+      },
+      {
+        "key": "change_4",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/cronaca/2026/11/07/sul-darkweb-taglia-degli-hacker-di-noname057-su-tajani-e-lo-voi_815097c7-140d-4f71-b1e5-270b07f58c28.html"
+        ]
+      },
+      {
+        "key": "context_5",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/articoli/2026/11/carburanti-scade-lo-sconto-di-49-cent-sulle-accise-del-diesel-rischio-rincari-c2f0e782-44ba-426d-9017-19a5504f37b7.html",
+          "https://www.ilfattoquotidiano.it/2026/11/07/accise-gasolio-scadenza-prezzi-notizie/8564288/"
+        ]
+      },
+      {
+        "key": "change_5",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/articoli/2026/11/carburanti-scade-lo-sconto-di-49-cent-sulle-accise-del-diesel-rischio-rincari-c2f0e782-44ba-426d-9017-19a5504f37b7.html",
+          "https://www.gazzettaufficiale.it/gazzetta/serie_generale/caricaDettaglio/home?dataPubblicazioneGazzetta=2026-11-07&numeroGazzetta=260"
+        ]
+      },
+      {
+        "key": "context_6",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.repubblica.it/esteri/2026/11/08/news/gaza_piogge_inondazioni_su_tendopoli_ci_lasciano_morire_di_freddo-425707211/",
+          "https://www.quotidiano.net/video/esteri/anche-il-maltempo-su-gaza-campi-allagati-nella-striscia-pnf1tl57"
+        ]
+      },
+      {
+        "key": "context_7",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.tgcom24.mediaset.it/mondo/paraguay-restituzione-fondi_118683129-202602k.shtml",
+          "https://it.euronews.com/2026/11/07/paraguay-destituito-il-presidente-santiago-pena-e-ai-domiciliari-per-il-crac-di-ueno-bank"
+        ]
+      },
+      {
+        "key": "change_7",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.tgcom24.mediaset.it/mondo/paraguay-restituzione-fondi_118683129-202602k.shtml"
+        ]
+      },
+      {
+        "key": "sentence_0",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+        ]
+      },
+      {
+        "key": "sentence_1",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+        ]
+      },
+      {
+        "key": "sentence_2",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+        ]
+      },
+      {
+        "key": "sentence_3",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html",
+          "https://www.tgcom24.mediaset.it/mondo/israele-herzog-nuovo-governo-incarico-eisenkot-netanyahu_118718193-202602k.shtml"
+        ]
+      },
+      {
+        "key": "sentence_4",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html",
+          "https://www.rainews.it/articoli/2026/11/chi-e-eisenkot-il-generale-candidato-premier-161780b2-bdc8-4d16-8fee-5cd7397af04d.html"
+        ]
+      },
+      {
+        "key": "sentence_5",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+          "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8"
+        ]
+      },
+      {
+        "key": "sentence_6",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.ansa.it/sito/notizie/topnews/2026/11/07/ministro-interni-polacco-il-killer-affascinato-da-ideologie-di-estrema-destra_281128ae-e042-4f84-875d-fccedfa87363.html",
+          "https://it.euronews.com/2026/11/07/polonia-spari-sulla-folla-a-cracovia-5-morti-tusk-parla-di-attentato"
+        ]
+      },
+      {
+        "key": "sentence_7",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.open.online/2026/11/07/donald-trump-democratici-usa-midterm-impeachment/",
+          "https://www.repubblica.it/esteri/2026/11/07/news/trump_ordina_dipartimento_giustizia_indagini_sui_dem_minacce_a_repubblicani-425707327/"
+        ]
+      },
+      {
+        "key": "sentence_8",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.open.online/2026/11/07/donald-trump-democratici-usa-midterm-impeachment/",
+          "https://www.rainews.it/maratona/2026/11/dopo-londa-blu-trump-possiamo-collaborare-con-i-dem-c445ff6c-6393-46d9-9dc9-3ffb08b44d4d.html"
+        ]
+      },
+      {
+        "key": "sentence_9",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://apnews.com/article/53ed5d271b9aef6f880aebc133ea6a55",
+          "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati"
+        ]
+      },
+      {
+        "key": "sentence_10",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://apnews.com/article/53ed5d271b9aef6f880aebc133ea6a55",
+          "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati"
+        ]
+      },
+      {
+        "key": "sentence_11",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://it.euronews.com/2026/11/07/italia-dati-del-ministro-tajani-diffusi-da-hacker-russi-nel-dark-web-condanna-di-meloni",
+          "https://www.ansa.it/sito/notizie/cronaca/2026/11/07/sul-darkweb-taglia-degli-hacker-di-noname057-su-tajani-e-lo-voi_815097c7-140d-4f71-b1e5-270b07f58c28.html"
+        ]
+      },
+      {
+        "key": "sentence_12",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://it.euronews.com/2026/11/07/italia-dati-del-ministro-tajani-diffusi-da-hacker-russi-nel-dark-web-condanna-di-meloni",
+          "https://www.governo.it/it/articolo/dichiarazione-del-presidente-del-consiglio-meloni/33050"
+        ]
+      },
+      {
+        "key": "sentence_13",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/articoli/2026/11/carburanti-scade-lo-sconto-di-49-cent-sulle-accise-del-diesel-rischio-rincari-c2f0e782-44ba-426d-9017-19a5504f37b7.html",
+          "https://www.ilfattoquotidiano.it/2026/11/07/accise-gasolio-scadenza-prezzi-notizie/8564288/"
+        ]
+      },
+      {
+        "key": "sentence_14",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/articoli/2026/11/carburanti-scade-lo-sconto-di-49-cent-sulle-accise-del-diesel-rischio-rincari-c2f0e782-44ba-426d-9017-19a5504f37b7.html"
+        ]
+      },
+      {
+        "key": "sentence_15",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.repubblica.it/esteri/2026/11/08/news/gaza_piogge_inondazioni_su_tendopoli_ci_lasciano_morire_di_freddo-425707211/",
+          "https://www.quotidiano.net/video/esteri/anche-il-maltempo-su-gaza-campi-allagati-nella-striscia-pnf1tl57"
+        ]
+      },
+      {
+        "key": "sentence_16",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.tgcom24.mediaset.it/mondo/paraguay-restituzione-fondi_118683129-202602k.shtml",
+          "https://it.euronews.com/2026/11/07/paraguay-destituito-il-presidente-santiago-pena-e-ai-domiciliari-per-il-crac-di-ueno-bank"
+        ]
+      },
+      {
+        "key": "sentence_17",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.tgcom24.mediaset.it/mondo/paraguay-restituzione-fondi_118683129-202602k.shtml",
+          "https://it.euronews.com/2026/11/07/paraguay-destituito-il-presidente-santiago-pena-e-ai-domiciliari-per-il-crac-di-ueno-bank"
+        ]
+      },
+      {
+        "key": "sentence_18",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+        ]
+      },
+      {
+        "key": "sentence_19",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+        ]
+      },
+      {
+        "key": "sentence_20",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+        ]
+      },
+      {
+        "key": "sentence_21",
+        "status": "supported",
+        "evidence": "Controllata nel dossier, senza rilievi fattuali sostanziali.",
+        "sourceUrls": [
+          "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+        ]
+      }
+    ],
+    "freshness": {
+      "version": 1,
+      "checkedAt": "2026-11-08T05:47:45.800Z",
+      "evidenceCheckedAt": "2026-11-08T05:46:28.573Z",
+      "evidenceRetrievedAt": {
+        "c_9dd3c4d5cddc96f18016eea2": "2026-11-08T05:46:28.573Z",
+        "c_aeefcdd85d6ce408ba871631": "2026-11-08T05:46:31.403Z",
+        "c_ea293d652596771f0329cc02": "2026-11-08T05:46:36.603Z",
+        "c_6cbe3306b145d0623491dcca": "2026-11-08T05:46:36.988Z",
+        "c_4df5ce6326723835ca9ec40d": "2026-11-08T05:46:37.770Z",
+        "c_17fb854aa6195dfe545dba3a": "2026-11-08T05:47:45.792Z",
+        "c_e8239cf6512326b0cb1f65d5": "2026-11-08T05:46:43.501Z",
+        "c_627bfe0d410a97ba0e34d308": "2026-11-08T05:46:49.022Z"
+      },
+      "researchSha256": "a54d38e15fd766fea8a0045b8f17a1a355247a94593ace74c38e9570d88c16f6",
+      "scriptSha256": "4be546459492482e1851567b046efc85095dd533ef700a28f6fae20a043a16fd",
+      "historySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "windowStart": "2026-11-07T05:47:45.800Z",
+      "previousStoryKeys": [],
+      "checks": [
+        {
+          "status": "new",
+          "development": "Fonti dell’8 novembre confermano che Herzog ha annunciato l’intenzione di affidare a Eisenkot l’incarico, con conferimento previsto alle 17; il passaggio è presentato come imminente, non già completato.",
+          "eventDate": "2026-11-08",
+          "evidence": "Rai News dell’8 novembre parla di conferimento del mandato previsto alle 17 presso la residenza presidenziale; Tgcom24 riferisce l’intenzione di Herzog di affidare l’incarico a Eisenkot.",
+          "latest": {
+            "status": "current",
+            "evidence": "Il materiale più recente consultato continua a presentare il conferimento come previsto per oggi alle 17, non come già avvenuto.",
+            "webUrls": [
+              "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "901ba25c9eb56b097629",
+            "second": "d89f189a104208d753c9"
+          },
+          "sourceIds": [
+            "901ba25c9eb56b097629",
+            "d89f189a104208d753c9",
+            "4890baa1e13bd07e3172"
+          ],
+          "webUrls": [
+            "https://www.rainews.it/maratona/2026/11/svolta-in-israele-a-eisenkot-lincarico-di-fare-il-governo-1d046124-7f92-447f-bf75-6acf8a3ba4d8.html"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_9dd3c4d5cddc96f18016eea2"
+        },
+        {
+          "status": "new",
+          "development": "Le fonti del 7-8 novembre confermano sei morti nella sparatoria del 7 novembre a Cracovia e l’avvio di due giorni di lutto nazionale.",
+          "eventDate": "2026-11-07",
+          "evidence": "ANSA dell’8 novembre riferisce che sono iniziate due giornate di lutto nazionale; Adnkronos ed Euronews confermano il bilancio di sei morti nella sparatoria in piazza del Mercato.",
+          "latest": {
+            "status": "current",
+            "evidence": "L’aggiornamento ANSA dell’8 novembre mantiene come stato corrente il lutto nazionale già iniziato dopo la strage.",
+            "webUrls": [
+              "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "b6d6e9793ab4ae9835c7",
+            "second": "645f5b987a2c038f19ac"
+          },
+          "sourceIds": [
+            "b6d6e9793ab4ae9835c7",
+            "645f5b987a2c038f19ac",
+            "68dd7461bfaf0f93a5ab",
+            "1d220cbe3dd2cf8c7580",
+            "15d89041752fe6b29718"
+          ],
+          "webUrls": [
+            "https://www.adnkronos.com/internazionale/esteri/cracovia-attacco-strage-cosa-sappiamo_45n95enGr4T7H8BrQJANi8",
+            "https://www.ansa.it/sito/notizie/topnews/2026/11/08/candele-accese-vicino-alla-piazza-principale-di-cracovia-dopo-la-strage_b348a665-5f2d-4094-b047-7aa6448a6a48.html",
+            "https://it.euronews.com/2026/11/07/polonia-spari-sulla-folla-a-cracovia-5-morti-tusk-parla-di-attentato"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_aeefcdd85d6ce408ba871631"
+        },
+        {
+          "status": "new",
+          "development": "Il 7 novembre Trump ha annunciato di ordinare indagini contro i democratici, presentandole come risposta a presunte minacce contro dirigenti e donatori repubblicani; le accuse restano sue affermazioni.",
+          "eventDate": "2026-11-07",
+          "evidence": "Open e Repubblica riportano il messaggio di Trump; ANSA titola sull’ordine di indagini contro i democratici.",
+          "latest": {
+            "status": "current",
+            "evidence": "Il materiale più recente disponibile conferma lo stato della notizia come annuncio politico di Trump, senza prova nel dossier di atti formali del Dipartimento di Giustizia.",
+            "webUrls": [
+              "https://www.rainews.it/maratona/2026/11/dopo-londa-blu-trump-possiamo-collaborare-con-i-dem-c445ff6c-6393-46d9-9dc9-3ffb08b44d4d.html",
+              "https://www.open.online/2026/11/07/donald-trump-democratici-usa-midterm-impeachment/"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "30314047151e2f553dfa",
+            "second": "598726067679372e45b0"
+          },
+          "sourceIds": [
+            "30314047151e2f553dfa",
+            "598726067679372e45b0",
+            "c6e1560240a2803645a1"
+          ],
+          "webUrls": [
+            "https://www.rainews.it/maratona/2026/11/dopo-londa-blu-trump-possiamo-collaborare-con-i-dem-c445ff6c-6393-46d9-9dc9-3ffb08b44d4d.html",
+            "https://www.open.online/2026/11/07/donald-trump-democratici-usa-midterm-impeachment/"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_ea293d652596771f0329cc02"
+        },
+        {
+          "status": "new",
+          "development": "Trump ha riferito nuovi attacchi limitati statunitensi del 6 novembre contro un sistema di difesa aerea iraniano e ha sostenuto che i negoziati con Teheran stiano facendo progressi.",
+          "eventDate": "2026-11-06",
+          "evidence": "AP e Euronews riportano entrambe che Trump ha detto che gli Stati Uniti hanno compiuto nuovi attacchi limitati contro un sistema di difesa aerea iraniano; Euronews aggiunge la sua valutazione di progressi nei negoziati.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le fonti consultate più recenti non mostrano una smentita del racconto di Trump; resta non confermato in modo indipendente il dettaglio operativo completo di danni o vittime.",
+            "webUrls": [
+              "https://apnews.com/article/53ed5d271b9aef6f880aebc133ea6a55",
+              "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "a82efa90373a9b239ad3",
+            "second": "web_9c5a9be850a8958464c4597e"
+          },
+          "sourceIds": [
+            "a82efa90373a9b239ad3",
+            "web_9c5a9be850a8958464c4597e"
+          ],
+          "webUrls": [
+            "https://apnews.com/article/53ed5d271b9aef6f880aebc133ea6a55",
+            "https://it.euronews.com/2026/11/07/usa-colpiscono-obiettivi-in-iran-meridionale-trump-parla-di-progressi-nei-negoziati"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_6cbe3306b145d0623491dcca"
+        },
+        {
+          "status": "new",
+          "development": "Il 7 novembre è emersa la denuncia di Tajani sulla diffusione dei suoi dati nel dark web; ANSA riferisce che indaga la procura di Roma.",
+          "eventDate": "2026-11-07",
+          "evidence": "Euronews riporta la denuncia del ministro; ANSA riferisce che la procura di Roma indaga e collega il caso a materiali attribuiti da resoconti a Noname057.",
+          "latest": {
+            "status": "current",
+            "evidence": "Nel materiale consultato non appare una smentita successiva; lo stato corrente resta quello di denuncia pubblica con indagine in corso.",
+            "webUrls": [
+              "https://it.euronews.com/2026/11/07/italia-dati-del-ministro-tajani-diffusi-da-hacker-russi-nel-dark-web-condanna-di-meloni"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "93197a82683df249f771",
+            "second": "8c99d4ea4a2a00b9e32e"
+          },
+          "sourceIds": [
+            "93197a82683df249f771",
+            "8c99d4ea4a2a00b9e32e",
+            "30a30803c0536559ce19"
+          ],
+          "webUrls": [
+            "https://it.euronews.com/2026/11/07/italia-dati-del-ministro-tajani-diffusi-da-hacker-russi-nel-dark-web-condanna-di-meloni"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_4df5ce6326723835ca9ec40d"
+        },
+        {
+          "status": "new",
+          "development": "Dall’8 novembre le fonti consultate indicano la fine dello sconto temporaneo sul gasolio, senza proroga visibile in Gazzetta Ufficiale, con ritorno alle accise ordinarie.",
+          "eventDate": "2026-11-08",
+          "evidence": "Rai News dell’8 novembre e la Gazzetta Ufficiale consultata non mostrano una nuova proroga; il taglio valeva 4,9 centesimi al litro IVA compresa.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le verifiche più recenti sostengono che alla data dell’edizione non risulta una nuova proroga e quindi lo sconto è scaduto.",
+            "webUrls": [
+              "https://www.rainews.it/articoli/2026/11/carburanti-scade-lo-sconto-di-49-cent-sulle-accise-del-diesel-rischio-rincari-c2f0e782-44ba-426d-9017-19a5504f37b7.html",
+              "https://www.gazzettaufficiale.it/gazzetta/serie_generale/caricaDettaglio/home?dataPubblicazioneGazzetta=2026-11-07&numeroGazzetta=260"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "1db8afd1c9374da9a2c9",
+            "second": "0cd86ae575b7403ad503"
+          },
+          "sourceIds": [
+            "1db8afd1c9374da9a2c9",
+            "0cd86ae575b7403ad503",
+            "aa7fc940cf9a472f72ac",
+            "web_aa4c3330b3505c5ef033d348"
+          ],
+          "webUrls": [
+            "https://www.gazzettaufficiale.it/gazzetta/serie_generale/caricaDettaglio/home?dataPubblicazioneGazzetta=2026-11-07&numeroGazzetta=260",
+            "https://www.rainews.it/articoli/2026/11/carburanti-scade-lo-sconto-di-49-cent-sulle-accise-del-diesel-rischio-rincari-c2f0e782-44ba-426d-9017-19a5504f37b7.html"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_17fb854aa6195dfe545dba3a"
+        },
+        {
+          "status": "new",
+          "development": "Tra il 7 e l’8 novembre più resoconti descrivono piogge e allagamenti nei campi e nelle tende degli sfollati a Gaza.",
+          "eventDate": "2026-11-07",
+          "evidence": "Repubblica dell’8 novembre torna sulle inondazioni nelle tendopoli; altri due contributi del 7 novembre confermano a livello di titolo che i campi sono allagati.",
+          "latest": {
+            "status": "current",
+            "evidence": "Il pezzo più recente consultato, pubblicato l’8 novembre, presenta l’episodio come in corso e ancora rilevante.",
+            "webUrls": [
+              "https://www.repubblica.it/esteri/2026/11/08/news/gaza_piogge_inondazioni_su_tendopoli_ci_lasciano_morire_di_freddo-425707211/"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "3b4b3eb0fa076ea12218",
+            "second": "a3718ae820d6088db47e"
+          },
+          "sourceIds": [
+            "3b4b3eb0fa076ea12218",
+            "a3718ae820d6088db47e",
+            "0969abf34681395eaf9f"
+          ],
+          "webUrls": [
+            "https://www.repubblica.it/esteri/2026/11/08/news/gaza_piogge_inondazioni_su_tendopoli_ci_lasciano_morire_di_freddo-425707211/"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_e8239cf6512326b0cb1f65d5"
+        },
+        {
+          "status": "new",
+          "development": "Le fonti del 7 novembre riferiscono che Pedro Alliana ha giurato come nuovo presidente del Paraguay mentre Santiago Peña affronta accuse penali nel contesto della crisi di Ueno Bank.",
+          "eventDate": "2026-11-07",
+          "evidence": "TGcom24 riferisce il giuramento di Alliana e la formalizzazione dei capi d’imputazione contro Peña; Euronews collega Peña agli arresti domiciliari e alla crisi della banca Ueno.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le fonti consultate convergono sul cambio al vertice e sulle accuse a Peña, pur con differenze di formulazione sulla sequenza istituzionale.",
+            "webUrls": [
+              "https://www.tgcom24.mediaset.it/mondo/paraguay-restituzione-fondi_118683129-202602k.shtml",
+              "https://it.euronews.com/2026/11/07/paraguay-destituito-il-presidente-santiago-pena-e-ai-domiciliari-per-il-crac-di-ueno-bank"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "3c4d38232c1dc510a059",
+            "second": "cca7a928631eb1faf28a"
+          },
+          "sourceIds": [
+            "3c4d38232c1dc510a059",
+            "cca7a928631eb1faf28a"
+          ],
+          "webUrls": [
+            "https://www.tgcom24.mediaset.it/mondo/paraguay-restituzione-fondi_118683129-202602k.shtml",
+            "https://it.euronews.com/2026/11/07/paraguay-destituito-il-presidente-santiago-pena-e-ai-domiciliari-per-il-crac-di-ueno-bank"
+          ],
+          "previousStoryKeys": [],
+          "storyId": "c_627bfe0d410a97ba0e34d308"
+        }
+      ],
+      "issues": [],
+      "passed": true
+    }
+  },
+  "rawAudit": {
+    "issues": [],
+    "checks": {
+      "title": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21"
+        ]
+      },
+      "description": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21",
+          "e10",
+          "e16",
+          "e4",
+          "e1",
+          "e18",
+          "e23",
+          "e25"
+        ]
+      },
+      "headline_0": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21",
+          "e24"
+        ]
+      },
+      "headline_1": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e10",
+          "e5"
+        ]
+      },
+      "headline_2": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e16",
+          "e22"
+        ]
+      },
+      "headline_3": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e0",
+          "e4"
+        ]
+      },
+      "headline_4": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e1",
+          "e7"
+        ]
+      },
+      "headline_5": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e18",
+          "e13"
+        ]
+      },
+      "headline_6": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e23",
+          "e17"
+        ]
+      },
+      "headline_7": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e25",
+          "e2"
+        ]
+      },
+      "context_0": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e19",
+          "e21"
+        ]
+      },
+      "change_0": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21",
+          "e24"
+        ]
+      },
+      "context_1": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e10",
+          "e5"
+        ]
+      },
+      "change_1": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e10"
+        ]
+      },
+      "context_2": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e16",
+          "e22"
+        ]
+      },
+      "change_2": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e16",
+          "e20"
+        ]
+      },
+      "context_3": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e0",
+          "e4"
+        ]
+      },
+      "change_3": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e4"
+        ]
+      },
+      "context_4": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e1",
+          "e7"
+        ]
+      },
+      "change_4": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e7"
+        ]
+      },
+      "context_5": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e18",
+          "e13"
+        ]
+      },
+      "change_5": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e18",
+          "e11"
+        ]
+      },
+      "context_6": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e23",
+          "e17"
+        ]
+      },
+      "context_7": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e25",
+          "e2"
+        ]
+      },
+      "change_7": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e25"
+        ]
+      },
+      "sentence_0": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21"
+        ]
+      },
+      "sentence_1": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21"
+        ]
+      },
+      "sentence_2": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21"
+        ]
+      },
+      "sentence_3": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21",
+          "e24"
+        ]
+      },
+      "sentence_4": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21",
+          "e19"
+        ]
+      },
+      "sentence_5": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e10",
+          "e5"
+        ]
+      },
+      "sentence_6": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e9",
+          "e3"
+        ]
+      },
+      "sentence_7": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e16",
+          "e22"
+        ]
+      },
+      "sentence_8": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e16",
+          "e20"
+        ]
+      },
+      "sentence_9": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e0",
+          "e4"
+        ]
+      },
+      "sentence_10": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e0",
+          "e4"
+        ]
+      },
+      "sentence_11": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e1",
+          "e7"
+        ]
+      },
+      "sentence_12": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e1",
+          "e12"
+        ]
+      },
+      "sentence_13": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e18",
+          "e13"
+        ]
+      },
+      "sentence_14": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e18"
+        ]
+      },
+      "sentence_15": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e23",
+          "e17"
+        ]
+      },
+      "sentence_16": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e25",
+          "e2"
+        ]
+      },
+      "sentence_17": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e25",
+          "e2"
+        ]
+      },
+      "sentence_18": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21"
+        ]
+      },
+      "sentence_19": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21"
+        ]
+      },
+      "sentence_20": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21"
+        ]
+      },
+      "sentence_21": {
+        "status": "supported",
+        "evidence": "",
+        "evidenceIds": [
+          "e21"
+        ]
+      }
+    },
+    "freshness": {
+      "checks": {
+        "c_9dd3c4d5cddc96f18016eea2": {
+          "status": "new",
+          "development": "Fonti dell’8 novembre confermano che Herzog ha annunciato l’intenzione di affidare a Eisenkot l’incarico, con conferimento previsto alle 17; il passaggio è presentato come imminente, non già completato.",
+          "eventDate": "2026-11-08",
+          "evidence": "Rai News dell’8 novembre parla di conferimento del mandato previsto alle 17 presso la residenza presidenziale; Tgcom24 riferisce l’intenzione di Herzog di affidare l’incarico a Eisenkot.",
+          "latest": {
+            "status": "current",
+            "evidence": "Il materiale più recente consultato continua a presentare il conferimento come previsto per oggi alle 17, non come già avvenuto.",
+            "webUrls": [
+              "e21"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "901ba25c9eb56b097629",
+            "second": "d89f189a104208d753c9"
+          },
+          "sourceIds": [
+            "901ba25c9eb56b097629",
+            "d89f189a104208d753c9",
+            "4890baa1e13bd07e3172"
+          ],
+          "webUrls": [
+            "e21"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_aeefcdd85d6ce408ba871631": {
+          "status": "new",
+          "development": "Le fonti del 7-8 novembre confermano sei morti nella sparatoria del 7 novembre a Cracovia e l’avvio di due giorni di lutto nazionale.",
+          "eventDate": "2026-11-07",
+          "evidence": "ANSA dell’8 novembre riferisce che sono iniziate due giornate di lutto nazionale; Adnkronos ed Euronews confermano il bilancio di sei morti nella sparatoria in piazza del Mercato.",
+          "latest": {
+            "status": "current",
+            "evidence": "L’aggiornamento ANSA dell’8 novembre mantiene come stato corrente il lutto nazionale già iniziato dopo la strage.",
+            "webUrls": [
+              "e10"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "b6d6e9793ab4ae9835c7",
+            "second": "645f5b987a2c038f19ac"
+          },
+          "sourceIds": [
+            "b6d6e9793ab4ae9835c7",
+            "645f5b987a2c038f19ac",
+            "68dd7461bfaf0f93a5ab",
+            "1d220cbe3dd2cf8c7580",
+            "15d89041752fe6b29718"
+          ],
+          "webUrls": [
+            "e5",
+            "e10",
+            "e3"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_ea293d652596771f0329cc02": {
+          "status": "new",
+          "development": "Il 7 novembre Trump ha annunciato di ordinare indagini contro i democratici, presentandole come risposta a presunte minacce contro dirigenti e donatori repubblicani; le accuse restano sue affermazioni.",
+          "eventDate": "2026-11-07",
+          "evidence": "Open e Repubblica riportano il messaggio di Trump; ANSA titola sull’ordine di indagini contro i democratici.",
+          "latest": {
+            "status": "current",
+            "evidence": "Il materiale più recente disponibile conferma lo stato della notizia come annuncio politico di Trump, senza prova nel dossier di atti formali del Dipartimento di Giustizia.",
+            "webUrls": [
+              "e20",
+              "e16"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "30314047151e2f553dfa",
+            "second": "598726067679372e45b0"
+          },
+          "sourceIds": [
+            "30314047151e2f553dfa",
+            "598726067679372e45b0",
+            "c6e1560240a2803645a1"
+          ],
+          "webUrls": [
+            "e20",
+            "e16"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_6cbe3306b145d0623491dcca": {
+          "status": "new",
+          "development": "Trump ha riferito nuovi attacchi limitati statunitensi del 6 novembre contro un sistema di difesa aerea iraniano e ha sostenuto che i negoziati con Teheran stiano facendo progressi.",
+          "eventDate": "2026-11-06",
+          "evidence": "AP e Euronews riportano entrambe che Trump ha detto che gli Stati Uniti hanno compiuto nuovi attacchi limitati contro un sistema di difesa aerea iraniano; Euronews aggiunge la sua valutazione di progressi nei negoziati.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le fonti consultate più recenti non mostrano una smentita del racconto di Trump; resta non confermato in modo indipendente il dettaglio operativo completo di danni o vittime.",
+            "webUrls": [
+              "e0",
+              "e4"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "a82efa90373a9b239ad3",
+            "second": "web_9c5a9be850a8958464c4597e"
+          },
+          "sourceIds": [
+            "a82efa90373a9b239ad3",
+            "web_9c5a9be850a8958464c4597e"
+          ],
+          "webUrls": [
+            "e0",
+            "e4"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_4df5ce6326723835ca9ec40d": {
+          "status": "new",
+          "development": "Il 7 novembre è emersa la denuncia di Tajani sulla diffusione dei suoi dati nel dark web; ANSA riferisce che indaga la procura di Roma.",
+          "eventDate": "2026-11-07",
+          "evidence": "Euronews riporta la denuncia del ministro; ANSA riferisce che la procura di Roma indaga e collega il caso a materiali attribuiti da resoconti a Noname057.",
+          "latest": {
+            "status": "current",
+            "evidence": "Nel materiale consultato non appare una smentita successiva; lo stato corrente resta quello di denuncia pubblica con indagine in corso.",
+            "webUrls": [
+              "e1"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "93197a82683df249f771",
+            "second": "8c99d4ea4a2a00b9e32e"
+          },
+          "sourceIds": [
+            "93197a82683df249f771",
+            "8c99d4ea4a2a00b9e32e",
+            "30a30803c0536559ce19"
+          ],
+          "webUrls": [
+            "e1"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_17fb854aa6195dfe545dba3a": {
+          "status": "new",
+          "development": "Dall’8 novembre le fonti consultate indicano la fine dello sconto temporaneo sul gasolio, senza proroga visibile in Gazzetta Ufficiale, con ritorno alle accise ordinarie.",
+          "eventDate": "2026-11-08",
+          "evidence": "Rai News dell’8 novembre e la Gazzetta Ufficiale consultata non mostrano una nuova proroga; il taglio valeva 4,9 centesimi al litro IVA compresa.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le verifiche più recenti sostengono che alla data dell’edizione non risulta una nuova proroga e quindi lo sconto è scaduto.",
+            "webUrls": [
+              "e18",
+              "e11"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "1db8afd1c9374da9a2c9",
+            "second": "0cd86ae575b7403ad503"
+          },
+          "sourceIds": [
+            "1db8afd1c9374da9a2c9",
+            "0cd86ae575b7403ad503",
+            "aa7fc940cf9a472f72ac",
+            "web_aa4c3330b3505c5ef033d348"
+          ],
+          "webUrls": [
+            "e11",
+            "e18"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_e8239cf6512326b0cb1f65d5": {
+          "status": "new",
+          "development": "Tra il 7 e l’8 novembre più resoconti descrivono piogge e allagamenti nei campi e nelle tende degli sfollati a Gaza.",
+          "eventDate": "2026-11-07",
+          "evidence": "Repubblica dell’8 novembre torna sulle inondazioni nelle tendopoli; altri due contributi del 7 novembre confermano a livello di titolo che i campi sono allagati.",
+          "latest": {
+            "status": "current",
+            "evidence": "Il pezzo più recente consultato, pubblicato l’8 novembre, presenta l’episodio come in corso e ancora rilevante.",
+            "webUrls": [
+              "e23"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "3b4b3eb0fa076ea12218",
+            "second": "a3718ae820d6088db47e"
+          },
+          "sourceIds": [
+            "3b4b3eb0fa076ea12218",
+            "a3718ae820d6088db47e",
+            "0969abf34681395eaf9f"
+          ],
+          "webUrls": [
+            "e23"
+          ],
+          "previousStoryKeys": []
+        },
+        "c_627bfe0d410a97ba0e34d308": {
+          "status": "new",
+          "development": "Le fonti del 7 novembre riferiscono che Pedro Alliana ha giurato come nuovo presidente del Paraguay mentre Santiago Peña affronta accuse penali nel contesto della crisi di Ueno Bank.",
+          "eventDate": "2026-11-07",
+          "evidence": "TGcom24 riferisce il giuramento di Alliana e la formalizzazione dei capi d’imputazione contro Peña; Euronews collega Peña agli arresti domiciliari e alla crisi della banca Ueno.",
+          "latest": {
+            "status": "current",
+            "evidence": "Le fonti consultate convergono sul cambio al vertice e sulle accuse a Peña, pur con differenze di formulazione sulla sequenza istituzionale.",
+            "webUrls": [
+              "e25",
+              "e2"
+            ],
+            "supersededText": "",
+            "replacementText": ""
+          },
+          "sourcePair": {
+            "first": "3c4d38232c1dc510a059",
+            "second": "cca7a928631eb1faf28a"
+          },
+          "sourceIds": [
+            "3c4d38232c1dc510a059",
+            "cca7a928631eb1faf28a"
+          ],
+          "webUrls": [
+            "e25",
+            "e2"
+          ],
+          "previousStoryKeys": []
+        }
+      }
+    },
+    "researchRequired": []
+  },
+  "scriptReview": {
+    "scriptSha256": "4be546459492482e1851567b046efc85095dd533ef700a28f6fae20a043a16fd",
+    "passed": true,
+    "issues": [],
+    "summary": "Letti integralmente tutti i 22 elementi forniti. Nessun problema bloccante di comprensione o imparzialità; due suggerimenti per rendere il racconto più scorrevole, preservando tono, intenzioni e intensità.",
+    "advisories": [
+      "La costruzione «ha annunciato […] di ordinare» è poco naturale nel parlato. Preferire «Il 7 novembre Donald Trump ha annunciato un ordine al Dipartimento di Giustizia per indagare sui democratici», mantenendo la successiva distinzione dall’avvio effettivo dei procedimenti.",
+      "La frase conclusiva ripete la condizione già descritta, senza aggiungere conseguenze concrete o una qualificazione. Si può eliminarla e chiudere sulla precisazione relativa alle cifre."
+    ]
+  }
+}

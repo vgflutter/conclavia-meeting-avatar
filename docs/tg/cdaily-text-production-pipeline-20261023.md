@@ -1,5 +1,20 @@
 # CDaily — copione, score espressivo e doppio controllo prima dei media
 
+> **14 novembre — contratto corrente:** la corroborazione esistente conserva le
+> evidenze discordanti; writer corrente → unica revisione con edit locali delle
+> attribuzioni → A/B sullo stesso hash. B distingue perdite della revisione e
+> lacune già presenti nel writer, dirette al recupero ordinario. Nessuna nuova
+> chiamata o agente. Il diagramma storico sotto descrive il flusso antecedente;
+> [integrazione e prova reale attuale](cdaily-independent-editorial-20261113.md).
+
+> **9 novembre 2026 — integrazione produttiva:** per `italia-events-v3` il selettore è seguito da una chiamata Sol low di arricchimento sul catalogo completo, prima della normale ricerca/corroborazione. Candidate e priorità originali restano congelate; ogni aggiunta è ancora una proposta da verificare. Legacy, modelli degli altri componenti, budget, scheduler e gate sono preservati. Questa decisione supera le precedenti indicazioni sulla sola chiamata di selezione, non i controlli fattuali. Contratto, prova reale, limiti e rollback nella [guida rapida](cdaily-quick-start.md).
+
+
+> **Decisione corrente del 7 novembre — massimo otto, durata naturale:** per `italia-events-v3` la selezione giudica rilevanza e valore informativo nella chiamata esistente, senza riempire un obiettivo di 14 candidate. Il bacino tecnico resta più ampio (fino a 18) per prove e riserve; solo candidate che meritano realmente copertura vanno proposte, senza soglie arbitrarie di punteggio. Dopo la corroborazione, `applySourceEditorReview` conserva al massimo le otto prioritarie e mantiene le altre come riserve complete. Cinque notizie valide restano cinque: nessun minimo editoriale o riempimento fino a otto. Eliminati il taglio a 280 secondi e le allocazioni `coverageSeconds` dalle nuove richieste; i campi storici restano leggibili. Il writer sviluppa la scaletta consolidata, con spazio proporzionato alle prove utili e senza target di 650–720/700 parole o cinque minuti. Restano i tetti tecnici di sicurezza già esistenti (master almeno 1 minuto e sotto 10, massimo 1350 parole), A/B sul medesimo hash, recupero, modelli, budget e revisione video finale. Nessuna nuova fase o chiamata. Le indicazioni storiche incompatibili riportate sotto sono superate da questa decisione.
+
+
+> **Contratto vocale permanente aggiornato il 7 novembre:** il writer restituisce `voice: {tone, pace}` per ogni nuovo segmento del corpo, oltre al mood visivo e all’intento. La stessa chiamata determina tono e fraseggio; validazione, patch, salvataggi e hash conservano questi valori, trasmessi ad Alex 2 tramite i tag esistenti. Le direttive non sono pronunciate. Nessun nuovo agente o passaggio; score storici, cache e sigle fisse non migrati. [Contratto, prove offline e limiti di ascolto](cdaily-voice-direction.md#contratto-produttivo-aggiornato--7-novembre-2026).
+
 > **Aggiornamento del 25 ottobre — decisione corrente:** [testo prima del video, limite sotto dieci minuti e verifica manuale configurabile](cdaily-editorial-standard-20261025.md). Il Mac parte alle 07:30. Nel percorso completo (`productionMode: full`), `textReviewMode: manual` aggiunge l’OK esplicito dell’utente dopo AI A/B e prima della voce; `ai` prosegue automaticamente dopo gli stessi controlli. La verifica manuale è attualmente attiva. `productionMode: editorial` resta un arresto tecnico separato. Work distribuisce solo un pacchetto effettivamente approvato e rilasciato sul sito.
 
 

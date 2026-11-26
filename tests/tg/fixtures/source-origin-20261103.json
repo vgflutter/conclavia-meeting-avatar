@@ -1,0 +1,295 @@
+{
+  "provenance": {
+    "jobId": "1e28b7ded3e12168bb91743e",
+    "clock": "2026-11-03T05:27:52.508Z",
+    "projection": "One actual candidate, exact original RSS, retrieved metadata and raw corroborator decision. Raw web output omitted: sourceReviewContract does not read it. No invented provider verdict.",
+    "sourceFiles": [
+      {
+        "path": ".tg-artifacts/private-editorial/2026-11-03/1e28b7ded3e12168bb91743e/provider-trace/1793683672515-tg_research_corroboration-2ad1c39d-b6dc-43be-9809-ae8aaac51f28.request.json",
+        "sha256": "ceeadd5b898c8270cc7c754b0925b9e6bce2bb1e33f4936ef38400b6923d5f3c"
+      },
+      {
+        "path": ".tg-artifacts/private-editorial/2026-11-03/1e28b7ded3e12168bb91743e/provider-trace/1793683672515-tg_research_corroboration-2ad1c39d-b6dc-43be-9809-ae8aaac51f28.response.json",
+        "sha256": "6a8b994531a255d19b81a39f598f9eadf4502ac628d91039627078c0578840b9"
+      },
+      {
+        "path": ".tg-artifacts/private-editorial/2026-11-03/1e28b7ded3e12168bb91743e/research.json",
+        "sha256": "7689e7cd9469e19346c6907f5bc7d3a86c44bd5d37a38563557d200359d67cf8"
+      },
+      {
+        "path": ".tg-artifacts/private-editorial/2026-11-03/1e28b7ded3e12168bb91743e/session.json",
+        "sha256": "d78a911fa6ab172e09bd4e3f08f63dce81fefbfca2457d7149b5493a260da5e6"
+      }
+    ]
+  },
+  "product": {
+    "edition": "it",
+    "name": "Conclavia Daily · Italia",
+    "language": "it",
+    "seconds": 300,
+    "presenters": 1,
+    "editorialProfile": "italia-events-v3",
+    "textReviewMode": "manual",
+    "siteFirst": true,
+    "productionMode": "full",
+    "productionStandard": "cdaily-v1",
+    "productionTime": "06:45",
+    "publicationDriver": "chatgpt-work",
+    "publishTime": "08:15",
+    "timezone": "Europe/Rome",
+    "enabled": true,
+    "automatic": true,
+    "platforms": [
+      "youtube",
+      "instagram",
+      "tiktok",
+      "spotify"
+    ]
+  },
+  "research": {
+    "sources": [
+      {
+        "id": "51492201bc1e6eac62b3",
+        "url": "https://www.ilmessaggero.it/mondo/elezioni_midterm_sondaggi_oggi_democratici_trump_ultime_notizie_usa-9864834.html",
+        "publisher": "Il Messaggero",
+        "title": "Elezioni Midterm, Usa oggi alle urne: dem favoriti, affluenza verso il record. Trump non molla: �Abbiamo fatto cose incredibili�",
+        "evidence": "L?America va alle urne per il verdetto di met� mandato su Donald Trump, e il paradosso � che l?uomo che domina queste elezioni sulla scheda non c?�. Ci sono...",
+        "publishedAt": "2026-11-02T23:29:01.000Z",
+        "independentGroup": "ilmessaggero.it"
+      },
+      {
+        "id": "f76aa975ef24f7cd8c6a",
+        "url": "https://www.open.online/2026/11/03/midterm-2026-ultimo-appello-trump-jihadisti-comunisti/",
+        "publisher": "Open",
+        "title": "Midterm Usa, l&#8217;ultimo appello di Trump: «Votate e fermiamo comunisti e jihadisti»",
+        "evidence": "Il comizio del presidente statunitense dal Lincoln Memorial. I sondaggi premiano i dem alle elezioni di metà mandato: al Senato rischio di un pesante «tsunami blu» L'articolo Midterm Usa, l&#8217;ultimo appello di Trump: «Votate e fermiamo comunisti e jihadisti» proviene da Open.",
+        "publishedAt": "2026-11-02T23:07:51.000Z",
+        "independentGroup": "open.online"
+      },
+      {
+        "id": "e85b20c871a043d1225c",
+        "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/03/corte-suprema-usa-boccia-richiesta-trump-su-blocco-20.000-voti-in-california_7b600cfe-d6e8-49eb-8f32-cca7fde2a7e6.html",
+        "publisher": "ANSA",
+        "title": "Corte Suprema Usa boccia richiesta Trump su blocco 20.000 voti in California",
+        "evidence": "Si ipotizzava schede fossero state consegnate a cittadini non americani",
+        "publishedAt": "2026-11-02T23:44:49.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "6a2f3e7a3a6231f4cc3d",
+        "url": "https://www.repubblica.it/esteri/2026/11/03/news/corte_suprema_boccia_trump_voti_california-425695130/",
+        "publisher": "la Repubblica",
+        "title": "Midterm Usa, la Corte suprema boccia la richiesta di Trump di bloccare 20mila voti in California",
+        "evidence": "L’amministrazione guidata dal tycoon aveva ipotizzato che le schede per corrispondenza fossero state consegnate a persone non in possesso della cittadinanza americana",
+        "publishedAt": "2026-11-02T23:37:06.000Z",
+        "independentGroup": "repubblica.it"
+      },
+      {
+        "id": "ff127b885c9d00f5a55e",
+        "url": "https://www.rainews.it/video/2026/11/elezioni-midterm-usa-si-rinnovano-tutti-i-435-seggi-della-camera-e-un-terzo-del-senato-f69a6cd5-6b24-470a-b0a1-2b09a9f89632.html",
+        "publisher": "Rai News",
+        "title": "Elezioni midterm: si rinnovano tutti i 435 seggi della Camera e un terzo del Senato",
+        "evidence": "Oltre al Congresso, in 36 Stati si voterà per eleggere il governatore",
+        "publishedAt": "2026-11-02T20:57:00.000Z",
+        "independentGroup": "rai"
+      },
+      {
+        "id": "8522d5d5370d9efc5248",
+        "url": "https://www.quotidiano.net/esteri/midterm-gli-ultimi-sondaggi-avanza-londa-blu-dei-democratici-ma-sara-battaglia-stato-per-stato-udbggksu",
+        "publisher": "Quotidiano Nazionale",
+        "title": "Midterm, gli ultimi sondaggi: avanza “l&#x27;onda blu” dei democratici ma sarà battaglia Stato per Stato",
+        "evidence": "Le ultime rivelazioni mostrano un’avanzata dei candidati anti-Trump. Talarico ed El-Sayed avanti in Texas e Michigan. Ma le rilevazioni in passato non sono sempre state affidabili",
+        "publishedAt": "2026-11-02T17:53:47.000Z",
+        "independentGroup": "quotidiano.net"
+      }
+    ],
+    "stories": [
+      {
+        "coverageSeconds": 45,
+        "selectionReason": "Evento globale di massima rilevanza politica e internazionale, con ricadute anche economiche e diplomatiche.",
+        "id": "c_4500404ccd447c7875d40125",
+        "headline": "Midterm negli USA: il voto su Trump entra nelle ore decisive",
+        "category": "world",
+        "importance": 95,
+        "changedSinceYesterday": "Il voto è in corso e i sondaggi finali restano favorevoli ai democratici, ma con esiti ancora aperti Stato per Stato.",
+        "whyItMatters": "Il risultato può cambiare i rapporti di forza a Washington e influire su politica estera, economia e conflitti internazionali seguiti anche in Italia.",
+        "uncertainty": "Restano incerti sia l’affluenza finale sia la distribuzione dei seggi; i numeri definitivi non sono ancora disponibili.",
+        "sourceIds": [
+          "51492201bc1e6eac62b3",
+          "f76aa975ef24f7cd8c6a",
+          "e85b20c871a043d1225c",
+          "6a2f3e7a3a6231f4cc3d",
+          "ff127b885c9d00f5a55e",
+          "8522d5d5370d9efc5248"
+        ],
+        "facts": [
+          {
+            "text": "Si vota per tutti i 435 seggi della Camera e per un terzo del Senato.",
+            "sourceIds": [
+              "ff127b885c9d00f5a55e",
+              "51492201bc1e6eac62b3"
+            ]
+          },
+          {
+            "text": "Trump ha chiuso la campagna con appelli molto polarizzanti, mentre i democratici sono dati in vantaggio in diversi Stati chiave.",
+            "sourceIds": [
+              "f76aa975ef24f7cd8c6a",
+              "8522d5d5370d9efc5248"
+            ]
+          },
+          {
+            "text": "La Corte suprema ha respinto una richiesta di Trump sui voti in California.",
+            "sourceIds": [
+              "6a2f3e7a3a6231f4cc3d",
+              "e85b20c871a043d1225c"
+            ]
+          }
+        ]
+      }
+    ],
+    "collectedAt": "2026-11-03T05:27:21.618Z",
+    "searchCalls": 1,
+    "warnings": []
+  },
+  "evidence": {
+    "data": [
+      {
+        "storyId": "c_4500404ccd447c7875d40125",
+        "brief": "Evidenza consultata: il materiale fornito già supporta che il 3 novembre 2026 si vota per tutti i 435 seggi della Camera e per un terzo del Senato, e che alla vigilia del voto i sondaggi davano i democratici avanti in diversi Stati chiave. Lo confermano ANSA e Repubblica, che aggiungono il dettaglio cronologico che il voto riguarda le elezioni di midterm del 3 novembre e che, secondo le ultime rilevazioni riportate, i dem erano favoriti alla Camera e in vantaggio o competitivi in più sfide decisive del Senato. Il pezzo di Repubblica sul comizio di Trump documenta anche il tono polarizzante degli appelli finali, con definizioni come “comunisti e jihadisti”, ma questo è un resoconto del discorso e non prova da solo l’esito elettorale. Sul punto della Corte suprema, la notizia è corroborata: Repubblica riporta che la Corte ha respinto in serata la richiesta di Trump di accantonare 20.000 schede in California; ANSA conferma la bocciatura, ma la pagina accessibile non mostra il corpo dell’articolo oltre il titolo, quindi l’evidenza dettagliata resta limitata. Rimane non verificata con questa tornata di fonti la parte “il voto è in corso” in senso operativo e soprattutto la distribuzione finale dei seggi: i numeri definitivi non sono ancora presenti nelle fonti consultate, quindi quel passaggio resta pendente/unverificato.",
+        "sources": [
+          {
+            "url": "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/2026/11/01/la-mappa-del-voto-in-america-e-i-numeri-delle-midterm_2a4c82a9-7f03-4f9e-9f25-ce430e14b0d4.html",
+            "title": "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/2026/11/01/la-mappa-del-voto-in-america-e-i-numeri-delle-midterm_2a4c82a9-7f03-4f9e-9f25-ce430e14b0d4.html",
+            "publisher": "ANSA",
+            "publishedAt": "2026-11-01T16:10:00Z",
+            "independentGroup": "ansa.it",
+            "evidence": "Tutti i 435 distretti vanno al voto... Nell'election day del 3 novembre gli americani di 36 Stati Usa sono chiamati ad eleggere anche il loro governatore... Le ultime rilevazioni indicano una vittoria dei democratici alla Camera, mentre per il Senato la battaglia è più aperta, ma anche qui i dem... appaiono in vantaggio."
+          },
+          {
+            "url": "https://www.repubblica.it/esteri/2026/11/03/news/trump_midterm_cominizio_washington_comunisti_jihadisti-425694947/amp/",
+            "title": "https://www.repubblica.it/esteri/2026/11/03/news/trump_midterm_cominizio_washington_comunisti_jihadisti-425694947/amp/",
+            "publisher": "la Repubblica",
+            "publishedAt": "2026-11-03T01:00:00Z",
+            "independentGroup": "repubblica.it",
+            "evidence": "la Casa Bianca come il comizio conclusivo della campagna elettorale... Il Partito democratico ha nominato la lista di candidati più estremisti e pericolosi della storia americana, jihadisti, comunisti."
+          }
+        ],
+        "retrievedAt": "2026-11-03T05:27:29.694Z"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/2026/11/01/la-mappa-del-voto-in-america-e-i-numeri-delle-midterm_2a4c82a9-7f03-4f9e-9f25-ce430e14b0d4.html",
+        "title": "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/2026/11/01/la-mappa-del-voto-in-america-e-i-numeri-delle-midterm_2a4c82a9-7f03-4f9e-9f25-ce430e14b0d4.html",
+        "publisher": "ANSA",
+        "publishedAt": "2026-11-01T16:10:00Z",
+        "independentGroup": "ansa.it",
+        "evidence": "Tutti i 435 distretti vanno al voto... Nell'election day del 3 novembre gli americani di 36 Stati Usa sono chiamati ad eleggere anche il loro governatore... Le ultime rilevazioni indicano una vittoria dei democratici alla Camera, mentre per il Senato la battaglia è più aperta, ma anche qui i dem... appaiono in vantaggio."
+      },
+      {
+        "url": "https://www.repubblica.it/esteri/2026/11/03/news/trump_midterm_cominizio_washington_comunisti_jihadisti-425694947/amp/",
+        "title": "https://www.repubblica.it/esteri/2026/11/03/news/trump_midterm_cominizio_washington_comunisti_jihadisti-425694947/amp/",
+        "publisher": "la Repubblica",
+        "publishedAt": "2026-11-03T01:00:00Z",
+        "independentGroup": "repubblica.it",
+        "evidence": "la Casa Bianca come il comizio conclusivo della campagna elettorale... Il Partito democratico ha nominato la lista di candidati più estremisti e pericolosi della storia americana, jihadisti, comunisti."
+      }
+    ],
+    "webByStory": {
+      "c_4500404ccd447c7875d40125": [
+        "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/2026/11/01/la-mappa-del-voto-in-america-e-i-numeri-delle-midterm_2a4c82a9-7f03-4f9e-9f25-ce430e14b0d4.html",
+        "https://www.repubblica.it/esteri/2026/11/03/news/trump_midterm_cominizio_washington_comunisti_jihadisti-425694947/amp/"
+      ]
+    }
+  },
+  "response": {
+    "checks": {
+      "c_4500404ccd447c7875d40125": {
+        "decision": "admit",
+        "scope": "major-world",
+        "reason": "",
+        "evidenceRefs": [
+          6,
+          7,
+          5
+        ]
+      }
+    }
+  },
+  "references": {
+    "0": {
+      "url": "https://www.rainews.it/video/2026/11/elezioni-midterm-usa-si-rinnovano-tutti-i-435-seggi-della-camera-e-un-terzo-del-senato-f69a6cd5-6b24-470a-b0a1-2b09a9f89632.html",
+      "title": "Elezioni midterm: si rinnovano tutti i 435 seggi della Camera e un terzo del Senato",
+      "group": "rai",
+      "publishedAt": "2026-11-02T20:57:00.000Z",
+      "excerpt": "Oltre al Congresso, in 36 Stati si voterà per eleggere il governatore"
+    },
+    "1": {
+      "url": "https://www.ilmessaggero.it/mondo/elezioni_midterm_sondaggi_oggi_democratici_trump_ultime_notizie_usa-9864834.html",
+      "title": "Elezioni Midterm, Usa oggi alle urne: dem favoriti, affluenza verso il record. Trump non molla: �Abbiamo fatto cose incredibili�",
+      "group": "ilmessaggero.it",
+      "publishedAt": "2026-11-02T23:29:01.000Z",
+      "excerpt": "L?America va alle urne per il verdetto di met� mandato su Donald Trump, e il paradosso � che l?uomo che domina queste elezioni sulla scheda non c?�. Ci sono..."
+    },
+    "2": {
+      "url": "https://www.open.online/2026/11/03/midterm-2026-ultimo-appello-trump-jihadisti-comunisti/",
+      "title": "Midterm Usa, l&#8217;ultimo appello di Trump: «Votate e fermiamo comunisti e jihadisti»",
+      "group": "open.online",
+      "publishedAt": "2026-11-02T23:07:51.000Z",
+      "excerpt": "Il comizio del presidente statunitense dal Lincoln Memorial. I sondaggi premiano i dem alle elezioni di metà mandato: al Senato rischio di un pesante «tsunami blu» L'articolo Midterm Usa, l&#8217;ultimo appello di Trump: «Votate e fermiamo comunisti e jihadisti» proviene da Open."
+    },
+    "3": {
+      "url": "https://www.quotidiano.net/esteri/midterm-gli-ultimi-sondaggi-avanza-londa-blu-dei-democratici-ma-sara-battaglia-stato-per-stato-udbggksu",
+      "title": "Midterm, gli ultimi sondaggi: avanza “l&#x27;onda blu” dei democratici ma sarà battaglia Stato per Stato",
+      "group": "quotidiano.net",
+      "publishedAt": "2026-11-02T17:53:47.000Z",
+      "excerpt": "Le ultime rivelazioni mostrano un’avanzata dei candidati anti-Trump. Talarico ed El-Sayed avanti in Texas e Michigan. Ma le rilevazioni in passato non sono sempre state affidabili"
+    },
+    "4": {
+      "url": "https://www.repubblica.it/esteri/2026/11/03/news/corte_suprema_boccia_trump_voti_california-425695130/",
+      "title": "Midterm Usa, la Corte suprema boccia la richiesta di Trump di bloccare 20mila voti in California",
+      "group": "repubblica.it",
+      "publishedAt": "2026-11-02T23:37:06.000Z",
+      "excerpt": "L’amministrazione guidata dal tycoon aveva ipotizzato che le schede per corrispondenza fossero state consegnate a persone non in possesso della cittadinanza americana"
+    },
+    "5": {
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/03/corte-suprema-usa-boccia-richiesta-trump-su-blocco-20.000-voti-in-california_7b600cfe-d6e8-49eb-8f32-cca7fde2a7e6.html",
+      "title": "Corte Suprema Usa boccia richiesta Trump su blocco 20.000 voti in California",
+      "group": "ansa",
+      "publishedAt": "2026-11-02T23:44:49.000Z",
+      "excerpt": "Si ipotizzava schede fossero state consegnate a cittadini non americani"
+    },
+    "6": {
+      "url": "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/2026/11/01/la-mappa-del-voto-in-america-e-i-numeri-delle-midterm_2a4c82a9-7f03-4f9e-9f25-ce430e14b0d4.html",
+      "title": "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/2026/11/01/la-mappa-del-voto-in-america-e-i-numeri-delle-midterm_2a4c82a9-7f03-4f9e-9f25-ce430e14b0d4.html",
+      "group": "ansa",
+      "publishedAt": "2026-11-01T16:10:00Z",
+      "excerpt": "Tutti i 435 distretti vanno al voto... Nell'election day del 3 novembre gli americani di 36 Stati Usa sono chiamati ad eleggere anche il loro governatore... Le ultime rilevazioni indicano una vittoria dei democratici alla Camera, mentre per il Senato la battaglia è più aperta, ma anche qui i dem... appaiono in vantaggio.",
+      "publicationEvidence": "Tutti i 435 distretti vanno al voto... Nell'election day del 3 novembre gli americani di 36 Stati Usa sono chiamati ad eleggere anche il loro governatore... Le ultime rilevazioni indicano una vittoria dei democratici alla Camera, mentre per il Senato la battaglia è più aperta, ma anche qui i dem... appaiono in vantaggio.",
+      "originalPublisher": "ansa.it"
+    },
+    "7": {
+      "url": "https://www.repubblica.it/esteri/2026/11/03/news/trump_midterm_cominizio_washington_comunisti_jihadisti-425694947/amp/",
+      "title": "https://www.repubblica.it/esteri/2026/11/03/news/trump_midterm_cominizio_washington_comunisti_jihadisti-425694947/amp/",
+      "group": "repubblica.it",
+      "publishedAt": "2026-11-03T01:00:00Z",
+      "excerpt": "la Casa Bianca come il comizio conclusivo della campagna elettorale... Il Partito democratico ha nominato la lista di candidati più estremisti e pericolosi della storia americana, jihadisti, comunisti.",
+      "publicationEvidence": "la Casa Bianca come il comizio conclusivo della campagna elettorale... Il Partito democratico ha nominato la lista di candidati più estremisti e pericolosi della storia americana, jihadisti, comunisti.",
+      "originalPublisher": "repubblica.it"
+    }
+  },
+  "beforeCheck": {
+    "coreSupported": false,
+    "coherentSources": false,
+    "fresh": true,
+    "italyFocus": false,
+    "scope": "major-world",
+    "decisionReason": "corroboration",
+    "reason": "Ammissione non validabile: 1 origini citate con pubblicazione verificabile (ansa), 6 disponibili. Citazioni insufficienti, non prova di falsità; nessuna fonte aggiunta automaticamente.",
+    "sourceUrls": [
+      "https://www.ansa.it/sito/notizie/mondo/speciali/usa-midterm-2026/2026/11/01/la-mappa-del-voto-in-america-e-i-numeri-delle-midterm_2a4c82a9-7f03-4f9e-9f25-ce430e14b0d4.html",
+      "https://www.repubblica.it/esteri/2026/11/03/news/trump_midterm_cominizio_washington_comunisti_jihadisti-425694947/amp/",
+      "https://www.ansa.it/sito/notizie/topnews/2026/11/03/corte-suprema-usa-boccia-richiesta-trump-su-blocco-20.000-voti-in-california_7b600cfe-d6e8-49eb-8f32-cca7fde2a7e6.html"
+    ]
+  }
+}

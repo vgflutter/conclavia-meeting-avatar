@@ -1,5 +1,13 @@
 # CDaily: flusso editoriale e produzione giornaliera
 
+> **9 novembre 2026 — integrazione produttiva:** per `italia-events-v3` il selettore è seguito da una chiamata Sol low di arricchimento sul catalogo completo, prima della normale ricerca/corroborazione. Candidate e priorità originali restano congelate; ogni aggiunta è ancora una proposta da verificare. Legacy, modelli degli altri componenti, budget, scheduler e gate sono preservati. Questa decisione supera le precedenti indicazioni sulla sola chiamata di selezione, non i controlli fattuali. Contratto, prova reale, limiti e rollback nella [guida rapida](cdaily-quick-start.md).
+
+
+> **8 novembre 2026 — fonti e recupero:** ammissione del fatto centrale con due origini indipendenti pertinenti pubblicate entro 72 ore, senza requisito aggiuntivo di una fonte entro 24 ore. Il controllo dello stato attuale e le ricevute 5/30 minuti restano obbligatori. Prima del writer, una candidata fuori finestra viene gestita localmente con le riserve già corroborate; copertura insufficiente e problemi globali restano bloccanti. Nessun confronto obbligatorio con le edizioni precedenti. I vecchi giudizi non vengono convertiti in approvazioni. [Compatibilità e regressioni](cdaily-source-window-20261108.md).
+
+
+> **Voce — decisione permanente del 6 novembre:** la sintesi dello stesso score segue la [direzione vocale di Alex 2](cdaily-voice-direction.md): mood nell’intonazione, intensità nell’accento e funzione narrativa nel fraseggio. Anche una scaletta tutta in `attention` richiede una resa partecipe. La direzione è implementata e la prova audio è conservata; il beneficio all’ascolto e la resa sulla puntata completa restano da confermare. Non è una nuova fase o un criterio bloccante sulle parole, non cambia A/B e non richiede chiamate aggiuntive a ogni edizione; il controllo sul testo non certifica l’audio.
+
 **Aggiornamento implementato il 23 ottobre:** [pipeline del testo e dello score con doppio controllo AI](cdaily-text-production-pipeline-20261023.md), catalogo di 14 feed, data nel saluto automatico e contatori persistenti per le due riscritture. Questo aggiornamento supera le precedenti indicazioni che segnavano il revisore B o i contatori come mancanti; la filiera reale completa resta da collaudare.
 Per una nuova edizione, lo [standard di produzione approvato il 23 ottobre](cdaily-production-standard.md) fissa l'identità da riusare e raccoglie le indicazioni dell'utente. I piloti precedenti sono archivio: non sono template di grafica, voce, apertura o selezione per una nuova uscita.
 

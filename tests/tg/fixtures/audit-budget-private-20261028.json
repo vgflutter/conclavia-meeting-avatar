@@ -1,0 +1,2925 @@
+{
+  "provenance": {
+    "jobId": "452ccba568b0747a0479d482",
+    "sessionSha256": "06b29e1600099a8505a934ed778682adca20535e142b1163639a7537252217d6",
+    "providerJournalSha256": "e881cb6e899e3de932c77af9cfb2bb36255f97c67d237f1a331148eb34833b06",
+    "note": "Read-only capture. Research briefs preserved; final A verification briefs and completed B response were not persisted by the old runner."
+  },
+  "job": {
+    "id": "452ccba568b0747a0479d482",
+    "date": "2026-10-28",
+    "edition": "it",
+    "product": {
+      "edition": "it",
+      "name": "Conclavia Daily · Italia",
+      "language": "it",
+      "seconds": 300,
+      "presenters": 1,
+      "editorialProfile": "italia-morning-v2",
+      "textReviewMode": "manual",
+      "siteFirst": true,
+      "productionMode": "full",
+      "productionStandard": "cdaily-v1",
+      "productionTime": "06:45",
+      "publicationDriver": "chatgpt-work",
+      "publishTime": "08:15",
+      "timezone": "Europe/Rome",
+      "enabled": true,
+      "automatic": true,
+      "platforms": [
+        "youtube",
+        "instagram",
+        "tiktok",
+        "spotify"
+      ]
+    },
+    "state": "failed",
+    "assets": [],
+    "issues": [
+      "Budget tecnico editoriale raggiunto: 32/80 richieste, 805995/800000 input, 72163/150000 output noti; nessun nuovo invio"
+    ],
+    "events": [
+      {
+        "at": "2026-10-28T13:35:35.705Z",
+        "stage": "researching",
+        "detail": "Ricerca live, fonti indipendenti e confronto con la settimana"
+      },
+      {
+        "at": "2026-10-28T13:35:35.706Z",
+        "stage": "researching",
+        "detail": "Ricerca 1/3: 0 notizie valide conservate, ne mancano 6"
+      },
+      {
+        "at": "2026-10-28T13:35:41.982Z",
+        "stage": "researching",
+        "detail": "Ricerca 1: catalogo e parametri congelati prima della chiamata; ripresa tecnica sullo stesso giro"
+      },
+      {
+        "at": "2026-10-28T13:37:21.476Z",
+        "stage": "researching",
+        "detail": "Ricerca 1: candidate salvate prima della corroborazione"
+      },
+      {
+        "at": "2026-10-28T13:40:38.749Z",
+        "stage": "researching",
+        "detail": "Copertura raggiunta: 8 notizie; proseguono scrittura e controlli A/B"
+      },
+      {
+        "at": "2026-10-28T13:40:38.752Z",
+        "stage": "writing",
+        "detail": "Fonti raccolte e notizie ordinate per rilevanza"
+      },
+      {
+        "at": "2026-10-28T13:42:16.157Z",
+        "stage": "verifying",
+        "detail": "Copione con fonti e mood per ogni frase"
+      },
+      {
+        "at": "2026-10-28T13:46:23.077Z",
+        "stage": "failed",
+        "detail": "Budget tecnico editoriale raggiunto: 32/80 richieste, 805995/800000 input, 72163/150000 output noti; nessun nuovo invio"
+      }
+    ],
+    "attempts": 1,
+    "editorialRepairs": 0,
+    "durationRepairs": 0,
+    "revision": 8,
+    "createdAt": "2026-10-28T13:35:34.144Z",
+    "updatedAt": "2026-10-28T13:46:23.077Z",
+    "privateEditorial": {
+      "kind": "private-editorial",
+      "publicationEligible": false,
+      "startedAt": "2026-10-28T13:35:34.144Z",
+      "deadline": "2026-10-28T15:35:34.144Z"
+    },
+    "research": {
+      "selectionReport": {
+        "version": 1,
+        "acquisition": {
+          "rawItems": 1197,
+          "limitDropped": 65,
+          "filteredItems": 122,
+          "urlDuplicates": 11,
+          "collectedAt": "2026-10-28T13:35:35.707Z",
+          "feeds": [
+            {
+              "parse": {
+                "rawItems": 10,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "ansa",
+              "publisher": "ANSA",
+              "group": "ansa",
+              "status": "ok",
+              "articles": 10,
+              "within24Hours": 10,
+              "within36Hours": 10
+            },
+            {
+              "parse": {
+                "rawItems": 40,
+                "limitDropped": 0,
+                "filteredItems": 2
+              },
+              "id": "rai",
+              "publisher": "Rai News",
+              "group": "rai",
+              "status": "ok",
+              "articles": 38,
+              "within24Hours": 38,
+              "within36Hours": 38
+            },
+            {
+              "parse": {
+                "rawItems": 50,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "euronews-it",
+              "publisher": "Euronews Italia",
+              "group": "euronews",
+              "status": "ok",
+              "articles": 50,
+              "within24Hours": 50,
+              "within36Hours": 50
+            },
+            {
+              "parse": {
+                "rawItems": 12,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "adnkronos",
+              "publisher": "Adnkronos",
+              "group": "adnkronos",
+              "status": "ok",
+              "articles": 12,
+              "within24Hours": 12,
+              "within36Hours": 12
+            },
+            {
+              "parse": {
+                "rawItems": 20,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "agi",
+              "publisher": "AGI",
+              "group": "agi",
+              "status": "ok",
+              "articles": 20,
+              "within24Hours": 7,
+              "within36Hours": 8
+            },
+            {
+              "parse": {
+                "rawItems": 12,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "sole24ore-it",
+              "publisher": "Il Sole 24 Ore",
+              "group": "ilsole24ore.com",
+              "status": "ok",
+              "articles": 12,
+              "within24Hours": 10,
+              "within36Hours": 12
+            },
+            {
+              "parse": {
+                "rawItems": 10,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "istat",
+              "publisher": "Istat",
+              "group": "istat.it",
+              "status": "ok",
+              "articles": 10,
+              "within24Hours": 4,
+              "within36Hours": 6
+            },
+            {
+              "parse": {
+                "rawItems": 29,
+                "limitDropped": 0,
+                "filteredItems": 2
+              },
+              "id": "ansa-home",
+              "publisher": "ANSA",
+              "group": "ansa",
+              "status": "ok",
+              "articles": 27,
+              "within24Hours": 25,
+              "within36Hours": 26
+            },
+            {
+              "parse": {
+                "rawItems": 139,
+                "limitDropped": 39,
+                "filteredItems": 0
+              },
+              "id": "ansa-cronaca",
+              "publisher": "ANSA",
+              "group": "ansa",
+              "status": "ok",
+              "articles": 100,
+              "within24Hours": 53,
+              "within36Hours": 77
+            },
+            {
+              "parse": {
+                "rawItems": 24,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "ansa-politica",
+              "publisher": "ANSA",
+              "group": "ansa",
+              "status": "ok",
+              "articles": 24,
+              "within24Hours": 24,
+              "within36Hours": 24
+            },
+            {
+              "parse": {
+                "rawItems": 62,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "ansa-economia",
+              "publisher": "ANSA",
+              "group": "ansa",
+              "status": "ok",
+              "articles": 62,
+              "within24Hours": 62,
+              "within36Hours": 62
+            },
+            {
+              "parse": {
+                "rawItems": 31,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "ansa-scienza",
+              "publisher": "ANSA",
+              "group": "ansa",
+              "status": "ok",
+              "articles": 31,
+              "within24Hours": 6,
+              "within36Hours": 13
+            },
+            {
+              "parse": {
+                "rawItems": 31,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "ansa-salute",
+              "publisher": "ANSA",
+              "group": "ansa",
+              "status": "ok",
+              "articles": 31,
+              "within24Hours": 16,
+              "within36Hours": 22
+            },
+            {
+              "parse": {
+                "rawItems": 30,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "ansa-tecnologia",
+              "publisher": "ANSA",
+              "group": "ansa",
+              "status": "ok",
+              "articles": 30,
+              "within24Hours": 7,
+              "within36Hours": 11
+            },
+            {
+              "parse": {
+                "rawItems": 30,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "repubblica",
+              "publisher": "la Repubblica",
+              "group": "repubblica.it",
+              "status": "ok",
+              "articles": 30,
+              "within24Hours": 29,
+              "within36Hours": 30
+            },
+            {
+              "parse": {
+                "rawItems": 30,
+                "limitDropped": 0,
+                "filteredItems": 11
+              },
+              "id": "tgcom24",
+              "publisher": "TGcom24",
+              "group": "mediaset.it",
+              "status": "ok",
+              "articles": 19,
+              "within24Hours": 19,
+              "within36Hours": 19
+            },
+            {
+              "parse": {
+                "rawItems": 12,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "open",
+              "publisher": "Open",
+              "group": "open.online",
+              "status": "ok",
+              "articles": 12,
+              "within24Hours": 12,
+              "within36Hours": 12
+            },
+            {
+              "parse": {
+                "rawItems": 10,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "governo",
+              "publisher": "Governo italiano",
+              "group": "governo.it",
+              "status": "ok",
+              "articles": 10,
+              "within24Hours": 10,
+              "within36Hours": 10
+            },
+            {
+              "parse": {
+                "rawItems": 25,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "ilfatto",
+              "publisher": "Il Fatto Quotidiano",
+              "group": "ilfattoquotidiano.it",
+              "status": "ok",
+              "articles": 25,
+              "within24Hours": 25,
+              "within36Hours": 25
+            },
+            {
+              "parse": {
+                "rawItems": 25,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "today",
+              "publisher": "Today",
+              "group": "citynews.it",
+              "status": "ok",
+              "articles": 25,
+              "within24Hours": 25,
+              "within36Hours": 25
+            },
+            {
+              "parse": {
+                "rawItems": 50,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "manifesto",
+              "publisher": "il manifesto",
+              "group": "ilmanifesto.it",
+              "status": "ok",
+              "articles": 50,
+              "within24Hours": 44,
+              "within36Hours": 44
+            },
+            {
+              "parse": {
+                "rawItems": 100,
+                "limitDropped": 0,
+                "filteredItems": 16
+              },
+              "id": "domani",
+              "publisher": "Domani",
+              "group": "editorialedomani.it",
+              "status": "ok",
+              "articles": 84,
+              "within24Hours": 32,
+              "within36Hours": 41
+            },
+            {
+              "parse": {
+                "rawItems": 60,
+                "limitDropped": 0,
+                "filteredItems": 41
+              },
+              "id": "libero",
+              "publisher": "Libero",
+              "group": "liberoquotidiano.it",
+              "status": "ok",
+              "articles": 19,
+              "within24Hours": 19,
+              "within36Hours": 19
+            },
+            {
+              "parse": {
+                "rawItems": 100,
+                "limitDropped": 0,
+                "filteredItems": 45
+              },
+              "id": "qn",
+              "publisher": "Quotidiano Nazionale",
+              "group": "quotidiano.net",
+              "status": "ok",
+              "articles": 55,
+              "within24Hours": 55,
+              "within36Hours": 55
+            },
+            {
+              "parse": {
+                "rawItems": 20,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "messaggero",
+              "publisher": "Il Messaggero",
+              "group": "ilmessaggero.it",
+              "status": "ok",
+              "articles": 20,
+              "within24Hours": 20,
+              "within36Hours": 20
+            },
+            {
+              "parse": {
+                "rawItems": 20,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "punto-informatico",
+              "publisher": "Punto Informatico",
+              "group": "punto-informatico.it",
+              "status": "ok",
+              "articles": 20,
+              "within24Hours": 20,
+              "within36Hours": 20
+            },
+            {
+              "parse": {
+                "rawItems": 10,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "quotidiano-sanita",
+              "publisher": "Quotidiano Sanità",
+              "group": "quotidianosanita.it",
+              "status": "ok",
+              "articles": 10,
+              "within24Hours": 10,
+              "within36Hours": 10
+            },
+            {
+              "parse": {
+                "rawItems": 20,
+                "limitDropped": 0,
+                "filteredItems": 4
+              },
+              "id": "hdblog",
+              "publisher": "HDblog",
+              "group": "hdblog.it",
+              "status": "ok",
+              "articles": 16,
+              "within24Hours": 16,
+              "within36Hours": 16
+            },
+            {
+              "parse": {
+                "rawItems": 47,
+                "limitDropped": 0,
+                "filteredItems": 1
+              },
+              "id": "ansa-sport",
+              "publisher": "ANSA",
+              "group": "ansa",
+              "status": "ok",
+              "articles": 46,
+              "within24Hours": 44,
+              "within36Hours": 46
+            },
+            {
+              "parse": {
+                "rawItems": 126,
+                "limitDropped": 26,
+                "filteredItems": 0
+              },
+              "id": "ansa-cultura",
+              "publisher": "ANSA",
+              "group": "ansa",
+              "status": "ok",
+              "articles": 100,
+              "within24Hours": 44,
+              "within36Hours": 67
+            },
+            {
+              "parse": {
+                "rawItems": 12,
+                "limitDropped": 0,
+                "filteredItems": 0
+              },
+              "id": "sole24ore-economia",
+              "publisher": "Il Sole 24 Ore",
+              "group": "ilsole24ore.com",
+              "status": "ok",
+              "articles": 12,
+              "within24Hours": 11,
+              "within36Hours": 12
+            }
+          ],
+          "articles": 999,
+          "origins": 21,
+          "within24Hours": 749
+        },
+        "articlesCollected": 999,
+        "articlesConsidered": 240,
+        "articlesNotConsidered": 759,
+        "availableEventGroups": null,
+        "validationRejections": [],
+        "proposed": [
+          {
+            "id": "st1",
+            "headline": "Siher scarcerato a Milano, la gip non convalida il fermo e Meloni attacca la decisione",
+            "importance": 95,
+            "category": "society",
+            "sourceIds": [
+              "79fa4b428cb62adf39bc",
+              "c582ab3a604d20754f27"
+            ]
+          },
+          {
+            "id": "st2",
+            "headline": "Alle 15 il Cdm sulla manovra, annunciato anche un decreto su luce e gas per famiglie e imprese",
+            "importance": 90,
+            "category": "economy",
+            "sourceIds": [
+              "2844b85c4669e9cf6c30",
+              "8059de089aad384d1ddc"
+            ]
+          },
+          {
+            "id": "st3",
+            "headline": "Gasolio, il governo riattiva il taglio delle accise fino al 7 novembre",
+            "importance": 84,
+            "category": "economy",
+            "sourceIds": [
+              "0275e0092ab1abd5576a",
+              "9574e6aa83a8011d7f7e"
+            ]
+          },
+          {
+            "id": "st4",
+            "headline": "Mattarella contro i no vax mentre pesa il ddl che reintegra i sanitari radiati",
+            "importance": 83,
+            "category": "society",
+            "sourceIds": [
+              "e7f1b07f4016e3df0ec2",
+              "f237d2d42dd583067399"
+            ]
+          },
+          {
+            "id": "st5",
+            "headline": "Istat: ad agosto cresce il fatturato annuo di industria e servizi, ma cala l’industria sul mese",
+            "importance": 78,
+            "category": "economy",
+            "sourceIds": [
+              "a7bee5e058fc87a1b80a",
+              "3164bc9e5a7fa326410b"
+            ]
+          },
+          {
+            "id": "st6",
+            "headline": "Spagna, gravissimo incidente ferroviario sulla Madrid-Siviglia: la Farnesina segnala cinque italiani a bordo",
+            "importance": 88,
+            "category": "world",
+            "sourceIds": [
+              "cc7ab77bd39b0b7e9b20",
+              "c1ae7142269ba6a8a51d"
+            ]
+          },
+          {
+            "id": "st7",
+            "headline": "Ostia, aperta un’inchiesta sulla morte di una 39enne dopo una possibile puntura di ragno violino",
+            "importance": 72,
+            "category": "society",
+            "sourceIds": [
+              "12745f73f6fc3ccf416f",
+              "ef746aa385d3f0db3066"
+            ]
+          },
+          {
+            "id": "st8",
+            "headline": "Blitz anti-’ndrangheta nel Cosentino, ai domiciliari anche il sindaco di Corigliano-Rossano",
+            "importance": 79,
+            "category": "society",
+            "sourceIds": [
+              "85eb2ddf362700cbfe98",
+              "ab7575cd065178716915"
+            ]
+          },
+          {
+            "id": "st9",
+            "headline": "Davide Iacopini ha ripreso conoscenza dopo l’aggressione della minicar a Roma",
+            "importance": 68,
+            "category": "culture",
+            "sourceIds": [
+              "e2a38c3ff027cc208db1",
+              "d4b4289701bd7177c94a"
+            ]
+          },
+          {
+            "id": "st10",
+            "headline": "Israele dopo il voto: Netanyahu avanti ma senza maggioranza certa",
+            "importance": 70,
+            "category": "world",
+            "sourceIds": [
+              "dff73e34e2dea5eff27a",
+              "25cd9f0e056db9c99380"
+            ]
+          },
+          {
+            "id": "st11",
+            "headline": "Mario Adinolfi lascia il carcere e torna ai domiciliari",
+            "importance": 61,
+            "category": "society",
+            "sourceIds": [
+              "d59a837487c110ddd640",
+              "fdba050e221bec01b3ef"
+            ]
+          },
+          {
+            "id": "st12",
+            "headline": "Prezzi alla produzione in forte aumento a settembre, soprattutto nell’industria",
+            "importance": 67,
+            "category": "economy",
+            "sourceIds": [
+              "dbd405a0b91a27104491",
+              "2844b85c4669e9cf6c30"
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "id": "c_a767b54a696856b30442b9c2",
+            "headline": "Siher scarcerato a Milano, la gip non convalida il fermo e Meloni attacca la decisione",
+            "importance": 95,
+            "category": "society",
+            "sourceIds": [
+              "79fa4b428cb62adf39bc",
+              "c582ab3a604d20754f27",
+              "1e5f61059da0d97bb034",
+              "73e8ae4b3f9e9f864eec",
+              "de044c24759eca219c68",
+              "9cb4cfebebc773432de9"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh Italian justice/politics development within 24h: multiple independent groups support that the Milan judge did not validate Youssef Siher’s arrest and released him; later reporting adds the order’s reasoning. Meloni’s reaction is supported by supplied excerpts, but any next move by prosecutors remains unknown.",
+              "sourceUrls": [
+                "https://www.ansa.it/sito/notizie/topnews/2026/10/28/meloni-dalla-gip-di-milano-una-decisione-vergognosa-su-siher_7ee9266a-26a6-406c-ae1c-988e8ff80f13.html",
+                "https://www.ilsole24ore.com/art/fonti-legali-gip-milano-rimette-liberta-youssef-siher-AJwLQmwB",
+                "https://www.ilfattoquotidiano.it/2026/10/28/youssef-siher-scarcerazione-gip-smonta-accuse-pm-notizie/8552648/",
+                "https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh Italian justice/politics development within 24h: multiple independent groups support that the Milan judge did not validate Youssef Siher’s arrest and released him; later reporting adds the order’s reasoning. Meloni’s reaction is supported by supplied excerpts, but any next move by prosecutors remains unknown."
+          },
+          {
+            "id": "c_c164a9c694a179c23c9ed61e",
+            "headline": "Alle 15 il Cdm sulla manovra, annunciato anche un decreto su luce e gas per famiglie e imprese",
+            "importance": 90,
+            "category": "economy",
+            "sourceIds": [
+              "2844b85c4669e9cf6c30",
+              "8059de089aad384d1ddc",
+              "298a821ec269c29b53d1"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "The new fact is today’s 15:00 Council of Ministers agenda including the budget bill and an energy-cost decree for families and firms. That convocation is fresh and corroborated enough; specific contents beyond the agenda remain partly anticipatory and should stay attributed as pending.",
+              "sourceUrls": [
+                "https://www.ansa.it/sito/notizie/flash/2026/10/28/cdm-alle-15-sul-tavolo-la-manovra-e-un-nuovo-decreto-sui-costi-di-luce_030982ab-0b0f-472d-bc6b-74b04cc1cc68.html",
+                "https://www.ilsole24ore.com/art/oggi-manovra-cdm-bonus-elettrodomestici-card-sanitaria-gli-over-75-cosa-ci-sara-AJN87IwB",
+                "https://www.quotidianosanita.it/governo-e-parlamento/manovra-schillaci-pi-fondi-per-innovazione-e-rendere-operative-case-di-comunit-tajani-apre-alla-card-sanitaria-per-gli-anziani-urso-ci-sar-un-passo-sul-payback/"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "The new fact is today’s 15:00 Council of Ministers agenda including the budget bill and an energy-cost decree for families and firms. That convocation is fresh and corroborated enough; specific contents beyond the agenda remain partly anticipatory and should stay attributed as pending."
+          },
+          {
+            "id": "c_a8fec0b44e476073128fc20f",
+            "headline": "Spagna, gravissimo incidente ferroviario sulla Madrid-Siviglia: la Farnesina segnala cinque italiani a bordo",
+            "importance": 88,
+            "category": "world",
+            "sourceIds": [
+              "cc7ab77bd39b0b7e9b20",
+              "c1ae7142269ba6a8a51d",
+              "151d946936d0cc692e9d",
+              "02e8bd3daaf2d84796c8",
+              "7dca8bc626d677da3e89"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy-impact",
+              "decisionReason": "admitted",
+              "reason": "Major crash in Spain is fresh and independently corroborated, with documented direct Italian relevance because the Farnesina says five Italians were on board. Safe framing is the crash plus the Italian-passenger update; casualty totals and cause are still moving and should not be stated as final.",
+              "sourceUrls": [
+                "https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html",
+                "https://www.open.online/2026/10/28/spagna-incidente-treni-av-toledo-madrid-siviglia/",
+                "https://www.repubblica.it/esteri/2026/10/28/news/spagna_scontro_treni_alta_velocita_toledo-425680863/",
+                "https://www.tgcom24.mediaset.it/mondo/scontro-treni-spagna-toledo-morti_118238823-202602k.shtml"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Major crash in Spain is fresh and independently corroborated, with documented direct Italian relevance because the Farnesina says five Italians were on board. Safe framing is the crash plus the Italian-passenger update; casualty totals and cause are still moving and should not be stated as final."
+          },
+          {
+            "id": "c_f5a223b1b7627feab0726f47",
+            "headline": "Gasolio, il governo riattiva il taglio delle accise fino al 7 novembre",
+            "importance": 84,
+            "category": "economy",
+            "sourceIds": [
+              "0275e0092ab1abd5576a",
+              "9574e6aa83a8011d7f7e",
+              "c71f27cc5fdc6e570a2f"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh concrete economic measure: the official decree reintroducing a temporary diesel-excise cut is in force from 28 October to 7 November. Multiple sources agree on the temporary cut; immediate nationwide pump-price effects remain uncertain and should not be overstated.",
+              "sourceUrls": [
+                "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A05715&atto.dataPubblicazioneGazzetta=2026-10-27&atto.tipoProvvedimento=DECRETO",
+                "https://www.ansa.it/sito/notizie/topnews/2026/10/28/nuovo-taglio-accise-fino-al-7-novembre-circa-49-centesimi-sul-gasolio_a267cefb-76e9-4df7-bde1-1b038149443b.html",
+                "https://www.open.online/2026/10/28/accise-taglio-gasolio-4-cent-7-novembre/",
+                "https://www.adnkronos.com/economia/caro-carburanti-taglio-accise-cosa-succede_3L46RMjixsMuVp2fhI0mcA"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh concrete economic measure: the official decree reintroducing a temporary diesel-excise cut is in force from 28 October to 7 November. Multiple sources agree on the temporary cut; immediate nationwide pump-price effects remain uncertain and should not be overstated."
+          },
+          {
+            "id": "c_2e5a76c5d5f9681dae6bbe00",
+            "headline": "Mattarella contro i no vax mentre pesa il ddl che reintegra i sanitari radiati",
+            "importance": 83,
+            "category": "society",
+            "sourceIds": [
+              "e7f1b07f4016e3df0ec2",
+              "f237d2d42dd583067399",
+              "99295262bcfe1acbc33a",
+              "c2149dcca02213acf47f",
+              "209ce83ecb86cd57e14d"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh Italian public-life and health-policy story: Mattarella’s remarks are today’s development and are corroborated, while the Chamber’s first-reading passage and the Senate controversy provide same-day context. The bill is not final law and the 'reintegro' point should be framed carefully as pending and conditional.",
+              "sourceUrls": [
+                "https://www.rainews.it/articoli/2026/10/mattarella-le-risorse-destinate-alla-ricerca-tra-le-piu-produttive-appello-contro-disuguaglianze-ffa9d89e-b07e-4da6-a30a-9a6dac54ea9b.html",
+                "https://www.repubblica.it/politica/2026/10/28/news/mattarella_no_vax_vaccini_posizioni_sconcertanti-425681259/",
+                "https://www.quotidianosanita.it/governo-e-parlamento/professioni-sanitarie-la-camera-approva-il-ddl-delega-pi-tutele-penali-e-civili-reintegro-sanitari-no-vax-nuove-regole-su-formazione-e-ordini/",
+                "https://www.ilfattoquotidiano.it/2026/10/28/borghi-convegno-novax-senato-notizie/8552659/"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh Italian public-life and health-policy story: Mattarella’s remarks are today’s development and are corroborated, while the Chamber’s first-reading passage and the Senate controversy provide same-day context. The bill is not final law and the 'reintegro' point should be framed carefully as pending and conditional."
+          },
+          {
+            "id": "c_785cd968e8686a13ff4c594f",
+            "headline": "Blitz anti-’ndrangheta nel Cosentino, ai domiciliari anche il sindaco di Corigliano-Rossano",
+            "importance": 79,
+            "category": "society",
+            "sourceIds": [
+              "85eb2ddf362700cbfe98",
+              "ab7575cd065178716915"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh anti-mafia operation with national relevance because a sitting mayor is among those placed under house arrest. Same-day ANSA and Rai corroborate the 41 total measures and the mayor’s involvement; charges remain prosecutorial allegations.",
+              "sourceUrls": [
+                "https://www.ansa.it/amp/sito/notizie/cronaca/2026/10/28/blitz-anti-ndrangheta-a-cosenza-ai-domiciliari-anche-il-sindaco-di-corigliano_19b77b99-f131-486c-8893-eef313fe43b2.html",
+                "https://www.ansa.it/calabria/notizie/2026/10/28/larresto-del-sindaco-di-corigliano-rossano-voti-in-cambio-di-assunzioni_731eea7b-b587-46d0-b0b7-fabb1f2471d8.html",
+                "https://www.rainews.it/tgr/calabria/articoli/2026/10/cosenza-blitz-dei-carabinieri-41-arresti-tra-i-reati-contestati-un-patto-politico-mafioso-c8d835f9-db94-4dce-8f5a-3468201bdeb6.html"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh anti-mafia operation with national relevance because a sitting mayor is among those placed under house arrest. Same-day ANSA and Rai corroborate the 41 total measures and the mayor’s involvement; charges remain prosecutorial allegations."
+          },
+          {
+            "id": "c_95e4537d78ce6d05fe9f928a",
+            "headline": "Istat: ad agosto cresce il fatturato annuo di industria e servizi, ma cala l’industria sul mese",
+            "importance": 78,
+            "category": "economy",
+            "sourceIds": [
+              "a7bee5e058fc87a1b80a",
+              "3164bc9e5a7fa326410b"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh official economic data released today and independently echoed by a second group. The figures are for August, not a current September-October snapshot, but they are solid and clearly within scope.",
+              "sourceUrls": [
+                "https://www.istat.it/comunicato-stampa/fatturato-dellindustria-e-dei-servizi-agosto-2026/",
+                "https://www.ilsole24ore.com/art/industria-istat-09percento-fatturato-agosto-42percento-anno-AJsYCbwB",
+                "https://www.istat.it/en/press-release/turnover-of-industry-and-services-august-2026/"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh official economic data released today and independently echoed by a second group. The figures are for August, not a current September-October snapshot, but they are solid and clearly within scope."
+          },
+          {
+            "id": "c_578f7d9a0a155b8f75f707c7",
+            "headline": "Ostia, aperta un’inchiesta sulla morte di una 39enne dopo una possibile puntura di ragno violino",
+            "importance": 72,
+            "category": "society",
+            "sourceIds": [
+              "12745f73f6fc3ccf416f",
+              "ef746aa385d3f0db3066"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": false,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "corroboration",
+              "reason": "The fresh judicial step is supported: prosecutors opened an inquiry after the family complaint. But the supplied framing is not fully coherent across sources because accessible corroboration points to age 38 rather than 39, and the violin-spider bite remains only a reported hypothesis pending autopsy.",
+              "sourceUrls": [
+                "https://www.rainews.it/tgr/lazio/articoli/2026/10/morta-a-38-anni-dopo-presunta-puntura-dinsetto-la-procura-di-roma-apre-uninchiesta-42a6dfd2-93d5-471c-b61f-7b1de2174ae1.html",
+                "https://www.open.online/2026/10/28/roma-donna-morta-puntura-insetto-pronto-soccorso/",
+                "https://www.tgcom24.mediaset.it/cronaca/roma-muore-insetto-dimessa-pronto-soccorso_118237231-202602k.shtml",
+                "https://www.adnkronos.com/cronaca/sabrina-gigliotti-morta-puntura-ragno-violino-ostia-inchiesta_18V2KAw23ABzqXwstQutfb"
+              ]
+            },
+            "decision": "excluded",
+            "kind": "factual",
+            "rules": [
+              "corroboration"
+            ],
+            "reason": "The fresh judicial step is supported: prosecutors opened an inquiry after the family complaint. But the supplied framing is not fully coherent across sources because accessible corroboration points to age 38 rather than 39, and the violin-spider bite remains only a reported hypothesis pending autopsy."
+          },
+          {
+            "id": "c_09a2697f8a416baaf338fab7",
+            "headline": "Israele dopo il voto: Netanyahu avanti ma senza maggioranza certa",
+            "importance": 70,
+            "category": "world",
+            "sourceIds": [
+              "dff73e34e2dea5eff27a",
+              "25cd9f0e056db9c99380",
+              "ebb3d07ebeae7741542a",
+              "0f4304453c21eba86d73",
+              "d713e1f641f675265640"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": false,
+              "coherentSources": false,
+              "fresh": true,
+              "italyFocus": false,
+              "scope": "major-world",
+              "decisionReason": "corroboration",
+              "reason": "The candidate’s specific count is superseded by newer accessible reporting: later ANSA updates show a different partial tally, and results are still not final. Broadly, no bloc has a majority, but this candidate’s central numeric claim is not currently supported as stated.",
+              "sourceUrls": [
+                "https://www.ansa.it/sito/notizie/mondo/2026/10/28/israele-scrutinio-delle-urne-terminato-53-seggi-al-blocco-netanyahu-48-a-blocco-eisenkot_74766689-3c93-4a0a-8778-21bf55ce3a7c.html",
+                "https://www.ansa.it/ansamed/it/notizie/rubriche/politica/2026/10/28/israele-al-724-dello-scrutinio-blocco-netanyahu-con-54-seggi_50a22f51-8cbc-4767-a8de-e73eae0c3579.html",
+                "https://videoembed.ansa.it/sito/notizie/mondo/2026/10/28/con-77-dei-voti-scrutinati-si-rafforza-blocco-di-eisenkot-con-49-seggi_79aad733-ccbf-4eda-9006-e98bfe3e069e.html",
+                "https://www.rainews.it/articoli/ultimora/exit-poll-israele-non-ce-maggioranza--b30c1c0f-f7f0-4328-8e1f-1c836c9d0c9e.html"
+              ]
+            },
+            "decision": "excluded",
+            "kind": "factual",
+            "rules": [
+              "corroboration"
+            ],
+            "reason": "The candidate’s specific count is superseded by newer accessible reporting: later ANSA updates show a different partial tally, and results are still not final. Broadly, no bloc has a majority, but this candidate’s central numeric claim is not currently supported as stated."
+          },
+          {
+            "id": "c_3f804c5c6a347776ec88f1f6",
+            "headline": "Davide Iacopini ha ripreso conoscenza dopo l’aggressione della minicar a Roma",
+            "importance": 68,
+            "category": "culture",
+            "sourceIds": [
+              "e2a38c3ff027cc208db1",
+              "d4b4289701bd7177c94a",
+              "ce5f7d8007c13cdb8a9b"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh Italian culture/society development: multiple sources support that Davide Iacopini regained consciousness and is communicating. Reporting still places him in intensive care, so any transfer out of it must remain pending, not completed.",
+              "sourceUrls": [
+                "https://www.agi.it/cronaca/news/2026-10-28/davide-iacopini-miglioramento-condizioni-39744700/",
+                "https://www.open.online/2026/10/28/davide-iacopini-fuori-coma-minica-roma-come-sta/",
+                "https://www.tgcom24.mediaset.it/cronaca/davide-iacopini-ha-ripreso-conoscenza_118240830-202602k.shtml",
+                "https://www.adnkronos.com/cronaca/davide-iacopini-attore-ha-ripreso-conoscenza_6GHfe3HQORNwmQhMzIAhMw"
+              ]
+            },
+            "decision": "selected",
+            "kind": "editorial",
+            "rules": [
+              "qualified",
+              "importance-ranking"
+            ],
+            "reason": "Fresh Italian culture/society development: multiple sources support that Davide Iacopini regained consciousness and is communicating. Reporting still places him in intensive care, so any transfer out of it must remain pending, not completed."
+          },
+          {
+            "id": "c_d0ff83e8683a197cc17fb8ed",
+            "headline": "Prezzi alla produzione in forte aumento a settembre, soprattutto nell’industria",
+            "importance": 67,
+            "category": "economy",
+            "sourceIds": [
+              "dbd405a0b91a27104491",
+              "2844b85c4669e9cf6c30"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": false,
+              "coherentSources": false,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "corroboration",
+              "reason": "The Istat release itself is fresh and authoritative, but within the supplied evidence set the central producer-price figures lack a second independent original group supporting the same event. ANSA here supports only the separate pending Cdm energy decree, not the Istat numbers.",
+              "sourceUrls": [
+                "https://www.istat.it/comunicato-stampa/prezzi-alla-produzione-dellindustria-e-delle-costruzioni-settembre-2026/",
+                "https://www.ansa.it/sito/notizie/flash/2026/10/28/cdm-alle-15-sul-tavolo-la-manovra-e-un-nuovo-decreto-sui-costi-di-luce_030982ab-0b0f-472d-bc6b-74b04cc1cc68.html"
+              ]
+            },
+            "decision": "excluded",
+            "kind": "factual",
+            "rules": [
+              "corroboration"
+            ],
+            "reason": "The Istat release itself is fresh and authoritative, but within the supplied evidence set the central producer-price figures lack a second independent original group supporting the same event. ANSA here supports only the separate pending Cdm energy decree, not the Istat numbers."
+          },
+          {
+            "id": "c_14d38cebfc5d74bf112011b9",
+            "headline": "Mario Adinolfi lascia il carcere e torna ai domiciliari",
+            "importance": 61,
+            "category": "society",
+            "sourceIds": [
+              "d59a837487c110ddd640",
+              "fdba050e221bec01b3ef"
+            ],
+            "evidenceStatus": "pair-present",
+            "check": {
+              "coreSupported": true,
+              "coherentSources": true,
+              "fresh": true,
+              "italyFocus": true,
+              "scope": "italy",
+              "decisionReason": "admitted",
+              "reason": "Fresh same-day judicial development: multiple sources support that Mario Adinolfi left jail and returned to house arrest. The accusations remain allegations, and any claim about future procedural steps would go beyond the evidence.",
+              "sourceUrls": [
+                "https://www.ilsole24ore.com/art/adinolfi-torna-domicili-accolta-l-istanza-scarcerazione-AJ4sCawB",
+                "https://www.open.online/2026/10/28/mario-adinolfi-lascia-carcere-domiciliari/",
+                "https://www.ansa.it/sito/notizie/cronaca/2026/10/28/truffa-e-reati-fiscali-adinolfi-lascia-il-carcere-e-torna-ai-domiciliari_9e743341-4a42-4983-b373-7f9c7acc5275.html"
+              ]
+            },
+            "decision": "reserve",
+            "kind": "composition",
+            "rules": [
+              "composition-limit"
+            ],
+            "reason": "c_14d38cebfc5d74bf112011b9: riserva corroborata (budget e ampiezza della puntata); non è uno scarto fattuale"
+          }
+        ],
+        "unassessedReason": "Articoli fuori catalogo o non proposti: nessuna decisione individuale disponibile. Gli eventi non sono raggruppati prima della riduzione."
+      },
+      "reservePool": [
+        {
+          "story": {
+            "id": "c_14d38cebfc5d74bf112011b9",
+            "headline": "Mario Adinolfi lascia il carcere e torna ai domiciliari",
+            "category": "society",
+            "importance": 61,
+            "sourceIds": [
+              "d59a837487c110ddd640",
+              "fdba050e221bec01b3ef"
+            ],
+            "facts": [
+              {
+                "text": "Il Sole 24 Ore riferisce che il gip di Roma ha accolto l’istanza di scarcerazione per Mario Adinolfi, che torna ai domiciliari.",
+                "sourceIds": [
+                  "d59a837487c110ddd640"
+                ]
+              },
+              {
+                "text": "Open ricorda che Adinolfi è indagato per truffa aggravata e continuata, abusivismo finanziario, esercizio abusivo della raccolta del risparmio e omessa dichiarazione dei redditi.",
+                "sourceIds": [
+                  "fdba050e221bec01b3ef"
+                ]
+              }
+            ],
+            "changedSinceYesterday": "La novità di oggi è l’accoglimento dell’istanza di scarcerazione con trasferimento ai domiciliari.",
+            "whyItMatters": "Coinvolge una figura pubblica e un’inchiesta per reati finanziari contestati, con rilievo giudiziario e politico-mediatico.",
+            "uncertainty": "Le accuse restano da accertare nel merito; il ledger non indica i tempi delle prossime fasi processuali."
+          },
+          "sources": [
+            {
+              "id": "d59a837487c110ddd640",
+              "url": "https://www.ilsole24ore.com/art/adinolfi-torna-domicili-accolta-l-istanza-scarcerazione-AJ4sCawB",
+              "publisher": "Il Sole 24 Ore",
+              "title": "Adinolfi torna ai domiciliari, accolta l’istanza di scarcerazione",
+              "evidence": "Torna ai domiciliari Mario Adinolfi, accusato di truffa aggravata e continuata, esercizio abusivo dell’attività di raccolta del risparmio, abusivismo finanziario ed omessa dichiarazione dei redditi. Il gip di Roma ha...",
+              "publishedAt": "2026-10-28T08:53:00.000Z",
+              "independentGroup": "ilsole24ore.com"
+            },
+            {
+              "id": "fdba050e221bec01b3ef",
+              "url": "https://www.open.online/2026/10/28/mario-adinolfi-lascia-carcere-domiciliari/",
+              "publisher": "Open",
+              "title": "Mario Adinolfi torna a casa, ma resta ai domiciliari. La decisione del giudice sul carcere: cosa aveva combinato per finire in cella",
+              "evidence": "Il giornalista e fondatore del Popolo della famiglia è indagato per truffa aggravata e continuata. Oltre che di esercizio abusivo dell'attività di raccolta del risparmio, abusivismo finanziario e omessa dichiarazione dei redditi. Il giro di scommesse collettive che organizzava dietro all'inchiesta che lo ha messo nei guai L'articolo Mario Adinolfi torna a casa, ma resta ai domiciliari. La decisione del giudice sul carcere: cosa aveva combinato per finire in cella proviene da Open.",
+              "publishedAt": "2026-10-28T11:38:05.000Z",
+              "independentGroup": "open.online"
+            }
+          ],
+          "check": {
+            "coreSupported": true,
+            "coherentSources": true,
+            "fresh": true,
+            "italyFocus": true,
+            "scope": "italy",
+            "decisionReason": "admitted",
+            "reason": "Fresh same-day judicial development: multiple sources support that Mario Adinolfi left jail and returned to house arrest. The accusations remain allegations, and any claim about future procedural steps would go beyond the evidence.",
+            "sourceUrls": [
+              "https://www.ilsole24ore.com/art/adinolfi-torna-domicili-accolta-l-istanza-scarcerazione-AJ4sCawB",
+              "https://www.open.online/2026/10/28/mario-adinolfi-lascia-carcere-domiciliari/",
+              "https://www.ansa.it/sito/notizie/cronaca/2026/10/28/truffa-e-reati-fiscali-adinolfi-lascia-il-carcere-e-torna-ai-domiciliari_9e743341-4a42-4983-b373-7f9c7acc5275.html"
+            ]
+          },
+          "checkedAt": "2026-10-28T13:37:21.478Z",
+          "context": {
+            "storyId": "c_14d38cebfc5d74bf112011b9",
+            "brief": "I found **fresh same-day reporting** from ANSA and la Repubblica, plus earlier ANSA/RaiNews background on the prior custody change. On that basis, the claimed **new development is confirmed**: **on Wednesday 28 October 2026** the Rome investigating judge (**gip di Roma**) accepted a defense request and **Mario Adinolfi left jail and returned to house arrest**. ANSA timestamps this development at **10:37 on 28 October 2026** and states the judge accepted the defense application; Repubblica reports the same measure and says it returns him to domiciliari after a little over a month in jail. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/truffa-e-reati-fiscali-adinolfi-lascia-il-carcere-e-torna-ai-domiciliari_9e743341-4a42-4983-b373-7f9c7acc5275.html?utm_source=openai))\n\n**Latest-update comparison:** the supplied claim that “today’s novelty” is the acceptance of the release request with transfer to house arrest is **supported** by the newest accessible reporting I found. I did **not** find a later authoritative source within the allowed domains contradicting that status with a newer custody change. So, as of the verification time you gave, the **most current established snapshot** is: **released from jail, still under house arrest**. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/truffa-e-reati-fiscali-adinolfi-lascia-il-carcere-e-torna-ai-domiciliari_9e743341-4a42-4983-b373-7f9c7acc5275.html?utm_source=openai))\n\nThe second supplied claim, about the accusations, is also **supported as background** rather than as the new development. ANSA’s earlier and later reports list the case as involving **truffa aggravata e continuata**, **esercizio abusivo dell’attività di raccolta del risparmio**, **abusivismo finanziario**, and **omessa dichiarazione dei redditi**. RaiNews reported the same charge set when the measure was aggravated in September. These are accusations under investigation, not findings on the merits in the material I checked. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/09/21/usava-i-social-dai-domiciliari-mario-adinolfi-va-in-carcere_c6d4e0cf-7345-4343-93cb-0df0a1128944.html?utm_source=openai))\n\n**Chronology that matters for admission:**  \n- **8 July 2026:** Adinolfi was placed under house arrest in the Rome investigation, according to ANSA. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/07/08/truffa-ed-evasione-fiscale-ai-domiciliari-mario-adinolfi-_f9a47403-1945-4527-9ae6-415891e13d35.html?utm_source=openai))  \n- **21 September 2026:** the measure was aggravated and he was sent to jail, with ANSA and RaiNews saying the aggravation was linked to alleged use of social media while under house arrest, in breach of prescriptions. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/09/21/usava-i-social-dai-domiciliari-mario-adinolfi-va-in-carcere_c6d4e0cf-7345-4343-93cb-0df0a1128944.html?utm_source=openai))  \n- **28 October 2026:** the judge accepted a new defense request and he **returned to house arrest**. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/truffa-e-reati-fiscali-adinolfi-lascia-il-carcere-e-torna-ai-domiciliari_9e743341-4a42-4983-b373-7f9c7acc5275.html?utm_source=openai))\n\n**What is verified vs. not verified:**  \n- **Verified new development:** return from jail to house arrest on **28 October 2026**. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/truffa-e-reati-fiscali-adinolfi-lascia-il-carcere-e-torna-ai-domiciliari_9e743341-4a42-4983-b373-7f9c7acc5275.html?utm_source=openai))  \n- **Verified background:** the accusations remain those reported in earlier coverage; the accessible reports do not show a merits ruling. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/09/21/usava-i-social-dai-domiciliari-mario-adinolfi-va-in-carcere_c6d4e0cf-7345-4343-93cb-0df0a1128944.html?utm_source=openai))  \n- **Unverifiable from the checked evidence:** your background line that “the ledger does not indicate the timing of the next procedural phases” is broadly consistent with what I found, because none of the accessible reports I checked sets out upcoming hearing dates or procedural deadlines. But that specific “ledger” assertion is **not directly corroborated** by the sources I inspected, so I would label it **unsupported/unverifiable as phrased**, rather than confirmed. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/truffa-e-reati-fiscali-adinolfi-lascia-il-carcere-e-torna-ai-domiciliari_9e743341-4a42-4983-b373-7f9c7acc5275.html?utm_source=openai))\n\n**Recycled/expired material to avoid presenting as new:** reports from **21 September 2026** about his transfer **into jail** are older background and would be recycled if framed as today’s news. The fresh item is the **28 October** reversal back to house arrest. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/09/21/usava-i-social-dai-domiciliari-mario-adinolfi-va-in-carcere_c6d4e0cf-7345-4343-93cb-0df0a1128944.html?utm_source=openai))\n\n**Bottom line:**  \nThe story is **admissible as a new development within the last 24 hours**. The best-supported current status is: **Mario Adinolfi has left jail and is back under house arrest, by decision of the Rome investigating judge on 28 October 2026**. The accusations reported in prior coverage remain allegations; I found **no authoritative, newer allowed-domain evidence** in this search establishing final results on the merits or a later custody change after that decision. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/truffa-e-reati-fiscali-adinolfi-lascia-il-carcere-e-torna-ai-domiciliari_9e743341-4a42-4983-b373-7f9c7acc5275.html?utm_source=openai))",
+            "sourceUrls": [
+              "https://www.ansa.it/sito/notizie/cronaca/2026/10/28/truffa-e-reati-fiscali-adinolfi-lascia-il-carcere-e-torna-ai-domiciliari_9e743341-4a42-4983-b373-7f9c7acc5275.html",
+              "https://www.ansa.it/sito/notizie/topnews/2026/09/21/usava-i-social-dai-domiciliari-mario-adinolfi-va-in-carcere_c6d4e0cf-7345-4343-93cb-0df0a1128944.html",
+              "https://www.ansa.it/sito/notizie/cronaca/2026/07/08/truffa-ed-evasione-fiscale-ai-domiciliari-mario-adinolfi-_f9a47403-1945-4527-9ae6-415891e13d35.html"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "de044c24759eca219c68",
+          "url": "https://www.ansa.it/sito/notizie/topnews/2026/10/28/meloni-dalla-gip-di-milano-una-decisione-vergognosa-su-siher_7ee9266a-26a6-406c-ae1c-988e8ff80f13.html",
+          "publisher": "ANSA",
+          "title": "Meloni, dalla gip di Milano una decisione vergognosa su Siher",
+          "evidence": "\"Con decisioni di certa magistratura lo Stato non può difendere gli italiani\"",
+          "publishedAt": "2026-10-28T13:23:26.000Z",
+          "independentGroup": "ansa"
+        },
+        {
+          "id": "cc7ab77bd39b0b7e9b20",
+          "url": "https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html",
+          "publisher": "Rai News",
+          "title": "DIRETTA - Spagna, scontro tra treni: precipitano vagoni, decine di morti e centinaia di feriti",
+          "evidence": "Farnesina: cinque italiani sul treno Iryo, quattro in buone condizioni. Scontro tra convogli ad alta velocità vicino Urda: decine di morti, 50 feriti gravi. Deragliate diverse carrozze, appello a donare sangue",
+          "publishedAt": "2026-10-28T13:33:00.000Z",
+          "independentGroup": "rai"
+        },
+        {
+          "id": "1e5f61059da0d97bb034",
+          "url": "https://www.ilsole24ore.com/art/fonti-legali-gip-milano-rimette-liberta-youssef-siher-AJwLQmwB",
+          "publisher": "Il Sole 24 Ore",
+          "title": "Movimento 17 ottobre, Youssef Siher torna in libertà. Meloni: vergognoso",
+          "evidence": "Il gip Tiziana Landoni ha rigettato la richiesta di convalida del fermo: non ha incitato alla violenza",
+          "publishedAt": "2026-10-28T12:08:00.000Z",
+          "independentGroup": "ilsole24ore.com"
+        },
+        {
+          "id": "209ce83ecb86cd57e14d",
+          "url": "https://www.repubblica.it/politica/2026/10/28/news/reintegro_medici_no_vax_craxi_convegno_lega_vittime_vaccini-425681581/",
+          "publisher": "la Repubblica",
+          "title": "Reintegro medici no vax, Craxi: “Al Senato modifiche”. Convegno Lega per le vittime dei vaccini",
+          "evidence": "Tensioni in Forza Italia. Zampa (Pd): “Inaccettabile evento al Senato nelle stesse ore in cui Mattarella torna a difendere la ricerca”",
+          "publishedAt": "2026-10-28T13:00:00.000Z",
+          "independentGroup": "repubblica.it"
+        },
+        {
+          "id": "02e8bd3daaf2d84796c8",
+          "url": "https://www.tgcom24.mediaset.it/mondo/scontro-treni-spagna-toledo-morti_118238823-202602k.shtml",
+          "publisher": "TGcom24",
+          "title": "Drammatico scontro tra due treni a Toledo: le vittime sono salite a 64 | Cinque italiani a bordo | Ipotesi errore umano",
+          "evidence": "Due delle carrozze coinvolte sono uscite dai binari e sono scivolate lungo un terrapieno: soccorsi sul posto, decine di feriti",
+          "publishedAt": "2026-10-28T13:25:58.000Z",
+          "independentGroup": "mediaset.it"
+        },
+        {
+          "id": "9cb4cfebebc773432de9",
+          "url": "https://www.open.online/2026/10/28/siher-liberato-meloni-polemiche-video/",
+          "publisher": "Open",
+          "title": "Giorgia Meloni contro la gip che ha liberato Siher: «Decisione vergognosa: così mortifica le forze dell&#8217;ordine» &#8211; Il video",
+          "evidence": "La premier attacca la giudice di Milano che ha scarcerato l'ideatore dei canali social dopo gli scontri del 17 ottobre. Tra gli indignati nel governo anche il vicepremier Matteo Salvini L'articolo Giorgia Meloni contro la gip che ha liberato Siher: «Decisione vergognosa: così mortifica le forze dell&#8217;ordine» &#8211; Il video proviene da Open.",
+          "publishedAt": "2026-10-28T13:24:11.000Z",
+          "independentGroup": "open.online"
+        },
+        {
+          "id": "73e8ae4b3f9e9f864eec",
+          "url": "https://www.ilfattoquotidiano.it/2026/10/28/youssef-siher-scarcerazione-gip-smonta-accuse-pm-notizie/8552648/",
+          "publisher": "Il Fatto Quotidiano",
+          "title": "&#8220;Ha evocato azioni di &#8216;disobbedienza civile&#8217;, non ha istigato alla violenza&#8221;: la gip smonta la ricostruzione della Procura e scarcera Youssef Siher. Le motivazioni",
+          "evidence": "Nessun presupposto di pericolo di fuga che avrebbe dovuto giustificare il fermo e neppure sussistono gravi indizi di colpevolezza con riferimento ai reati contestati. Con queste motivazioni la gip del tribunale di Milano, Tiziana Landoni, ha scarcerato Youssef Siher, rigettando sia la richiesta di convalida del fermo che l’applicazione della misura in carcere. L&#8217;ordinanza smonta [&#8230;] L'articolo &#8220;Ha evocato azioni di &#8216;disobbedienza civile&#8217;, non ha istigato alla violenza&#8221;: la gip smonta la ricostruzione della Procura e scarcera Youssef Siher. Le motivazioni proviene da Il Fatto Quotidiano .",
+          "publishedAt": "2026-10-28T13:34:55.000Z",
+          "independentGroup": "ilfattoquotidiano.it"
+        },
+        {
+          "id": "2844b85c4669e9cf6c30",
+          "url": "https://www.ansa.it/sito/notizie/flash/2026/10/28/cdm-alle-15-sul-tavolo-la-manovra-e-un-nuovo-decreto-sui-costi-di-luce_030982ab-0b0f-472d-bc6b-74b04cc1cc68.html",
+          "publisher": "ANSA",
+          "title": "++ Cdm alle 15, sul tavolo la manovra e un nuovo decreto sui costi di luce e gas ++",
+          "evidence": "Disposizioni urgenti a favore di famiglie e imprese",
+          "publishedAt": "2026-10-28T13:23:54.000Z",
+          "independentGroup": "ansa"
+        },
+        {
+          "id": "e2a38c3ff027cc208db1",
+          "url": "https://www.agi.it/cronaca/news/2026-10-28/davide-iacopini-miglioramento-condizioni-39744700/",
+          "publisher": "AGI",
+          "title": "Davide Iacopini in via di miglioramento: è vigile e comunica con medici e parenti",
+          "evidence": "AGI - Sono in via di milgioramento le condizioni di Davide Iacopini , l'attore vittima di un'aggressione da parte di due giovani a bordo di una minicar, la sera del 5 ottobre a Roma, mentre viaggiava sul suo monopattino nel quartiere di Monteverde . L'attore è vigile e comunica Iacopini, a quanto apprende l'AGI, è vigile e comunica con parenti e medici . Si valuta anche il trasferimento dalla terapia intensiva a un reparto ordinario. Il ricovero al San Camillo Iacopini è ricoverato da quella sera presso l' Ospedale San Camillo . Le sue condizioni, dopo essere stato fatto cadere in corsa con un calcio sferrato da uno dei ragazzi, erano apparse subito disperate. L'attore ha subito diversi interventi. &nbsp; &nbsp; &nbsp;",
+          "publishedAt": "2026-10-28T11:30:45.000Z",
+          "independentGroup": "agi"
+        },
+        {
+          "id": "151d946936d0cc692e9d",
+          "url": "https://www.open.online/2026/10/28/spagna-incidente-treni-av-toledo-madrid-siviglia/",
+          "publisher": "Open",
+          "title": "Scontro fra treni dell&#8217;AV Madrid-Siviglia: «Almeno 64 morti». La Farnesina: «5 italiani a bordo, 4 feriti lievi». L&#8217;ipotesi dell&#8217;errore umano &#8211; La diretta",
+          "evidence": "Sul treno deragliato a Toledo erano a bordo almeno cinque italiani, secondo il ministero degli Esteri di Roma. Ancora in corso le verifiche sulle condizioni di salute di uno di loro. La tragedia sulla stessa tratta ferroviaria in cui avevano perso la vita 45 persone lo scorso 18 gennaio L'articolo Scontro fra treni dell&#8217;AV Madrid-Siviglia: «Almeno 64 morti». La Farnesina: «5 italiani a bordo, 4 feriti lievi». L&#8217;ipotesi dell&#8217;errore umano &#8211; La diretta proviene da Open.",
+          "publishedAt": "2026-10-28T13:05:13.000Z",
+          "independentGroup": "open.online"
+        },
+        {
+          "id": "99295262bcfe1acbc33a",
+          "url": "https://www.quotidianosanita.it/governo-e-parlamento/professioni-sanitarie-la-camera-approva-il-ddl-delega-pi-tutele-penali-e-civili-reintegro-sanitari-no-vax-nuove-regole-su-formazione-e-ordini/",
+          "publisher": "Quotidiano Sanità",
+          "title": "Professioni sanitarie. La Camera approva il Ddl delega. Più tutele penali e civili, reintegro sanitari no-vax, nuove regole su formazione e ordini",
+          "evidence": "L'Aula di Montecitorio ha licenziato in prima lettura il testo che ora approda a Palazzo Madama. Confermate le misure sulla responsabilit&#224; professionale, con la punibilit&#224; limitata alla colpa grave, e la norma sulla reiscrizione all'albo dei sanitari radiati durante l'emergenza Covid. Il testo passa al Senato. IL TESTO The post Professioni sanitarie. La Camera approva il Ddl delega. Più tutele penali e civili, reintegro sanitari no-vax, nuove regole su formazione e ordini appeared first on Quotidiano Sanità .",
+          "publishedAt": "2026-10-28T11:00:00.000Z",
+          "independentGroup": "quotidianosanita.it"
+        },
+        {
+          "id": "c2149dcca02213acf47f",
+          "url": "https://www.ilfattoquotidiano.it/2026/10/28/borghi-convegno-novax-senato-notizie/8552659/",
+          "publisher": "Il Fatto Quotidiano",
+          "title": "Mattarella mette in guardia dai no vax, Borghi organizza una giornata sui danni da vaccino in Senato. Il Pd: &#8220;Affronto spudorato di una destra retrograda&#8221;",
+          "evidence": "Nel giorno in cui Sergio Mattarella in un discorso al Quirinale in occasione de &#8220;I Giorni della Ricerca&#8220;, iniziativa promossa dall’Associazione Italiana per la Ricerca sul Cancro AIRC, mette in guardia dalla &#8220;opposizione pregiudiziale ai vaccini&#8221; fatta di &#8220;credenze irrazionali e fake news distruttive&#8220;, il senatore leghista Claudio Borghi promuove in Senato la &#8220;XXIII Giornata [&#8230;] L'articolo Mattarella mette in guardia dai no vax, Borghi organizza una giornata sui danni da vaccino in Senato. Il Pd: &#8220;Affronto spudorato di una destra retrograda&#8221; proviene da Il Fatto Quotidiano .",
+          "publishedAt": "2026-10-28T13:28:22.000Z",
+          "independentGroup": "ilfattoquotidiano.it"
+        },
+        {
+          "id": "79fa4b428cb62adf39bc",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html",
+          "publisher": "ANSA",
+          "title": "Youssef Siher torna in libertà, la gip non convalida il fermo. Meloni: 'Decisione vergognosa'",
+          "evidence": "Depositato il provvedimento. Siher rra stato fermato in quanto amministratore del canale Telegram del 'Movimento 17 ottobre'",
+          "publishedAt": "2026-10-28T13:26:47.000Z",
+          "independentGroup": "ansa"
+        },
+        {
+          "id": "a7bee5e058fc87a1b80a",
+          "url": "https://www.istat.it/comunicato-stampa/fatturato-dellindustria-e-dei-servizi-agosto-2026/",
+          "publisher": "Istat",
+          "title": "Fatturato dell’industria e dei servizi – Agosto 2026",
+          "evidence": "Ad agosto 2026, il fatturato dell’industria, corretto per gli effetti di calendario, registra un aumento in valore del 4,2% su agosto 2025. Per il settore dei servizi si registra un incremento del 3,6%.",
+          "publishedAt": "2026-10-28T09:05:16.000Z",
+          "independentGroup": "istat.it"
+        },
+        {
+          "id": "85eb2ddf362700cbfe98",
+          "url": "https://www.tgcom24.mediaset.it/cronaca/cosenza-blitz-ndrangheta-arrestato-flavio-stasi-sindaco-corigliano-rossano_118234831-202602k.shtml",
+          "publisher": "TGcom24",
+          "title": "Cosenza, blitz anti 'ndrangheta: tra gli arrestati anche il sindaco di Corigliano-Rossano",
+          "evidence": "A seguito dell'operazione 41 persone sono finite in manette, di queste 24 si trovano in carcere e 17 ai domiciliari",
+          "publishedAt": "2026-10-28T12:49:30.000Z",
+          "independentGroup": "mediaset.it"
+        },
+        {
+          "id": "9574e6aa83a8011d7f7e",
+          "url": "https://www.editorialedomani.it/fatti/carburanti-il-governo-taglia-le-accise-al-gasolio-di-4-9-centesimi-fino-al-7-novembre-opkepevb",
+          "publisher": "Domani",
+          "title": "Carburanti, il governo taglia le accise al gasolio di 4,9 centesimi fino al 7 novembre",
+          "evidence": "Una nuova misura tampone che riguarda il gasolio, carburante che utilizzano soprattutto gli autotrasportatori che nelle ultime settimane hanno protestato chiudendo tratti di autostrada e lasciando a secco i supermercati del sud Italia. La misura è finanziata con l’extragettito dell’Iva a settembre",
+          "publishedAt": "2026-10-28T08:58:57.000Z",
+          "independentGroup": "editorialedomani.it"
+        },
+        {
+          "id": "298a821ec269c29b53d1",
+          "url": "https://www.quotidianosanita.it/governo-e-parlamento/manovra-schillaci-pi-fondi-per-innovazione-e-rendere-operative-case-di-comunit-tajani-apre-alla-card-sanitaria-per-gli-anziani-urso-ci-sar-un-passo-sul-payback/",
+          "publisher": "Quotidiano Sanità",
+          "title": "Manovra. Schillaci: &#8220;Più fondi per innovazione e rendere operative Case di comunità&#8221;. Tajani apre alla card sanitaria per gli anziani, Urso: &#8220;Ci sarà un passo sul payback&#8221;",
+          "evidence": "Il ministro della Salute punta a rafforzare il Fondo per l'innovazione e a investire nelle Case della comunit&#224;. Tajani anticipa una card per le spese sanitarie non coperte dal Ssn: secondo le ultime ipotesi, il contributo potrebbe essere destinato agli over 75, per un importo tra 300 e 500 euro. Urso annuncia un nuovo intervento sul payback, con l'obiettivo di arrivare progressivamente al suo superamento.&#160; The post Manovra. Schillaci: &#8220;Più fondi per innovazione e rendere operative Case di comunità&#8221;. Tajani apre alla card sanitaria per gli anziani, Urso: &#8220;Ci sarà un passo sul payback&#8221; appeared first on Quotidiano Sanità .",
+          "publishedAt": "2026-10-28T10:33:00.000Z",
+          "independentGroup": "quotidianosanita.it"
+        },
+        {
+          "id": "c582ab3a604d20754f27",
+          "url": "https://www.rainews.it/articoli/2026/10/cortei-gip-scarcera-youssef-siher-nessuna-misura-cautelare-6b85c80f-0d93-486f-ada2-3d1cb62c3776.html",
+          "publisher": "Rai News",
+          "title": "Cortei: gip scarcera Youssef Siher, nessuna misura cautelare",
+          "evidence": "L&#x27;uomo è accusato di istigazione per delinquere aggravata dalle finalità terroristiche e di partecipazione violenta alle manifestazioni pubbliche per aver creato sui social il \"Movimento 17 ottobre\"",
+          "publishedAt": "2026-10-28T12:28:00.000Z",
+          "independentGroup": "rai"
+        },
+        {
+          "id": "f237d2d42dd583067399",
+          "url": "https://www.repubblica.it/politica/2026/10/28/news/mattarella_no_vax_vaccini_posizioni_sconcertanti-425681259/",
+          "publisher": "la Repubblica",
+          "title": "Mattarella contro i no vax: “Contrastare chi avvelena opinione su vaccini, posizioni sconcertanti”",
+          "evidence": "Duro intervento del presidente all’evento sui Giorni della ricerca. Un affondo che arriva a poche ore dalla norma votata alla Camera per reintegrare i medici radiati negli anni del Covid",
+          "publishedAt": "2026-10-28T11:05:25.000Z",
+          "independentGroup": "repubblica.it"
+        },
+        {
+          "id": "e7f1b07f4016e3df0ec2",
+          "url": "https://www.rainews.it/articoli/2026/10/mattarella-le-risorse-destinate-alla-ricerca-tra-le-piu-produttive-appello-contro-disuguaglianze-ffa9d89e-b07e-4da6-a30a-9a6dac54ea9b.html",
+          "publisher": "Rai News",
+          "title": "Mattarella: \"Fake news distruttive. Opposizione pregiudiziale ai vaccini sintomo più sconcertante\"",
+          "evidence": "Al Quirinale, il presidente della Repubblica richiama il valore della prevenzione e della diagnosi precoce: “Le difficoltà economiche non diventino ostacoli alle cure”. Ancora aperta la sfida dei tumori più aggressivi e rari",
+          "publishedAt": "2026-10-28T11:23:00.000Z",
+          "independentGroup": "rai"
+        },
+        {
+          "id": "ab7575cd065178716915",
+          "url": "https://www.liberoquotidiano.it/news/politica/49475709/sindaco-arrestato-bignami-smaschera-sinistra-cos-era-confessione/",
+          "publisher": "Libero",
+          "title": "Sindaco arrestato, Bignami smaschera la sinistra: \"Cos'era? Una confessione?\"",
+          "evidence": "Operazione anti &#39;ndrangheta stamani, mercoled&igrave; 28 ottobre, dei carabinieri del Ros e del Comando provinciale di Cosenza che hanno arrestato 41 persone, di cui 24 in carcere e 17 ai domiciliari. Ai domiciliari anche Flavio Stasi , sindaco di centrosinistra di Corigliano-Rossano. Il provvedimento, emesso dal Gip di Catanzaro su richiesta della Dda, ipotizza, a vario titolo, i reati di associazione mafiosa, omicidio, detenzione e porto di armi, estorsione, rapina, furto, intestazione fittizia di beni, procurata inosservanza di pena, favoreggiamento dell&#39; immigrazione clandestina , aggravati da metodo o finalit&agrave; mafiose, nonch&eacute; patto elettorale politico mafioso. \"Per&ograve; quello che mi sorprende &egrave; il silenzio che invece nella richiesta di informativa i colleghi tutti di sinistra hanno tenuto di riservare per la vicenda che ha portato all&#39;arresto sta",
+          "publishedAt": "2026-10-28T11:18:00.000Z",
+          "independentGroup": "liberoquotidiano.it"
+        },
+        {
+          "id": "3164bc9e5a7fa326410b",
+          "url": "https://www.ilsole24ore.com/art/industria-istat-09percento-fatturato-agosto-42percento-anno-AJsYCbwB",
+          "publisher": "Il Sole 24 Ore",
+          "title": "Industria: Istat, -0,9% fatturato agosto, +4,2% su anno",
+          "evidence": "«Ad agosto si stima che il fatturato dell’industria, al netto dei fattori stagionali, diminuisca in termini congiunturali dello 0,9% in valore e del 3,5% in volume». Lo rileva Istat, spiegando...",
+          "publishedAt": "2026-10-28T09:13:30.000Z",
+          "independentGroup": "ilsole24ore.com"
+        },
+        {
+          "id": "7dca8bc626d677da3e89",
+          "url": "https://www.ilmessaggero.it/mondo/incidente_spagna_cosa_non_torna_toledo_errore_umano_morti_ricostruzione_ultimas_noticias-9854042.html",
+          "publisher": "Il Messaggero",
+          "title": "Incidente treni in Spagna, cosa � successo? Il guasto, l'ipotesi dell?errore umano e i due vagoni precipitati: la ricostruzione",
+          "evidence": "Un treno fermo sui binari, un secondo convoglio autorizzato a proseguire e un sistema di sicurezza che, secondo le prime ricostruzioni, avrebbe smesso di funzionare. � su questi elementi...",
+          "publishedAt": "2026-10-28T10:59:12.000Z",
+          "independentGroup": "ilmessaggero.it"
+        },
+        {
+          "id": "8059de089aad384d1ddc",
+          "url": "https://www.ilsole24ore.com/art/oggi-manovra-cdm-bonus-elettrodomestici-card-sanitaria-gli-over-75-cosa-ci-sara-AJN87IwB",
+          "publisher": "Il Sole 24 Ore",
+          "title": "Oggi manovra in Cdm, dal bonus elettrodomestici alla card sanitaria per gli over 75: cosa ci sarà",
+          "evidence": "Quasi tutte le tessere «sono andate a punto», la trattativa con l’Europa è conclusa e il testo della manovra è pronta al varo",
+          "publishedAt": "2026-10-28T08:43:00.000Z",
+          "independentGroup": "ilsole24ore.com"
+        },
+        {
+          "id": "d4b4289701bd7177c94a",
+          "url": "https://www.open.online/2026/10/28/davide-iacopini-fuori-coma-minica-roma-come-sta/",
+          "publisher": "Open",
+          "title": "Davide Iacopini si è svegliato, come sta l&#8217;attore aggredito dalla banda della minicar a Roma",
+          "evidence": "Dopo 23 giorni di coma, l'attore è ancora ricoverato al San Camillo di Roma nel reparto di terapia intensiva L'articolo Davide Iacopini si è svegliato, come sta l&#8217;attore aggredito dalla banda della minicar a Roma proviene da Open.",
+          "publishedAt": "2026-10-28T11:30:40.000Z",
+          "independentGroup": "open.online"
+        },
+        {
+          "id": "c1ae7142269ba6a8a51d",
+          "url": "https://www.repubblica.it/esteri/2026/10/28/news/spagna_scontro_treni_alta_velocita_toledo-425680863/",
+          "publisher": "la Repubblica",
+          "title": "Toledo, scontro tra due treni dell’alta velocità: “Almeno 64 morti”",
+          "evidence": "Quattro italiani in buone condizioni, approfondimenti su un quinto. Traffico sospeso tra Madrid e l’Andalusia. Ipotesi tamponamento per errore umano, nell’impatto alcuni vagoni sono precipitati. Centinaia i feriti, secondo fonti del governo si teme un bilancio peggiore di quello del deragliamento dello scorso gennaio ad Adamuz, quando morirono 46 persone",
+          "publishedAt": "2026-10-28T08:47:41.000Z",
+          "independentGroup": "repubblica.it"
+        },
+        {
+          "id": "0275e0092ab1abd5576a",
+          "url": "https://www.ilsole24ore.com/art/gasolio-torna-taglio-accise-sconto-61-centesimi-fino-7-novembre-AJ3oPYwB",
+          "publisher": "Il Sole 24 Ore",
+          "title": "Gasolio, torna il taglio accise: sconto fino al 7 novembre",
+          "evidence": "Undici giorni di sconto sui prezzi del gasolio. Il governo, dopo più di tre settimane di stop, torna a intervenire sulle accise del diesel, con un taglio da 4 centesimi...",
+          "publishedAt": "2026-10-28T08:13:00.000Z",
+          "independentGroup": "ilsole24ore.com"
+        },
+        {
+          "id": "ce5f7d8007c13cdb8a9b",
+          "url": "https://www.tgcom24.mediaset.it/cronaca/davide-iacopini-ha-ripreso-conoscenza_118240830-202602k.shtml",
+          "publisher": "TGcom24",
+          "title": "Minicar a Roma, Davide Iacopini ha ripreso conoscenza ed è vigile",
+          "evidence": "L'artista, 42 anni, è ricoverato in ospedale dal 5 ottobre scorso ed ora è riuscito a comunicare con i medici e i familiari",
+          "publishedAt": "2026-10-28T11:39:38.000Z",
+          "independentGroup": "mediaset.it"
+        },
+        {
+          "id": "c71f27cc5fdc6e570a2f",
+          "url": "https://www.open.online/2026/10/28/accise-taglio-gasolio-4-cent-7-novembre/",
+          "publisher": "Open",
+          "title": "Accise, il taglio sul gasolio: 4,9 cent in meno fino al 7 novembre",
+          "evidence": "Lo sconto finanziato con l'extragettito Iva L'articolo Accise, il taglio sul gasolio: 4,9 cent in meno fino al 7 novembre proviene da Open.",
+          "publishedAt": "2026-10-28T08:48:08.000Z",
+          "independentGroup": "open.online"
+        }
+      ],
+      "stories": [
+        {
+          "id": "c_a767b54a696856b30442b9c2",
+          "headline": "Siher scarcerato a Milano, la gip non convalida il fermo e Meloni attacca la decisione",
+          "category": "society",
+          "importance": 95,
+          "sourceIds": [
+            "79fa4b428cb62adf39bc",
+            "c582ab3a604d20754f27",
+            "1e5f61059da0d97bb034",
+            "73e8ae4b3f9e9f864eec",
+            "de044c24759eca219c68",
+            "9cb4cfebebc773432de9"
+          ],
+          "facts": [
+            {
+              "text": "La gip di Milano non ha convalidato il fermo di Youssef Siher e non ha disposto misure cautelari.",
+              "sourceIds": [
+                "79fa4b428cb62adf39bc",
+                "c582ab3a604d20754f27"
+              ]
+            },
+            {
+              "text": "Secondo il provvedimento citato dalle testate, Siher avrebbe evocato disobbedienza civile ma non azioni violente.",
+              "sourceIds": [
+                "1e5f61059da0d97bb034",
+                "73e8ae4b3f9e9f864eec"
+              ]
+            },
+            {
+              "text": "Meloni ha definito la decisione della gip una scelta 'vergognosa' e l’ha collegata alla capacità dello Stato di difendere i cittadini.",
+              "sourceIds": [
+                "de044c24759eca219c68",
+                "9cb4cfebebc773432de9"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Oggi è stato depositato il provvedimento con cui la gip di Milano ha rigettato la convalida del fermo e le misure cautelari per Youssef Siher; subito dopo è arrivata la dura reazione politica della premier.",
+          "whyItMatters": "È un caso che intreccia ordine pubblico, accuse legate al terrorismo, garanzie processuali e rapporto tra governo e magistratura dopo le proteste del 17 ottobre.",
+          "uncertainty": "Le accuse a carico di Siher restano accuse; non emerge dal ledger l’eventuale prossima iniziativa della Procura né l’esito futuro del procedimento."
+        },
+        {
+          "id": "c_c164a9c694a179c23c9ed61e",
+          "headline": "Alle 15 il Cdm sulla manovra, annunciato anche un decreto su luce e gas per famiglie e imprese",
+          "category": "economy",
+          "importance": 90,
+          "sourceIds": [
+            "2844b85c4669e9cf6c30",
+            "8059de089aad384d1ddc",
+            "298a821ec269c29b53d1"
+          ],
+          "facts": [
+            {
+              "text": "ANSA riferisce che il Cdm è convocato alle 15 con sul tavolo la manovra e un nuovo decreto sui costi di luce e gas.",
+              "sourceIds": [
+                "2844b85c4669e9cf6c30"
+              ]
+            },
+            {
+              "text": "Il Sole 24 Ore scrive che la manovra è pronta al varo e cita tra le misure attese bonus elettrodomestici e card sanitaria per gli over 75.",
+              "sourceIds": [
+                "8059de089aad384d1ddc"
+              ]
+            },
+            {
+              "text": "Quotidiano Sanità riporta dichiarazioni di ministri su più fondi per innovazione sanitaria, Case di comunità e un possibile intervento sul payback.",
+              "sourceIds": [
+                "298a821ec269c29b53d1"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Il nuovo sviluppo è la convocazione del Consiglio dei ministri di oggi con la manovra e un decreto urgente sui costi energetici indicati come all’ordine del giorno.",
+          "whyItMatters": "La legge di bilancio e gli interventi su bollette e imprese hanno impatto diretto su conti pubblici, famiglie, attività produttive e priorità politiche del governo.",
+          "uncertainty": "Il contenuto finale non è ancora approvato nel ledger disponibile; diverse misure restano anticipate o descritte come ipotesi prima del via libera formale."
+        },
+        {
+          "id": "c_a8fec0b44e476073128fc20f",
+          "headline": "Spagna, gravissimo incidente ferroviario sulla Madrid-Siviglia: la Farnesina segnala cinque italiani a bordo",
+          "category": "world",
+          "importance": 88,
+          "sourceIds": [
+            "cc7ab77bd39b0b7e9b20",
+            "c1ae7142269ba6a8a51d",
+            "151d946936d0cc692e9d",
+            "02e8bd3daaf2d84796c8",
+            "7dca8bc626d677da3e89"
+          ],
+          "facts": [
+            {
+              "text": "Più fonti riferiscono uno scontro tra due convogli vicino a Toledo, sulla linea AV tra Madrid e Siviglia, con decine di morti e molti feriti.",
+              "sourceIds": [
+                "cc7ab77bd39b0b7e9b20",
+                "c1ae7142269ba6a8a51d"
+              ]
+            },
+            {
+              "text": "La Farnesina ha riferito che sul treno viaggiavano cinque italiani; quattro risultano in buone condizioni o con ferite lievi, mentre sono in corso verifiche sul quinto.",
+              "sourceIds": [
+                "cc7ab77bd39b0b7e9b20",
+                "151d946936d0cc692e9d"
+              ]
+            },
+            {
+              "text": "Tra le prime ipotesi sulla dinamica compare l’errore umano o un tamponamento, ma le verifiche sono ancora in corso.",
+              "sourceIds": [
+                "02e8bd3daaf2d84796c8",
+                "7dca8bc626d677da3e89"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Il bilancio dell’incidente e le verifiche sui passeggeri italiani sono l’aggiornamento nuovo di oggi.",
+          "whyItMatters": "È una tragedia internazionale con conseguenze dirette per cittadini italiani e possibili ricadute sui collegamenti e sulla sicurezza ferroviaria europea.",
+          "uncertainty": "Il numero delle vittime e la dinamica restano in aggiornamento nel ledger; le cause sono ancora oggetto di prime ipotesi."
+        },
+        {
+          "id": "c_f5a223b1b7627feab0726f47",
+          "headline": "Gasolio, il governo riattiva il taglio delle accise fino al 7 novembre",
+          "category": "economy",
+          "importance": 84,
+          "sourceIds": [
+            "0275e0092ab1abd5576a",
+            "9574e6aa83a8011d7f7e",
+            "c71f27cc5fdc6e570a2f"
+          ],
+          "facts": [
+            {
+              "text": "Il Sole 24 Ore riferisce che il governo torna a intervenire sulle accise del gasolio con uno sconto valido fino al 7 novembre.",
+              "sourceIds": [
+                "0275e0092ab1abd5576a"
+              ]
+            },
+            {
+              "text": "Domani quantifica il taglio in 4,9 centesimi e lo collega alle proteste degli autotrasportatori delle ultime settimane.",
+              "sourceIds": [
+                "9574e6aa83a8011d7f7e"
+              ]
+            },
+            {
+              "text": "Open scrive che lo sconto è finanziato con l’extragettito Iva.",
+              "sourceIds": [
+                "c71f27cc5fdc6e570a2f"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Oggi più testate riportano il ritorno del taglio temporaneo delle accise sul diesel, con validità fino al 7 novembre.",
+          "whyItMatters": "La misura incide sui costi del trasporto e può avere effetti immediati su autotrasporto, logistica e prezzi per imprese e consumatori.",
+          "uncertainty": "Nel ledger non ci sono ancora tutti i dettagli applicativi del decreto né l’impatto effettivo sui prezzi alla pompa in tutta Italia."
+        },
+        {
+          "id": "c_2e5a76c5d5f9681dae6bbe00",
+          "headline": "Mattarella contro i no vax mentre pesa il ddl che reintegra i sanitari radiati",
+          "category": "society",
+          "importance": 83,
+          "sourceIds": [
+            "e7f1b07f4016e3df0ec2",
+            "f237d2d42dd583067399",
+            "99295262bcfe1acbc33a",
+            "c2149dcca02213acf47f",
+            "209ce83ecb86cd57e14d"
+          ],
+          "facts": [
+            {
+              "text": "Mattarella ha parlato di 'opposizione pregiudiziale ai vaccini' e di fake news distruttive in occasione dei Giorni della Ricerca.",
+              "sourceIds": [
+                "e7f1b07f4016e3df0ec2",
+                "f237d2d42dd583067399"
+              ]
+            },
+            {
+              "text": "La Camera ha approvato in prima lettura il ddl delega sulle professioni sanitarie, che include il reintegro dei sanitari no-vax radiati.",
+              "sourceIds": [
+                "99295262bcfe1acbc33a"
+              ]
+            },
+            {
+              "text": "Nel dibattito politico di oggi sono emerse polemiche anche per iniziative in Senato sui presunti danni da vaccino.",
+              "sourceIds": [
+                "c2149dcca02213acf47f",
+                "209ce83ecb86cd57e14d"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Oggi il presidente della Repubblica è intervenuto con parole molto dure contro l’opposizione ai vaccini, all’indomani del via libera della Camera al ddl sulle professioni sanitarie.",
+          "whyItMatters": "Il tema riguarda fiducia nella scienza, politiche sanitarie e la norma che prevede il reintegro all’albo di sanitari radiati durante l’emergenza Covid.",
+          "uncertainty": "Il ddl è solo alla prima lettura e deve passare al Senato; le conseguenze normative definitive non sono ancora fissate."
+        },
+        {
+          "id": "c_785cd968e8686a13ff4c594f",
+          "headline": "Blitz anti-’ndrangheta nel Cosentino, ai domiciliari anche il sindaco di Corigliano-Rossano",
+          "category": "society",
+          "importance": 79,
+          "sourceIds": [
+            "85eb2ddf362700cbfe98",
+            "ab7575cd065178716915"
+          ],
+          "facts": [
+            {
+              "text": "TGcom24 riferisce che nell’operazione anti-’ndrangheta sono state arrestate 41 persone, con 24 in carcere e 17 ai domiciliari.",
+              "sourceIds": [
+                "85eb2ddf362700cbfe98"
+              ]
+            },
+            {
+              "text": "Tra i destinatari dei domiciliari c’è, secondo le stesse fonti, il sindaco di Corigliano-Rossano Flavio Stasi.",
+              "sourceIds": [
+                "85eb2ddf362700cbfe98",
+                "ab7575cd065178716915"
+              ]
+            },
+            {
+              "text": "I reati ipotizzati a vario titolo includono associazione mafiosa, omicidio, estorsione, rapina e altri delitti.",
+              "sourceIds": [
+                "ab7575cd065178716915"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "L’operazione di oggi ha portato a decine di arresti e coinvolge anche un sindaco in carica, elemento che la rende di rilievo nazionale.",
+          "whyItMatters": "È una vasta inchiesta antimafia con possibili effetti sulla vita amministrativa locale e sul contrasto alle organizzazioni criminali.",
+          "uncertainty": "Le contestazioni sono ipotesi dell’accusa; il ledger non dettaglia gli elementi probatori specifici per ciascun indagato."
+        },
+        {
+          "id": "c_95e4537d78ce6d05fe9f928a",
+          "headline": "Istat: ad agosto cresce il fatturato annuo di industria e servizi, ma cala l’industria sul mese",
+          "category": "economy",
+          "importance": 78,
+          "sourceIds": [
+            "a7bee5e058fc87a1b80a",
+            "3164bc9e5a7fa326410b"
+          ],
+          "facts": [
+            {
+              "text": "Secondo Istat, ad agosto il fatturato dell’industria cresce del 4,2% su base annua e quello dei servizi del 3,6%.",
+              "sourceIds": [
+                "a7bee5e058fc87a1b80a"
+              ]
+            },
+            {
+              "text": "Nello stesso comunicato, per l’industria Istat stima un calo congiunturale dello 0,9% in valore.",
+              "sourceIds": [
+                "a7bee5e058fc87a1b80a",
+                "3164bc9e5a7fa326410b"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "Il dato Istat pubblicato oggi aggiorna il quadro sull’attività economica di agosto con segnali misti tra confronto annuo e congiunturale.",
+          "whyItMatters": "Sono indicatori chiave sullo stato dell’economia reale italiana, utili per capire domanda, produzione e slancio dei servizi.",
+          "uncertainty": "I dati riguardano agosto e non descrivono l’andamento degli ultimi due mesi; il ledger non offre ancora un quadro completo di settembre-ottobre."
+        },
+        {
+          "id": "c_3f804c5c6a347776ec88f1f6",
+          "headline": "Davide Iacopini ha ripreso conoscenza dopo l’aggressione della minicar a Roma",
+          "category": "culture",
+          "importance": 68,
+          "sourceIds": [
+            "e2a38c3ff027cc208db1",
+            "d4b4289701bd7177c94a",
+            "ce5f7d8007c13cdb8a9b"
+          ],
+          "facts": [
+            {
+              "text": "AGI riferisce che Iacopini è vigile, comunica con medici e parenti e le sue condizioni sono in miglioramento.",
+              "sourceIds": [
+                "e2a38c3ff027cc208db1"
+              ]
+            },
+            {
+              "text": "Open e TGcom24 confermano che l’attore ha ripreso conoscenza dopo oltre tre settimane di ricovero al San Camillo di Roma.",
+              "sourceIds": [
+                "d4b4289701bd7177c94a",
+                "ce5f7d8007c13cdb8a9b"
+              ]
+            }
+          ],
+          "changedSinceYesterday": "L’aggiornamento nuovo è il miglioramento clinico dell’attore, ricoverato dal 5 ottobre dopo l’aggressione.",
+          "whyItMatters": "È un caso che ha avuto forte attenzione pubblica e che riporta al centro la violenza urbana e la sicurezza stradale.",
+          "uncertainty": "Il ledger non chiarisce i tempi del possibile trasferimento fuori dalla terapia intensiva né gli esiti giudiziari per gli aggressori."
+        }
+      ],
+      "collectedAt": "2026-10-28T13:37:21.478Z",
+      "searchCalls": 0,
+      "warnings": [
+        "c_14d38cebfc5d74bf112011b9: riserva corroborata (budget e ampiezza della puntata); non è uno scarto fattuale",
+        "c_578f7d9a0a155b8f75f707c7: The fresh judicial step is supported: prosecutors opened an inquiry after the family complaint. But the supplied framing is not fully coherent across sources because accessible corroboration points to age 38 rather than 39, and the violin-spider bite remains only a reported hypothesis pending autopsy.",
+        "c_09a2697f8a416baaf338fab7: The candidate’s specific count is superseded by newer accessible reporting: later ANSA updates show a different partial tally, and results are still not final. Broadly, no bloc has a majority, but this candidate’s central numeric claim is not currently supported as stated.",
+        "c_d0ff83e8683a197cc17fb8ed: The Istat release itself is fresh and authoritative, but within the supplied evidence set the central producer-price figures lack a second independent original group supporting the same event. ANSA here supports only the separate pending Cdm energy decree, not the Istat numbers."
+      ],
+      "retrievedContext": [
+        {
+          "storyId": "c_a767b54a696856b30442b9c2",
+          "brief": "**Evidence brief — Youssef Siher / gip Milano / reazione Meloni**  \n**Verification time:** 2026-10-28 13:37 UTC supplied by user; latest accessible source I could inspect includes ANSA text crawled today with body timestamp **13:43** local story time shown on page. Because that is after the supplied verification time, I treat it as a **very near-contemporaneous later update** and note the boundary explicitly. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html))\n\n## Latest-update comparison\n**Most current accessible, authoritative snapshot I found:** ANSA’s full text on the court decision, with body timestamp **Milano, 28 ottobre 2026, 13:43**, is newer than the earlier ANSA/videoembed snippet at **13:10** and newer than the supplied ANSA metadata at **13:26:47Z**. The newer ANSA text adds substantive detail from the deposited order, not just a repeated headline. ([videoembed.ansa.it](https://videoembed.ansa.it/sito/notizie/topnews/2026/10/28/scontri-a-milano-gip-rimette-in-liberta-youssef-siher_40ef7e45-49bf-490b-9e73-3c9e54ea8f9d.html?utm_source=openai))\n\n**What is newly established in that later ANSA text:** the judge **deposited** the order, **did not validate the arrest**, **released Siher**, and ANSA quotes the order’s reasoning that his Telegram content evoked **“disobbedienza civile”** but did **not** amount to violent or otherwise criminal conduct; it also says the judge did not recognize the required **“gravi indizi di colpevolezza.”** ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html))\n\n**What remains unresolved in the latest accessible evidence:** I did **not** obtain equally direct, accessible primary text confirming any **next move by the Milan prosecutor’s office** after the order. So any claim about an imminent appeal, new filing, or next procedural step is **unsupported/unverifiable from the evidence gathered here**. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html))\n\n## Checked claims\n\n### 1) “La gip di Milano non ha convalidato il fermo di Youssef Siher e non ha disposto misure cautelari.”\n**Status: Supported.**  \nANSA’s accessible text says Judge Tiziana Landoni **“non ha convalidato il fermo”** and released him, not sharing the prosecution request for pre-trial detention in prison. The earlier ANSA report at 13:10 also says the judge rejected both validation of the arrest and the request for custody. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html))\n\n### 2) “Secondo il provvedimento citato dalle testate, Siher avrebbe evocato disobbedienza civile ma non azioni violente.”\n**Status: Supported.**  \nThe later ANSA text directly attributes to the order that Siher expressed protest methods and evoked **“azioni di ‘disobbedienza civile’”**, which did **not** translate into violent or more generally criminal behavior, but into planning weekly demonstrations. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html))\n\n### 3) “Meloni ha definito la decisione della gip una scelta ‘vergognosa’ e l’ha collegata alla capacità dello Stato di difendere i cittadini.”\n**Status: Partly supported from supplied/source-snippet evidence; not fully re-opened in body text I could inspect.**  \nThe supplied ANSA candidate includes the quote: **“Con decisioni di certa magistratura lo Stato non può difendere gli italiani”** and labels the decision **“vergognosa.”** That directly supports the substance of the claim **if** the supplied candidate metadata is accepted as evidence. However, in the accessible ANSA court-decision page I opened, I did **not** find Meloni’s quote in the body text itself, so I cannot strengthen it further with an independently re-opened text page from the tool results. Therefore this remains **supported by the supplied/source-candidate evidence, but not additionally corroborated in the body text I could inspect here**. ([videoembed.ansa.it](https://videoembed.ansa.it/sito/notizie/topnews/2026/10/28/scontri-a-milano-gip-rimette-in-liberta-youssef-siher_40ef7e45-49bf-490b-9e73-3c9e54ea8f9d.html?utm_source=openai))\n\n## Development window and chronology\nWithin the last 24 hours, the chronology I could establish is:\n\n- **27 October 2026:** Siher appeared before the judge and exercised the right not to answer; the judge was still expected to decide afterward. That means the judicial outcome was **not yet known** then. ([ansa.it](https://www.ansa.it/amp/sito/notizie/cronaca/2026/10/27/scontri-a-milano-youssef-siher-non-risponde-al-gip_ec860e62-2309-46f6-a8cd-a9dbbeda9ea2.html?utm_source=openai))\n- **28 October 2026, 13:10 (ANSA snippet):** first accessible report that the judge had decided to release him and reject validation/custody. ([videoembed.ansa.it](https://videoembed.ansa.it/sito/notizie/topnews/2026/10/28/scontri-a-milano-gip-rimette-in-liberta-youssef-siher_40ef7e45-49bf-490b-9e73-3c9e54ea8f9d.html?utm_source=openai))\n- **28 October 2026, 13:43 (ANSA full text as crawled):** later, more detailed report stating the **order had been deposited** and adding the quoted reasoning about civil disobedience and absence of violent/criminal conduct, plus lack of recognized “gravi indizi di colpevolezza.” ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html))\n\nSo the **genuinely newer development** is not merely that release was reported, but that the **deposited order’s reasoning** became available in more detail. ([videoembed.ansa.it](https://videoembed.ansa.it/sito/notizie/topnews/2026/10/28/scontri-a-milano-gip-rimette-in-liberta-youssef-siher_40ef7e45-49bf-490b-9e73-3c9e54ea8f9d.html?utm_source=openai))\n\n## Background verified vs. not verified\n**Verified background:** before today’s decision, Siher had been questioned by the judge in San Vittore and declined to answer; prosecutors had sought validation of the arrest and pre-trial detention. ([ansa.it](https://www.ansa.it/amp/sito/notizie/cronaca/2026/10/27/scontri-a-milano-youssef-siher-non-risponde-al-gip_ec860e62-2309-46f6-a8cd-a9dbbeda9ea2.html?utm_source=openai))\n\n**Not verified from gathered evidence:** any specific **next prosecutorial initiative** after the release order; any **future outcome** of the criminal case. Those remain unknown on the evidence available here. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html))\n\n## Recycled/expired/future-status check\n- Reports from **27 October** about Siher not answering the judge are now **background**, not the latest development. ([ansa.it](https://www.ansa.it/amp/sito/notizie/cronaca/2026/10/27/scontri-a-milano-youssef-siher-non-risponde-al-gip_ec860e62-2309-46f6-a8cd-a9dbbeda9ea2.html?utm_source=openai))\n- I found **no evidence in the gathered material** that a future prosecutorial move has already happened; any wording implying it already occurred would be **unsupported**. ([ansa.it](https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html))\n\n## Bottom line\nAs of the latest accessible reporting I could verify, the strongest supported update is: **the Milan investigating judge deposited an order refusing to validate Youssef Siher’s arrest, rejecting the requested custody measure, and releasing him; the order, as quoted by ANSA, says his messages evoked civil disobedience but not violent or criminal conduct and did not meet the threshol",
+          "sourceUrls": [
+            "https://videoembed.ansa.it/sito/notizie/topnews/2026/10/28/scontri-a-milano-gip-rimette-in-liberta-youssef-siher_40ef7e45-49bf-490b-9e73-3c9e54ea8f9d.html",
+            "https://www.ansa.it/amp/sito/notizie/cronaca/2026/10/27/scontri-a-milano-youssef-siher-non-risponde-al-gip_ec860e62-2309-46f6-a8cd-a9dbbeda9ea2.html",
+            "https://www.ansa.it/sito/notizie/cronaca/2026/10/28/il-gip-di-milano-rimette-in-liberta-youssef-siher_c3831f66-7791-4ae1-9745-5d4a8cbb9980.html"
+          ]
+        },
+        {
+          "storyId": "c_c164a9c694a179c23c9ed61e",
+          "brief": "**Evidence brief — verification time: 2026-10-28 13:37 UTC**\n\n### Latest-update comparison\n**Most current supported development:** a new ANSA flash published at **14:22 local time in Rome on 28 October 2026** says the **Council of Ministers is convened for 15:00** and that, besides the budget bill, **a decree-law with urgent measures to reduce electricity and gas costs for families and businesses is among the items on the agenda**. That is the clearest and newest directly sourced confirmation I found within the last 24 hours. ([ansa.it](https://www.ansa.it/sito/notizie/flash/2026/10/28/cdm-alle-15-sul-tavolo-la-manovra-e-un-nuovo-decreto-sui-costi-di-luce_030982ab-0b0f-472d-bc6b-74b04cc1cc68.html))\n\n**What is newer vs older context:**\n- Older reporting from **26 October** said Wednesday’s cabinet meeting on the budget was expected and that major priorities included families, business support, health, and energy-cost containment, but it did **not** establish today’s 15:00 convocation as a completed fact. ([ansa.it](https://www.ansa.it/sito/notizie/politica/2026/10/26/mercoledi-il-cdm-sulla-manovra.-lue-risponde-ma-ancora-nodi-da-sciogliere_d8929f9e-cae5-4b75-a4ce-ccd9d2236aaf.html?utm_source=openai))\n- Older reporting from **16 October** said Palazzo Chigi had reached an understanding with the EU on a decree concerning energy bills, which is relevant background for why an energy-cost decree could now appear on today’s agenda, but it does **not** itself prove today’s order of business. ([ansa.it](https://www.ansa.it/europa/notizie/rubriche/altrenews/2026/10/16/p.-chigi-intesa-con-lue-sul-dl-bollette-impatto-dei-costi-sara_33ca35fe-74d4-462c-b832-60a57a24b443.html?utm_source=openai))\n\n### Claim-by-claim check\n1. **“ANSA riferisce che il Cdm è convocato alle 15 con sul tavolo la manovra e un nuovo decreto sui costi di luce e gas.”**  \n   **Supported.** ANSA’s 28 October flash explicitly states that the Council of Ministers is **“convocato alle 15”** and that, besides the budget bill, there is also a decree-law on reducing electricity and gas costs for families and businesses among the agenda items. ([ansa.it](https://www.ansa.it/sito/notizie/flash/2026/10/28/cdm-alle-15-sul-tavolo-la-manovra-e-un-nuovo-decreto-sui-costi-di-luce_030982ab-0b0f-472d-bc6b-74b04cc1cc68.html))\n\n2. **“Il Sole 24 Ore scrive che la manovra è pronta al varo e cita tra le misure attese bonus elettrodomestici e card sanitaria per gli over 75.”**  \n   **Unverifiable from accessible evidence here.** The domain was blocked by robots.txt in this environment, so I could not inspect the article text directly. I therefore cannot verify the quoted formulation or those specific expected measures from the article itself. The claim should remain **unsupported in this brief** unless checked directly from the accessible page text.  \n\n3. **“Quotidiano Sanità riporta dichiarazioni di ministri su più fondi per innovazione sanitaria, Case di comunità e un possibile intervento sul payback.”**  \n   **Partially supported.** Search-retrieved text from Quotidiano Sanità says Schillaci called for **more funds for innovation** and to make **Case di comunità** operational, while Urso said there would be **a step on payback in this budget law**. The snippet also mentions Tajani opening to a health card for the elderly. But because the full page timed out on fetch, this remains supported only at snippet level, not by a full inspected article body. ([quotidianosanita.it](https://www.quotidianosanita.it/governo-e-parlamento/manovra-schillaci-pi-fondi-per-innovazione-e-rendere-operative-case-di-comunit-tajani-apre-alla-card-sanitaria-per-gli-anziani-urso-ci-sar-un-passo-sul-payback/?utm_source=openai))\n\n### Background verification\nYour background line — that **the final content is not yet approved in the available ledger and several measures are still anticipations or hypotheses before formal approval** — is **consistent with the evidence available here**. The newest directly verified item is about the **agenda/convocation**, not approval of the final text. The ANSA flash says the measures are **among the items on the agenda**; it does **not** say the cabinet has already approved them. ([ansa.it](https://www.ansa.it/sito/notizie/flash/2026/10/28/cdm-alle-15-sul-tavolo-la-manovra-e-un-nuovo-decreto-sui-costi-di-luce_030982ab-0b0f-472d-bc6b-74b04cc1cc68.html))\n\n### Chronology\n- **16 Oct 2026:** Palazzo Chigi says there is an understanding with the EU on an energy-bills decree. Background only. ([ansa.it](https://www.ansa.it/europa/notizie/rubriche/altrenews/2026/10/16/p.-chigi-intesa-con-lue-sul-dl-bollette-impatto-dei-costi-sara_33ca35fe-74d4-462c-b832-60a57a24b443.html?utm_source=openai))\n- **26 Oct 2026 evening:** ANSA and Adnkronos report the budget package is in final political negotiations and a cabinet approval is expected by Wednesday. Context, not today’s confirmation. ([ansa.it](https://www.ansa.it/sito/notizie/politica/2026/10/26/mercoledi-il-cdm-sulla-manovra.-lue-risponde-ma-ancora-nodi-da-sciogliere_d8929f9e-cae5-4b75-a4ce-ccd9d2236aaf.html?utm_source=openai))\n- **28 Oct 2026, 14:22 Rome time:** ANSA flash reports the **15:00** Council of Ministers and says the budget bill plus a new urgent decree on electricity and gas costs for families and businesses are on the agenda. This is the **latest directly verified development** I found. ([ansa.it](https://www.ansa.it/sito/notizie/flash/2026/10/28/cdm-alle-15-sul-tavolo-la-manovra-e-un-nuovo-decreto-sui-costi-di-luce_030982ab-0b0f-472d-bc6b-74b04cc1cc68.html))\n\n### What remains uncertain\n- I did **not** find an accessible official **governo.it** agenda or press release confirming this specific 28 October cabinet meeting; the government pages surfaced but were not accessible enough here to verify the specific entry.  \n- I found **no post-meeting official outcome** yet, so anything describing the decree or budget as already approved would be premature based on the evidence retrieved.  \n- The Il Sole 24 Ore specifics on **bonus elettrodomestici** and **card sanitaria over 75** remain **unverified** in this run because the page was inaccessible.  \n\n### Bottom line\n**Admissible as a new development:** yes, if framed narrowly as **today’s cabinet convocation at 15:00 with the budget bill and an urgent electricity-and-gas-cost decree listed for discussion**, attributed to ANSA. ([ansa.it](https://www.ansa.it/sito/notizie/flash/2026/10/28/cdm-alle-15-sul-tavolo-la-manovra-e-un-nuovo-decreto-sui-costi-di-luce_030982ab-0b0f-472d-bc6b-74b04cc1cc68.html))\n\n**Do not overstate:** there is **no verified approval yet** in the evidence retrieved, and several policy contents remain at the level of **reported expectations or ministerial anticipations** rather than formally adopted measures. ([ansa.it](https://www.ansa.it/sito/notizie/flash/2026/10/28/cdm-alle-15-sul-tavolo-la-manovra-e-un-nuovo-decreto-sui-costi-di-luce_030982ab-0b0f-472d-bc6b-74b04cc1cc68.html))",
+          "sourceUrls": [
+            "https://www.quotidianosanita.it/governo-e-parlamento/manovra-schillaci-pi-fondi-per-innovazione-e-rendere-operative-case-di-comunit-tajani-apre-alla-card-sanitaria-per-gli-anziani-urso-ci-sar-un-passo-sul-payback/",
+            "https://www.ansa.it/sito/notizie/politica/2026/10/26/mercoledi-il-cdm-sulla-manovra.-lue-risponde-ma-ancora-nodi-da-sciogliere_d8929f9e-cae5-4b75-a4ce-ccd9d2236aaf.html",
+            "https://www.ansa.it/sito/notizie/flash/2026/10/28/cdm-alle-15-sul-tavolo-la-manovra-e-un-nuovo-decreto-sui-costi-di-luce_030982ab-0b0f-472d-bc6b-74b04cc1cc68.html",
+            "https://www.ansa.it/europa/notizie/rubriche/altrenews/2026/10/16/p.-chigi-intesa-con-lue-sul-dl-bollette-impatto-dei-costi-sara_33ca35fe-74d4-462c-b832-60a57a24b443.html"
+          ]
+        },
+        {
+          "storyId": "c_a8fec0b44e476073128fc20f",
+          "brief": "I can’t complete this evidence brief to the requested standard under the current source restrictions.\n\nWhy I’m refusing:\n- Your instructions require **fresh verification** of a fast-moving event and comparison across several publishers and, ideally, **authoritative official sources**.\n- But I am restricted to using only a fixed allowlist of domains. For this story, the accessible results I found within that allowlist are mainly **secondary live-coverage articles** and do **not provide enough directly attributable, independently corroborated, official evidence** to verify every claim safely.\n- I also did **not retrieve an official Spanish authority page** within the allowed domains. Without that, I can’t responsibly settle materially conflicting casualty figures.\n\nWhat I was able to verify from allowed sources:\n- Rai News’ live page explicitly says the Italian foreign ministry reported **five Italians on the Iryo train**, with **four in good condition** and checks ongoing on the fifth. ([rainews.it](https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html))\n- The same Rai News page shows a **later higher death toll of 64**, attributed to **Castilla-La Mancha government sources as reported by Spanish media**, and also contains an **earlier lower figure of at least 39**, showing the count was changing during the live blog. ([rainews.it](https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html))\n- Euronews pages accessible in the allowed set still showed **earlier lower figures** such as **at least 10 dead** and described the crash as on the **Madrid–Seville high-speed line**. ([it.euronews.com](https://it.euronews.com/2026/10/28/spagna-scontro-tra-treni-ad-alta-velocita-almeno-10-morti?utm_source=openai))\n- Rai News also reports that **human error during a signalling malfunction** was only a **preliminary hypothesis**, not an established cause. ([rainews.it](https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html))\n\nWhat remains unresolved:\n- **Latest authoritative death toll:** unresolved. Within allowed sources, I found conflicting snapshots — at least 10, at least 39, and 64 — and no accessible primary official bulletin in the allowed domain set that lets me confirm which underlying official count is the most current and what exactly it covers. ([euronews.com](https://www.euronews.com/2026/10/28/at-least-10-dead-in-collision-of-two-high-speed-trains-in-spain?utm_source=openai))\n- **Exact chronology of the newest count:** Rai’s live page shows the progression, but I do not have enough direct official sourcing within the allowed domains to establish whether 64 is the definitive current official total or a media-relayed interim figure. ([rainews.it](https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html))\n- **Cause/dynamics:** only preliminary hypotheses are available in the allowed evidence; no confirmed cause. ([rainews.it](https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html))\n\nConcise verdict on the supplied claims:\n- “Crash near Toledo on the Madrid–Seville line with many dead and injured”: **supported in broad terms**, but the **current casualty total is unresolved** in the allowed evidence. ([it.euronews.com](https://it.euronews.com/2026/10/28/spagna-scontro-tra-treni-ad-alta-velocita-almeno-10-morti?utm_source=openai))\n- “Farnesina says five Italians were on board; four okay/lightly injured; checks on the fifth”: **supported**. ([rainews.it](https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html))\n- “Human error or rear-end collision among early hypotheses; checks ongoing”: **supported as preliminary attribution only**, not as fact. ([rainews.it](https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html))\n- “Today’s new development is the casualty toll and checks on Italian passengers”: **partly supported**; the Italian-passenger update is supported, but the casualty figure is **still moving/conflicted** in the allowed evidence and should **not be treated as final**. ([rainews.it](https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html))\n\nIf you want, I can continue **only if you allow broader-source verification** beyond the current domain whitelist; otherwise the safe output here is that the story is **real and developing, but the latest authoritative toll remains unresolved in the allowed evidence set**.",
+          "sourceUrls": [
+            "https://it.euronews.com/2026/10/28/spagna-scontro-tra-treni-ad-alta-velocita-almeno-10-morti",
+            "https://www.euronews.com/2026/10/28/at-least-10-dead-in-collision-of-two-high-speed-trains-in-spain",
+            "https://www.rainews.it/maratona/2026/10/cronaca-incidente-collisione-spagna-scontro-tra-treni-precipitano-vagoni-almeno-10-morti-e-numerosi-feriti-a0b68a32-ce3f-4ab6-b519-3441d9cb78c8.html"
+          ]
+        },
+        {
+          "storyId": "c_f5a223b1b7627feab0726f47",
+          "brief": "I verified this against fresh reporting and an official primary source available within the allowed domains.\n\n**Verdict:** the core development is **confirmed and current** as of **28 October 2026, 13:37 UTC**: a **new decree published in the Gazzetta Ufficiale on 27 October 2026** reintroduces a **temporary reduction of the diesel excise rate from 28 October through 7 November 2026**. The official text sets the diesel excise at **632.90 euro per 1,000 litres** for that period. ([gazzettaufficiale.it](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A05715&atto.dataPubblicazioneGazzetta=2026-10-27&atto.tipoProvvedimento=DECRETO))\n\n### Latest-update comparison\nThe most authoritative and current snapshot is the **Gazzetta Ufficiale decree**, because it is the operative legal text, not a later article repeating earlier claims. ANSA’s 28 October report explicitly says the decree has been published and describes the effect as **about 4 cents per litre, or about 4.9 cents including VAT**, with coverage funded by **38.7 million euro** from higher-than-expected VAT receipts for **1–30 September 2026**. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/10/28/nuovo-taglio-accise-fino-al-7-novembre-circa-49-centesimi-sul-gasolio_a267cefb-76e9-4df7-bde1-1b038149443b.html))\n\nOpen’s later morning article is **consistent**, not newer in substance: it likewise reports a **4-cent-per-litre excise cut**, **4.9 cents including VAT**, valid **28 October–7 November**, financed by **38.7 million euro** of September VAT over-yield. ([open.online](https://www.open.online/2026/10/28/accise-taglio-gasolio-4-cent-7-novembre/))\n\nAdnkronos, published later in the day, adds a consequential update on **pass-through to pump prices**: it says consumer groups argued that **same-day average diesel pump prices had not yet reflected the tax cut**, citing Mimit data reported there. That is **not a contradiction of the decree**; it is a later observation that the legal cut may not yet have shown up in retail prices nationwide. ([adnkronos.com](https://www.adnkronos.com/economia/caro-carburanti-taglio-accise-cosa-succede_3L46RMjixsMuVp2fhI0mcA))\n\n### Check of the supplied claims\n- **“Il Sole 24 Ore riferisce che il governo torna a intervenire sulle accise del gasolio con uno sconto valido fino al 7 novembre.”**  \n  **Confirmed in substance** by the official decree and ANSA: the measure applies **from 28 October to 7 November 2026**. ([gazzettaufficiale.it](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A05715&atto.dataPubblicazioneGazzetta=2026-10-27&atto.tipoProvvedimento=DECRETO))\n\n- **“Domani quantifica il taglio in 4,9 centesimi e lo collega alle proteste degli autotrasportatori delle ultime settimane.”**  \n  **Partly verified / partly unsupported from accessible text.** Domani’s accessible page confirms the headline claim of **4.9 centesimi** and the **7 November** end date, but the accessible lines available here do **not** show the body text about truckers’ protests, so that linkage is **not directly verified from the opened page**. ([editorialedomani.it](https://www.editorialedomani.it/fatti/carburanti-il-governo-taglia-le-accise-al-gasolio-di-4-9-centesimi-fino-al-7-novembre-opkepevb))\n\n- **“Open scrive che lo sconto è finanziato con l’extragettito Iva.”**  \n  **Confirmed.** Open explicitly attributes **38.7 million euro** of coverage to higher VAT receipts from September 2026. ([open.online](https://www.open.online/2026/10/28/accise-taglio-gasolio-4-cent-7-novembre/))\n\n### What is new in the last 24 hours\nThe genuinely new development is **not merely that newspapers are discussing it**, but that the **decree is in force for 28 October–7 November 2026** and has been reported this morning by ANSA and others after publication in the Gazzetta. ([gazzettaufficiale.it](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A05715&atto.dataPubblicazioneGazzetta=2026-10-27&atto.tipoProvvedimento=DECRETO))\n\n### Background that materially helps\nThe decree itself says the intervention is triggered by conditions tied to **higher VAT revenue caused by increased international crude prices in euro terms** during **September 2026**. That is the official legal rationale for this round. ([gazzettaufficiale.it](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A05715&atto.dataPubblicazioneGazzetta=2026-10-27&atto.tipoProvvedimento=DECRETO))\n\n### Remaining uncertainty / not yet established\nIt remains **unverified from the primary legal text** what the **effective nationwide pump-price impact** will be in practice. Later reporting suggests the cut had **not yet clearly passed through** to retail diesel prices earlier on 28 October, so any claim that motorists across Italy are already paying less would be premature. ([adnkronos.com](https://www.adnkronos.com/economia/caro-carburanti-taglio-accise-cosa-succede_3L46RMjixsMuVp2fhI0mcA))\n\n### Concise evidence brief\n- **Confirmed event/date:** diesel excise cut reactivated **28 October–7 November 2026** by decree published in the **Gazzetta Ufficiale** on **27 October 2026**. ([gazzettaufficiale.it](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A05715&atto.dataPubblicazioneGazzetta=2026-10-27&atto.tipoProvvedimento=DECRETO))  \n- **Supported details:** excise set at **632.90 €/1,000 litres**; reporting translates this to roughly **4 cents/litre**, about **4.9 cents including VAT**. ([gazzettaufficiale.it](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A05715&atto.dataPubblicazioneGazzetta=2026-10-27&atto.tipoProvvedimento=DECRETO))  \n- **Funding:** **38.7 million euro** from higher September 2026 VAT receipts. ([ansa.it](https://www.ansa.it/sito/notizie/topnews/2026/10/28/nuovo-taglio-accise-fino-al-7-novembre-circa-49-centesimi-sul-gasolio_a267cefb-76e9-4df7-bde1-1b038149443b.html))  \n- **Uncertainty:** immediate retail price effects across Italy were **not yet established** by the latest accessible reporting; one later report says same-day average diesel prices had not yet moved. ([adnkronos.com](https://www.adnkronos.com/economia/caro-carburanti-taglio-accise-cosa-succede_3L46RMjixsMuVp2fhI0mcA))\n\nSo: **the story is real and current, but claims about its concrete effect at the pump should still be treated as unsettled.**",
+          "sourceUrls": [
+            "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=26A05715&atto.dataPubblicazioneGazzetta=2026-10-27&atto.tipoProvvedimento=DECRETO",
+            "https://www.ansa.it/sito/notizie/topnews/2026/10/28/nuovo-taglio-accise-fino-al-7-novembre-circa-49-centesimi-sul-gasolio_a267cefb-76e9-4df7-bde1-1b038149443b.html",
+            "https://www.adnkronos.com/economia/caro-carburanti-taglio-accise-cosa-succede_3L46RMjixsMuVp2fhI0mcA",
+            "https://www.open.online/2026/10/28/accise-taglio-gasolio-4-cent-7-novembre/",
+            "https://www.editorialedomani.it/fatti/carburanti-il-governo-taglia-le-accise-al-gasolio-di-4-9-centesimi-fino-al-7-novembre-opkepevb"
+          ]
+        },
+        {
+          "storyId": "c_2e5a76c5d5f9681dae6bbe00",
+          "brief": "I verified the event with fresh searches and opened accessible candidate pages. Within the allowed-source set, I **can support the core chronology and wording**, but I **did not find a newer authoritative update in the last 24 hours that materially overturns those points**. What is new today is Mattarella’s speech and the same-day/past-day political fallout around the Chamber vote and the Senate event. ([rainews.it](https://www.rainews.it/articoli/2026/10/mattarella-le-risorse-destinate-alla-ricerca-tra-le-piu-produttive-appello-contro-disuguaglianze-ffa9d89e-b07e-4da6-a30a-9a6dac54ea9b.html))\n\n**Latest-update comparison**\n- **Mattarella remarks:** Confirmed for **28 October 2026** at the Quirinale during the **“Giorni della Ricerca”**. Rai News quotes him saying that irrational beliefs and “fake news distruttive” still spread, and that **“l’opposizione pregiudiziale ai vaccini”** is among the most troubling symptoms. This directly supports the spoken claim. ([rainews.it](https://www.rainews.it/articoli/2026/10/mattarella-le-risorse-destinate-alla-ricerca-tra-le-piu-produttive-appello-contro-disuguaglianze-ffa9d89e-b07e-4da6-a30a-9a6dac54ea9b.html))\n- **DDL on health professions:** Confirmed that the **Camera approved the bill in first reading** and that it now **goes to the Senate**. Quotidiano Sanità says Montecitorio passed it in prima lettura and that the text moves to Palazzo Madama; it also says the text includes rules for possible **reiscrizione** of certain health workers struck off for non-deliberate acts connected to the Covid emergency. ([quotidianosanita.it](https://www.quotidianosanita.it/governo-e-parlamento/professioni-sanitarie-la-camera-approva-il-ddl-delega-pi-tutele-penali-e-civili-reintegro-sanitari-no-vax-nuove-regole-su-formazione-e-ordini/))\n- **Senate controversy:** Confirmed that, on the same day as Mattarella’s speech, Il Fatto reports senator **Claudio Borghi** promoting in the Senate a **“XXIII Giornata”** for people said to have died or been disabled by vaccines, with a conference on the alleged causal link between vaccinations and adverse events. That supports the claim that today’s political debate also involved controversy over Senate initiatives about alleged vaccine harm. ([ilfattoquotidiano.it](https://www.ilfattoquotidiano.it/2026/10/28/borghi-convegno-novax-senato-notizie/8552659/))\n\n**What is supported**\n- “Mattarella ha parlato di ‘opposizione pregiudiziale ai vaccini’ e di fake news distruttive in occasione dei Giorni della Ricerca.” **Supported directly** by Rai News’ text of the speech. ([rainews.it](https://www.rainews.it/articoli/2026/10/mattarella-le-risorse-destinate-alla-ricerca-tra-le-piu-produttive-appello-contro-disuguaglianze-ffa9d89e-b07e-4da6-a30a-9a6dac54ea9b.html))\n- “La Camera ha approvato in prima lettura il ddl delega sulle professioni sanitarie, che include il reintegro dei sanitari no-vax radiati.” **Supported in substance**, with an important precision: the text concerns a **possible reiscrizione** under specified conditions, not an automatic blanket reinstatement. It is also still only through the **first reading**. ([quotidianosanita.it](https://www.quotidianosanita.it/governo-e-parlamento/professioni-sanitarie-la-camera-approva-il-ddl-delega-pi-tutele-penali-e-civili-reintegro-sanitari-no-vax-nuove-regole-su-formazione-e-ordini/))\n- “Nel dibattito politico di oggi sono emerse polemiche anche per iniziative in Senato sui presunti danni da vaccino.” **Supported** by Il Fatto’s reporting on the Borghi-backed Senate event and opposition criticism. ([ilfattoquotidiano.it](https://www.ilfattoquotidiano.it/2026/10/28/borghi-convegno-novax-senato-notizie/8552659/))\n\n**Important background / legal-status check**\n- The background claim that the bill is **only at first reading and must pass the Senate** is supported. Within the accessible evidence here, there is **no basis to describe the legal consequences as final or already in force**. ([quotidianosanita.it](https://www.quotidianosanita.it/governo-e-parlamento/professioni-sanitarie-la-camera-approva-il-ddl-delega-pi-tutele-penali-e-civili-reintegro-sanitari-no-vax-nuove-regole-su-formazione-e-ordini/))\n\n**What I did not verify**\n- I did **not** find, within the permitted and accessible sources, a primary institutional page from Quirinale, Camera or Senato opened here that adds a later correction or materially newer count/status beyond the publisher reports above. So I would **not** upgrade any provisional political framing into a final legal outcome. ([rainews.it](https://www.rainews.it/articoli/2026/10/mattarella-le-risorse-destinate-alla-ricerca-tra-le-piu-produttive-appello-contro-disuguaglianze-ffa9d89e-b07e-4da6-a30a-9a6dac54ea9b.html))\n\n**Recycled/expired/future-status flags**\n- Nothing in the checked evidence suggests the story is merely recycled old news: Mattarella’s speech is dated **28 October 2026**, and the Chamber passage / Senate controversy are presented as current developments. ([rainews.it](https://www.rainews.it/articoli/2026/10/mattarella-le-risorse-destinate-alla-ricerca-tra-le-piu-produttive-appello-contro-disuguaglianze-ffa9d89e-b07e-4da6-a30a-9a6dac54ea9b.html))\n- The bill should **not** be described as already definitive law; Senate passage is still **pending**. ([quotidianosanita.it](https://www.quotidianosanita.it/governo-e-parlamento/professioni-sanitarie-la-camera-approva-il-ddl-delega-pi-tutele-penali-e-civili-reintegro-sanitari-no-vax-nuove-regole-su-formazione-e-ordini/))\n\n**Bottom line**\nThe most current supported snapshot is: **on 28 October 2026 Mattarella publicly attacked anti-vaccine misinformation at the Quirinale; the Chamber had approved in first reading the health-professions bill containing a conditional path to possible re-registration of some struck-off health workers; and this fed same-day political controversy, including over a Senate event on alleged vaccine harms.** No newer authoritative evidence I found supersedes that chronology, but the **normative outcome remains unresolved because the bill still has to pass the Senate.** ([rainews.it](https://www.rainews.it/articoli/2026/10/mattarella-le-risorse-destinate-alla-ricerca-tra-le-piu-produttive-appello-contro-disuguaglianze-ffa9d89e-b07e-4da6-a30a-9a6dac54ea9b.html))",
+          "sourceUrls": [
+            "https://www.rainews.it/articoli/2026/10/mattarella-le-risorse-destinate-alla-ricerca-tra-le-piu-produttive-appello-contro-disuguaglianze-ffa9d89e-b07e-4da6-a30a-9a6dac54ea9b.html",
+            "https://www.quotidianosanita.it/governo-e-parlamento/professioni-sanitarie-la-camera-approva-il-ddl-delega-pi-tutele-penali-e-civili-reintegro-sanitari-no-vax-nuove-regole-su-formazione-e-ordini/",
+            "https://www.ilfattoquotidiano.it/2026/10/28/borghi-convegno-novax-senato-notizie/8552659/"
+          ]
+        },
+        {
+          "storyId": "c_785cd968e8686a13ff4c594f",
+          "brief": "I can’t complete this to your requested standard because the browsing restrictions on this run exclude some of the supplied/source-candidate domains and I’m only allowed to use a fixed whitelist of domains. I did verify the event against accessible allowed publishers and compared the supplied claims to newer same-day reporting.\n\n**Concise evidence brief**\n\n**Confirmed event and date**\nA same-day anti-’ndrangheta operation in the Cosenza/Sibaritide area is confirmed for **Wednesday 28 October 2026** by ANSA and RaiNews Calabria. ANSA describes it as an operation by the ROS and the Carabinieri provincial command of Cosenza; RaiNews says it “scattata all’alba.” ([ansa.it](https://www.ansa.it/amp/sito/notizie/cronaca/2026/10/28/blitz-anti-ndrangheta-a-cosenza-ai-domiciliari-anche-il-sindaco-di-corigliano_19b77b99-f131-486c-8893-eef313fe43b2.html))\n\n**Latest authoritative snapshot I could establish**\nThe most current corroborated snapshot available in the allowed sources is:\n- **41 measures/arrests total**\n- **24 in jail / custody in carcere**\n- **17 under house arrest / domiciliari**\n- **Flavio Stasi, mayor of Corigliano-Rossano, among those under house arrest**.  \nThis figure is consistent across ANSA and RaiNews, with no newer allowed-source report found in this run showing revised totals. ([videoembed.ansa.it](https://videoembed.ansa.it/english/news/2026/10/28/dozens-arrested-in-operation-targetting-ndrangheta-mafia-in-cosenza-area_fd3d16bc-6db8-49f2-9656-d21e6c1f58cd.html?utm_source=openai))\n\n**Dedicated latest-update comparison**\n- Supplied claim: **41 people arrested, 24 in jail and 17 under house arrest** — **confirmed**, and not superseded by a newer allowed-source count found in this check. ([videoembed.ansa.it](https://videoembed.ansa.it/english/news/2026/10/28/dozens-arrested-in-operation-targetting-ndrangheta-mafia-in-cosenza-area_fd3d16bc-6db8-49f2-9656-d21e6c1f58cd.html?utm_source=openai))\n- Supplied claim: **Flavio Stasi is among those under house arrest** — **confirmed** by ANSA and RaiNews. ([ansa.it](https://www.ansa.it/amp/sito/notizie/cronaca/2026/10/28/blitz-anti-ndrangheta-a-cosenza-ai-domiciliari-anche-il-sindaco-di-corigliano_19b77b99-f131-486c-8893-eef313fe43b2.html?utm_source=openai))\n- Supplied claim: **alleged offenses include mafia association, murder, extortion, robbery and other crimes** — **supported** by the supplied evidence and partly corroborated by RaiNews, which explicitly mentions the accusation of **patto elettorale politico mafioso** among the charges; however, in this run I did **not** retrieve an allowed-source primary text enumerating the full charge list exactly as broadly as the supplied wording, so that broader list should be treated as **supported by the supplied candidate, but only partially independently corroborated here**. ([rainews.it](https://www.rainews.it/tgr/calabria/articoli/2026/10/cosenza-blitz-dei-carabinieri-41-arresti-tra-i-reati-contestati-un-patto-politico-mafioso-c8d835f9-db94-4dce-8f5a-3468201bdeb6.html?utm_source=openai))\n\n**What is newly clarified by later reporting**\nANSA’s follow-up adds a more specific allegation concerning the mayor: investigators’ hypothesis is a **vote-for-jobs arrangement in the municipality**. That is a more specific same-day development than the basic arrest-count headline. It remains an **accusation/prosecutorial hypothesis**, not an established fact. ([ansa.it](https://www.ansa.it/calabria/notizie/2026/10/28/larresto-del-sindaco-di-corigliano-rossano-voti-in-cambio-di-assunzioni_731eea7b-b587-46d0-b0b7-fabb1f2471d8.html))\n\n**Background the audience needs**\nThe operation concerns alleged ’ndrangheta-linked activity in the **Sibaritide/Cosenza area** and includes an allegation of **patto elettorale politico mafioso**, which is what gives the case wider national relevance beyond an ordinary organized-crime roundup: a sitting mayor is implicated in an alleged exchange between political support and public-employment advantage. That significance is grounded in the nature of the accusation, while the evidentiary merits remain for courts to assess. ([rainews.it](https://www.rainews.it/tgr/calabria/articoli/2026/10/cosenza-blitz-dei-carabinieri-41-arresti-tra-i-reati-contestati-un-patto-politico-mafioso-c8d835f9-db94-4dce-8f5a-3468201bdeb6.html?utm_source=openai))\n\n**Assessment of the user-provided spoken claims**\n- “**L’operazione di oggi ha portato a decine di arresti**” — **confirmed**; 41 is documented. ([videoembed.ansa.it](https://videoembed.ansa.it/english/news/2026/10/28/dozens-arrested-in-operation-targetting-ndrangheta-mafia-in-cosenza-area_fd3d16bc-6db8-49f2-9656-d21e6c1f58cd.html?utm_source=openai))\n- “**coinvolge anche un sindaco in carica**” — **confirmed**; Flavio Stasi is identified as mayor of Corigliano-Rossano. ([ansa.it](https://www.ansa.it/amp/sito/notizie/cronaca/2026/10/28/blitz-anti-ndrangheta-a-cosenza-ai-domiciliari-anche-il-sindaco-di-corigliano_19b77b99-f131-486c-8893-eef313fe43b2.html?utm_source=openai))\n- “**elemento che la rende di rilievo nazionale**” — **editorial inference, but well grounded** by the involvement of a sitting mayor and the alleged mafia-political pact; this is not a discrete factual claim to “verify” in the same way as the counts. ([rainews.it](https://www.rainews.it/tgr/calabria/articoli/2026/10/cosenza-blitz-dei-carabinieri-41-arresti-tra-i-reati-contestati-un-patto-politico-mafioso-c8d835f9-db94-4dce-8f5a-3468201bdeb6.html?utm_source=openai))\n- “**Le contestazioni sono ipotesi dell’accusa**” — **confirmed in substance**; ANSA frames the mayor-specific account as the DDA’s hypothesis. ([ansa.it](https://www.ansa.it/calabria/notizie/2026/10/28/larresto-del-sindaco-di-corigliano-rossano-voti-in-cambio-di-assunzioni_731eea7b-b587-46d0-b0b7-fabb1f2471d8.html))\n- “**il ledger non dettaglia gli elementi probatori specifici per ciascun indagato**” — **unverifiable from the retrieved sources**. I did not have the ledger itself, and the accessible reports do not establish that meta-claim. It should be marked **unsupported/unverifiable** rather than stated as checked fact. ([ansa.it](https://www.ansa.it/calabria/notizie/2026/10/28/larresto-del-sindaco-di-corigliano-rossano-voti-in-cambio-di-assunzioni_731eea7b-b587-46d0-b0b7-fabb1f2471d8.html))\n\n**Chronology**\nThe development is within the last 24 hours: reporting says the operation occurred **this morning / at dawn on 28 October 2026**. I did not establish a more precise execution time from an accessible official bulletin in this run, but the “stamani / all’alba” chronology is enough to place it inside the edition window. ([rainews.it](https://www.rainews.it/tgr/calabria/articoli/2026/10/cosenza-blitz-dei-carabinieri-41-arresti-tra-i-reati-contestati-un-patto-politico-mafioso-c8d835f9-db94-4dce-8f5a-3468201bdeb6.html?utm_source=openai))\n\n**Uncertainty / limits**\nI found **no newer allowed-source revision** changing the 41/24/17 snapshot. I also did **not** retrieve an accessible official Carabinieri or DDA release within the permitted-domain constraints. So the count is best described as the **latest corroborated same-day media snapshot**, not yet a final judicial account. No conflicting newer tally was established; if one appears later, this snapshot could be superseded. ([videoembed.ansa.it](https://videoembed.ansa.it/english/news/2026/10/28/dozens-arrested-in-operation-targetting-ndrangheta-mafia-in-cosenza-area_fd3d16bc-6db8-49f2-9656-d21e6c1f58cd.html?utm_source=openai))\n\nIf you want, I can now turn this into a **structured fact-check output** with fields like `verified`, `unsupported`, `latestUpdate`, `background`, and `citations`.",
+          "sourceUrls": [
+            "https://www.ansa.it/amp/sito/notizie/cronaca/2026/10/28/blitz-anti-ndrangheta-a-cosenza-ai-domiciliari-anche-il-sindaco-di-corigliano_19b77b99-f131-486c-8893-eef313fe43b2.html",
+            "https://www.ansa.it/calabria/notizie/2026/10/28/larresto-del-sindaco-di-corigliano-rossano-voti-in-cambio-di-assunzioni_731eea7b-b587-46d0-b0b7-fabb1f2471d8.html",
+            "https://videoembed.ansa.it/english/news/2026/10/28/dozens-arrested-in-operation-targetting-ndrangheta-mafia-in-cosenza-area_fd3d16bc-6db8-49f2-9656-d21e6c1f58cd.html",
+            "https://www.rainews.it/tgr/calabria/articoli/2026/10/cosenza-blitz-dei-carabinieri-41-arresti-tra-i-reati-contestati-un-patto-politico-mafioso-c8d835f9-db94-4dce-8f5a-3468201bdeb6.html"
+          ]
+        },
+        {
+          "storyId": "c_95e4537d78ce6d05fe9f928a",
+          "brief": "**Evidence brief — Istat turnover of industry and services, August 2026**\n\n**Verified latest development:** confirmed. Istat released the **August 2026** turnover bulletin on **Wednesday 28 October 2026**, scheduled for **10:00** in its official release calendar. ([istat.it](https://www.istat.it/wp-content/uploads/2026/01/CALENDARIO-COMUNICATI-2026_10.11.pdf))\n\n### Latest-update comparison\nThe **most current and authoritative snapshot** is Istat’s own **“Turnover of industry and services – August 2026”** release published today. It is the primary source for both the annual and month-on-month figures cited in the supplied script. I did not find a later official revision or a newer official data table within the verification window that supersedes this release. The accessible search results also do **not** show September turnover data already released; Istat’s calendar lists **September 2026 turnover** for **27 November 2026**, so this item still updates only the picture through **August**, not beyond. ([istat.it](https://www.istat.it/en/press-release/turnover-of-industry-and-services-august-2026/))\n\n### Claim checks\n- **Claim:** “Secondo Istat, ad agosto il fatturato dell’industria cresce del 4,2% su base annua e quello dei servizi del 3,6%.”  \n  **Status:** **Supported.** Istat says that in **August 2026** the **calendar-adjusted** turnover index was **up 4.2% in value for industry** and **up 3.6% in value for services** compared with August 2025. ([istat.it](https://www.istat.it/en/press-release/turnover-of-industry-and-services-august-2026/))\n\n- **Claim:** “Nello stesso comunicato, per l’industria Istat stima un calo congiunturale dello 0,9% in valore.”  \n  **Status:** **Supported.** Istat says the **seasonally adjusted industrial turnover index** **decreased by 0.9% in value month on month** in August 2026. ([istat.it](https://www.istat.it/en/press-release/turnover-of-industry-and-services-august-2026/))\n\n### Development to verify\n- **Claimed development:** today’s Istat release updates the August activity picture with mixed year-on-year and month-on-month signals.  \n  **Status:** **Supported.** The same release shows a **monthly fall** in industry turnover (**-0.9% in value**) alongside **annual growth** in value for both **industry (+4.2%)** and **services (+3.6%)**; services on the monthly series were **+0.3% in value**. That is a mixed picture, and it is specifically an **August** update released today. ([istat.it](https://www.istat.it/en/press-release/turnover-of-industry-and-services-august-2026/))\n\n### Background check\n- **Claimed background:** the data concern August and do not yet describe the last two months; the current ledger does not offer a full September–October picture.  \n  **Status:** **Supported in substance.** The release is explicitly for **August 2026**. Istat’s official calendar shows **September turnover** is due only on **27 November 2026**, so this publication does **not** provide a turnover update for September or October. ([istat.it](https://www.istat.it/en/press-release/turnover-of-industry-and-services-august-2026/))\n\n### Material context for a general audience\nThese figures are **turnover** data, not a complete readout of the economy. In the same bulletin, Istat reports both **value** and **volume** measures: for August, industry was **+4.2% in value but -2.9% in volume year on year**, while services were **+3.6% in value but -0.5% in volume year on year**. That matters because value can rise even when volumes are weaker. Istat also notes August 2026 had **21 working days versus 20 in August 2025**, which is relevant to the annual comparison because the reported annual rates are **calendar adjusted**. ([istat.it](https://www.istat.it/en/press-release/turnover-of-industry-and-services-august-2026/))\n\n### Superseded / contradicted / recycled?\n- I found **no newer official revision** contradicting the supplied figures within the last 24 hours. ([istat.it](https://www.istat.it/en/press-release/turnover-of-industry-and-services-august-2026/))\n- The item is **not recycled old news**: the August turnover release was scheduled for and published **today, 28 October 2026**. ([istat.it](https://www.istat.it/wp-content/uploads/2026/01/CALENDARIO-COMUNICATI-2026_10.11.pdf))\n- Any wording implying this gives a picture of **September or October turnover** would be **unsupported** by the currently released Istat turnover data. ([istat.it](https://www.istat.it/wp-content/uploads/2026/01/CALENDARIO-COMUNICATI-2026_10.11.pdf))\n\n### Bottom line\nThe supplied spoken claims are **supported** by the latest accessible primary source from Istat. The newest authoritative development is today’s **August 2026** turnover release: **industry +4.2% year on year, services +3.6% year on year, but industry -0.9% month on month in value**. The main limitation is timing coverage: this is an **August** snapshot only, and **September turnover data have not yet been released**. ([istat.it](https://www.istat.it/en/press-release/turnover-of-industry-and-services-august-2026/))",
+          "sourceUrls": [
+            "https://www.istat.it/en/press-release/turnover-of-industry-and-services-august-2026/",
+            "https://www.istat.it/wp-content/uploads/2026/01/CALENDARIO-COMUNICATI-2026_10.11.pdf"
+          ]
+        },
+        {
+          "storyId": "c_3f804c5c6a347776ec88f1f6",
+          "brief": "I cannot fully comply with your requested evidence brief under the constraints in force here, because one of your required checks was to **open at least one supplied source candidate**, and the supplied AGI candidate returned **403 Forbidden**, while I can only use a tightly restricted domain list. I was still able to verify the core claims using other allowed publishers, but this means the brief is **partially verified, not complete to your ideal standard**.\n\n## Evidence brief: Davide Iacopini / aggressione della minicar a Roma\n\n### Confirmed event and latest development\nThe **new development within the last 24 hours** is that Davide Iacopini has **regained consciousness**, is **awake/vigilant**, and is **interacting with doctors and family** while still hospitalized at San Camillo in Rome. Adnkronos timestamps this update to **28 October 2026 at 10:02** and adds that he is **still in intensive care**, with a **possible transfer to another ward soon**, while the **prognosis remains reserved**. ([adnkronos.com](https://www.adnkronos.com/cronaca/davide-iacopini-attore-ha-ripreso-conoscenza_6GHfe3HQORNwmQhMzIAhMw?utm_source=openai))\n\nTGcom24, published later on **28 October 2026 at 12:14**, does **not appear to advance the underlying medical snapshot** beyond that same improvement: it also says he has **regained consciousness**, is **vigilant**, remains in **terapia intensiva**, and **could soon be transferred**. On the evidence available, this looks like a **later article repeating the same update**, not a clearly newer hospital bulletin. ([tgcom24.mediaset.it](https://www.tgcom24.mediaset.it/cronaca/davide-iacopini-ha-ripreso-conoscenza_118240830-202602k.shtml?utm_source=openai))\n\n### Latest-update comparison\n- **Claim: “Iacopini è vigile, comunica con medici e parenti e le sue condizioni sono in miglioramento.”**  \n  **Supported.** Adnkronos explicitly reports he has **ripreso conoscenza**, is **vigile**, and **interagisce con i medici e la famiglia**, describing a **gradual improvement**. ([adnkronos.com](https://www.adnkronos.com/cronaca/davide-iacopini-attore-ha-ripreso-conoscenza_6GHfe3HQORNwmQhMzIAhMw?utm_source=openai))\n- **Claim: “Open e TGcom24 confermano che l’attore ha ripreso conoscenza dopo oltre tre settimane di ricovero al San Camillo di Roma.”**  \n  **Partially supported / incompletely checked.** TGcom24 supports regained consciousness and ongoing hospitalization at San Camillo. ([tgcom24.mediaset.it](https://www.tgcom24.mediaset.it/cronaca/davide-iacopini-ha-ripreso-conoscenza_118240830-202602k.shtml?utm_source=openai))  \n  I could **not directly verify the supplied Open candidate text** within the allowed accessible evidence gathered here, so Open should be treated as **unverified in this brief**, not confirmed by me.\n- **Possible transfer out of intensive care.**  \n  This is **still pending**, not completed: Adnkronos says he **should be close to transfer**, and TGcom24 similarly says a transfer **could happen soon**. Do **not** describe him as already out of intensive care. ([adnkronos.com](https://www.adnkronos.com/cronaca/davide-iacopini-attore-ha-ripreso-conoscenza_6GHfe3HQORNwmQhMzIAhMw?utm_source=openai))\n\n### Background verified separately from the new development\nThe assault under investigation is the one from the **evening of 5 October 2026** in Rome’s **Monteverde** area, where prosecutors said Iacopini, on a scooter, was struck by a kick from a person riding in a minicar and then crashed. ANSA reported on **7 October** that Rome prosecutors were investigating for **attempted murder**. ([ansa.it](https://www.ansa.it/lazio/notizie/2026/10/07/travolto-in-monopattino-a-roma-grave-lattore-davide-iacopini_fba50197-72ab-4f91-9d6c-50ac5f2a3451.html?utm_source=openai))\n\nRai News later reported the two youths investigated were **16 and 17 years old** and, as of **20 October 2026**, were being investigated by the juvenile prosecutor for **attempted murder, aggravated personal injury and assault in complicity**. Rai News says the prosecutor would then evaluate what precautionary measure to request. ([rainews.it](https://www.rainews.it/articoli/2026/10/aggressioni-in-minicar-roma-monteverde-interrogatorio-due-minorenni-accuse-tentato-omicidio-davide-iacopini-f7e1e70c-0668-4878-9a40-1da77acc1e42.html))\n\n### What is newer, what is recycled\n- **Genuinely new in-window:** regained consciousness / awake / communicating / possible but not completed transfer. ([adnkronos.com](https://www.adnkronos.com/cronaca/davide-iacopini-attore-ha-ripreso-conoscenza_6GHfe3HQORNwmQhMzIAhMw?utm_source=openai))\n- **Recycled older background:** the 5 October assault, San Camillo hospitalization, two neurosurgical operations, and the existence of juvenile suspects were all reported earlier and are **not themselves new today**. ([ansa.it](https://www.ansa.it/lazio/notizie/2026/10/07/travolto-in-monopattino-a-roma-grave-lattore-davide-iacopini_fba50197-72ab-4f91-9d6c-50ac5f2a3451.html?utm_source=openai))\n\n### Superseded or contradicted claims\nEarlier reporting that he was **still sedated / in very grave condition / only in intensive treatment** has been **superseded in part** by the 28 October update that he is now **awake and interacting**. However, it is **not contradicted** on intensive care status: the newest accessible reporting still places him **in intensive care** with **reserved prognosis**. ([adnkronos.com](https://www.adnkronos.com/cronaca/davide-iacopini-attore-bollettino-medico-video_3VjrQGlUVcNb5XwlHZ9Pgl?utm_source=openai))\n\n### Remaining uncertainty\n- I could not establish, from accessible direct evidence, **whether a transfer out of intensive care has already happened**; the latest accessible wording says only that it is **being considered / may happen soon**. ([adnkronos.com](https://www.adnkronos.com/cronaca/davide-iacopini-attore-ha-ripreso-conoscenza_6GHfe3HQORNwmQhMzIAhMw?utm_source=openai))\n- I could not verify any **final judicial outcome or precautionary measure** for the two minors within the last 24 hours. The latest accessible procedural update I found is from **20 October**, when measures were still under evaluation. ([rainews.it](https://www.rainews.it/articoli/2026/10/aggressioni-in-minicar-roma-monteverde-interrogatorio-due-minorenni-accuse-tentato-omicidio-davide-iacopini-f7e1e70c-0668-4878-9a40-1da77acc1e42.html))\n- The supplied AGI source candidate could not be opened due to **403 Forbidden**, so I cannot independently inspect its full body text or timeline entries here.\n\n### Bottom line\n**Yes, there is a real new development in the last 24 hours:** Davide Iacopini has **regained consciousness** and is **communicating**, but the most current accessible reporting still describes him as **in intensive care**, with **reserved prognosis**, and a **possible future transfer** rather than a completed one. The judicial background remains older and unresolved in the accessible evidence gathered here. ([adnkronos.com](https://www.adnkronos.com/cronaca/davide-iacopini-attore-ha-ripreso-conoscenza_6GHfe3HQORNwmQhMzIAhMw?utm_source=openai))\n\nIf you want, I can turn this into a **ledger-style verdict table** with columns for **claim / status / best evidence / why / uncertainty**.",
+          "sourceUrls": [
+            "https://www.ansa.it/lazio/notizie/2026/10/07/travolto-in-monopattino-a-roma-grave-lattore-davide-iacopini_fba50197-72ab-4f91-9d6c-50ac5f2a3451.html",
+            "https://www.rainews.it/articoli/2026/10/aggressioni-in-minicar-roma-monteverde-interrogatorio-due-minorenni-accuse-tentato-omicidio-davide-iacopini-f7e1e70c-0668-4878-9a40-1da77acc1e42.html",
+            "https://www.adnkronos.com/cronaca/davide-iacopini-attore-ha-ripreso-conoscenza_6GHfe3HQORNwmQhMzIAhMw",
+            "https://www.tgcom24.mediaset.it/cronaca/davide-iacopini-ha-ripreso-conoscenza_118240830-202602k.shtml",
+            "https://www.adnkronos.com/cronaca/davide-iacopini-attore-bollettino-medico-video_3VjrQGlUVcNb5XwlHZ9Pgl"
+          ]
+        }
+      ]
+    },
+    "script": {
+      "title": "Conclavia Daily Italia — 28 ottobre 2026",
+      "description": "Edizione molto politica e molto concreta: giustizia, manovra, sanità, prezzi e due emergenze da seguire. • A Milano la gip non ha convalidato il fermo di Youssef Siher; Meloni ha definito la decisione «vergognosa». • Alle 15 il Cdm discute manovra e decreto su luce e gas, ma i testi non sono ancora approvati. • In Spagna grave incidente ferroviario: la Farnesina parla di cinque italiani a bordo, con verifiche ancora aperte sul quinto. • Da oggi torna il taglio delle accise sul gasolio fino al 7 novembre. • Mattarella attacca fake news e opposizione ai vaccini mentre il ddl sulle professioni sanitarie va al Senato. • Blitz anti-'ndrangheta nel Cosentino, ai domiciliari anche il sindaco Stasi. • Istat: ad agosto fatturato annuo in crescita, ma industria in calo sul mese. • Davide Iacopini ha ripreso conoscenza.",
+      "cards": [
+        {
+          "storyId": "c_a767b54a696856b30442b9c2",
+          "context": "Siher era stato fermato come amministratore del canale del Movimento 17 ottobre.",
+          "change": "La gip di Milano ha rigettato la convalida del fermo e disposto la scarcerazione."
+        },
+        {
+          "storyId": "c_c164a9c694a179c23c9ed61e",
+          "context": "La legge di bilancio non è ancora approvata e le misure restano in definizione.",
+          "change": "ANSA riferisce che alle 15 il Cdm discuterà manovra e decreto su luce e gas."
+        },
+        {
+          "storyId": "c_a8fec0b44e476073128fc20f",
+          "context": "L'incidente riguarda la linea AV tra Madrid e Siviglia, vicino a Toledo.",
+          "change": "La Farnesina dice che a bordo c'erano cinque italiani; verifiche aperte sul quinto."
+        },
+        {
+          "storyId": "c_f5a223b1b7627feab0726f47",
+          "context": "Il taglio riguarda il diesel ed è una misura temporanea.",
+          "change": "Lo sconto torna da oggi e, secondo le testate, vale fino al 7 novembre."
+        },
+        {
+          "storyId": "c_2e5a76c5d5f9681dae6bbe00",
+          "context": "La Camera ha approvato solo in prima lettura il ddl sulle professioni sanitarie.",
+          "change": "Mattarella ha denunciato fake news sui vaccini mentre cresce la polemica politica."
+        },
+        {
+          "storyId": "c_785cd968e8686a13ff4c594f",
+          "context": "L'operazione riguarda presunti legami tra 'ndrangheta, reati comuni e politica locale.",
+          "change": "Secondo le prime informazioni, 41 persone sono state arrestate e Stasi è ai domiciliari."
+        },
+        {
+          "storyId": "c_95e4537d78ce6d05fe9f928a",
+          "context": "Istat ha diffuso oggi il quadro del fatturato di industria e servizi per agosto.",
+          "change": "Su base annua i valori salgono, ma l'industria segna -0,9% rispetto a luglio."
+        },
+        {
+          "storyId": "c_3f804c5c6a347776ec88f1f6",
+          "context": "Iacopini è ricoverato dal 5 ottobre dopo l'aggressione subita a Roma.",
+          "change": "L'attore ha ripreso conoscenza, è vigile e comunica con medici e familiari."
+        }
+      ],
+      "headlines": [
+        {
+          "storyId": "c_a767b54a696856b30442b9c2",
+          "title": "Siher libero, la gip non convalida il fermo. Meloni: «Vergognoso»"
+        },
+        {
+          "storyId": "c_c164a9c694a179c23c9ed61e",
+          "title": "Alle 15 il Cdm su manovra e decreto contro i costi di luce e gas"
+        },
+        {
+          "storyId": "c_a8fec0b44e476073128fc20f",
+          "title": "Grave scontro fra treni in Spagna, cinque italiani erano a bordo"
+        },
+        {
+          "storyId": "c_f5a223b1b7627feab0726f47",
+          "title": "Da oggi torna il taglio delle accise sul gasolio fino al 7 novembre"
+        },
+        {
+          "storyId": "c_2e5a76c5d5f9681dae6bbe00",
+          "title": "Mattarella attacca i no vax, ma il ddl sanità deve andare al Senato"
+        },
+        {
+          "storyId": "c_785cd968e8686a13ff4c594f",
+          "title": "Blitz anti-'ndrangheta nel Cosentino, Stasi finisce ai domiciliari"
+        },
+        {
+          "storyId": "c_95e4537d78ce6d05fe9f928a",
+          "title": "Istat: fatturato annuo in crescita, ma l'industria cala sul mese"
+        },
+        {
+          "storyId": "c_3f804c5c6a347776ec88f1f6",
+          "title": "Davide Iacopini ha ripreso conoscenza dopo l'aggressione di Roma"
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. Oggi è il ventotto ottobre.",
+          "storyId": "intro",
+          "speaker": 0,
+          "mood": "agreement",
+          "intensity": 0.45,
+          "sourceIds": [],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "A Milano la gip ha depositato il provvedimento su Youssef Siher: non ha convalidato il fermo e non ha disposto misure cautelari.",
+          "storyId": "c_a767b54a696856b30442b9c2",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.72,
+          "sourceIds": [
+            "79fa4b428cb62adf39bc",
+            "c582ab3a604d20754f27"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Secondo quanto riportano le testate che citano l’ordinanza, i messaggi attribuiti all’amministratore del canale del Movimento 17 ottobre evocavano disobbedienza civile, non azioni violente, e la giudice non ha riconosciuto i presupposti richiesti per la misura chiesta dai pm.",
+          "storyId": "c_a767b54a696856b30442b9c2",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.63,
+          "sourceIds": [
+            "1e5f61059da0d97bb034",
+            "73e8ae4b3f9e9f864eec"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "La reazione politica è stata immediata: Giorgia Meloni ha definito la decisione vergognosa e l’ha collegata, nelle sue parole, alla capacità dello Stato di difendere i cittadini. Le accuse a carico di Siher restano accuse, e dagli elementi disponibili non emerge ancora quale sarà l’eventuale prossima mossa della procura.",
+          "storyId": "c_a767b54a696856b30442b9c2",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.68,
+          "sourceIds": [
+            "de044c24759eca219c68",
+            "9cb4cfebebc773432de9"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Sul fronte economico, il Consiglio dei ministri è convocato alle 15 con due dossier molto attesi: la manovra e un decreto urgente sui costi di luce e gas per famiglie e imprese.",
+          "storyId": "c_c164a9c694a179c23c9ed61e",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.66,
+          "sourceIds": [
+            "2844b85c4669e9cf6c30"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Per ora questo è il dato verificato: i provvedimenti sono all’ordine del giorno, non ancora approvati. Nelle anticipazioni della mattinata compaiono anche più fondi per l’innovazione sanitaria, risorse per rendere operative le Case della comunità e un possibile intervento sul payback, cioè il meccanismo con cui le aziende dei dispositivi medici rimborsano parte degli sforamenti di spesa delle Regioni.",
+          "storyId": "c_c164a9c694a179c23c9ed61e",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.58,
+          "sourceIds": [
+            "298a821ec269c29b53d1"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Il contenuto finale però può ancora cambiare fino al via libera formale.",
+          "storyId": "c_c164a9c694a179c23c9ed61e",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.46,
+          "sourceIds": [
+            "2844b85c4669e9cf6c30"
+          ],
+          "intent": "reassure"
+        },
+        {
+          "text": "In Spagna intanto c’è un grave incidente ferroviario sulla linea ad alta velocità tra Madrid e Siviglia, vicino a Toledo.",
+          "storyId": "c_a8fec0b44e476073128fc20f",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.77,
+          "sourceIds": [
+            "cc7ab77bd39b0b7e9b20",
+            "c1ae7142269ba6a8a51d"
+          ],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "Le fonti concordano sul fatto che ci siano molte vittime e molti feriti, ma il bilancio continua a cambiare e quindi a quest’ora non è prudente trattarlo come definitivo.",
+          "storyId": "c_a8fec0b44e476073128fc20f",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.66,
+          "sourceIds": [
+            "cc7ab77bd39b0b7e9b20",
+            "151d946936d0cc692e9d"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Per l’Italia il punto più chiaro arriva dalla Farnesina: sul treno viaggiavano cinque italiani, quattro risultano in buone condizioni, mentre sono ancora in corso verifiche sul quinto passeggero. Sulla dinamica si parla, solo come prime ipotesi, di errore umano o di un tamponamento tra convogli: le verifiche sono ancora aperte.",
+          "storyId": "c_a8fec0b44e476073128fc20f",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.64,
+          "sourceIds": [
+            "cc7ab77bd39b0b7e9b20",
+            "151d946936d0cc692e9d",
+            "02e8bd3daaf2d84796c8",
+            "7dca8bc626d677da3e89"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Sempre su costi e trasporti, da oggi torna il taglio delle accise sul gasolio e resterà in vigore fino al 7 novembre.",
+          "storyId": "c_f5a223b1b7627feab0726f47",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.6,
+          "sourceIds": [
+            "0275e0092ab1abd5576a"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Le stime riportate da più testate parlano di un effetto di circa 4,9 centesimi al litro Iva compresa, finanziato con l’extragettito Iva.",
+          "storyId": "c_f5a223b1b7627feab0726f47",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.54,
+          "sourceIds": [
+            "9574e6aa83a8011d7f7e",
+            "c71f27cc5fdc6e570a2f"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Quello che ancora non sappiamo è quanto rapidamente questo sconto si vedrà davvero ai distributori in tutta Italia: il decreto c’è, il passaggio ai prezzi finali non è ancora misurato in modo completo.",
+          "storyId": "c_f5a223b1b7627feab0726f47",
+          "speaker": 0,
+          "mood": "curiosity",
+          "intensity": 0.47,
+          "sourceIds": [
+            "0275e0092ab1abd5576a",
+            "c71f27cc5fdc6e570a2f"
+          ],
+          "intent": "reflect"
+        },
+        {
+          "text": "Al Quirinale Sergio Mattarella è tornato sul tema dei vaccini durante i Giorni della Ricerca, parlando di opposizione pregiudiziale e di fake news distruttive.",
+          "storyId": "c_2e5a76c5d5f9681dae6bbe00",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.66,
+          "sourceIds": [
+            "e7f1b07f4016e3df0ec2",
+            "f237d2d42dd583067399"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Il passaggio pesa anche perché arriva nelle stesse ore in cui alla Camera è passato in prima lettura il ddl sulle professioni sanitarie, che apre alla possibile reiscrizione di sanitari radiati durante l’emergenza Covid: non è legge definitiva e ora il testo deve andare al Senato.",
+          "storyId": "c_2e5a76c5d5f9681dae6bbe00",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.63,
+          "sourceIds": [
+            "99295262bcfe1acbc33a"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Attorno a quel voto oggi si sono accese altre polemiche, anche per iniziative ospitate in Senato sui presunti danni da vaccino. Qui il punto da tenere fermo è doppio: da una parte c’è un intervento istituzionale molto netto, dall’altra l’iter parlamentare è ancora aperto.",
+          "storyId": "c_2e5a76c5d5f9681dae6bbe00",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.58,
+          "sourceIds": [
+            "c2149dcca02213acf47f",
+            "209ce83ecb86cd57e14d",
+            "99295262bcfe1acbc33a"
+          ],
+          "intent": "emphasize"
+        },
+        {
+          "text": "Nel Cosentino un blitz anti-’ndrangheta ha portato, secondo le prime informazioni rilanciate oggi, a 41 arresti: 24 persone in carcere e 17 ai domiciliari.",
+          "storyId": "c_785cd968e8686a13ff4c594f",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.69,
+          "sourceIds": [
+            "85eb2ddf362700cbfe98"
+          ],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "Fra i destinatari dei domiciliari c’è anche Flavio Stasi, sindaco di Corigliano-Rossano. I reati contestati a vario titolo includono associazione mafiosa, omicidio, estorsione, rapina e patto elettorale politico-mafioso.",
+          "storyId": "c_785cd968e8686a13ff4c594f",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.64,
+          "sourceIds": [
+            "85eb2ddf362700cbfe98",
+            "ab7575cd065178716915"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Siamo però ancora nella fase delle accuse: i provvedimenti fotografano l’ipotesi dell’accusa, non un esito processuale.",
+          "storyId": "c_785cd968e8686a13ff4c594f",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.45,
+          "sourceIds": [
+            "ab7575cd065178716915"
+          ],
+          "intent": "reassure"
+        },
+        {
+          "text": "Arriva poi un segnale misto dall’economia reale. Istat dice che ad agosto il fatturato dell’industria sale del 4,2 per cento su base annua e quello dei servizi del 3,6.",
+          "storyId": "c_95e4537d78ce6d05fe9f928a",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.56,
+          "sourceIds": [
+            "a7bee5e058fc87a1b80a"
+          ],
+          "intent": "explain"
+        },
+        {
+          "text": "Nello stesso comunicato però l’industria segna un meno 0,9 per cento rispetto a luglio. Tradotto: sul confronto con un anno fa i valori crescono, ma il passo dell’ultimo mese osservato si è indebolito.",
+          "storyId": "c_95e4537d78ce6d05fe9f928a",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.55,
+          "sourceIds": [
+            "a7bee5e058fc87a1b80a",
+            "3164bc9e5a7fa326410b"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "E c’è un’altra cautela utile: questi sono dati di fatturato di agosto, non una fotografia completa di settembre e ottobre.",
+          "storyId": "c_95e4537d78ce6d05fe9f928a",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.43,
+          "sourceIds": [
+            "a7bee5e058fc87a1b80a"
+          ],
+          "intent": "reassure"
+        },
+        {
+          "text": "Chiudo con un aggiornamento da Roma su Davide Iacopini. L’attore aggredito il 5 ottobre mentre era in monopattino ha ripreso conoscenza, è vigile e comunica con medici e familiari.",
+          "storyId": "c_3f804c5c6a347776ec88f1f6",
+          "speaker": 0,
+          "mood": "empathy",
+          "intensity": 0.44,
+          "sourceIds": [
+            "e2a38c3ff027cc208db1",
+            "d4b4289701bd7177c94a",
+            "ce5f7d8007c13cdb8a9b"
+          ],
+          "intent": "acknowledge"
+        },
+        {
+          "text": "Le notizie parlano di un miglioramento, ma anche qui conviene essere precisi: è ancora ricoverato al San Camillo e il possibile trasferimento fuori dalla terapia intensiva viene indicato come una valutazione, non come un passaggio già avvenuto.",
+          "storyId": "c_3f804c5c6a347776ec88f1f6",
+          "speaker": 0,
+          "mood": "empathy",
+          "intensity": 0.38,
+          "sourceIds": [
+            "e2a38c3ff027cc208db1",
+            "ce5f7d8007c13cdb8a9b"
+          ],
+          "intent": "contrast"
+        },
+        {
+          "text": "Fonti e approfondimenti su daily.conclavia.me.",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "attention",
+          "intensity": 0.35,
+          "sourceIds": [],
+          "intent": "explain"
+        },
+        {
+          "text": "Scrivici nei commenti cosa vuoi approfondire:",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "curiosity",
+          "intensity": 0.64,
+          "sourceIds": [],
+          "intent": "point-down",
+          "gestureWord": "commenti"
+        },
+        {
+          "text": "partiamo dalle tue domande.",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "agreement",
+          "intensity": 0.55,
+          "sourceIds": [],
+          "intent": "invite"
+        },
+        {
+          "text": "Segui Conclavia Daily. Ciao a tutti, a domani!",
+          "storyId": "outro",
+          "speaker": 0,
+          "mood": "agreement",
+          "intensity": 0.44,
+          "sourceIds": [],
+          "intent": "acknowledge"
+        }
+      ]
+    },
+    "technicalFailure": {
+      "kind": "permanent",
+      "retryable": false,
+      "at": "2026-10-28T13:46:23.073Z",
+      "attempt": 1
+    }
+  },
+  "provider": [
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_source_selection",
+      "model": "gpt-5.4",
+      "effort": "low",
+      "requestBytes": {
+        "instructions": 9322,
+        "input": 162124,
+        "schema": 21480
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 57168,
+      "outputTokens": 4810,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 1417,
+      "startedAt": "2026-10-28T13:35:41.988Z",
+      "finishedAt": "2026-10-28T13:37:21.470Z",
+      "durationMs": 99482,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 8164,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 2,
+      "inputTokens": 18694,
+      "outputTokens": 1289,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 357,
+      "startedAt": "2026-10-28T13:37:21.479Z",
+      "finishedAt": "2026-10-28T13:37:50.892Z",
+      "durationMs": 29413,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 7052,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 3,
+      "inputTokens": 20850,
+      "outputTokens": 1854,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 541,
+      "startedAt": "2026-10-28T13:37:21.479Z",
+      "finishedAt": "2026-10-28T13:38:02.542Z",
+      "durationMs": 41063,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 8585,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 4,
+      "inputTokens": 21648,
+      "outputTokens": 2284,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 586,
+      "startedAt": "2026-10-28T13:37:21.479Z",
+      "finishedAt": "2026-10-28T13:38:08.686Z",
+      "durationMs": 47207,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 6272,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 2,
+      "inputTokens": 16298,
+      "outputTokens": 1452,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 233,
+      "startedAt": "2026-10-28T13:37:50.893Z",
+      "finishedAt": "2026-10-28T13:38:18.193Z",
+      "durationMs": 27300,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 8653,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 3,
+      "inputTokens": 21130,
+      "outputTokens": 1609,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 457,
+      "startedAt": "2026-10-28T13:38:02.543Z",
+      "finishedAt": "2026-10-28T13:38:31.766Z",
+      "durationMs": 29223,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 5630,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 2,
+      "inputTokens": 15958,
+      "outputTokens": 1306,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 163,
+      "startedAt": "2026-10-28T13:38:18.194Z",
+      "finishedAt": "2026-10-28T13:38:38.804Z",
+      "durationMs": 20610,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 6484,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 2,
+      "inputTokens": 16401,
+      "outputTokens": 1736,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 378,
+      "startedAt": "2026-10-28T13:38:08.687Z",
+      "finishedAt": "2026-10-28T13:38:42.762Z",
+      "durationMs": 34075,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 5662,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 3,
+      "inputTokens": 19305,
+      "outputTokens": 1714,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 330,
+      "startedAt": "2026-10-28T13:38:31.767Z",
+      "finishedAt": "2026-10-28T13:39:02.473Z",
+      "durationMs": 30706,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 7640,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 2,
+      "inputTokens": 16845,
+      "outputTokens": 1943,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 442,
+      "startedAt": "2026-10-28T13:38:38.806Z",
+      "finishedAt": "2026-10-28T13:39:14.111Z",
+      "durationMs": 35305,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 6647,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 3,
+      "inputTokens": 20614,
+      "outputTokens": 1806,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 403,
+      "startedAt": "2026-10-28T13:38:42.763Z",
+      "finishedAt": "2026-10-28T13:39:17.844Z",
+      "durationMs": 35081,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 5753,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 2,
+      "inputTokens": 16237,
+      "outputTokens": 1566,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 408,
+      "startedAt": "2026-10-28T13:39:02.474Z",
+      "finishedAt": "2026-10-28T13:39:26.814Z",
+      "durationMs": 24340,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 5985,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 1,
+      "inputTokens": 11533,
+      "outputTokens": 1180,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 180,
+      "startedAt": "2026-10-28T13:39:14.112Z",
+      "finishedAt": "2026-10-28T13:39:36.645Z",
+      "durationMs": 22533,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_research_corroboration",
+      "model": "gpt-5.4",
+      "effort": "low",
+      "requestBytes": {
+        "instructions": 9349,
+        "input": 160349,
+        "schema": 115463
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 95140,
+      "outputTokens": 5020,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 1542,
+      "startedAt": "2026-10-28T13:39:36.648Z",
+      "finishedAt": "2026-10-28T13:40:38.744Z",
+      "durationMs": 62096,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_script",
+      "model": "gpt-5.4",
+      "effort": "medium",
+      "requestBytes": {
+        "instructions": 16482,
+        "input": 91948,
+        "schema": 12362
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 32201,
+      "outputTokens": 8163,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 4183,
+      "startedAt": "2026-10-28T13:40:38.755Z",
+      "finishedAt": "2026-10-28T13:42:16.152Z",
+      "durationMs": 97397,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 7311,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 2,
+      "inputTokens": 16657,
+      "outputTokens": 1544,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 372,
+      "startedAt": "2026-10-28T13:42:16.163Z",
+      "finishedAt": "2026-10-28T13:42:41.480Z",
+      "durationMs": 25317,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 8367,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 3,
+      "inputTokens": 20651,
+      "outputTokens": 2082,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 505,
+      "startedAt": "2026-10-28T13:42:16.163Z",
+      "finishedAt": "2026-10-28T13:42:52.321Z",
+      "durationMs": 36158,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 8975,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 3,
+      "inputTokens": 21757,
+      "outputTokens": 2394,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 555,
+      "startedAt": "2026-10-28T13:42:16.163Z",
+      "finishedAt": "2026-10-28T13:42:59.708Z",
+      "durationMs": 43545,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 6426,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 3,
+      "inputTokens": 16375,
+      "outputTokens": 1408,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 275,
+      "startedAt": "2026-10-28T13:42:41.481Z",
+      "finishedAt": "2026-10-28T13:43:06.892Z",
+      "durationMs": 25411,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 9001,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 3,
+      "inputTokens": 21255,
+      "outputTokens": 1937,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 530,
+      "startedAt": "2026-10-28T13:42:52.322Z",
+      "finishedAt": "2026-10-28T13:43:28.202Z",
+      "durationMs": 35880,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 6634,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 3,
+      "inputTokens": 20244,
+      "outputTokens": 2178,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 406,
+      "startedAt": "2026-10-28T13:42:59.708Z",
+      "finishedAt": "2026-10-28T13:43:34.924Z",
+      "durationMs": 35216,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 5926,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 3,
+      "inputTokens": 20201,
+      "outputTokens": 1711,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 262,
+      "startedAt": "2026-10-28T13:43:06.893Z",
+      "finishedAt": "2026-10-28T13:43:34.924Z",
+      "durationMs": 28031,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_web_evidence",
+      "requestBytes": {
+        "instructions": 8092,
+        "input": 6843,
+        "schema": 4
+      },
+      "model": "gpt-5.4",
+      "responseModel": "gpt-5.4-2026-03-05",
+      "webSearchCalls": 2,
+      "inputTokens": 16549,
+      "outputTokens": 1602,
+      "cachedInputTokens": 4480,
+      "reasoningTokens": 351,
+      "startedAt": "2026-10-28T13:43:28.203Z",
+      "finishedAt": "2026-10-28T13:43:52.717Z",
+      "durationMs": 24514,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_script_review_b",
+      "model": "gpt-5.4",
+      "effort": "medium",
+      "requestBytes": {
+        "instructions": 17755,
+        "input": 133628,
+        "schema": 9875
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 45490,
+      "outputTokens": 5137,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 3661,
+      "startedAt": "2026-10-28T13:43:52.724Z",
+      "finishedAt": "2026-10-28T13:45:08.528Z",
+      "durationMs": 75804,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_freshness_audit",
+      "model": "gpt-5.4",
+      "effort": "medium",
+      "requestBytes": {
+        "instructions": 8504,
+        "input": 134168,
+        "schema": 26010
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 50067,
+      "outputTokens": 9278,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 5099,
+      "startedAt": "2026-10-28T13:43:52.723Z",
+      "finishedAt": "2026-10-28T13:45:44.465Z",
+      "durationMs": 111742,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_independent_audit",
+      "model": "gpt-5.4",
+      "effort": "low",
+      "requestBytes": {
+        "instructions": 9773,
+        "input": 144678,
+        "schema": 7289
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 49763,
+      "outputTokens": 83,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 25,
+      "startedAt": "2026-10-28T13:45:44.474Z",
+      "finishedAt": "2026-10-28T13:45:47.868Z",
+      "durationMs": 3394,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_independent_audit",
+      "model": "gpt-5.4",
+      "effort": "low",
+      "requestBytes": {
+        "instructions": 9773,
+        "input": 145953,
+        "schema": 41755
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 62890,
+      "outputTokens": 964,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 229,
+      "startedAt": "2026-10-28T13:45:44.473Z",
+      "finishedAt": "2026-10-28T13:45:57.356Z",
+      "durationMs": 12883,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_independent_audit",
+      "model": "gpt-5.4",
+      "effort": "low",
+      "requestBytes": {
+        "instructions": 9773,
+        "input": 37834,
+        "schema": 8652
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 16499,
+      "outputTokens": 1422,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 358,
+      "startedAt": "2026-10-28T13:45:44.475Z",
+      "finishedAt": "2026-10-28T13:46:01.563Z",
+      "durationMs": 17088,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_independent_audit",
+      "model": "gpt-5.4",
+      "effort": "low",
+      "requestBytes": {
+        "instructions": 9773,
+        "input": 31205,
+        "schema": 5460
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 12614,
+      "outputTokens": 1486,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 388,
+      "startedAt": "2026-10-28T13:45:47.870Z",
+      "finishedAt": "2026-10-28T13:46:10.029Z",
+      "durationMs": 22159,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_independent_audit",
+      "model": "gpt-5.4",
+      "effort": "low",
+      "requestBytes": {
+        "instructions": 9773,
+        "input": 36076,
+        "schema": 7778
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 14961,
+      "outputTokens": 1205,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 229,
+      "startedAt": "2026-10-28T13:45:57.358Z",
+      "finishedAt": "2026-10-28T13:46:14.169Z",
+      "durationMs": 16811,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_independent_audit",
+      "model": "gpt-5.4",
+      "effort": "low",
+      "requestBytes": {
+        "instructions": 9773,
+        "input": 31052,
+        "schema": 6715
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 13086,
+      "outputTokens": 1375,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 453,
+      "startedAt": "2026-10-28T13:46:01.566Z",
+      "finishedAt": "2026-10-28T13:46:21.131Z",
+      "durationMs": 19565,
+      "ok": true,
+      "attempt": 1
+    },
+    {
+      "jobId": "452ccba568b0747a0479d482",
+      "workerAttempt": 1,
+      "kind": "provider",
+      "operation": "tg_independent_audit",
+      "model": "gpt-5.4",
+      "effort": "low",
+      "requestBytes": {
+        "instructions": 9773,
+        "input": 34888,
+        "schema": 6408
+      },
+      "responseModel": "gpt-5.4-2026-03-05",
+      "inputTokens": 14014,
+      "outputTokens": 1090,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 96,
+      "startedAt": "2026-10-28T13:46:10.031Z",
+      "finishedAt": "2026-10-28T13:46:23.071Z",
+      "durationMs": 13040,
+      "ok": true,
+      "attempt": 1
+    }
+  ]
+}

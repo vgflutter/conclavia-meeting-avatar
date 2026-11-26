@@ -1,0 +1,63 @@
+{
+  "notRealEditorialApproval": true,
+  "fixture": {
+    "jobId": "7ba468f07c29be14f8f824d8",
+    "recordedFailure": "max_output_tokens",
+    "oldSchemaBytes": 135719,
+    "webReceiptsAvailable": false,
+    "note": "RSS/selection are real; future verifier outputs in tests are synthetic, never historical approvals."
+  },
+  "counts": {
+    "web": 12,
+    "tg_research_corroboration": 2,
+    "tg_script": 1,
+    "tg_freshness_audit": 1,
+    "tg_script_review_b": 1
+  },
+  "schemas": {
+    "tg_research_corroboration": {
+      "bytes": 1684,
+      "enums": 11,
+      "strings": 457,
+      "properties": 17,
+      "depth": 3
+    },
+    "tg_script": {
+      "bytes": 12522,
+      "enums": 180,
+      "strings": 3119,
+      "properties": 101,
+      "depth": 6
+    },
+    "tg_freshness_audit": {
+      "bytes": 54763,
+      "enums": 519,
+      "strings": 24694,
+      "properties": 353,
+      "depth": 7
+    },
+    "tg_script_review_b": {
+      "bytes": 761,
+      "enums": 9,
+      "strings": 156,
+      "properties": 7,
+      "depth": 5
+    },
+    "tg_source_selection": {
+      "bytes": 21487,
+      "enums": 478,
+      "strings": 2285,
+      "properties": 54,
+      "depth": 7
+    }
+  },
+  "wire": {
+    "web": 16212,
+    "tg_research_corroboration": 72427,
+    "tg_script": 86791,
+    "tg_freshness_audit": 130811,
+    "tg_script_review_b": 23940
+  },
+  "finalState": "editorial_ready",
+  "hash": "742830f78449e7873815b8084cfe92c5f946ed5b53e2de2fa5cc29f41694c27d"
+}

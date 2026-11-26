@@ -4,12 +4,13 @@ import { localEditionDate } from './config';
 import { publicationCopy, TG_REVIEW_CHECKS } from './presentation';
 import { finalReviewIsBound } from './final-review-policy';
 import { freshnessIsCurrent } from './freshness';
-import { editionSlot } from './schedule';
+import { editionSlot,slotHasClosed } from './schedule';
 import {scriptReviewIsCurrent} from './script-review';
-import type { TgJob, TgPlatform, TgPublicationPlan, TgReview } from './types';
+import type { TgJob, TgPlatform, TgPublicationPlan, TgPublishedEdition, TgReview } from './types';
 import { masterSeconds, naturalDailyClock, validMasterClock } from './media-contract';
 import { dailyScriptDepthIssues } from './script-depth';
 import {DAILY_SITE_ORIGIN,siteEditionPath} from './site-contract';
+import {releaseAuditCandidate} from './release-freshness';
 
 function reviewDestinations(job:TgJob,plan:TgPublicationPlan,env:Record<string,string|undefined>){
  return job.product.siteFirst?{website:DAILY_SITE_ORIGIN+siteEditionPath(job.edition,job.date)}:Object.fromEntries(plan.platforms.map(p=>[p,channelDestination(job.edition,p,env)]));
@@ -28,6 +29,22 @@ export function factualAuditIsCurrent(job: TgJob, now = new Date()) {
 export function auditIsCurrent(job:TgJob,now=new Date()){
   return factualAuditIsCurrent(job,now)&&scriptReviewIsCurrent(job,now);
 }
+/** Release currentness is separate from the immutable text/media verdicts. */
+export function publicationAuditIsCurrent(job:TgJob,now=new Date(),history?:TgPublishedEdition[]){
+ if(job.releaseFreshness?.scriptSha256=== (job.script&&scriptDigest(job.script))){
+  const refreshed=releaseAuditCandidate(job);
+  return Boolean(refreshed&&auditIsBound({...job,issues:[]},now,history)&&factualAuditIsCurrent(refreshed,now)&&freshnessIsCurrent(refreshed,now,history));
+ }
+ return auditIsCurrent(job,now)&&freshnessIsCurrent(job,now,history);
+}
+/** A completed verdict certifies its frozen inputs at its ORIGINAL check time.
+ * Receipt TTLs still apply when judging news again or releasing it publicly. */
+export function auditIsBound(job:TgJob,now=new Date(),history?:TgPublishedEdition[]){
+  const a=Date.parse(job.audit?.checkedAt??''),b=Date.parse(job.scriptReview?.checkedAt??'');
+  return !job.issues.length&&Number.isFinite(a)&&Number.isFinite(b)&&a<=now.getTime()+60000&&b<=now.getTime()+60000
+    &&factualAuditIsCurrent(job,new Date(a))&&scriptReviewIsCurrent(job,new Date(b))
+    &&(!history||freshnessIsCurrent(job,new Date(a),history));
+}
 export function channelDestination(edition: TgJob['edition'], platform: TgPlatform, env: Record<string,string|undefined> = process.env) {
   const prefix = edition === 'it' ? 'TG_IT_' : 'TG_WORLD_';
   if (platform === 'youtube') return env[prefix + 'YOUTUBE_CHANNEL_ID'] || '';
@@ -42,10 +59,12 @@ export function publicationDigest(job: TgJob, plan: TgPublicationPlan, destinati
     edition: job.edition, date: job.date, product: job.product, script: job.script && scriptDigest(job.script),
     audit: job.audit, scriptReview:job.scriptReview, research:job.research,
     assets: [...job.assets].sort((a,b) => a.name.localeCompare(b.name)).map(a => ({name:a.name,sha:a.sha256,bytes:a.bytes,duration:a.duration})),
-    plan, destinations, finalReview: job.finalReview, copy: (job.product.siteFirst?job.product.platforms:plan.platforms).map(p => ({platform:p,...publicationCopy(job,p)})),
+    plan, destinations, finalReview: job.finalReview,...(job.releaseFreshness?{releaseFreshness:job.releaseFreshness}:{}), copy: (job.product.siteFirst?job.product.platforms:plan.platforms).map(p => ({platform:p,...publicationCopy(job,p)})),
   })).digest('hex');
 }
 export function approvalIsBound(job: TgJob, env: Record<string,string|undefined> = process.env, now = new Date()) {
+  if(job.privateEditorial)return false;
+  if(job.manifest?.historicalRehearsal||job.manifest?.demo)return false;
   if(job.product.productionMode==='editorial')return false;
   if (!job.approvedAt || job.review?.decision !== 'approved' || !job.publicationPlan || !job.review.bundleSha256) return false;
   if (job.review.mode === 'ai' ? !job.product.automatic || !finalReviewIsBound(job, now, Infinity) : !Object.keys(TG_REVIEW_CHECKS).every(key => job.review?.checks[key] === true)) return false;
@@ -67,6 +86,8 @@ export function parsePublicationPlan(value: unknown, job: TgJob, now = new Date(
   return {platforms:[...p.platforms].sort(),scheduledAt:new Date(at).toISOString()};
 }
 function requireMediaBundle(job: TgJob) {
+  if(job.privateEditorial)throw Error('Prova editoriale privata: media e pubblicazione vietati');
+  if(job.manifest?.historicalRehearsal||job.manifest?.demo)throw new Error('Prova privata/storica: pubblicazione vietata');
   if(job.product.productionMode==='editorial')throw new Error('Modalità solo redazione: nessuna approvazione dei media o pubblicazione');
   if(naturalDailyClock(job.product)&&!validMasterClock(job.product,job.manifest))throw new Error('Standard del master non verificato');
   for (const name of ['landscape.mp4','portrait.mp4','audio.mp3','captions.vtt','manifest.json']) {
@@ -76,6 +97,7 @@ function requireMediaBundle(job: TgJob) {
   }
 }
 export function createEditorialApproval(job: TgJob, input: {reviewer?: unknown; note?: unknown; checks?: unknown; plan?: unknown}, now = new Date(), env: Record<string,string|undefined> = process.env) {
+  if(job.privateEditorial)throw Error('Prova editoriale privata: approvazione media e pubblicazione vietate');
   if(job.product.automatic)throw new Error('Edizione autonoma: richiedi una nuova revisione AI, senza sostituirla con un’approvazione umana');
   if (job.state !== 'needs_review' || !auditIsCurrent(job,now)) throw new Error('Serve una verifica attuale, positiva e corrispondente al copione');
   requireMediaBundle(job);
@@ -92,11 +114,13 @@ export function createEditorialApproval(job: TgJob, input: {reviewer?: unknown; 
 }
 /** Machine approval is a distinct provenance, never fabricated human checklist attestations. */
 export function createAiApproval(job: TgJob, now = new Date(), env: Record<string, string | undefined> = process.env) {
-  if (!job.product.automatic || !auditIsCurrent(job, now) || !finalReviewIsBound(job, now)) throw new Error('Revisione AI finale assente, scaduta o non corrispondente ai media');
+  if(job.privateEditorial)throw Error('Prova editoriale privata: approvazione media e pubblicazione vietate');
+  if(!publicationAuditIsCurrent(job,now))throw new Error('Verifica di attualità al rilascio assente, scaduta, negativa o non corrispondente al copione');
+  if (!job.product.automatic || !finalReviewIsBound(job, now)) throw new Error('Revisione AI finale assente, scaduta o non corrispondente ai media');
   requireMediaBundle(job);
-  const slot = editionSlot(job.product, job.date), at = Math.max(Date.parse(slot.scheduledAt), now.getTime());
-  if (now.getTime() < Date.parse(slot.prepareAt) || at > Date.parse(slot.closesAt)
-    || at >= Date.parse(job.audit!.checkedAt) + AUDIT_MAX_AGE_MS || !freshnessIsCurrent(job,new Date(at))) throw new Error('Finestra di uscita superata: nessuna pubblicazione tardiva automatica');
+  const slot = editionSlot(job.product, job.date), at = slot.scheduledAt?Math.max(Date.parse(slot.scheduledAt),now.getTime()):now.getTime();
+  if (now.getTime() < Date.parse(slot.prepareAt) || slotHasClosed(slot,new Date(at))
+    || !publicationAuditIsCurrent(job,new Date(at))) throw new Error('Finestra o verifica di attualità al rilascio non valida');
   const plan = { platforms: job.product.siteFirst?[]:[...job.product.platforms].sort(), scheduledAt: new Date(at).toISOString() };
   const destinations = reviewDestinations(job,plan,env);
   if (!Object.values(destinations).every(Boolean)) throw new Error('Destinazioni non configurate: edizione AI non programmata');
@@ -104,4 +128,14 @@ export function createAiApproval(job: TgJob, now = new Date(), env: Record<strin
     note: job.finalReview!.summary, checks: { ...job.finalReview!.checks }, destinations };
   review.bundleSha256 = publicationDigest(job, plan, destinations);
   return { review, publicationPlan: plan, approvedAt: now.toISOString() };
+}
+
+/** Operator confirmation releases a checked website package, never replaces AI verdicts. */
+export function createConfirmedAiApproval(job:TgJob,input:{confirmed?:unknown;reviewer?:unknown;scriptSha256?:unknown;finalReviewInputSha256?:unknown},now=new Date(),env:Record<string,string|undefined>=process.env){
+  if(job.state!=='needs_review'||!job.product.siteFirst||!job.product.automatic||job.approvedAt||job.sitePublication)throw Error('Pacchetto non in attesa di conferma per il sito');
+  if(input.confirmed!==true||typeof input.reviewer!=='string'||input.reviewer.trim().length<2||input.reviewer.length>80)throw Error('Indica il revisore e conferma di aver controllato entrambi i video');
+  if(!job.script||input.scriptSha256!==scriptDigest(job.script)||!job.finalReview||input.finalReviewInputSha256!==job.finalReview.inputSha256)throw Error('Il pacchetto è cambiato: aggiorna la pagina prima di confermare');
+  const approval=createAiApproval(job,now,env);
+  approval.review.note=`Conferma manuale di ${input.reviewer.trim()} sui due formati. Controllo finale AI: ${approval.review.note}`.slice(0,1000);
+  return approval;
 }

@@ -22,6 +22,13 @@ test('voice readiness requires matching recent receipt, complete word times and 
   assert.equal(alex2SynthesisVerified(env,now),true);
   assert.equal(alex2SynthesisVerified({...env,TG_IT_ELEVENLABS_VOICE_ID:'different-voice'},now),false);
   assert.equal(alex2SynthesisVerified(env,now+8*86400000),false);
+  for(const alignmentSource of ['elevenlabs-native-characters','whisper-1-verified-anchors','elevenlabs-native-characters+whisper-1-verified-anchors']){
+   const measured={...proof,version:2,alignmentSource};
+   await writeFile(path.join(directory,'proof.json'),JSON.stringify(measured));assert.equal(alex2SynthesisVerified(env,now),true);
+   await writeFile(path.join(directory,'proof.json'),JSON.stringify({...measured,words:measured.words.slice(0,-1)}));
+   assert.equal(alex2SynthesisVerified(env,now),false,'mixed provenance cannot approve an incomplete transcript');
+  }
+  await writeFile(path.join(directory,'proof.json'),JSON.stringify(proof));
   const silent=wave(Buffer.alloc(pcm.length));
   await writeFile(path.join(directory,'take.wav'),silent);
   assert.equal(alex2SynthesisVerified(env,now),false,'altered/silent PCM cannot remain verified');

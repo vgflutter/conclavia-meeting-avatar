@@ -1,0 +1,580 @@
+{
+  "provenance": {
+    "jobId": "fb6d77df645c2b92cd3eaef3",
+    "clock": "2026-11-08T09:37:02.891Z",
+    "selectionInput": "1794130625716-4512d6da-cfa0-4b2e-af11-9c6888836705-selection-input.json",
+    "inputSha256": "c9c46bfb659ca7402b6acd1ae49828450217f40efff9eaa347f7a9283cab6cdb",
+    "note": "The RSS records and selector alternative are original frozen data. The one-candidate provider response below is a synthetic structural probe of that alternative, not a new model selection or an editorial admission."
+  },
+  "originalAlternative": {
+    "sourceIds": [
+      "6e048e1ce55abf61c09a",
+      "5fe016ad482725101520"
+    ],
+    "importance": 86,
+    "reason": "Lo spegnimento dell’area a caldo dell’ex Ilva e la scadenza delle offerte sono molto rilevanti, ma entrambi i riferimenti sono del 6 novembre: manca un’origine RSS pertinente nelle ultime 24 ore, requisito necessario per questa selezione."
+  },
+  "snapshot": {
+    "version": 1,
+    "at": "2026-11-08T09:37:02.891Z",
+    "expiresAt": "2026-11-08T10:07:02.891Z",
+    "productSha256": "e6cce1d3c6cfecc97c8c4fa2a9b21ea36bf4a294ca3d628767772b35ac616fcc",
+    "configurationSha256": "3dbeb9286ce0ff8fabe8fa9bb50ee684a31ad15ccd691529692e378b5ba91679",
+    "round": 1,
+    "target": 14,
+    "allowPartial": true,
+    "previous": "[]",
+    "feedback": "{\"instruction\":\"Return additional candidates distinct from the retained stories. Preserve original dates and uncertainty; a recurring event is not a duplicate merely because it began earlier. Do not return retained stories or unchanged rejected candidates without new supporting evidence. Compare consequential eligible events for the Italian audience with no category or national quotas.\",\"missing\":1,\"previousRounds\":[],\"retained\":[]}",
+    "ledger": [
+      {
+        "id": "6e048e1ce55abf61c09a",
+        "publisher": "ANSA",
+        "independentGroup": "ansa",
+        "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/06/ex-ilva-spenta-larea-a-caldo.-tavolo-sulla-cigs-aggiornato-al-10-novembre_ff5c4603-24e6-416c-9a44-ddcb5ec4c51c.html",
+        "title": "Ex Ilva, spenta l'area a caldo. Tavolo sulla cigs aggiornato al 10 novembre",
+        "evidence": "Dopo il vertice i sindacati chiedono chiarimenti. Domenica termine per le offerte",
+        "publishedAt": "2026-11-06T18:44:27.000Z",
+        "feedId": "ansa-cronaca"
+      },
+      {
+        "id": "5fe016ad482725101520",
+        "publisher": "Il Sole 24 Ore",
+        "independentGroup": "ilsole24ore.com",
+        "url": "https://www.ilsole24ore.com/art/ex-ilva-spenta-l-area-caldo-slitta-tavolo-la-cigs-AJXAVo7B",
+        "title": "Ex Ilva, spenta l’area a caldo. Slitta il tavolo per la Cigs",
+        "evidence": "Tutto spento. Dopo 62 anni di attività, l’ex Ilva ieri ha disattivato anche l’ultimo altoforno in preriscaldo, il 2 - l’1 e il 4 erano stati spenti già in settimana...",
+        "publishedAt": "2026-11-06T19:27:32.000Z",
+        "feedId": "sole24ore-economia"
+      },
+      {
+        "id": "e4b1c8c0895ad57a20ce",
+        "publisher": "Adnkronos",
+        "independentGroup": "adnkronos",
+        "url": "https://www.adnkronos.com/sport/fiorentina-juve-oggi-serie-a-orario-formazioni-dove-vederla-tv-streaming_62YxRQkJPz4lTPoZjbeS5s",
+        "title": "Serie A, oggi Fiorentina-Juve: orario, probabili formazioni e dove vederla",
+        "evidence": "(Adnkronos) - I viola ospitano la squadra di Spalletti nell'undicesimo turno di campionato",
+        "publishedAt": "2026-11-08T09:24:44.000Z",
+        "feedId": "adnkronos"
+      },
+      {
+        "id": "03a9ba55170e7031e55c",
+        "publisher": "AGI",
+        "independentGroup": "agi",
+        "url": "https://www.agi.it/cronaca/news/2026-11-07/calcio-parma-bologna-39930456/",
+        "title": "Parma-Bologna 1-2, quarta vittoria di fila per Palladino",
+        "evidence": "AGI - Il Bologna di Palladino non si ferma. Al T ardini , i rossoblù battono il Parma giocando in superiorità numerica dal 9' per il rosso a Ndiaye, ma sbloccando la partita soltanto nella ripresa con Theate, prima di raddoppiare su rigore con Orsolini. Inutile il penalty segnato da Sierro, che non permette a Gilardino di evitare la sconfitta. Le cose si complicano immediatamente per il Parma. Al 7' Ndiaye mette giù Odgaard, lanciato verso la porta. Zufferli lascia correre, ma è richiamato dal Var, che evidenzia l'intervento da ultimo uomo del difensore crociato, che lascia i suoi in inferiorità numerica. Con un uomo in meno, Daffara è chiamato in causa in più occasioni, come al 29' su Mbangula e dieci minuti dopo con un grande salvataggio su Pobega, servito proprio da Mbangula. Si va all'intervallo sullo 0-0. Al 53' si sblocca la sfida. Bernardeschi apre sulla destra per Cambiaghi, che ",
+        "publishedAt": "2026-11-07T20:01:16.000Z",
+        "feedId": "agi"
+      }
+    ],
+    "collection": {
+      "rawItems": 1163,
+      "limitDropped": 0,
+      "filteredItems": 13,
+      "urlDuplicates": 11,
+      "collectedAt": "2026-11-08T09:37:02.891Z",
+      "feeds": [
+        {
+          "parse": {
+            "rawItems": 10,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 10,
+          "within24Hours": 10,
+          "within36Hours": 10
+        },
+        {
+          "parse": {
+            "rawItems": 40,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "rai",
+          "publisher": "Rai News",
+          "group": "rai",
+          "status": "ok",
+          "articles": 40,
+          "within24Hours": 40,
+          "within36Hours": 40
+        },
+        {
+          "parse": {
+            "rawItems": 50,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "euronews-it",
+          "publisher": "Euronews Italia",
+          "group": "euronews",
+          "status": "ok",
+          "articles": 50,
+          "within24Hours": 27,
+          "within36Hours": 41
+        },
+        {
+          "parse": {
+            "rawItems": 12,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "adnkronos",
+          "publisher": "Adnkronos",
+          "group": "adnkronos",
+          "status": "ok",
+          "articles": 12,
+          "within24Hours": 12,
+          "within36Hours": 12
+        },
+        {
+          "parse": {
+            "rawItems": 20,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "agi",
+          "publisher": "AGI",
+          "group": "agi",
+          "status": "ok",
+          "articles": 20,
+          "within24Hours": 3,
+          "within36Hours": 4
+        },
+        {
+          "parse": {
+            "rawItems": 12,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "sole24ore-it",
+          "publisher": "Il Sole 24 Ore",
+          "group": "ilsole24ore.com",
+          "status": "ok",
+          "articles": 12,
+          "within24Hours": 10,
+          "within36Hours": 12
+        },
+        {
+          "parse": {
+            "rawItems": 10,
+            "limitDropped": 0,
+            "filteredItems": 1
+          },
+          "id": "istat",
+          "publisher": "Istat",
+          "group": "istat.it",
+          "status": "ok",
+          "articles": 9,
+          "within24Hours": 0,
+          "within36Hours": 0
+        },
+        {
+          "parse": {
+            "rawItems": 28,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-home",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 28,
+          "within24Hours": 20,
+          "within36Hours": 22
+        },
+        {
+          "parse": {
+            "rawItems": 139,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-cronaca",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 139,
+          "within24Hours": 45,
+          "within36Hours": 49
+        },
+        {
+          "parse": {
+            "rawItems": 17,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-politica",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 17,
+          "within24Hours": 17,
+          "within36Hours": 17
+        },
+        {
+          "parse": {
+            "rawItems": 8,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-economia",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 8,
+          "within24Hours": 4,
+          "within36Hours": 7
+        },
+        {
+          "parse": {
+            "rawItems": 26,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-scienza",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 26,
+          "within24Hours": 2,
+          "within36Hours": 6
+        },
+        {
+          "parse": {
+            "rawItems": 32,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-salute",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 32,
+          "within24Hours": 2,
+          "within36Hours": 3
+        },
+        {
+          "parse": {
+            "rawItems": 26,
+            "limitDropped": 0,
+            "filteredItems": 1
+          },
+          "id": "ansa-tecnologia",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 25,
+          "within24Hours": 3,
+          "within36Hours": 4
+        },
+        {
+          "parse": {
+            "rawItems": 30,
+            "limitDropped": 0,
+            "filteredItems": 1
+          },
+          "id": "repubblica",
+          "publisher": "la Repubblica",
+          "group": "repubblica.it",
+          "status": "ok",
+          "articles": 29,
+          "within24Hours": 25,
+          "within36Hours": 27
+        },
+        {
+          "parse": {
+            "rawItems": 30,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "tgcom24",
+          "publisher": "TGcom24",
+          "group": "mediaset.it",
+          "status": "ok",
+          "articles": 30,
+          "within24Hours": 30,
+          "within36Hours": 30
+        },
+        {
+          "parse": {
+            "rawItems": 12,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "open",
+          "publisher": "Open",
+          "group": "open.online",
+          "status": "ok",
+          "articles": 12,
+          "within24Hours": 12,
+          "within36Hours": 12
+        },
+        {
+          "parse": {
+            "rawItems": 10,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "governo",
+          "publisher": "Governo italiano",
+          "group": "governo.it",
+          "status": "ok",
+          "articles": 10,
+          "within24Hours": 4,
+          "within36Hours": 4
+        },
+        {
+          "parse": {
+            "rawItems": 25,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ilfatto",
+          "publisher": "Il Fatto Quotidiano",
+          "group": "ilfattoquotidiano.it",
+          "status": "ok",
+          "articles": 25,
+          "within24Hours": 25,
+          "within36Hours": 25
+        },
+        {
+          "parse": {
+            "rawItems": 25,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "today",
+          "publisher": "Today",
+          "group": "citynews.it",
+          "status": "ok",
+          "articles": 25,
+          "within24Hours": 25,
+          "within36Hours": 25
+        },
+        {
+          "parse": {
+            "rawItems": 50,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "manifesto",
+          "publisher": "il manifesto",
+          "group": "ilmanifesto.it",
+          "status": "ok",
+          "articles": 50,
+          "within24Hours": 41,
+          "within36Hours": 50
+        },
+        {
+          "parse": {
+            "rawItems": 100,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "domani",
+          "publisher": "Domani",
+          "group": "editorialedomani.it",
+          "status": "ok",
+          "articles": 100,
+          "within24Hours": 24,
+          "within36Hours": 29
+        },
+        {
+          "parse": {
+            "rawItems": 60,
+            "limitDropped": 0,
+            "filteredItems": 4
+          },
+          "id": "libero",
+          "publisher": "Libero",
+          "group": "liberoquotidiano.it",
+          "status": "ok",
+          "articles": 56,
+          "within24Hours": 56,
+          "within36Hours": 56
+        },
+        {
+          "parse": {
+            "rawItems": 100,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "qn",
+          "publisher": "Quotidiano Nazionale",
+          "group": "quotidiano.net",
+          "status": "ok",
+          "articles": 100,
+          "within24Hours": 100,
+          "within36Hours": 100
+        },
+        {
+          "parse": {
+            "rawItems": 20,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "messaggero",
+          "publisher": "Il Messaggero",
+          "group": "ilmessaggero.it",
+          "status": "ok",
+          "articles": 20,
+          "within24Hours": 18,
+          "within36Hours": 18
+        },
+        {
+          "parse": {
+            "rawItems": 20,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "punto-informatico",
+          "publisher": "Punto Informatico",
+          "group": "punto-informatico.it",
+          "status": "ok",
+          "articles": 20,
+          "within24Hours": 11,
+          "within36Hours": 13
+        },
+        {
+          "parse": {
+            "rawItems": 10,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "quotidiano-sanita",
+          "publisher": "Quotidiano Sanità",
+          "group": "quotidianosanita.it",
+          "status": "ok",
+          "articles": 10,
+          "within24Hours": 1,
+          "within36Hours": 1
+        },
+        {
+          "parse": {
+            "rawItems": 20,
+            "limitDropped": 0,
+            "filteredItems": 6
+          },
+          "id": "hdblog",
+          "publisher": "HDblog",
+          "group": "hdblog.it",
+          "status": "ok",
+          "articles": 14,
+          "within24Hours": 8,
+          "within36Hours": 14
+        },
+        {
+          "parse": {
+            "rawItems": 44,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-sport",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 44,
+          "within24Hours": 44,
+          "within36Hours": 44
+        },
+        {
+          "parse": {
+            "rawItems": 165,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-cultura",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 165,
+          "within24Hours": 41,
+          "within36Hours": 41
+        },
+        {
+          "parse": {
+            "rawItems": 12,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "sole24ore-economia",
+          "publisher": "Il Sole 24 Ore",
+          "group": "ilsole24ore.com",
+          "status": "ok",
+          "articles": 12,
+          "within24Hours": 5,
+          "within36Hours": 8
+        }
+      ],
+      "articles": 1139,
+      "origins": 21,
+      "within24Hours": 658
+    },
+    "warnings": []
+  },
+  "product": {
+    "edition": "it",
+    "name": "Conclavia Daily · Italia",
+    "language": "it",
+    "seconds": 300,
+    "presenters": 1,
+    "editorialProfile": "italia-events-v3",
+    "textReviewMode": "manual",
+    "siteFirst": true,
+    "productionMode": "full",
+    "productionStandard": "cdaily-v1",
+    "productionTime": "06:45",
+    "publicationDriver": "chatgpt-work",
+    "publishTime": "08:15",
+    "timezone": "Europe/Rome",
+    "enabled": true,
+    "automatic": true,
+    "platforms": [
+      "youtube",
+      "instagram",
+      "tiktok",
+      "spotify"
+    ]
+  },
+  "proposal": {
+    "stories": [
+      {
+        "id": "announced-deadline",
+        "headline": "Ex Ilva, scadenza annunciata per le offerte",
+        "importance": 86,
+        "category": "economy",
+        "changedSinceYesterday": "L’estratto ANSA del 6 novembre annuncia per domenica il termine delle offerte; verificare lo stato attuale nella ricerca ordinaria.",
+        "whyItMatters": "Una scadenza industriale con conseguenze per impianti e lavoratori.",
+        "uncertainty": "La pubblicazione non dimostra da sola che la scadenza non sia stata rinviata né che siano arrivate offerte.",
+        "facts": [
+          {
+            "text": "Ex Ilva, spenta l'area a caldo. Tavolo sulla cigs aggiornato al 10 novembre. Dopo il vertice i sindacati chiedono chiarimenti. Domenica termine per le offerte",
+            "sourceIds": [
+              "s0"
+            ]
+          },
+          {
+            "text": "Ex Ilva, spenta l’area a caldo. Slitta il tavolo per la Cigs. Tutto spento. Dopo 62 anni di attività, l’ex Ilva ieri ha disattivato anche l’ultimo altoforno in preriscaldo, il 2 - l’1 e il 4 erano stati spenti già in settimana...",
+            "sourceIds": [
+              "s1"
+            ]
+          }
+        ],
+        "sourcePair": {
+          "first": "s0",
+          "second": "s1"
+        },
+        "selectionReason": "Scadenza annunciata pertinente alla giornata, da verificare con il normale percorso di ricerca prima dell’ammissione."
+      }
+    ],
+    "comparison": []
+  },
+  "baseline": {
+    "structuralReferences": "accepted",
+    "freshness": "manca un riscontro attuale per la candidata; nessuna fonte recente nella finestra dell’edizione",
+    "researchValidation": "Notizia priva di riscontri indipendenti"
+  }
+}

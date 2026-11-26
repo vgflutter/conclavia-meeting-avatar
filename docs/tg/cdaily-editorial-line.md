@@ -1,5 +1,7 @@
 # CDaily — linea editoriale per tutte le edizioni
 
+> **Profilo corrente dal 29 ottobre: `italia-events-v3`.** Circa cinque minuti, nessuna quota nazionale/di categoria o numero obbligatorio di notizie; due origini, attualità, A/B e OK manuale invariati. Le vecchie numerosità nelle sezioni storiche sottostanti non governano le nuove edizioni. Fonte operativa: [entrata rapida](cdaily-quick-start.md) e [policy di selezione](cdaily-selection-policy-20261025.md). Le operazioni Daily già richieste e quelle ordinarie sono autorizzate entro i budget configurati: nessun consenso economico intermedio ripetuto.
+
 > **Aggiornamento del 25 ottobre — decisione corrente:** [testo prima del video, limite sotto dieci minuti e verifica manuale configurabile](cdaily-editorial-standard-20261025.md). Il Mac parte alle 07:30. Nel percorso completo (`productionMode: full`), `textReviewMode: manual` aggiunge l’OK esplicito dell’utente dopo AI A/B e prima della voce; `ai` prosegue automaticamente dopo gli stessi controlli. La verifica manuale è attualmente attiva. `productionMode: editorial` resta un arresto tecnico separato. Work distribuisce solo un pacchetto effettivamente approvato e rilasciato sul sito.
 
 
@@ -201,12 +203,11 @@ Struttura del post:
 4. Invito breve a seguire Conclavia Daily e proporre approfondimenti.
 5. Rimando a `https://daily.conclavia.me`, attribuzione AI e fonti pertinenti.
 
-Il solo riassunto, salvato in `TgScript.description`, punta a **80–130 parole,
-entro 1100 caratteri**, senza URL, firme, hashtag o inviti: l'applicazione aggiunge
+Il solo riassunto, salvato in `TgScript.description`, punta a **100–150 parole indicative, fino a circa 180 se necessario, senza minimo obbligatorio**, senza URL, firme, hashtag o inviti: l'applicazione aggiunge
 invito, rimando al sito, attribuzione AI e crediti delle fonti usate nel parlato. I limiti del
 post dipendono dal canale; la sintesi resta la stessa nei due formati video.
 Non troncare una frase né eliminare di nascosto il riassunto per fare spazio
-alle fonti. Le bozze troppo lunghe devono essere riscritte e ricontrollate.
+alle fonti. La sola lunghezza non blocca il copione; i limiti della piattaforma si verificano prima della pubblicazione della sintesi. La coerenza fattuale rimane obbligatoria.
 
 Ogni punto riassume esclusivamente affermazioni presenti nella puntata. Nessun
 fatto nuovo, commento aggiuntivo o certezza maggiore rispetto al parlato.

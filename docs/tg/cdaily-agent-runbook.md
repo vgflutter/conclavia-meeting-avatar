@@ -1,11 +1,17 @@
 # CDaily: manuale per gli agenti e continuità di produzione
 
-> **Aggiornamento del 25 ottobre — decisione corrente:** [testo prima del video, limite sotto dieci minuti e verifica manuale configurabile](cdaily-editorial-standard-20261025.md). Il Mac parte alle 07:30. Nel percorso completo (`productionMode: full`), `textReviewMode: manual` aggiunge l’OK esplicito dell’utente dopo AI A/B e prima della voce; `ai` prosegue automaticamente dopo gli stessi controlli. La verifica manuale è attualmente attiva. `productionMode: editorial` resta un arresto tecnico separato. Work distribuisce solo un pacchetto effettivamente approvato e rilasciato sul sito.
+> **Configurazione operativa dal 21 novembre 2026.** Il produttore Mac parte alle **06:30 Europe/Rome** e pubblica sul sito l’edizione del giorno appena il pacchetto supera i controlli. Il worker ordinario registra i token e le riserve per diagnosi. I limiti applicati sono 80 richieste cumulative, tre tentativi tecnici e gli eventuali tetti monetari espliciti. [Configurazione e verifica sul Mac](cdaily-mac-producer.md).
+
+> **Continuità obbligatoria della voce — 6 novembre:** prima di intervenire su sintesi o video leggere la [direzione vocale permanente di Alex 2](cdaily-voice-direction.md). Conserva la decisione dell’utente, la resa desiderata degli otto mood, l’uso di intensità/intento, il caso reale del 6 e l’implementazione e i limiti ancora non validati all’ascolto. È una regola di tutte le future edizioni, non una preview da dimenticare. Nessun nuovo gate, consenso economico ricorrente, test a pagamento per puntata o cambio di scheduler è introdotto; documentazione e test offline non provano il miglioramento all’ascolto.
+
+> **Profilo corrente dal 29 ottobre: `italia-events-v3`.** Circa cinque minuti, nessuna quota nazionale/di categoria o numero obbligatorio di notizie; due origini, attualità, A/B e OK manuale invariati. Le vecchie numerosità nelle sezioni storiche sottostanti non governano le nuove edizioni. Fonte operativa: [entrata rapida](cdaily-quick-start.md) e [policy di selezione](cdaily-selection-policy-20261025.md). Le operazioni Daily già richieste e quelle ordinarie sono autorizzate entro i budget configurati: nessun consenso economico intermedio ripetuto.
+
+> **Aggiornamento del 25 ottobre — decisione corrente:** [testo prima del video, limite sotto dieci minuti e verifica manuale configurabile](cdaily-editorial-standard-20261025.md). Il Mac parte alle 06:45 dal 28 ottobre 2026. Nel percorso completo (`productionMode: full`), `textReviewMode: manual` aggiunge l’OK esplicito dell’utente dopo AI A/B e prima della voce; `ai` prosegue automaticamente dopo gli stessi controlli. La verifica manuale è attualmente attiva. `productionMode: editorial` resta un arresto tecnico separato. Work distribuisce solo un pacchetto effettivamente approvato e rilasciato sul sito.
 
 
 Revisione: **25 ottobre 2026**, fuso editoriale **Europe/Rome**. Questo è il punto di ingresso per riprendere il progetto senza la chat. Leggerlo integralmente prima di creare un’edizione. Le istruzioni correnti dell’utente prevalgono; registrare qui le nuove decisioni approvate, distinguendole dalle prove.
 
-**Decisione corrente dell’utente:** il produttore è **questo Mac**, ogni mattina alle **07:30 Europe/Rome**. Prepara fonti, copione, A/B, voce Alex 2, mood/labiale, master portrait e landscape a 50 fps, revisione finale e caricamento verificato sul sito. **Work distribuisce dal sito dalle 08:15**; chiusura della finestra alle 08:45. Non spostare implicitamente la produzione sul VPS e non attribuirla a Work.
+**Produzione ordinaria.** Il Mac prepara fonti, copione, A/B, voce Alex 2, mood, labiale e i due master a 50 fps. Dopo il controllo finale e la verifica di attualità trasferisce il pacchetto al sito. Work può distribuire la release pubblicata secondo la propria configurazione.
 
 **Installazione e migrazione:** [produttore Mac e riconfigurazione su un altro Mac](cdaily-mac-producer.md). Il comando è `npm run daily:mac -- install`, con stato/diagnostica tramite `status` e `doctor`. Tre LaunchAgent gestiscono produzione, tunnel Mongo esistente e mantenimento sveglio su alimentazione. Il vecchio timer editoriale VPS è disabilitato; sul server rimane il ricevitore/publisher del sito, release `site-1792913821486-a46b0a63`. Non ricaricare il vecchio installer launchd del solo `daily-agent`.
 
@@ -96,7 +102,7 @@ senza uscite precedenti un fatto recente su una vicenda già in corso è `new`;
 
 ```mermaid
 flowchart TD
-  S[Mac · 07:30 · data locale e prenotazione unica] --> H[Archivio delle uscite confermate]
+  S[Mac · 06:30 · data locale e prenotazione unica] --> H[Archivio delle uscite confermate]
   H --> R[Feed e ricerca puntuale · registro delle prove]
   R --> N[Novità, rilevanza Italia e copertura]
   N --> E[Copione, titoli, riassunto social e score]
@@ -175,7 +181,7 @@ Ogni edizione ha un’identità unica `(edition, date)` e un dossier datato. Il 
 | `audio.mp3`, `captions.vtt`, `manifest.json` | Audio, sottotitoli e timeline |
 | `narration.txt` | Parole esatte inviate alla voce, senza tag |
 | `performance-score.txt` | Mood/intensità/intenti, stesso testo del master |
-| `social-summary.txt` | `TgScript.description`: 80–130 parole, massimo 1100 caratteri |
+| `social-summary.txt` | `TgScript.description`: 100–150 parole indicative, fino a circa 180 se utile; nessun minimo obbligatorio né blocco del copione per la sola lunghezza |
 | `rundown.md` | Titoli ordinati come le notizie in onda, descrizioni e fonti pertinenti |
 | `social-posts.json` | Caption per canale, da `publicationCopy`, senza nuova scrittura AI |
 | `edition-dossier.md`, `research.json`, `script.json` | Dossier datato, prove e copione integrali nel volume persistente |
@@ -218,7 +224,7 @@ Il Mac deve essere acceso e il database raggiungibile. Al risveglio si rivaluta 
 
 ## 10. ChatGPT Work e distribuzione
 
-[Prompt e istruzioni correnti per la task Work](cdaily-work-publication-task.md). Per le nuove edizioni `siteFirst` è una task **web/in cloud**, alle **08:15 Europe/Rome**, che legge il sito pubblico e le connessioni autorizzate. Non richiede la cartella del Mac, Mongo o SSH. Il salvataggio e il primo esito vanno verificati nella UI; il CLI non inventa un ID task.
+La task Work legge la release pubblica e usa le connessioni autorizzate quando viene eseguita. Il suo stato e le ricevute si verificano in Work. [Prompt e istruzioni per la task Work](cdaily-work-publication-task.md).
 
 Work legge `it/latest.json`, richiede data odierna e `kind=daily`, poi recupera la release immutabile con i due formati e i testi approvati. Usa le connessioni social del progetto, confronta account e post esistenti e riconcilia le ricevute prima di un nuovo invio. Una demo, un vecchio Daily o un esito incerto non autorizzano un caricamento. Le ricevute Work restano nella task e nei servizi: non attribuirle all’outbox nativa senza un adattatore verificato. Quest’ultima esclude le edizioni `siteFirst`; il precedente comando locale `publish --date=today` rimane soltanto per gli altri snapshot.
 

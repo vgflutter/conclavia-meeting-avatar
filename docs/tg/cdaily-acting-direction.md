@@ -1,5 +1,9 @@
 # CDaily — direzione di mood e gesti
 
+> **Direzione esplicita dal 7 novembre:** il writer restituisce `voice: {tone, pace}` oltre a `mood`/`intensity`/`intent` per volto e corpo. Il tono vocale può cambiare anche con volto in `attention`, quando il significato lo richiede. Valori conservati nello score, nell’hash e nei take Alex 2 esistenti; niente rotazione artificiale, nuove chiamate o modifica delle coreografie. [Contratto e compatibilità](cdaily-voice-direction.md#contratto-produttivo-aggiornato--7-novembre-2026).
+
+> **Scelta visiva corretta nello stesso giorno:** imparzialità non significa volto neutro. Il writer distingue l'atteggiamento di ciascun passaggio dalla certezza dei fatti e dal tono vocale; istruzioni e schema spiegano gli otto mood già disponibili. Non usare `attention` come valore universale per la cronaca, né forzare varietà con quote o rotazioni. [Causa, contratto e limiti della verifica](cdaily-voice-direction.md#scelta-del-mood-visivo--correzione-del-7-novembre).
+
 Revisione del **23 ottobre 2026**, dopo l’approvazione del pilota Italia r3 e la richiesta di maggiore varietà. La specifica iniziale era documentale; gli aggiornamenti operativi sotto distinguono le capacità ora implementate dalle proposte. I video approvati restano conservati.
 
 **Seguito operativo dello stesso giorno:** [regia per sottosegmenti e labiale più morbido](cdaily-acting-semantic-20261023.md). Implementati uso dei mood dei singoli passaggi, memoria delle famiglie e coarticolazione; provata una raccolta a polpastrelli nel sisma. Il testo sotto conserva la specifica iniziale e il suo inventario. Aggiornamento successivo: [score editoriale, palmi uniti e mento](cdaily-editorial-acting-20261023.md). Questi due gesti sono ora implementati nel rig anatomico e verificati in prove mute; guancia e tempia restano proposte. I master r3 non vengono sostituiti.

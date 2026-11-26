@@ -1,0 +1,2962 @@
+{
+  "provenance": {
+    "jobId": "751142954e22412a328fe8c3",
+    "voiceResponseSha256": "9b6a4454983f0c152140c4ca99146aa316b04cf399d39d5eed133a26d4a5fc99",
+    "asrResponseSha256": "91aeb701c9e14ae07109875b76249adeee17616d90d8740227c5ce69abdf1573",
+    "originalEmptyWordUnmodified": true
+  },
+  "texts": [
+    "Peña è accusato di irregolarità legate alla banca: le accuse non equivalgono a una condanna. Intanto migliaia di cittadini chiedono la restituzione dei propri risparmi.",
+    "Alla Casa Bianca, Trump ha annunciato che Stephen Miller sostituirà Susie Wiles come capo di gabinetto. Il passaggio è previsto per lunedì 9 novembre: è dunque una nomina annunciata, non un incarico già assunto. Miller è una delle figure centrali della politica di deportazione di massa dell'amministrazione Trump.",
+    "Sul clima, il bollettino Copernicus diffuso il 6 novembre indica che ottobre 2026 è stato il mese di ottobre più caldo mai registrato a livello globale. La temperatura media globale è stata di 1,75 gradi sopra il livello preindustriale, riferito al periodo 1850-1900.",
+    "In Europa è stato il secondo ottobre più caldo, dopo quello del 2022. Anche la superficie del mare lungo la costa atlantica europea e nel Mediterraneo occidentale ha raggiunto temperature record per ottobre.",
+    "Nuccio Altieri ha ritirato la propria disponibilità alla presidenza dell'Anac, l'Autorità nazionale anticorruzione. L'annuncio è arrivato la sera del 6 novembre, dopo lo scontro tra governo e opposizioni sulla designazione dell'esponente leghista. Altieri ha motivato il ritiro con ragioni di opportunità politica, istituzionale e personale, sostenendo di avere i requisiti e le competenze per l'incarico.",
+    "La Commissione europea chiede a TikTok di modificare il sistema che sceglie i video nella sezione «Per Te». Nelle conclusioni preliminari pubblicate il 6 novembre, Bruxelles ritiene che il sistema violi la legge europea sui servizi digitali, il Digital Services Act, perché rischia di esporre minori e utenti vulnerabili a contenuti dannosi.",
+    "TikTok respinge le conclusioni, che definisce fondamentalmente inesatte. Non è stata inflitta una multa: se la valutazione sarà confermata, la piattaforma rischia una sanzione fino al 6 per cento del fatturato annuo mondiale."
+  ],
+  "seconds": 119.76,
+  "nativePrefix": [
+    {
+      "text": "Peña",
+      "start": 0.091,
+      "end": 0.571
+    },
+    {
+      "text": "è",
+      "start": 0.611,
+      "end": 0.651
+    },
+    {
+      "text": "accusato",
+      "start": 0.731,
+      "end": 1.131
+    },
+    {
+      "text": "di",
+      "start": 1.211,
+      "end": 1.251
+    },
+    {
+      "text": "irregolarità",
+      "start": 1.291,
+      "end": 2.011
+    },
+    {
+      "text": "legate",
+      "start": 2.171,
+      "end": 2.331
+    },
+    {
+      "text": "alla",
+      "start": 2.451,
+      "end": 2.571
+    },
+    {
+      "text": "banca:",
+      "start": 2.691,
+      "end": 3.531
+    },
+    {
+      "text": "le",
+      "start": 3.611,
+      "end": 3.651
+    },
+    {
+      "text": "accuse",
+      "start": 3.691,
+      "end": 4.251
+    },
+    {
+      "text": "non",
+      "start": 4.331,
+      "end": 4.411
+    },
+    {
+      "text": "equivalgono",
+      "start": 4.491,
+      "end": 5.051
+    },
+    {
+      "text": "a",
+      "start": 5.078,
+      "end": 5.104
+    },
+    {
+      "text": "una",
+      "start": 5.131,
+      "end": 5.291
+    },
+    {
+      "text": "condanna.",
+      "start": 5.411,
+      "end": 6.571
+    },
+    {
+      "text": "Intanto",
+      "start": 6.651,
+      "end": 7.371
+    },
+    {
+      "text": "migliaia",
+      "start": 7.451,
+      "end": 7.851
+    },
+    {
+      "text": "di",
+      "start": 7.931,
+      "end": 8.011
+    },
+    {
+      "text": "cittadini",
+      "start": 8.064,
+      "end": 8.651
+    },
+    {
+      "text": "chiedono",
+      "start": 8.731,
+      "end": 9.051
+    },
+    {
+      "text": "la",
+      "start": 9.091,
+      "end": 9.131
+    },
+    {
+      "text": "restituzione",
+      "start": 9.211,
+      "end": 9.851
+    },
+    {
+      "text": "dei",
+      "start": 9.931,
+      "end": 10.091
+    },
+    {
+      "text": "propri",
+      "start": 10.171,
+      "end": 10.251
+    },
+    {
+      "text": "risparmi.",
+      "start": 10.371,
+      "end": 11.451
+    },
+    {
+      "text": "Alla",
+      "start": 11.547,
+      "end": 11.667
+    },
+    {
+      "text": "Casa",
+      "start": 11.707,
+      "end": 11.867
+    },
+    {
+      "text": "Bianca,",
+      "start": 11.947,
+      "end": 12.627
+    },
+    {
+      "text": "Trump",
+      "start": 12.667,
+      "end": 12.987
+    },
+    {
+      "text": "ha",
+      "start": 13.027,
+      "end": 13.067
+    },
+    {
+      "text": "annunciato",
+      "start": 13.147,
+      "end": 13.627
+    },
+    {
+      "text": "che",
+      "start": 13.707,
+      "end": 13.787
+    },
+    {
+      "text": "Stephen",
+      "start": 13.947,
+      "end": 14.107
+    },
+    {
+      "text": "Miller",
+      "start": 14.187,
+      "end": 14.587
+    },
+    {
+      "text": "sostituirà",
+      "start": 14.667,
+      "end": 15.227
+    },
+    {
+      "text": "Susie",
+      "start": 15.307,
+      "end": 15.547
+    },
+    {
+      "text": "Wiles",
+      "start": 15.627,
+      "end": 16.107
+    },
+    {
+      "text": "come",
+      "start": 16.227,
+      "end": 16.347
+    },
+    {
+      "text": "capo",
+      "start": 16.427,
+      "end": 16.587
+    },
+    {
+      "text": "di",
+      "start": 16.627,
+      "end": 16.667
+    },
+    {
+      "text": "gabinetto.",
+      "start": 16.707,
+      "end": 17.827
+    },
+    {
+      "text": "Il",
+      "start": 17.867,
+      "end": 17.947
+    },
+    {
+      "text": "passaggio",
+      "start": 18.067,
+      "end": 18.427
+    },
+    {
+      "text": "è",
+      "start": 18.507,
+      "end": 18.547
+    },
+    {
+      "text": "previsto",
+      "start": 18.587,
+      "end": 18.987
+    },
+    {
+      "text": "per",
+      "start": 19.067,
+      "end": 19.147
+    },
+    {
+      "text": "lunedì",
+      "start": 19.254,
+      "end": 19.547
+    },
+    {
+      "text": "9",
+      "start": 19.627,
+      "end": 19.787
+    },
+    {
+      "text": "novembre:",
+      "start": 19.867,
+      "end": 20.827
+    },
+    {
+      "text": "è",
+      "start": 20.907,
+      "end": 20.934
+    },
+    {
+      "text": "dunque",
+      "start": 20.96,
+      "end": 21.227
+    },
+    {
+      "text": "una",
+      "start": 21.307,
+      "end": 21.467
+    },
+    {
+      "text": "nomina",
+      "start": 21.547,
+      "end": 21.707
+    },
+    {
+      "text": "annunciata,",
+      "start": 21.787,
+      "end": 22.72
+    },
+    {
+      "text": "non",
+      "start": 22.774,
+      "end": 22.827
+    },
+    {
+      "text": "un",
+      "start": 22.867,
+      "end": 22.907
+    },
+    {
+      "text": "incarico",
+      "start": 22.987,
+      "end": 23.387
+    },
+    {
+      "text": "già",
+      "start": 23.427,
+      "end": 23.574
+    },
+    {
+      "text": "assunto.",
+      "start": 23.68,
+      "end": 24.707
+    },
+    {
+      "text": "Miller",
+      "start": 24.747,
+      "end": 25.147
+    },
+    {
+      "text": "è",
+      "start": 25.227,
+      "end": 25.267
+    },
+    {
+      "text": "una",
+      "start": 25.307,
+      "end": 25.467
+    },
+    {
+      "text": "delle",
+      "start": 25.52,
+      "end": 25.627
+    },
+    {
+      "text": "figure",
+      "start": 25.787,
+      "end": 25.947
+    },
+    {
+      "text": "centrali",
+      "start": 26.027,
+      "end": 26.534
+    },
+    {
+      "text": "della",
+      "start": 26.56,
+      "end": 26.747
+    },
+    {
+      "text": "politica",
+      "start": 26.867,
+      "end": 27.147
+    },
+    {
+      "text": "di",
+      "start": 27.187,
+      "end": 27.227
+    },
+    {
+      "text": "deportazione",
+      "start": 27.307,
+      "end": 27.867
+    },
+    {
+      "text": "di",
+      "start": 27.947,
+      "end": 28.027
+    },
+    {
+      "text": "massa",
+      "start": 28.187,
+      "end": 28.427
+    },
+    {
+      "text": "dell'amministrazione",
+      "start": 28.48,
+      "end": 29.307
+    },
+    {
+      "text": "Trump.",
+      "start": 29.507,
+      "end": 29.867
+    },
+    {
+      "text": "Sul",
+      "start": 30.116,
+      "end": 30.276
+    },
+    {
+      "text": "clima,",
+      "start": 30.356,
+      "end": 30.916
+    },
+    {
+      "text": "il",
+      "start": 30.996,
+      "end": 31.076
+    },
+    {
+      "text": "bollettino",
+      "start": 31.116,
+      "end": 31.476
+    },
+    {
+      "text": "Copernicus",
+      "start": 31.556,
+      "end": 32.276
+    },
+    {
+      "text": "diffuso",
+      "start": 32.396,
+      "end": 32.596
+    },
+    {
+      "text": "il",
+      "start": 32.676,
+      "end": 32.836
+    },
+    {
+      "text": "6",
+      "start": 32.876,
+      "end": 32.916
+    },
+    {
+      "text": "novembre",
+      "start": 32.996,
+      "end": 33.716
+    },
+    {
+      "text": "indica",
+      "start": 33.796,
+      "end": 34.116
+    },
+    {
+      "text": "che",
+      "start": 34.156,
+      "end": 34.196
+    },
+    {
+      "text": "ottobre",
+      "start": 34.276,
+      "end": 34.676
+    },
+    {
+      "text": "2026",
+      "start": 34.756,
+      "end": 35.716
+    },
+    {
+      "text": "è",
+      "start": 35.796,
+      "end": 35.849
+    },
+    {
+      "text": "stato",
+      "start": 35.903,
+      "end": 36.036
+    },
+    {
+      "text": "il",
+      "start": 36.116,
+      "end": 36.196
+    },
+    {
+      "text": "mese",
+      "start": 36.236,
+      "end": 36.436
+    },
+    {
+      "text": "di",
+      "start": 36.476,
+      "end": 36.516
+    },
+    {
+      "text": "ottobre",
+      "start": 36.636,
+      "end": 36.996
+    },
+    {
+      "text": "più",
+      "start": 37.116,
+      "end": 37.343
+    },
+    {
+      "text": "caldo",
+      "start": 37.449,
+      "end": 37.716
+    },
+    {
+      "text": "mai",
+      "start": 37.796,
+      "end": 37.956
+    },
+    {
+      "text": "registrato",
+      "start": 38.196,
+      "end": 38.516
+    },
+    {
+      "text": "a",
+      "start": 38.596,
+      "end": 38.649
+    },
+    {
+      "text": "livello",
+      "start": 38.703,
+      "end": 38.916
+    },
+    {
+      "text": "globale.",
+      "start": 38.996,
+      "end": 39.996
+    },
+    {
+      "text": "La",
+      "start": 40.036,
+      "end": 40.116
+    },
+    {
+      "text": "temperatura",
+      "start": 40.196,
+      "end": 40.596
+    },
+    {
+      "text": "media",
+      "start": 40.716,
+      "end": 40.836
+    },
+    {
+      "text": "globale",
+      "start": 40.996,
+      "end": 41.396
+    },
+    {
+      "text": "è",
+      "start": 41.476,
+      "end": 41.516
+    },
+    {
+      "text": "stata",
+      "start": 41.556,
+      "end": 41.796
+    },
+    {
+      "text": "di",
+      "start": 41.916,
+      "end": 42.036
+    },
+    {
+      "text": "1,75",
+      "start": 42.116,
+      "end": 42.676
+    },
+    {
+      "text": "gradi",
+      "start": 42.756,
+      "end": 43.956
+    },
+    {
+      "text": "sopra",
+      "start": 43.996,
+      "end": 44.236
+    },
+    {
+      "text": "il",
+      "start": 44.276,
+      "end": 44.356
+    },
+    {
+      "text": "livello",
+      "start": 44.436,
+      "end": 44.676
+    },
+    {
+      "text": "preindustriale,",
+      "start": 44.756,
+      "end": 45.836
+    },
+    {
+      "text": "riferito",
+      "start": 45.876,
+      "end": 46.196
+    },
+    {
+      "text": "al",
+      "start": 46.276,
+      "end": 46.356
+    },
+    {
+      "text": "periodo",
+      "start": 46.516,
+      "end": 46.756
+    },
+    {
+      "text": "1850-1900.",
+      "start": 46.876,
+      "end": 50.039
+    },
+    {
+      "text": "In",
+      "start": 50.131,
+      "end": 50.134
+    },
+    {
+      "text": "Europa",
+      "start": 50.214,
+      "end": 50.614
+    },
+    {
+      "text": "è",
+      "start": 50.654,
+      "end": 50.694
+    },
+    {
+      "text": "stato",
+      "start": 50.734,
+      "end": 50.934
+    },
+    {
+      "text": "il",
+      "start": 51.014,
+      "end": 51.094
+    },
+    {
+      "text": "secondo",
+      "start": 51.254,
+      "end": 51.454
+    },
+    {
+      "text": "ottobre",
+      "start": 51.494,
+      "end": 51.814
+    },
+    {
+      "text": "più",
+      "start": 51.894,
+      "end": 52.161
+    },
+    {
+      "text": "caldo,",
+      "start": 52.267,
+      "end": 52.654
+    },
+    {
+      "text": "dopo",
+      "start": 52.694,
+      "end": 52.854
+    },
+    {
+      "text": "quello",
+      "start": 52.894,
+      "end": 53.094
+    },
+    {
+      "text": "del",
+      "start": 53.174,
+      "end": 53.254
+    },
+    {
+      "text": "2022.",
+      "start": 53.294,
+      "end": 54.654
+    },
+    {
+      "text": "Anche",
+      "start": 54.694,
+      "end": 54.894
+    },
+    {
+      "text": "la",
+      "start": 54.934,
+      "end": 55.014
+    },
+    {
+      "text": "superficie",
+      "start": 55.134,
+      "end": 55.494
+    },
+    {
+      "text": "del",
+      "start": 55.574,
+      "end": 55.654
+    },
+    {
+      "text": "mare",
+      "start": 55.774,
+      "end": 55.894
+    },
+    {
+      "text": "lungo",
+      "start": 55.974,
+      "end": 56.187
+    },
+    {
+      "text": "la",
+      "start": 56.241,
+      "end": 56.294
+    },
+    {
+      "text": "costa",
+      "start": 56.374,
+      "end": 56.534
+    },
+    {
+      "text": "atlantica",
+      "start": 56.614,
+      "end": 57.014
+    },
+    {
+      "text": "europea",
+      "start": 57.094,
+      "end": 57.654
+    },
+    {
+      "text": "e",
+      "start": 57.694,
+      "end": 57.734
+    },
+    {
+      "text": "nel",
+      "start": 57.814,
+      "end": 57.894
+    },
+    {
+      "text": "Mediterraneo",
+      "start": 57.974,
+      "end": 58.534
+    },
+    {
+      "text": "occidentale",
+      "start": 58.614,
+      "end": 59.494
+    },
+    {
+      "text": "ha",
+      "start": 59.574,
+      "end": 59.614
+    },
+    {
+      "text": "raggiunto",
+      "start": 59.654,
+      "end": 60.054
+    },
+    {
+      "text": "temperature",
+      "start": 60.294,
+      "end": 60.534
+    },
+    {
+      "text": "record",
+      "start": 60.694,
+      "end": 61.174
+    },
+    {
+      "text": "per",
+      "start": 61.214,
+      "end": 61.254
+    },
+    {
+      "text": "ottobre.",
+      "start": 61.334,
+      "end": 62.138
+    },
+    {
+      "text": "Nuccio",
+      "start": 62.518,
+      "end": 62.745
+    },
+    {
+      "text": "Altieri",
+      "start": 62.785,
+      "end": 63.345
+    },
+    {
+      "text": "ha",
+      "start": 63.385,
+      "end": 63.425
+    },
+    {
+      "text": "ritirato",
+      "start": 63.505,
+      "end": 63.825
+    },
+    {
+      "text": "la",
+      "start": 63.905,
+      "end": 63.985
+    },
+    {
+      "text": "propria",
+      "start": 64.065,
+      "end": 64.305
+    },
+    {
+      "text": "disponibilità",
+      "start": 64.385,
+      "end": 65.065
+    },
+    {
+      "text": "alla",
+      "start": 65.105,
+      "end": 65.265
+    },
+    {
+      "text": "presidenza",
+      "start": 65.345,
+      "end": 65.825
+    },
+    {
+      "text": "dell'Anac,",
+      "start": 65.865,
+      "end": 66.665
+    },
+    {
+      "text": "l'Autorità",
+      "start": 66.705,
+      "end": 67.105
+    },
+    {
+      "text": "nazionale",
+      "start": 67.185,
+      "end": 67.745
+    },
+    {
+      "text": "anticorruzione.",
+      "start": 67.905,
+      "end": 69.285
+    },
+    {
+      "text": "L'annuncio",
+      "start": 69.305,
+      "end": 69.825
+    },
+    {
+      "text": "è",
+      "start": 69.905,
+      "end": 69.945
+    },
+    {
+      "text": "arrivato",
+      "start": 69.985,
+      "end": 70.305
+    },
+    {
+      "text": "la",
+      "start": 70.345,
+      "end": 70.385
+    },
+    {
+      "text": "sera",
+      "start": 70.465,
+      "end": 70.705
+    },
+    {
+      "text": "del",
+      "start": 70.785,
+      "end": 70.865
+    },
+    {
+      "text": "6",
+      "start": 70.945,
+      "end": 71.025
+    },
+    {
+      "text": "novembre,",
+      "start": 71.145,
+      "end": 71.852
+    },
+    {
+      "text": "dopo",
+      "start": 71.878,
+      "end": 71.985
+    },
+    {
+      "text": "lo",
+      "start": 72.065,
+      "end": 72.105
+    },
+    {
+      "text": "scontro",
+      "start": 72.145,
+      "end": 72.545
+    },
+    {
+      "text": "tra",
+      "start": 72.625,
+      "end": 72.785
+    },
+    {
+      "text": "governo",
+      "start": 72.825,
+      "end": 73.345
+    },
+    {
+      "text": "e",
+      "start": 73.385,
+      "end": 73.425
+    },
+    {
+      "text": "opposizioni",
+      "start": 73.505,
+      "end": 74.225
+    },
+    {
+      "text": "sulla",
+      "start": 74.305,
+      "end": 74.465
+    },
+    {
+      "text": "designazione",
+      "start": 74.625,
+      "end": 75.105
+    },
+    {
+      "text": "dell'esponente",
+      "start": 75.145,
+      "end": 75.745
+    },
+    {
+      "text": "leghista.",
+      "start": 75.785,
+      "end": 76.905
+    },
+    {
+      "text": "Altieri",
+      "start": 76.945,
+      "end": 77.425
+    },
+    {
+      "text": "ha",
+      "start": 77.465,
+      "end": 77.505
+    },
+    {
+      "text": "motivato",
+      "start": 77.585,
+      "end": 77.905
+    },
+    {
+      "text": "il",
+      "start": 77.985,
+      "end": 78.065
+    },
+    {
+      "text": "ritiro",
+      "start": 78.185,
+      "end": 78.465
+    },
+    {
+      "text": "con",
+      "start": 78.545,
+      "end": 78.625
+    },
+    {
+      "text": "ragioni",
+      "start": 78.705,
+      "end": 79.025
+    },
+    {
+      "text": "di",
+      "start": 79.065,
+      "end": 79.105
+    },
+    {
+      "text": "opportunità",
+      "start": 79.425,
+      "end": 79.745
+    },
+    {
+      "text": "politica,",
+      "start": 79.905,
+      "end": 80.518
+    },
+    {
+      "text": "istituzionale",
+      "start": 80.572,
+      "end": 81.345
+    },
+    {
+      "text": "e",
+      "start": 81.425,
+      "end": 81.505
+    },
+    {
+      "text": "personale,",
+      "start": 81.745,
+      "end": 82.492
+    },
+    {
+      "text": "sostenendo",
+      "start": 82.518,
+      "end": 82.945
+    },
+    {
+      "text": "di",
+      "start": 83.025,
+      "end": 83.065
+    },
+    {
+      "text": "avere",
+      "start": 83.105,
+      "end": 83.265
+    },
+    {
+      "text": "i",
+      "start": 83.345,
+      "end": 83.425
+    },
+    {
+      "text": "requisiti",
+      "start": 83.505,
+      "end": 84.065
+    },
+    {
+      "text": "e",
+      "start": 84.105,
+      "end": 84.145
+    },
+    {
+      "text": "le",
+      "start": 84.225,
+      "end": 84.305
+    },
+    {
+      "text": "competenze",
+      "start": 84.465,
+      "end": 84.865
+    },
+    {
+      "text": "per",
+      "start": 84.905,
+      "end": 84.945
+    },
+    {
+      "text": "l'incarico.",
+      "start": 85.025,
+      "end": 86.071
+    },
+    {
+      "text": "La",
+      "start": 86.226,
+      "end": 86.266
+    },
+    {
+      "text": "Commissione",
+      "start": 86.306,
+      "end": 86.666
+    },
+    {
+      "text": "europea",
+      "start": 86.706,
+      "end": 87.266
+    },
+    {
+      "text": "chiede",
+      "start": 87.386,
+      "end": 87.546
+    },
+    {
+      "text": "a",
+      "start": 87.586,
+      "end": 87.626
+    },
+    {
+      "text": "TikTok",
+      "start": 87.666,
+      "end": 88.226
+    },
+    {
+      "text": "di",
+      "start": 88.266,
+      "end": 88.306
+    },
+    {
+      "text": "modificare",
+      "start": 88.386,
+      "end": 88.866
+    },
+    {
+      "text": "il",
+      "start": 88.906,
+      "end": 88.946
+    },
+    {
+      "text": "sistema",
+      "start": 89.026,
+      "end": 89.426
+    },
+    {
+      "text": "che",
+      "start": 89.506,
+      "end": 89.586
+    },
+    {
+      "text": "sceglie",
+      "start": 89.666,
+      "end": 89.906
+    },
+    {
+      "text": "i",
+      "start": 89.986,
+      "end": 90.066
+    },
+    {
+      "text": "video",
+      "start": 90.226,
+      "end": 90.386
+    },
+    {
+      "text": "nella",
+      "start": 90.426,
+      "end": 90.626
+    },
+    {
+      "text": "sezione",
+      "start": 90.746,
+      "end": 91.266
+    },
+    {
+      "text": "«Per",
+      "start": 91.346,
+      "end": 91.506
+    },
+    {
+      "text": "Te».",
+      "start": 91.586,
+      "end": 92.306
+    },
+    {
+      "text": "Nelle",
+      "start": 92.386,
+      "end": 92.546
+    },
+    {
+      "text": "conclusioni",
+      "start": 92.626,
+      "end": 93.106
+    },
+    {
+      "text": "preliminari",
+      "start": 93.186,
+      "end": 93.666
+    },
+    {
+      "text": "pubblicate",
+      "start": 93.746,
+      "end": 94.146
+    },
+    {
+      "text": "il",
+      "start": 94.226,
+      "end": 94.306
+    },
+    {
+      "text": "6",
+      "start": 94.386,
+      "end": 94.466
+    },
+    {
+      "text": "novembre,",
+      "start": 94.546,
+      "end": 95.386
+    },
+    {
+      "text": "Bruxelles",
+      "start": 95.426,
+      "end": 95.906
+    },
+    {
+      "text": "ritiene",
+      "start": 95.986,
+      "end": 96.306
+    },
+    {
+      "text": "che",
+      "start": 96.346,
+      "end": 96.386
+    },
+    {
+      "text": "il",
+      "start": 96.466,
+      "end": 96.546
+    },
+    {
+      "text": "sistema",
+      "start": 96.586,
+      "end": 97.026
+    },
+    {
+      "text": "violi",
+      "start": 97.106,
+      "end": 97.426
+    },
+    {
+      "text": "la",
+      "start": 97.466,
+      "end": 97.506
+    },
+    {
+      "text": "legge",
+      "start": 97.586,
+      "end": 97.746
+    },
+    {
+      "text": "europea",
+      "start": 97.826,
+      "end": 98.266
+    },
+    {
+      "text": "sui",
+      "start": 98.306,
+      "end": 98.386
+    },
+    {
+      "text": "servizi",
+      "start": 98.466,
+      "end": 98.866
+    },
+    {
+      "text": "digitali,",
+      "start": 99.106,
+      "end": 99.786
+    },
+    {
+      "text": "il",
+      "start": 99.826,
+      "end": 99.906
+    },
+    {
+      "text": "Digital",
+      "start": 99.986,
+      "end": 100.306
+    },
+    {
+      "text": "Services",
+      "start": 100.386,
+      "end": 100.866
+    },
+    {
+      "text": "Act,",
+      "start": 100.946,
+      "end": 101.639
+    },
+    {
+      "text": "perché",
+      "start": 101.693,
+      "end": 101.826
+    },
+    {
+      "text": "rischia",
+      "start": 101.906,
+      "end": 102.146
+    },
+    {
+      "text": "di",
+      "start": 102.186,
+      "end": 102.226
+    },
+    {
+      "text": "esporre",
+      "start": 102.306,
+      "end": 102.706
+    },
+    {
+      "text": "minori",
+      "start": 102.826,
+      "end": 103.186
+    },
+    {
+      "text": "e",
+      "start": 103.266,
+      "end": 103.306
+    },
+    {
+      "text": "utenti",
+      "start": 103.346,
+      "end": 103.666
+    },
+    {
+      "text": "vulnerabili",
+      "start": 103.746,
+      "end": 104.386
+    },
+    {
+      "text": "a",
+      "start": 104.546,
+      "end": 104.626
+    },
+    {
+      "text": "contenuti",
+      "start": 104.706,
+      "end": 105.026
+    },
+    {
+      "text": "dannosi.",
+      "start": 105.066,
+      "end": 106.068
+    },
+    {
+      "text": "TikTok",
+      "start": 106.173,
+      "end": 106.733
+    },
+    {
+      "text": "respinge",
+      "start": 106.853,
+      "end": 107.173
+    },
+    {
+      "text": "le",
+      "start": 107.213,
+      "end": 107.293
+    },
+    {
+      "text": "conclusioni,",
+      "start": 107.373,
+      "end": 108.253
+    },
+    {
+      "text": "che",
+      "start": 108.293,
+      "end": 108.333
+    },
+    {
+      "text": "definisce",
+      "start": 108.413,
+      "end": 108.893
+    },
+    {
+      "text": "fondamentalmente",
+      "start": 108.933,
+      "end": 109.933
+    },
+    {
+      "text": "inesatte.",
+      "start": 110.013,
+      "end": 111.173
+    },
+    {
+      "text": "Non",
+      "start": 111.213,
+      "end": 111.293
+    },
+    {
+      "text": "è",
+      "start": 111.373,
+      "end": 111.4
+    },
+    {
+      "text": "stata",
+      "start": 111.426,
+      "end": 111.613
+    },
+    {
+      "text": "inflitta",
+      "start": 111.693,
+      "end": 112.013
+    },
+    {
+      "text": "una",
+      "start": 112.093,
+      "end": 112.173
+    },
+    {
+      "text": "multa:",
+      "start": 112.293,
+      "end": 112.933
+    },
+    {
+      "text": "se",
+      "start": 112.973,
+      "end": 113.053
+    },
+    {
+      "text": "la",
+      "start": 113.093,
+      "end": 113.133
+    },
+    {
+      "text": "valutazione",
+      "start": 113.213,
+      "end": 113.693
+    },
+    {
+      "text": "sarà",
+      "start": 113.773,
+      "end": 113.986
+    },
+    {
+      "text": "confermata,",
+      "start": 114.04,
+      "end": 114.933
+    },
+    {
+      "text": "la",
+      "start": 114.973,
+      "end": 115.013
+    },
+    {
+      "text": "piattaforma",
+      "start": 115.053,
+      "end": 115.613
+    },
+    {
+      "text": "rischia",
+      "start": 115.693,
+      "end": 115.933
+    },
+    {
+      "text": "una",
+      "start": 116.013,
+      "end": 116.093
+    },
+    {
+      "text": "sanzione",
+      "start": 116.133,
+      "end": 116.653
+    },
+    {
+      "text": "fino",
+      "start": 116.693,
+      "end": 116.813
+    },
+    {
+      "text": "al",
+      "start": 116.893,
+      "end": 117.053
+    },
+    {
+      "text": "6",
+      "start": 117.173,
+      "end": 117.293
+    },
+    {
+      "text": "per",
+      "start": 117.413,
+      "end": 117.533
+    },
+    {
+      "text": "cento",
+      "start": 117.653,
+      "end": 117.853
+    },
+    {
+      "text": "del",
+      "start": 117.933,
+      "end": 118.013
+    },
+    {
+      "text": "fatturato",
+      "start": 118.053,
+      "end": 118.573
+    },
+    {
+      "text": "annuo",
+      "start": 118.653,
+      "end": 118.893
+    }
+  ],
+  "response": {
+    "task": "transcribe",
+    "language": "italian",
+    "duration": 119.76000213623047,
+    "text": "Pegna è accusato di irregolarità legate alla banca. Le accuse non equivalgono a una condanna. Intanto migliaia di cittadini chiedono la restituzione dei propri risparmi. Alla Casa Bianca, Trump ha annunciato che Stephen Miller sostituirà Susie Wiles come capo di gabinetto. Il passaggio è previsto per lunedì 9 novembre. È dunque una nomina annunciata, non un incarico già assunto. Miller è una delle figure centrali della politica di deportazione di massa dell'amministrazione Trump. Sul clima, il bollettino Copernicus, diffuso il 6 novembre, indica che ottobre 2026 è stato il mese di ottobre più caldo mai registrato a livello globale. La temperatura media globale è stata di 1,75 gradi sopra il livello preindustriale, riferito al periodo dal 1850 al 1900. In Europa è stato il secondo ottobre più caldo, dopo quello del 2022. Anche la superficie del mare lungo la costa atlantica europea e nel Mediterraneo occidentale ha raggiunto temperature record per ottobre. Nuccio Altieri ha ritirato la propria disponibilità alla presidenza dell'ANAC, l'autorità nazionale anticorruzione. L'annuncio è arrivato la sera del 6 novembre, dopo lo scontro tra governo e opposizioni sulla designazione dell'esponente leghista. Altieri ha motivato il ritiro con ragioni di opportunità politica, istituzionale e personale, sostenendo di avere i requisiti e le competenze per l'incarico. La Commissione europea chiede a TikTok di modificare il sistema che sceglie i video nella sezione Per te. Nelle conclusioni preliminari pubblicate il 6 novembre, Bruxelles ritiene che il sistema violi la legge europea sui servizi digitali, il Digital Services Act, perché rischia di esporre minori e utenti vulnerabili a contenuti dannosi. TikTok respinge le conclusioni, che definisce fondamentalmente inesatte. Non è stata inflitta una multa. Se la valutazione sarà confermata, la piattaforma rischia una sanzione fino al 6% del fatturato annuo mondiale.",
+    "words": [
+      {
+        "word": "Pegna",
+        "start": 0,
+        "end": 0.41999998688697815
+      },
+      {
+        "word": "è",
+        "start": 0.41999998688697815,
+        "end": 0.7400000095367432
+      },
+      {
+        "word": "accusato",
+        "start": 0.7400000095367432,
+        "end": 1.1200000047683716
+      },
+      {
+        "word": "di",
+        "start": 1.1200000047683716,
+        "end": 1.3799999952316284
+      },
+      {
+        "word": "irregolarità",
+        "start": 1.3799999952316284,
+        "end": 1.9600000381469727
+      },
+      {
+        "word": "legate",
+        "start": 1.9600000381469727,
+        "end": 2.3399999141693115
+      },
+      {
+        "word": "alla",
+        "start": 2.3399999141693115,
+        "end": 2.5399999618530273
+      },
+      {
+        "word": "banca",
+        "start": 2.5399999618530273,
+        "end": 2.9600000381469727
+      },
+      {
+        "word": "Le",
+        "start": 3.7200000286102295,
+        "end": 3.7200000286102295
+      },
+      {
+        "word": "accuse",
+        "start": 3.7200000286102295,
+        "end": 4.039999961853027
+      },
+      {
+        "word": "non",
+        "start": 4.039999961853027,
+        "end": 4.420000076293945
+      },
+      {
+        "word": "equivalgono",
+        "start": 4.420000076293945,
+        "end": 5
+      },
+      {
+        "word": "a",
+        "start": 5,
+        "end": 5.179999828338623
+      },
+      {
+        "word": "una",
+        "start": 5.179999828338623,
+        "end": 5.320000171661377
+      },
+      {
+        "word": "condanna",
+        "start": 5.320000171661377,
+        "end": 5.940000057220459
+      },
+      {
+        "word": "Intanto",
+        "start": 6.78000020980835,
+        "end": 7.159999847412109
+      },
+      {
+        "word": "migliaia",
+        "start": 7.159999847412109,
+        "end": 7.840000152587891
+      },
+      {
+        "word": "di",
+        "start": 7.840000152587891,
+        "end": 8.220000267028809
+      },
+      {
+        "word": "cittadini",
+        "start": 8.220000267028809,
+        "end": 8.5
+      },
+      {
+        "word": "chiedono",
+        "start": 8.5,
+        "end": 8.920000076293945
+      },
+      {
+        "word": "la",
+        "start": 8.920000076293945,
+        "end": 9.279999732971191
+      },
+      {
+        "word": "restituzione",
+        "start": 9.279999732971191,
+        "end": 9.779999732971191
+      },
+      {
+        "word": "dei",
+        "start": 9.779999732971191,
+        "end": 10
+      },
+      {
+        "word": "propri",
+        "start": 10,
+        "end": 10.260000228881836
+      },
+      {
+        "word": "risparmi",
+        "start": 10.260000228881836,
+        "end": 11.0600004196167
+      },
+      {
+        "word": "Alla",
+        "start": 11.579999923706055,
+        "end": 11.699999809265137
+      },
+      {
+        "word": "Casa",
+        "start": 11.699999809265137,
+        "end": 11.920000076293945
+      },
+      {
+        "word": "Bianca",
+        "start": 11.920000076293945,
+        "end": 12.34000015258789
+      },
+      {
+        "word": "Trump",
+        "start": 12.859999656677246,
+        "end": 12.899999618530273
+      },
+      {
+        "word": "ha",
+        "start": 12.899999618530273,
+        "end": 13.180000305175781
+      },
+      {
+        "word": "annunciato",
+        "start": 13.180000305175781,
+        "end": 13.579999923706055
+      },
+      {
+        "word": "che",
+        "start": 13.579999923706055,
+        "end": 13.779999732971191
+      },
+      {
+        "word": "Stephen",
+        "start": 13.779999732971191,
+        "end": 14.460000038146973
+      },
+      {
+        "word": "Miller",
+        "start": 14.460000038146973,
+        "end": 14.460000038146973
+      },
+      {
+        "word": "sostituirà",
+        "start": 14.460000038146973,
+        "end": 15.180000305175781
+      },
+      {
+        "word": "Susie",
+        "start": 15.180000305175781,
+        "end": 15.5600004196167
+      },
+      {
+        "word": "Wiles",
+        "start": 15.5600004196167,
+        "end": 15.9399995803833
+      },
+      {
+        "word": "come",
+        "start": 15.9399995803833,
+        "end": 16.299999237060547
+      },
+      {
+        "word": "capo",
+        "start": 16.299999237060547,
+        "end": 16.559999465942383
+      },
+      {
+        "word": "di",
+        "start": 16.559999465942383,
+        "end": 16.700000762939453
+      },
+      {
+        "word": "gabinetto",
+        "start": 16.700000762939453,
+        "end": 17.059999465942383
+      },
+      {
+        "word": "Il",
+        "start": 17.860000610351562,
+        "end": 17.920000076293945
+      },
+      {
+        "word": "passaggio",
+        "start": 17.920000076293945,
+        "end": 18.299999237060547
+      },
+      {
+        "word": "è",
+        "start": 18.299999237060547,
+        "end": 18.600000381469727
+      },
+      {
+        "word": "previsto",
+        "start": 18.600000381469727,
+        "end": 18.860000610351562
+      },
+      {
+        "word": "per",
+        "start": 18.860000610351562,
+        "end": 19.200000762939453
+      },
+      {
+        "word": "lunedì",
+        "start": 19.200000762939453,
+        "end": 19.520000457763672
+      },
+      {
+        "word": "9",
+        "start": 19.520000457763672,
+        "end": 19.84000015258789
+      },
+      {
+        "word": "novembre",
+        "start": 19.84000015258789,
+        "end": 20.280000686645508
+      },
+      {
+        "word": "È",
+        "start": 20.81999969482422,
+        "end": 20.8799991607666
+      },
+      {
+        "word": "dunque",
+        "start": 20.8799991607666,
+        "end": 21.15999984741211
+      },
+      {
+        "word": "una",
+        "start": 21.15999984741211,
+        "end": 21.440000534057617
+      },
+      {
+        "word": "nomina",
+        "start": 21.440000534057617,
+        "end": 21.68000030517578
+      },
+      {
+        "word": "annunciata",
+        "start": 21.68000030517578,
+        "end": 22.360000610351562
+      },
+      {
+        "word": "non",
+        "start": 22.780000686645508,
+        "end": 22.799999237060547
+      },
+      {
+        "word": "un",
+        "start": 22.799999237060547,
+        "end": 23.020000457763672
+      },
+      {
+        "word": "incarico",
+        "start": 23.020000457763672,
+        "end": 23.31999969482422
+      },
+      {
+        "word": "già",
+        "start": 23.31999969482422,
+        "end": 23.6200008392334
+      },
+      {
+        "word": "assunto",
+        "start": 23.6200008392334,
+        "end": 23.959999084472656
+      },
+      {
+        "word": "Miller",
+        "start": 23.959999084472656,
+        "end": 25.020000457763672
+      },
+      {
+        "word": "è",
+        "start": 25.020000457763672,
+        "end": 25.239999771118164
+      },
+      {
+        "word": "una",
+        "start": 25.239999771118164,
+        "end": 25.420000076293945
+      },
+      {
+        "word": "delle",
+        "start": 25.420000076293945,
+        "end": 25.639999389648438
+      },
+      {
+        "word": "figure",
+        "start": 25.639999389648438,
+        "end": 25.899999618530273
+      },
+      {
+        "word": "centrali",
+        "start": 25.899999618530273,
+        "end": 26.520000457763672
+      },
+      {
+        "word": "della",
+        "start": 26.520000457763672,
+        "end": 26.700000762939453
+      },
+      {
+        "word": "politica",
+        "start": 26.700000762939453,
+        "end": 27.059999465942383
+      },
+      {
+        "word": "di",
+        "start": 27.059999465942383,
+        "end": 27.299999237060547
+      },
+      {
+        "word": "deportazione",
+        "start": 27.299999237060547,
+        "end": 27.799999237060547
+      },
+      {
+        "word": "di",
+        "start": 27.799999237060547,
+        "end": 28.200000762939453
+      },
+      {
+        "word": "massa",
+        "start": 28.200000762939453,
+        "end": 28.31999969482422
+      },
+      {
+        "word": "dell",
+        "start": 28.31999969482422,
+        "end": 28.559999465942383
+      },
+      {
+        "word": "amministrazione",
+        "start": 28.559999465942383,
+        "end": 29.219999313354492
+      },
+      {
+        "word": "Trump",
+        "start": 29.219999313354492,
+        "end": 29.65999984741211
+      },
+      {
+        "word": "Sul",
+        "start": 30.059999465942383,
+        "end": 30.18000030517578
+      },
+      {
+        "word": "clima",
+        "start": 30.18000030517578,
+        "end": 30.540000915527344
+      },
+      {
+        "word": "il",
+        "start": 30.920000076293945,
+        "end": 31
+      },
+      {
+        "word": "bollettino",
+        "start": 31,
+        "end": 31.360000610351562
+      },
+      {
+        "word": "Copernicus",
+        "start": 31.360000610351562,
+        "end": 32.099998474121094
+      },
+      {
+        "word": "diffuso",
+        "start": 32.279998779296875,
+        "end": 32.52000045776367
+      },
+      {
+        "word": "il",
+        "start": 32.52000045776367,
+        "end": 32.720001220703125
+      },
+      {
+        "word": "6",
+        "start": 32.720001220703125,
+        "end": 32.939998626708984
+      },
+      {
+        "word": "novembre",
+        "start": 32.939998626708984,
+        "end": 33.380001068115234
+      },
+      {
+        "word": "indica",
+        "start": 33.959999084472656,
+        "end": 33.959999084472656
+      },
+      {
+        "word": "che",
+        "start": 33.959999084472656,
+        "end": 34.15999984741211
+      },
+      {
+        "word": "ottobre",
+        "start": 34.15999984741211,
+        "end": 34.599998474121094
+      },
+      {
+        "word": "2026",
+        "start": 34.599998474121094,
+        "end": 35.47999954223633
+      },
+      {
+        "word": "è",
+        "start": 35.47999954223633,
+        "end": 35.779998779296875
+      },
+      {
+        "word": "stato",
+        "start": 35.779998779296875,
+        "end": 35.939998626708984
+      },
+      {
+        "word": "il",
+        "start": 35.939998626708984,
+        "end": 36.29999923706055
+      },
+      {
+        "word": "mese",
+        "start": 36.29999923706055,
+        "end": 36.29999923706055
+      },
+      {
+        "word": "di",
+        "start": 36.29999923706055,
+        "end": 36.63999938964844
+      },
+      {
+        "word": "ottobre",
+        "start": 36.63999938964844,
+        "end": 36.779998779296875
+      },
+      {
+        "word": "più",
+        "start": 36.779998779296875,
+        "end": 37.220001220703125
+      },
+      {
+        "word": "caldo",
+        "start": 37.220001220703125,
+        "end": 37.52000045776367
+      },
+      {
+        "word": "mai",
+        "start": 37.52000045776367,
+        "end": 37.86000061035156
+      },
+      {
+        "word": "registrato",
+        "start": 37.86000061035156,
+        "end": 38.41999816894531
+      },
+      {
+        "word": "a",
+        "start": 38.41999816894531,
+        "end": 38.58000183105469
+      },
+      {
+        "word": "livello",
+        "start": 38.58000183105469,
+        "end": 38.79999923706055
+      },
+      {
+        "word": "globale",
+        "start": 38.79999923706055,
+        "end": 39.13999938964844
+      },
+      {
+        "word": "La",
+        "start": 39.959999084472656,
+        "end": 40.02000045776367
+      },
+      {
+        "word": "temperatura",
+        "start": 40.02000045776367,
+        "end": 40.439998626708984
+      },
+      {
+        "word": "media",
+        "start": 40.439998626708984,
+        "end": 40.720001220703125
+      },
+      {
+        "word": "globale",
+        "start": 40.720001220703125,
+        "end": 41.20000076293945
+      },
+      {
+        "word": "è",
+        "start": 41.20000076293945,
+        "end": 41.439998626708984
+      },
+      {
+        "word": "stata",
+        "start": 41.439998626708984,
+        "end": 41.619998931884766
+      },
+      {
+        "word": "di",
+        "start": 41.619998931884766,
+        "end": 41.86000061035156
+      },
+      {
+        "word": "1",
+        "start": 41.86000061035156,
+        "end": 42.20000076293945
+      },
+      {
+        "word": "75",
+        "start": 42.20000076293945,
+        "end": 43.29999923706055
+      },
+      {
+        "word": "gradi",
+        "start": 43.29999923706055,
+        "end": 43.779998779296875
+      },
+      {
+        "word": "sopra",
+        "start": 43.779998779296875,
+        "end": 44.119998931884766
+      },
+      {
+        "word": "il",
+        "start": 44.119998931884766,
+        "end": 44.29999923706055
+      },
+      {
+        "word": "livello",
+        "start": 44.29999923706055,
+        "end": 44.52000045776367
+      },
+      {
+        "word": "preindustriale",
+        "start": 44.52000045776367,
+        "end": 45.41999816894531
+      },
+      {
+        "word": "riferito",
+        "start": 45.880001068115234,
+        "end": 46.099998474121094
+      },
+      {
+        "word": "al",
+        "start": 46.099998474121094,
+        "end": 46.29999923706055
+      },
+      {
+        "word": "periodo",
+        "start": 46.29999923706055,
+        "end": 46.65999984741211
+      },
+      {
+        "word": "dal",
+        "start": 46.65999984741211,
+        "end": 46.959999084472656
+      },
+      {
+        "word": "1850",
+        "start": 46.959999084472656,
+        "end": 48.18000030517578
+      },
+      {
+        "word": "al",
+        "start": 48.18000030517578,
+        "end": 48.560001373291016
+      },
+      {
+        "word": "1900",
+        "start": 48.560001373291016,
+        "end": 49.34000015258789
+      },
+      {
+        "word": "In",
+        "start": 49.34000015258789,
+        "end": 50.02000045776367
+      },
+      {
+        "word": "Europa",
+        "start": 50.02000045776367,
+        "end": 50.380001068115234
+      },
+      {
+        "word": "è",
+        "start": 50.380001068115234,
+        "end": 50.70000076293945
+      },
+      {
+        "word": "stato",
+        "start": 50.70000076293945,
+        "end": 50.779998779296875
+      },
+      {
+        "word": "il",
+        "start": 50.779998779296875,
+        "end": 51.060001373291016
+      },
+      {
+        "word": "secondo",
+        "start": 51.060001373291016,
+        "end": 51.34000015258789
+      },
+      {
+        "word": "ottobre",
+        "start": 51.34000015258789,
+        "end": 51.720001220703125
+      },
+      {
+        "word": "più",
+        "start": 51.720001220703125,
+        "end": 51.97999954223633
+      },
+      {
+        "word": "caldo",
+        "start": 51.97999954223633,
+        "end": 52.29999923706055
+      },
+      {
+        "word": "dopo",
+        "start": 52.65999984741211,
+        "end": 52.720001220703125
+      },
+      {
+        "word": "quello",
+        "start": 52.720001220703125,
+        "end": 52.959999084472656
+      },
+      {
+        "word": "del",
+        "start": 52.959999084472656,
+        "end": 53.099998474121094
+      },
+      {
+        "word": "2022",
+        "start": 53.099998474121094,
+        "end": 53.880001068115234
+      },
+      {
+        "word": "Anche",
+        "start": 54.7599983215332,
+        "end": 54.7599983215332
+      },
+      {
+        "word": "la",
+        "start": 54.7599983215332,
+        "end": 54.91999816894531
+      },
+      {
+        "word": "superficie",
+        "start": 54.91999816894531,
+        "end": 55.34000015258789
+      },
+      {
+        "word": "del",
+        "start": 55.34000015258789,
+        "end": 55.779998779296875
+      },
+      {
+        "word": "mare",
+        "start": 55.779998779296875,
+        "end": 55.779998779296875
+      },
+      {
+        "word": "lungo",
+        "start": 55.779998779296875,
+        "end": 56.02000045776367
+      },
+      {
+        "word": "la",
+        "start": 56.02000045776367,
+        "end": 56.380001068115234
+      },
+      {
+        "word": "costa",
+        "start": 56.380001068115234,
+        "end": 56.41999816894531
+      },
+      {
+        "word": "atlantica",
+        "start": 56.41999816894531,
+        "end": 56.880001068115234
+      },
+      {
+        "word": "europea",
+        "start": 56.880001068115234,
+        "end": 57.52000045776367
+      },
+      {
+        "word": "e",
+        "start": 57.52000045776367,
+        "end": 57.68000030517578
+      },
+      {
+        "word": "nel",
+        "start": 57.68000030517578,
+        "end": 57.81999969482422
+      },
+      {
+        "word": "Mediterraneo",
+        "start": 57.81999969482422,
+        "end": 58.439998626708984
+      },
+      {
+        "word": "occidentale",
+        "start": 58.439998626708984,
+        "end": 59.060001373291016
+      },
+      {
+        "word": "ha",
+        "start": 59.060001373291016,
+        "end": 59.52000045776367
+      },
+      {
+        "word": "raggiunto",
+        "start": 59.52000045776367,
+        "end": 59.84000015258789
+      },
+      {
+        "word": "temperature",
+        "start": 59.84000015258789,
+        "end": 60.41999816894531
+      },
+      {
+        "word": "record",
+        "start": 60.41999816894531,
+        "end": 60.97999954223633
+      },
+      {
+        "word": "per",
+        "start": 60.97999954223633,
+        "end": 61.20000076293945
+      },
+      {
+        "word": "ottobre",
+        "start": 61.20000076293945,
+        "end": 61.65999984741211
+      },
+      {
+        "word": "Nuccio",
+        "start": 62.459999084472656,
+        "end": 62.599998474121094
+      },
+      {
+        "word": "Altieri",
+        "start": 62.599998474121094,
+        "end": 63.040000915527344
+      },
+      {
+        "word": "ha",
+        "start": 63.040000915527344,
+        "end": 63.279998779296875
+      },
+      {
+        "word": "ritirato",
+        "start": 63.279998779296875,
+        "end": 63.619998931884766
+      },
+      {
+        "word": "la",
+        "start": 63.619998931884766,
+        "end": 63.86000061035156
+      },
+      {
+        "word": "propria",
+        "start": 63.86000061035156,
+        "end": 64.13999938964844
+      },
+      {
+        "word": "disponibilità",
+        "start": 64.13999938964844,
+        "end": 64.83999633789062
+      },
+      {
+        "word": "alla",
+        "start": 64.83999633789062,
+        "end": 65.13999938964844
+      },
+      {
+        "word": "presidenza",
+        "start": 65.13999938964844,
+        "end": 65.66000366210938
+      },
+      {
+        "word": "dell",
+        "start": 65.66000366210938,
+        "end": 65.95999908447266
+      },
+      {
+        "word": "ANAC",
+        "start": 65.95999908447266,
+        "end": 66.26000213623047
+      },
+      {
+        "word": "l",
+        "start": 66.55999755859375,
+        "end": 66.73999786376953
+      },
+      {
+        "word": "autorità",
+        "start": 66.73999786376953,
+        "end": 66.95999908447266
+      },
+      {
+        "word": "nazionale",
+        "start": 66.95999908447266,
+        "end": 67.54000091552734
+      },
+      {
+        "word": "anticorruzione",
+        "start": 67.54000091552734,
+        "end": 68.41999816894531
+      },
+      {
+        "word": "L",
+        "start": 69.16000366210938,
+        "end": 69.23999786376953
+      },
+      {
+        "word": "annuncio",
+        "start": 69.23999786376953,
+        "end": 69.54000091552734
+      },
+      {
+        "word": "è",
+        "start": 69.54000091552734,
+        "end": 69.81999969482422
+      },
+      {
+        "word": "arrivato",
+        "start": 69.81999969482422,
+        "end": 70.12000274658203
+      },
+      {
+        "word": "la",
+        "start": 70.12000274658203,
+        "end": 70.4800033569336
+      },
+      {
+        "word": "sera",
+        "start": 70.4800033569336,
+        "end": 70.4800033569336
+      },
+      {
+        "word": "del",
+        "start": 70.4800033569336,
+        "end": 70.68000030517578
+      },
+      {
+        "word": "6",
+        "start": 70.68000030517578,
+        "end": 70.94000244140625
+      },
+      {
+        "word": "novembre",
+        "start": 70.94000244140625,
+        "end": 71.33999633789062
+      },
+      {
+        "word": "dopo",
+        "start": 71.77999877929688,
+        "end": 71.86000061035156
+      },
+      {
+        "word": "lo",
+        "start": 71.86000061035156,
+        "end": 72.0999984741211
+      },
+      {
+        "word": "scontro",
+        "start": 72.0999984741211,
+        "end": 72.4000015258789
+      },
+      {
+        "word": "tra",
+        "start": 72.4000015258789,
+        "end": 72.63999938964844
+      },
+      {
+        "word": "governo",
+        "start": 72.63999938964844,
+        "end": 73.08000183105469
+      },
+      {
+        "word": "e",
+        "start": 73.08000183105469,
+        "end": 73.36000061035156
+      },
+      {
+        "word": "opposizioni",
+        "start": 73.36000061035156,
+        "end": 74.0199966430664
+      },
+      {
+        "word": "sulla",
+        "start": 74.0199966430664,
+        "end": 74.26000213623047
+      },
+      {
+        "word": "designazione",
+        "start": 74.26000213623047,
+        "end": 74.91999816894531
+      },
+      {
+        "word": "dell",
+        "start": 74.91999816894531,
+        "end": 75.13999938964844
+      },
+      {
+        "word": "esponente",
+        "start": 75.13999938964844,
+        "end": 75.55999755859375
+      },
+      {
+        "word": "leghista",
+        "start": 75.55999755859375,
+        "end": 76.04000091552734
+      },
+      {
+        "word": "Altieri",
+        "start": 76.04000091552734,
+        "end": 77.16000366210938
+      },
+      {
+        "word": "ha",
+        "start": 77.16000366210938,
+        "end": 77.37999725341797
+      },
+      {
+        "word": "motivato",
+        "start": 77.37999725341797,
+        "end": 77.77999877929688
+      },
+      {
+        "word": "il",
+        "start": 77.77999877929688,
+        "end": 77.94000244140625
+      },
+      {
+        "word": "ritiro",
+        "start": 77.94000244140625,
+        "end": 78.26000213623047
+      },
+      {
+        "word": "con",
+        "start": 78.26000213623047,
+        "end": 78.5
+      },
+      {
+        "word": "ragioni",
+        "start": 78.5,
+        "end": 78.80000305175781
+      },
+      {
+        "word": "di",
+        "start": 78.80000305175781,
+        "end": 79.04000091552734
+      },
+      {
+        "word": "opportunità",
+        "start": 79.04000091552734,
+        "end": 79.4800033569336
+      },
+      {
+        "word": "politica",
+        "start": 79.4800033569336,
+        "end": 80.12000274658203
+      },
+      {
+        "word": "istituzionale",
+        "start": 80.5199966430664,
+        "end": 81.0999984741211
+      },
+      {
+        "word": "e",
+        "start": 81.0999984741211,
+        "end": 81.4000015258789
+      },
+      {
+        "word": "personale",
+        "start": 81.4000015258789,
+        "end": 81.95999908447266
+      },
+      {
+        "word": "sostenendo",
+        "start": 82.4800033569336,
+        "end": 82.77999877929688
+      },
+      {
+        "word": "di",
+        "start": 82.77999877929688,
+        "end": 83
+      },
+      {
+        "word": "avere",
+        "start": 83,
+        "end": 83.13999938964844
+      },
+      {
+        "word": "i",
+        "start": 83.13999938964844,
+        "end": 83.33999633789062
+      },
+      {
+        "word": "requisiti",
+        "start": 83.33999633789062,
+        "end": 83.81999969482422
+      },
+      {
+        "word": "e",
+        "start": 83.81999969482422,
+        "end": 84.04000091552734
+      },
+      {
+        "word": "le",
+        "start": 84.04000091552734,
+        "end": 84.31999969482422
+      },
+      {
+        "word": "competenze",
+        "start": 84.31999969482422,
+        "end": 84.63999938964844
+      },
+      {
+        "word": "per",
+        "start": 84.63999938964844,
+        "end": 84.87999725341797
+      },
+      {
+        "word": "l",
+        "start": 84.87999725341797,
+        "end": 85
+      },
+      {
+        "word": "incarico",
+        "start": 85,
+        "end": 85.41999816894531
+      },
+      {
+        "word": "La",
+        "start": 86.04000091552734,
+        "end": 86.12000274658203
+      },
+      {
+        "word": "Commissione",
+        "start": 86.12000274658203,
+        "end": 86.5999984741211
+      },
+      {
+        "word": "europea",
+        "start": 86.5999984741211,
+        "end": 87.0999984741211
+      },
+      {
+        "word": "chiede",
+        "start": 87.0999984741211,
+        "end": 87.37999725341797
+      },
+      {
+        "word": "a",
+        "start": 87.37999725341797,
+        "end": 87.55999755859375
+      },
+      {
+        "word": "TikTok",
+        "start": 87.55999755859375,
+        "end": 87.94000244140625
+      },
+      {
+        "word": "di",
+        "start": 87.94000244140625,
+        "end": 88.19999694824219
+      },
+      {
+        "word": "modificare",
+        "start": 88.19999694824219,
+        "end": 88.68000030517578
+      },
+      {
+        "word": "il",
+        "start": 88.68000030517578,
+        "end": 89
+      },
+      {
+        "word": "sistema",
+        "start": 89,
+        "end": 89.22000122070312
+      },
+      {
+        "word": "che",
+        "start": 89.22000122070312,
+        "end": 89.5
+      },
+      {
+        "word": "sceglie",
+        "start": 89.5,
+        "end": 89.73999786376953
+      },
+      {
+        "word": "i",
+        "start": 89.73999786376953,
+        "end": 90.19999694824219
+      },
+      {
+        "word": "video",
+        "start": 90.19999694824219,
+        "end": 90.19999694824219
+      },
+      {
+        "word": "nella",
+        "start": 90.19999694824219,
+        "end": 90.44000244140625
+      },
+      {
+        "word": "sezione",
+        "start": 90.44000244140625,
+        "end": 90.86000061035156
+      },
+      {
+        "word": "Per",
+        "start": 90.86000061035156,
+        "end": 91.44000244140625
+      },
+      {
+        "word": "te",
+        "start": 91.44000244140625,
+        "end": 91.55999755859375
+      },
+      {
+        "word": "Nelle",
+        "start": 92.33999633789062,
+        "end": 92.37999725341797
+      },
+      {
+        "word": "conclusioni",
+        "start": 92.37999725341797,
+        "end": 92.91999816894531
+      },
+      {
+        "word": "preliminari",
+        "start": 92.91999816894531,
+        "end": 93.5
+      },
+      {
+        "word": "pubblicate",
+        "start": 93.5,
+        "end": 93.9800033569336
+      },
+      {
+        "word": "il",
+        "start": 93.9800033569336,
+        "end": 94.18000030517578
+      },
+      {
+        "word": "6",
+        "start": 94.18000030517578,
+        "end": 94.41999816894531
+      },
+      {
+        "word": "novembre",
+        "start": 94.41999816894531,
+        "end": 94.81999969482422
+      },
+      {
+        "word": "Bruxelles",
+        "start": 95.4000015258789,
+        "end": 95.63999938964844
+      },
+      {
+        "word": "ritiene",
+        "start": 95.63999938964844,
+        "end": 96.08000183105469
+      },
+      {
+        "word": "che",
+        "start": 96.08000183105469,
+        "end": 96.26000213623047
+      },
+      {
+        "word": "il",
+        "start": 96.26000213623047,
+        "end": 96.5199966430664
+      },
+      {
+        "word": "sistema",
+        "start": 96.5199966430664,
+        "end": 96.76000213623047
+      },
+      {
+        "word": "violi",
+        "start": 96.76000213623047,
+        "end": 97.19999694824219
+      },
+      {
+        "word": "la",
+        "start": 97.19999694824219,
+        "end": 97.4000015258789
+      },
+      {
+        "word": "legge",
+        "start": 97.4000015258789,
+        "end": 97.5999984741211
+      },
+      {
+        "word": "europea",
+        "start": 97.5999984741211,
+        "end": 98.12000274658203
+      },
+      {
+        "word": "sui",
+        "start": 98.12000274658203,
+        "end": 98.44000244140625
+      },
+      {
+        "word": "servizi",
+        "start": 98.44000244140625,
+        "end": 98.62000274658203
+      },
+      {
+        "word": "digitali",
+        "start": 98.62000274658203,
+        "end": 99.27999877929688
+      },
+      {
+        "word": "il",
+        "start": 99.69999694824219,
+        "end": 99.80000305175781
+      },
+      {
+        "word": "Digital",
+        "start": 99.80000305175781,
+        "end": 100.22000122070312
+      },
+      {
+        "word": "Services",
+        "start": 100.22000122070312,
+        "end": 100.62000274658203
+      },
+      {
+        "word": "Act",
+        "start": 100.62000274658203,
+        "end": 101.0199966430664
+      },
+      {
+        "word": "perché",
+        "start": 101.55999755859375,
+        "end": 101.63999938964844
+      },
+      {
+        "word": "rischia",
+        "start": 101.63999938964844,
+        "end": 101.95999908447266
+      },
+      {
+        "word": "di",
+        "start": 101.95999908447266,
+        "end": 102.18000030517578
+      },
+      {
+        "word": "esporre",
+        "start": 102.18000030517578,
+        "end": 102.4800033569336
+      },
+      {
+        "word": "minori",
+        "start": 102.4800033569336,
+        "end": 102.95999908447266
+      },
+      {
+        "word": "e",
+        "start": 102.95999908447266,
+        "end": 103.23999786376953
+      },
+      {
+        "word": "utenti",
+        "start": 103.23999786376953,
+        "end": 103.5
+      },
+      {
+        "word": "vulnerabili",
+        "start": 103.5,
+        "end": 104.16000366210938
+      },
+      {
+        "word": "a",
+        "start": 104.16000366210938,
+        "end": 104.5199966430664
+      },
+      {
+        "word": "contenuti",
+        "start": 104.5199966430664,
+        "end": 104.81999969482422
+      },
+      {
+        "word": "dannosi",
+        "start": 104.81999969482422,
+        "end": 105.31999969482422
+      },
+      {
+        "word": "TikTok",
+        "start": 105.31999969482422,
+        "end": 106.41999816894531
+      },
+      {
+        "word": "respinge",
+        "start": 106.41999816894531,
+        "end": 106.95999908447266
+      },
+      {
+        "word": "le",
+        "start": 106.95999908447266,
+        "end": 107.13999938964844
+      },
+      {
+        "word": "conclusioni",
+        "start": 107.13999938964844,
+        "end": 107.76000213623047
+      },
+      {
+        "word": "che",
+        "start": 108.08000183105469,
+        "end": 108.16000366210938
+      },
+      {
+        "word": "definisce",
+        "start": 108.16000366210938,
+        "end": 108.58000183105469
+      },
+      {
+        "word": "fondamentalmente",
+        "start": 108.58000183105469,
+        "end": 109.62000274658203
+      },
+      {
+        "word": "inesatte",
+        "start": 109.62000274658203,
+        "end": 110.36000061035156
+      },
+      {
+        "word": "Non",
+        "start": 111.12000274658203,
+        "end": 111.12000274658203
+      },
+      {
+        "word": "è",
+        "start": 111.12000274658203,
+        "end": 111.41999816894531
+      },
+      {
+        "word": "stata",
+        "start": 111.41999816894531,
+        "end": 111.45999908447266
+      },
+      {
+        "word": "inflitta",
+        "start": 111.45999908447266,
+        "end": 111.77999877929688
+      },
+      {
+        "word": "una",
+        "start": 111.77999877929688,
+        "end": 112.13999938964844
+      },
+      {
+        "word": "multa",
+        "start": 112.13999938964844,
+        "end": 112.36000061035156
+      },
+      {
+        "word": "Se",
+        "start": 112.86000061035156,
+        "end": 112.87999725341797
+      },
+      {
+        "word": "la",
+        "start": 112.87999725341797,
+        "end": 113.04000091552734
+      },
+      {
+        "word": "valutazione",
+        "start": 113.04000091552734,
+        "end": 113.4800033569336
+      },
+      {
+        "word": "sarà",
+        "start": 113.4800033569336,
+        "end": 113.73999786376953
+      },
+      {
+        "word": "confermata",
+        "start": 113.73999786376953,
+        "end": 114.41999816894531
+      },
+      {
+        "word": "la",
+        "start": 114.80000305175781,
+        "end": 114.9000015258789
+      },
+      {
+        "word": "piattaforma",
+        "start": 114.9000015258789,
+        "end": 115.45999908447266
+      },
+      {
+        "word": "rischia",
+        "start": 115.45999908447266,
+        "end": 115.69999694824219
+      },
+      {
+        "word": "una",
+        "start": 115.69999694824219,
+        "end": 115.95999908447266
+      },
+      {
+        "word": "sanzione",
+        "start": 115.95999908447266,
+        "end": 116.36000061035156
+      },
+      {
+        "word": "fino",
+        "start": 116.36000061035156,
+        "end": 116.62000274658203
+      },
+      {
+        "word": "al",
+        "start": 116.62000274658203,
+        "end": 116.86000061035156
+      },
+      {
+        "word": "6",
+        "start": 116.86000061035156,
+        "end": 117.13999938964844
+      },
+      {
+        "word": "",
+        "start": 117.13999938964844,
+        "end": 117.63999938964844
+      },
+      {
+        "word": "del",
+        "start": 117.63999938964844,
+        "end": 117.83999633789062
+      },
+      {
+        "word": "fatturato",
+        "start": 117.83999633789062,
+        "end": 118.31999969482422
+      },
+      {
+        "word": "annuo",
+        "start": 118.31999969482422,
+        "end": 118.69999694824219
+      },
+      {
+        "word": "mondiale",
+        "start": 118.69999694824219,
+        "end": 119.13999938964844
+      }
+    ],
+    "usage": {
+      "type": "duration",
+      "seconds": 120
+    }
+  }
+}

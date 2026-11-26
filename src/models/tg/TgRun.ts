@@ -4,15 +4,16 @@ export interface TgRunRecord extends Omit<TgJob, 'id' | 'createdAt' | 'updatedAt
 const schema = new Schema<TgRunRecord>({
   edition: { type: String, required: true, enum: ['it', 'world'] }, date: { type: String, required: true },
   state: { type: String, required: true, default: 'queued' }, product: { type: Schema.Types.Mixed, required: true },
-  coverageRecovery: Schema.Types.Mixed,coverageRecoveryHistory:Schema.Types.Mixed,
+  coverageRecovery: Schema.Types.Mixed,coverageRecoveryHistory:Schema.Types.Mixed,editorialRecovery:Schema.Types.Mixed,
   research: Schema.Types.Mixed, script: Schema.Types.Mixed, audit: Schema.Types.Mixed, manifest: Schema.Types.Mixed,
-  scriptReview:Schema.Types.Mixed,editorialRepairs:{type:Number,default:0},durationRepairs:{type:Number,default:0},
+  narrativeRevision:Schema.Types.Mixed,scriptReview:Schema.Types.Mixed,editorialRepairs:{type:Number,default:0},durationRepairs:{type:Number,default:0},
   assets: { type: Schema.Types.Mixed, default: [] }, issues: { type: [String], default: [] }, events: { type: Schema.Types.Mixed, default: [] },
   deliveries: { type: Schema.Types.Mixed, default: [] }, attempts: { type: Number, default: 0 }, approvedAt: String, publishedAt: String,
   leaseOwner: String, leaseUntil: Date, mediaCapability: { type: String, select: false },
-  nextProductionAttemptAt: String,
+  nextProductionAttemptAt: String,technicalFailure:Schema.Types.Mixed,mediaRecovery:Schema.Types.Mixed,
   revision: { type: Number, default: 0 }, publicationPlan: Schema.Types.Mixed, review: Schema.Types.Mixed, finalReview: Schema.Types.Mixed,
   sitePublication: Schema.Types.Mixed,
+  releaseFreshness: Schema.Types.Mixed,
   textApproval: Schema.Types.Mixed,
   commissioning: {type:Schema.Types.Mixed,select:false},
   publicationOwner: { type: String, select: false }, publicationLeaseUntil: { type: Date, select: false },
@@ -22,7 +23,7 @@ schema.index({ state: 1, leaseUntil: 1 });
 const existing=models.TgRun as Model<TgRunRecord>|undefined;
 // The private Next dev GUI may already hold the legacy model. Add only these
 // owned fields so updates are not silently stripped during hot reload.
-if(existing)for(const name of ['coverageRecovery','coverageRecoveryHistory']){
+if(existing)for(const name of ['coverageRecovery','coverageRecoveryHistory','technicalFailure','editorialRecovery','narrativeRevision','mediaRecovery','releaseFreshness']){
   if(!existing.schema.path(name))existing.schema.add({[name]:Schema.Types.Mixed});
 }
 export const TgRunModel = existing ?? model<TgRunRecord>('TgRun', schema, 'tg_runs');

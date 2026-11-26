@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "revision": "cdaily-bookends-studio-seated-v1",
+  "opening": {
+    "landscape": {
+      "file": "assets/tg/daily-bookends-studio-seated-v1/opening-landscape.mp4",
+      "sha256": "b41a9ec4817914964b4a655bf0e5ee8d8e9326d259a7ee2231a3eef979b085b0"
+    },
+    "portrait": {
+      "file": "assets/tg/daily-bookends-studio-seated-v1/opening-portrait.mp4",
+      "sha256": "2fa55e68440143d164b636d649ede98ab57e791fc7fd28eb3579eb5f364ddfe4"
+    }
+  },
+  "closing": {
+    "landscape": {
+      "file": "assets/tg/daily-bookends-studio-seated-v1/closing-landscape.mp4",
+      "sha256": "f5cca5b4d53b65298a55fb5766d67767a088772627f27555944af39423b71eac"
+    },
+    "portrait": {
+      "file": "assets/tg/daily-bookends-studio-seated-v1/closing-portrait.mp4",
+      "sha256": "d728d87fb076ddb6967cf6997e134fa383013aaddde9190dfd6f3e6ff06fd86f"
+    }
+  }
+}

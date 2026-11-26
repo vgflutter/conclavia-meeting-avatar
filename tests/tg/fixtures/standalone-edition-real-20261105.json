@@ -1,0 +1,128 @@
+{
+  "provenance": {
+    "jobId": "8bb0c6e375ecb58e069b9709",
+    "originalScriptSha256": "776f8a6e910f9b76d9eb09c9b7a8df3069fe7fe5428be4c22a4d12e20e0c877d",
+    "checkedAt": "2026-11-05T16:53:06.091Z",
+    "scope": "Exact one-story evidence/check projection; no inherited full-edition A/B approval. Published-history variants in the test are explicit counterfactuals, not real broadcasts."
+  },
+  "research": {
+    "collectedAt": "2026-11-05T16:51:26.456Z",
+    "searchCalls": 0,
+    "warnings": [],
+    "stories": [
+      {
+        "coverageSeconds": 25,
+        "selectionReason": "Indicazione monetaria rilevante per il pubblico italiano; conservare il carattere condizionale ed evitare previsioni finanziarie.",
+        "id": "c_b63a7df544bd9739e348114c",
+        "headline": "Lagarde: a dicembre la valutazione su ulteriori rialzi dei tassi",
+        "category": "economy",
+        "importance": 81,
+        "sourceIds": [
+          "c995a984c0a5781da982",
+          "228f21836be983e02b3f",
+          "81129fd40a4c55b6db06"
+        ],
+        "facts": [
+          {
+            "text": "Lagarde ha dichiarato che a dicembre si valuterà se alzare ancora i tassi.",
+            "sourceIds": [
+              "c995a984c0a5781da982",
+              "228f21836be983e02b3f"
+            ]
+          },
+          {
+            "text": "Le dichiarazioni sono riportate nel contesto di un incontro a Piazza Affari.",
+            "sourceIds": [
+              "228f21836be983e02b3f",
+              "81129fd40a4c55b6db06"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Il 5 novembre sono riportate nuove dichiarazioni della presidente della Banca centrale europea a Milano.",
+        "whyItMatters": "La prospettiva dei tassi interessa credito, mutui e finanziamenti delle imprese nell'area euro.",
+        "uncertainty": "È una dichiarazione sulla valutazione futura, non l'annuncio di un rialzo già deciso."
+      }
+    ],
+    "sources": [
+      {
+        "id": "228f21836be983e02b3f",
+        "url": "https://www.open.online/2026/11/05/bce-lagarde-dicembre-rialzo-tassi/",
+        "publisher": "Open",
+        "title": "Bce, parla Lagarde: «A dicembre proveremo a capire se alzare i tassi. Lascio in anticipo per essere libera»",
+        "evidence": "Da Piazza Affari la numero uno della Banca Centrale Europea: «Nessun leader, che sia Mattarella, Macron o Meloni, può telefonarmi per chiedere di alzare o tagliare i tassi. Non lo fanno perché sanno di non poterlo fare» L'articolo Bce, parla Lagarde: «A dicembre proveremo a capire se alzare i tassi. Lascio in anticipo per essere libera» proviene da Open.",
+        "publishedAt": "2026-11-05T16:40:11.000Z",
+        "independentGroup": "open.online"
+      },
+      {
+        "id": "c995a984c0a5781da982",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/05/lagarde-a-dicembre-capiremo-se-dovremo-alzare-ancora-i-tassi_b56dd0c3-738f-4e14-8246-ce1812ffc86d.html",
+        "publisher": "ANSA",
+        "title": "Lagarde: 'A dicembre capiremo se dovremo alzare ancora i tassi'",
+        "evidence": "'Rivedremo il processo in base alle indicazioni che avremo. La Bce ha una sola missione, mantenere la stabilità finanziaria'",
+        "publishedAt": "2026-11-05T16:25:16.000Z",
+        "independentGroup": "ansa"
+      },
+      {
+        "id": "81129fd40a4c55b6db06",
+        "url": "https://www.ansa.it/sito/notizie/economia/2026/11/05/oltre-600-ragazzi-in-piazza-affari-per-incontrare-christine-lagarde_197d12cc-e654-4e02-bdf4-66b109894ee3.html",
+        "publisher": "ANSA",
+        "title": "Oltre 600 ragazzi in Piazza Affari per incontrare Christine Lagarde",
+        "evidence": "La presidente della Bce invitata dall'Osservatorio for Indipendent Thinking",
+        "publishedAt": "2026-11-05T14:43:35.000Z",
+        "independentGroup": "ansa"
+      }
+    ]
+  },
+  "script": {
+    "title": "Voli sotto allarme, crisi in Paraguay e diplomazia sull’Ucraina",
+    "description": "Le notizie di Conclavia Daily del 5 novembre.\n• Allarmi bomba sui voli europei: deviazioni e controlli anche in Italia. Nei controlli descritti non sono stati trovati esplosivi; responsabilità e collegamenti tra i casi non sono accertati.\n• Il presidente del Paraguay Santiago Peña annuncia le dimissioni nella crisi di Ueno Bank, che coinvolge depositi e risorse pubbliche.\n• Meloni scrive a Costa per chiedere una rappresentanza europea comune nei negoziati sull’Ucraina.\n• Crosetto annuncia un pacchetto di aiuti militari predisposto e un possibile passaggio al Copasir la prossima settimana.\n• Istat: a settembre le vendite crescono in valore, ma i volumi complessivi restano fermi rispetto ad agosto.\n• Lagarde rinvia ai dati di dicembre la valutazione di un eventuale rialzo dei tassi.\n• A Hong Kong, altri dieci anni di carcere all’attivista pro-democrazia Joshua Wong.",
+    "sentences": [
+      {
+        "text": "Sui tassi d’interesse, Christine Lagarde lascia aperta la possibilità di un rialzo, ma non annuncia una decisione. Parlando a Milano, in Piazza Affari, la presidente della Banca centrale europea ha detto che a dicembre saranno valutati i dati e le proiezioni per capire se un aumento sia necessario. La scelta resta quindi condizionata alle indicazioni economiche che arriveranno.",
+        "storyId": "c_b63a7df544bd9739e348114c",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.35,
+        "sourceIds": [
+          "c995a984c0a5781da982",
+          "228f21836be983e02b3f"
+        ],
+        "intent": "explain"
+      }
+    ]
+  },
+  "check": {
+    "status": "new",
+    "development": "Lagarde afferma il 5 novembre a Milano che a dicembre la BCE valuterà dati e proiezioni per capire se un ulteriore rialzo dei tassi sarà necessario.",
+    "eventDate": "2026-11-05",
+    "evidence": "ANSA e Open convergono sul carattere condizionale della dichiarazione, pronunciata a Milano/Piazza Affari il 5 novembre: non una decisione già presa, ma una valutazione rinviata a dicembre.",
+    "latest": {
+      "status": "current",
+      "evidence": "Le fonti più recenti consultate confermano la stessa formulazione prudente; non emerge alcuna decisione successiva che superseda la linea riportata nello script.",
+      "webUrls": [
+        "https://www.ansa.it/sito/notizie/economia/2026/11/05/lagarde-a-dicembre-capiremo-se-dovremo-alzare-ancora-i-tassi_b56dd0c3-738f-4e14-8246-ce1812ffc86d.html",
+        "https://www.open.online/2026/11/05/bce-lagarde-dicembre-rialzo-tassi/",
+        "https://videoembed.ansa.it/sito/notizie/topnews/2026/11/05/oltre-600-ragazzi-in-piazza-affari-per-incontrare-christine-lagarde_26122b22-20c9-4c21-ba75-e2439955bc7f.html"
+      ],
+      "supersededText": "",
+      "replacementText": ""
+    },
+    "sourcePair": {
+      "first": "c995a984c0a5781da982",
+      "second": "228f21836be983e02b3f"
+    },
+    "sourceIds": [
+      "c995a984c0a5781da982",
+      "228f21836be983e02b3f",
+      "81129fd40a4c55b6db06"
+    ],
+    "webUrls": [
+      "https://www.ansa.it/sito/notizie/economia/2026/11/05/lagarde-a-dicembre-capiremo-se-dovremo-alzare-ancora-i-tassi_b56dd0c3-738f-4e14-8246-ce1812ffc86d.html",
+      "https://www.open.online/2026/11/05/bce-lagarde-dicembre-rialzo-tassi/",
+      "https://videoembed.ansa.it/sito/notizie/topnews/2026/11/05/oltre-600-ragazzi-in-piazza-affari-per-incontrare-christine-lagarde_26122b22-20c9-4c21-ba75-e2439955bc7f.html"
+    ],
+    "previousStoryKeys": [],
+    "storyId": "c_b63a7df544bd9739e348114c"
+  },
+  "evidenceCheckedAt": "2026-11-05T16:51:53.872Z"
+}

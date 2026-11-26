@@ -1,0 +1,710 @@
+{
+  "provenance": "Recorded failed mixed patch on the 931-word private draft, before target-scoped wire schema.",
+  "base": {
+    "title": "Conclavia Daily · Italia · 14 novembre 2026",
+    "description": "Diplomazia, servizi e sanità nell’edizione del 14 novembre.\n• Ucraina: i leader UE scelgono una squadra europea con Italia e Polonia, non un inviato unico. Resta incerto il confronto diretto con Mosca.\n• Stati Uniti: revocato dopo circa quattro ore il blocco dei voli; restano disagi anche nei collegamenti con l’Italia.\n• Manovra: Meloni annuncia il ritiro della misura sul personale scolastico. La Cgil conferma lo sciopero del 20 novembre.\n• Allarmi nelle scuole: il Viminale esclude evacuazioni automatiche per le minacce seriali prive di ulteriori elementi di rischio.\n• Microsoft dichiara ripristinati i servizi dopo il guasto internazionale.\n• COP31: resta difficile il confronto sui fossili; Guterres chiede di limitare durata e intensità del superamento di 1,5 gradi.\n• Oncologia: gli specialisti segnalano intervalli regionali fino a 400 giorni tra rimborsabilità e gara d’acquisto.\n• Sanità privata: proposti rinnovi dei contratti senza nuove gare, con condizioni e verifiche.",
+    "cards": [
+      {
+        "storyId": "c_c0a7c7876ad232174cd5fea9",
+        "context": "La squadra europea comprende Italia, Polonia, Francia, Germania, Regno Unito e istituzioni UE.",
+        "change": "Il 13 novembre a Dublino i leader UE hanno scelto una squadra, non un inviato unico."
+      },
+      {
+        "storyId": "c_a955dd52a98b5f68c64bd64b",
+        "context": "Lo stop americano aveva coinvolto anche i collegamenti dall’Europa.",
+        "change": "Il blocco delle partenze è stato revocato dopo circa quattro ore."
+      },
+      {
+        "storyId": "c_b5b151b3e277be08ac1c2e67",
+        "context": "Secondo Meloni, la misura sul personale scolastico riguardava le nuove assunzioni.",
+        "change": "Il governo ha annunciato il ritiro della misura dalla manovra."
+      },
+      {
+        "storyId": "c_0d5a423cffd9666e8e260025",
+        "context": "Le minacce seriali non comportano evacuazioni automatiche, salvo ulteriori elementi concreti di pericolo.",
+        "change": "I presidi chiedono un canale centralizzato di allerta in tempo reale."
+      },
+      {
+        "storyId": "c_2af4ed8132cac324502d7ee1",
+        "context": "Il guasto ha ostacolato posta, comunicazioni aziendali e archivi in oltre settanta Paesi.",
+        "change": "Microsoft dichiara di avere ripristinato tutti i servizi."
+      },
+      {
+        "storyId": "c_62ab07f47e6c26404a6bd8b1",
+        "context": "Alla COP31 resta difficile il negoziato sull’uscita dai combustibili fossili.",
+        "change": "Guterres definisce inevitabile superare 1,5 gradi e chiede di limitarne intensità e durata."
+      },
+      {
+        "storyId": "c_54480f9b2fc27984330115a0",
+        "context": "Gli oncologi segnalano da 100 a 400 giorni tra rimborsabilità e gara regionale d’acquisto.",
+        "change": ""
+      },
+      {
+        "storyId": "c_981469c80a0fc456bccd22ac",
+        "context": "I rinnovi proposti resterebbero soggetti a requisiti, verifiche e standard di qualità.",
+        "change": "La maggioranza propone rinnovi senza nuove gare per i contratti sanitari privati già in essere."
+      }
+    ],
+    "headlines": [
+      {
+        "storyId": "c_c0a7c7876ad232174cd5fea9",
+        "title": "Ucraina, scelta una squadra europea con Italia e Polonia"
+      },
+      {
+        "storyId": "c_a955dd52a98b5f68c64bd64b",
+        "title": "Stati Uniti, revocato dopo circa quattro ore il blocco dei voli"
+      },
+      {
+        "storyId": "c_b5b151b3e277be08ac1c2e67",
+        "title": "Manovra, Meloni annuncia il ritiro della misura sulla scuola"
+      },
+      {
+        "storyId": "c_0d5a423cffd9666e8e260025",
+        "title": "Allarmi nelle scuole, niente evacuazioni automatiche per le mail seriali"
+      },
+      {
+        "storyId": "c_2af4ed8132cac324502d7ee1",
+        "title": "Microsoft dichiara ripristinati i servizi dopo il guasto globale"
+      },
+      {
+        "storyId": "c_62ab07f47e6c26404a6bd8b1",
+        "title": "COP31, resta difficile il negoziato sull’uscita dai combustibili fossili"
+      },
+      {
+        "storyId": "c_54480f9b2fc27984330115a0",
+        "title": "Farmaci innovativi, oncologi: fino a 400 giorni per le gare regionali"
+      },
+      {
+        "storyId": "c_981469c80a0fc456bccd22ac",
+        "title": "Sanità privata, proposti rinnovi dei contratti senza nuove gare"
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Ciao, sono Alex.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.5,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      },
+      {
+        "text": "Questo è Conclavia Daily: le notizie del giorno, spiegate per capire cosa succede e perché ci riguarda.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [],
+        "intent": "explain"
+      },
+      {
+        "text": "Oggi è il quattordici novembre 2026.",
+        "storyId": "intro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      },
+      {
+        "text": "Per i negoziati sulla fine della guerra russa contro l’Ucraina, i leader dell’Unione europea hanno scelto una squadra comune, anziché un unico inviato. L’intesa, raggiunta il 13 novembre a Dublino, comprende Italia e Polonia insieme a Francia, Germania, Regno Unito e istituzioni europee. Viene così ampliato il gruppo di Paesi che ha partecipato al percorso diplomatico mediato dagli Stati Uniti. Alla vigilia, Giorgia Meloni aveva invece chiesto un rappresentante unico per superare la sovrapposizione di voci europee.",
+        "storyId": "c_c0a7c7876ad232174cd5fea9",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.56,
+        "sourceIds": [
+          "a5f0d246129fbaad2e33",
+          "f43cb2b224e8a4511b7b"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "La scelta riguarda chi rappresenterà l’Europa: non significa che siano già cominciati colloqui diretti tra Mosca e questa squadra. Il Cremlino si dice disponibile al dialogo quando sarà chiara la volontà europea di partecipare ai negoziati, ma non ha certificato l’accettazione del nuovo formato. Intanto l’inviato statunitense Jared Kushner ha rivendicato progressi significativi dopo incontri con russi e ucraini: è la sua valutazione dell’andamento delle trattative, non l’annuncio di un accordo.",
+        "storyId": "c_c0a7c7876ad232174cd5fea9",
+        "speaker": 0,
+        "mood": "doubt",
+        "intensity": 0.46,
+        "sourceIds": [
+          "a5f0d246129fbaad2e33",
+          "8d2a0846ac3c25420a0f",
+          "a9a2295674e26cc77d55"
+        ],
+        "intent": "contrast",
+        "voice": {
+          "tone": "thoughtful",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Negli Stati Uniti è stato revocato, dopo circa quattro ore, il blocco nazionale delle partenze aeree. L’autorità americana dell’aviazione, la FAA, lo aveva disposto per problemi alle comunicazioni usate nel controllo del traffico. Lo stop aveva coinvolto migliaia di voli e raggiunto anche l’Europa: su richiesta americana, Eurocontrol aveva sospeso il traffico diretto negli Stati Uniti dai Paesi membri.",
+        "storyId": "c_a955dd52a98b5f68c64bd64b",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.6,
+        "sourceIds": [
+          "3b687358af194d1f92d2",
+          "fe1905daea80c1d8df2b",
+          "web_d0e61a1d580573cc6b891eb9",
+          "92c73b8e9d10f52fd6b2"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "La ripresa non ha cancellato i disagi accumulati. Questa mattina a Fiumicino le partenze per gli Stati Uniti risultano operative, ma diversi collegamenti registrano ritardi, così come alcuni arrivi. L’Fbi ha escluso un attacco informatico o un crimine. Il segretario ai Trasporti Sean Duffy ha chiesto al Congresso 50 miliardi di dollari per ammodernare le infrastrutture: si tratta di una richiesta, non di fondi già approvati.",
+        "storyId": "c_a955dd52a98b5f68c64bd64b",
+        "speaker": 0,
+        "mood": "empathy",
+        "intensity": 0.48,
+        "sourceIds": [
+          "3b687358af194d1f92d2",
+          "4d354323942d3abd7be1",
+          "fe1905daea80c1d8df2b"
+        ],
+        "intent": "acknowledge",
+        "voice": {
+          "tone": "serious",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "In Italia, il governo annuncia una correzione della manovra sulla scuola. Dopo il confronto del 13 novembre con i sindacati, Meloni ha detto che intende ritirare la misura sul personale scolastico. La presidente del Consiglio sostiene che riguardasse le nuove assunzioni, da adeguare al calo degli studenti, e non licenziamenti di insegnanti o personale amministrativo, tecnico e ausiliario.",
+        "storyId": "c_b5b151b3e277be08ac1c2e67",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.53,
+        "sourceIds": [
+          "d0e47baf9d8a44ea2736",
+          "e3632582130dd032de19"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "È un annuncio di ritiro, non ancora una modifica approvata dal Parlamento. Il confronto sulla legge di bilancio resta aperto: la Cgil ha confermato lo sciopero generale del 20 novembre, spiegando che la sua contestazione riguarda l’impianto complessivo della manovra, non soltanto la scuola.",
+        "storyId": "c_b5b151b3e277be08ac1c2e67",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.45,
+        "sourceIds": [
+          "9ddeef6b1bc25802285f",
+          "e3632582130dd032de19"
+        ],
+        "intent": "contrast",
+        "voice": {
+          "tone": "engaged",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Restiamo nelle scuole, dove migliaia di istituti hanno ricevuto minacce di ordigni via email. La direttiva del ministro dell’Interno Piantedosi indica a prefetti e questori di considerare inattendibili i messaggi manifestamente seriali: identici o molto simili, della stessa provenienza e inviati indiscriminatamente a molti destinatari. In questi casi non deve scattare automaticamente l’evacuazione, salvo che emergano ulteriori elementi concreti di pericolo, come il ritrovamento di oggetti sospetti.",
+        "storyId": "c_0d5a423cffd9666e8e260025",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.56,
+        "sourceIds": [
+          "a70bbfcc4fff11567cda",
+          "de75ebe761233de6dab9",
+          "d629509717bc42d6a1fe"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "I presidi chiedono anche un canale centralizzato che avvisi gli istituti in tempo reale quando è in corso un invio massivo. Il 13 novembre il governo ha condiviso le informazioni disponibili con i leader delle opposizioni a Palazzo Chigi.",
+        "storyId": "c_0d5a423cffd9666e8e260025",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.42,
+        "sourceIds": [
+          "5eb0c89b850ac981fafd",
+          "7789293b3378886d846d",
+          "4f30e37c3e8cb26310e4"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "brisk"
+        }
+      },
+      {
+        "text": "Microsoft dichiara di avere ripristinato tutti i servizi dopo il guasto internazionale che ha ostacolato l’accesso a posta elettronica, comunicazioni aziendali e archivi in oltre settanta Paesi. Tra le applicazioni coinvolte ci sono Outlook e Teams; i disagi hanno raggiunto imprese, amministrazioni, scuole e strutture sanitarie.",
+        "storyId": "c_2af4ed8132cac324502d7ee1",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.5,
+        "sourceIds": [
+          "259b397afa3dc416d8bd",
+          "ca0e3ce90cb4b2cac493",
+          "71afd5c3e801c17e3284"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Secondo l’azienda, all’origine c’è un errore di configurazione della rete emerso dopo un aggiornamento della capacità dei server, non un attacco informatico. Microsoft spiega di avere riattivato gradualmente le funzioni per controllare la stabilità ed evitare sovraccarichi dovuti alle richieste accumulate. Le autorità americane escludono un legame con il distinto blocco dei voli.",
+        "storyId": "c_2af4ed8132cac324502d7ee1",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.54,
+        "sourceIds": [
+          "259b397afa3dc416d8bd",
+          "ca0e3ce90cb4b2cac493"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Alla COP31, la conferenza delle Nazioni Unite sul clima ad Antalya, in Turchia, si chiude la prima settimana con il negoziato sull’uscita dai combustibili fossili ancora in difficoltà. I Paesi produttori di petrolio e gas fanno resistenza a impegni vincolanti. Diversi leader evitano il tema nei loro interventi.",
+        "storyId": "c_62ab07f47e6c26404a6bd8b1",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.53,
+        "sourceIds": [
+          "79b25d975741cfee8b8a",
+          "3c102d1c85c4e7d0fb1f"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Il 13 novembre il segretario generale dell’ONU António Guterres ha definito ormai inevitabile il superamento di un grado e mezzo di riscaldamento rispetto ai livelli preindustriali, l’obiettivo più ambizioso dell’Accordo di Parigi. Ha chiesto di limitarne intensità e durata e di riportare le temperature sotto quella soglia il più rapidamente possibile. Il confronto sui fossili non ha ancora prodotto un accordo finale.",
+        "storyId": "c_62ab07f47e6c26404a6bd8b1",
+        "speaker": 0,
+        "mood": "doubt",
+        "intensity": 0.5,
+        "sourceIds": [
+          "79b25d975741cfee8b8a",
+          "c713242dcf7bf1d41828",
+          "3c102d1c85c4e7d0fb1f"
+        ],
+        "intent": "reflect",
+        "voice": {
+          "tone": "thoughtful",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Per i nuovi farmaci oncologici, il riconoscimento nazionale non coincide sempre con l’accesso effettivo alle cure. Lo segnalano gli specialisti al congresso dell’Associazione italiana di oncologia medica, aperto a Roma il 13 novembre. Secondo i dati presentati, tra la decisione di rimborsabilità dell’Agenzia italiana del farmaco e l’aggiudicazione della gara regionale d’acquisto passano da cento a quattrocento giorni, con una media di centosessantacinque.",
+        "storyId": "c_54480f9b2fc27984330115a0",
+        "speaker": 0,
+        "mood": "empathy",
+        "intensity": 0.55,
+        "sourceIds": [
+          "ffca48e15fc1d4334b07",
+          "245860fa94a1721deb4b",
+          "fe65d6a3ee266a146d2b"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "serious",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "I quattrocento giorni sono quindi il massimo dell’intervallo riferito nelle diverse Regioni, non l’attesa di ogni paziente. Il presidente dell’Agenzia, Robert Nisticò, chiede che il riconoscimento delle nuove terapie si traduca in opportunità concrete senza differenze territoriali.",
+        "storyId": "c_54480f9b2fc27984330115a0",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.43,
+        "sourceIds": [
+          "ffca48e15fc1d4334b07",
+          "fe65d6a3ee266a146d2b"
+        ],
+        "intent": "emphasize",
+        "voice": {
+          "tone": "engaged",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Sempre in sanità, alcuni emendamenti della maggioranza al disegno di legge sulla concorrenza propongono di rinnovare senza nuove gare i contratti già in essere tra il Servizio sanitario nazionale e le strutture private accreditate. Le selezioni pubbliche sarebbero riservate ai nuovi bisogni assistenziali e alle prestazioni da riassegnare. Il rinnovo resterebbe soggetto a requisiti, verifiche periodiche, obblighi contrattuali e standard di qualità.",
+        "storyId": "c_981469c80a0fc456bccd22ac",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.52,
+        "sourceIds": [
+          "64b6f585e8fcf3e1eb60",
+          "97e17a9d55c680027216"
+        ],
+        "intent": "explain",
+        "voice": {
+          "tone": "engaged",
+          "pace": "measured"
+        }
+      },
+      {
+        "text": "Sono proposte, non norme già approvate. Le categorie del pubblico impiego di Cgil, Cisl e Uil chiedono il ritiro dell’emendamento: contestano rinnovi automatici senza verifiche puntuali su requisiti, adeguatezza degli organici e condizioni di lavoro.",
+        "storyId": "c_981469c80a0fc456bccd22ac",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.46,
+        "sourceIds": [
+          "64b6f585e8fcf3e1eb60",
+          "3d100e7a29227083e3a0"
+        ],
+        "intent": "contrast",
+        "voice": {
+          "tone": "serious",
+          "pace": "flowing"
+        }
+      },
+      {
+        "text": "Quale notizia vorresti approfondire?",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.5,
+        "sourceIds": [],
+        "intent": "question"
+      },
+      {
+        "text": "Scrivicelo nei commenti.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "curiosity",
+        "intensity": 0.6,
+        "sourceIds": [],
+        "intent": "point-down",
+        "gestureWord": "commenti"
+      },
+      {
+        "text": "Trovi le fonti su daily.conclavia.me.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "attention",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "explain"
+      },
+      {
+        "text": "Grazie di essere stato con noi.",
+        "storyId": "outro",
+        "speaker": 0,
+        "mood": "agreement",
+        "intensity": 0.45,
+        "sourceIds": [],
+        "intent": "acknowledge"
+      }
+    ]
+  },
+  "input": {
+    "date": "2026-11-14",
+    "issues": [
+      "description: description: La descrizione aggiunge nella voce finale \"con condizioni e verifiche\" sui rinnovi in sanità privata, ma nei passaggi citati disponibili il punto supportato è la proposta di rinnovo dei contratti già in essere senza nuove gare; le condizioni dettagliate non sono documentate direttamente nei passaggi forniti.",
+      "context_7: context_7: Il contesto afferma che i rinnovi \"resterebbero soggetti a requisiti, verifiche e standard di qualità\", ma nei passaggi citati disponibili è supportata direttamente la proposta di rinnovo dei contratti già in essere e la contestazione sindacale; queste condizioni dettagliate non risultano nei passaggi forniti.",
+      "sentence_17: sentence_17: La frase aggiunge che \"Il rinnovo resterebbe soggetto a requisiti, verifiche periodiche, obblighi contrattuali e standard di qualità\", ma nei passaggi citati disponibili è supportata direttamente la proposta di rinnovo in continuità e la riserva delle gare ai nuovi fabbisogni o prestazioni da riassegnare; le condizioni dettagliate non risultano nei passaggi forniti.",
+      "sentence_15, sentence_16: Completezza della bozza writer: Gli oncologi segnalano anche tre miliardi di euro rimasti inutilizzati nel Fondo per i farmaci innovativi nel periodo descritto dalle fonti.. Già assente nell’originale, questo dato chiarisce che ai ritardi di accesso si affianca il mancato utilizzo di risorse disponibili: senza di esso scompare una componente sostanziale della denuncia presentata al congresso.",
+      "sentence_11: Nel confronto con il definitivo originale manca la durata del disservizio Microsoft: circa 18 ore, documentate nella fonte Euronews ca0e3ce90cb4b2cac493 e già pronunciate nel copione storico. Conservare questo dato utile a comprenderne la portata, senza aggiungere nuovi sottoargomenti o modificare il resto del servizio."
+    ],
+    "repairFacts": [
+      {
+        "id": "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d",
+        "storyId": "c_54480f9b2fc27984330115a0",
+        "missingInformation": "Gli oncologi segnalano anche tre miliardi di euro rimasti inutilizzati nel Fondo per i farmaci innovativi nel periodo descritto dalle fonti.",
+        "reason": "Già assente nell’originale, questo dato chiarisce che ai ritardi di accesso si affianca il mancato utilizzo di risorse disponibili: senza di esso scompare una componente sostanziale della denuncia presentata al congresso.",
+        "sourceUrls": [
+          "https://www.ansa.it/canale_saluteebenessere/notizie/focus_tumore/2026/11/13/tumori-in-9-anni-inutilizzati-3-miliardi-del-fondo-farmaci-innovativi_e32cc588-7131-494c-938e-20c5c0b9d261.html",
+          "https://www.quotidianosanita.it/aiom/tumori-in-9-anni-non-spesi-3-miliardi-del-fondo-per-gli-innovativi-fino-a-400-giorni-per-accedere-alle-nuove-terapie-dopo-lok-di-aifa-al-via-il-xxviii-congresso-nazionale-aiom/"
+        ],
+        "targets": [
+          "sentence_15",
+          "sentence_16"
+        ]
+      }
+    ],
+    "localEditorialCheck": "Restore the already evidenced 18-hour outage duration from the original, in this same one patch. This is not a new B omission or new source evidence."
+  },
+  "raw": {
+    "baseSha256": "bae961d6af447b0d8cc8522fe8e578c740613a8ee190978ff4f25d70b7651f43",
+    "changes": [
+      {
+        "target": "description",
+        "after": "Diplomazia, servizi e sanità nell’edizione del 14 novembre.\n• Ucraina: i leader UE scelgono una squadra europea con Italia e Polonia, non un inviato unico. Resta incerto il confronto diretto con Mosca.\n• Stati Uniti: revocato dopo circa quattro ore il blocco dei voli; restano disagi anche nei collegamenti con l’Italia.\n• Manovra: Meloni annuncia il ritiro della misura sul personale scolastico. La Cgil conferma lo sciopero del 20 novembre.\n• Allarmi nelle scuole: il Viminale esclude evacuazioni automatiche per le minacce seriali prive di ulteriori elementi di rischio.\n• Microsoft dichiara ripristinati i servizi dopo il guasto internazionale.\n• COP31: resta difficile il confronto sui fossili; Guterres chiede di limitare durata e intensità del superamento di 1,5 gradi.\n• Oncologia: gli specialisti segnalano intervalli regionali fino a 400 giorni tra rimborsabilità e gara d’acquisto, e tre miliardi rimasti inutilizzati nel Fondo per i farmaci innovativi.\n• Sanità privata: proposti rinnovi dei contratti senza nuove gare.",
+        "resolves": [
+          "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+        ]
+      },
+      {
+        "target": "sentence_11",
+        "after": "Microsoft dichiara di avere ripristinato tutti i servizi dopo un guasto internazionale durato circa 18 ore che ha ostacolato l’accesso a posta elettronica, comunicazioni aziendali e archivi in oltre settanta Paesi. Tra le applicazioni coinvolte ci sono Outlook e Teams; i disagi hanno raggiunto imprese, amministrazioni, scuole e strutture sanitarie.",
+        "resolves": [
+          "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+        ]
+      },
+      {
+        "target": "sentence_15",
+        "after": "Per i nuovi farmaci oncologici, il riconoscimento nazionale non coincide sempre con l’accesso effettivo alle cure. Lo segnalano gli specialisti al congresso dell’Associazione italiana di oncologia medica, aperto a Roma il 13 novembre. Secondo i dati presentati, tra la decisione di rimborsabilità dell’Agenzia italiana del farmaco e l’aggiudicazione della gara regionale d’acquisto passano da cento a quattrocento giorni, con una media di centosessantacinque, e in nove anni sono rimasti inutilizzati tre miliardi di euro del Fondo per i farmaci innovativi.",
+        "resolves": [
+          "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+        ]
+      },
+      {
+        "target": "sentence_16",
+        "after": "I quattrocento giorni sono quindi il massimo dell’intervallo riferito nelle diverse Regioni, non l’attesa di ogni paziente. Il presidente dell’Agenzia, Robert Nisticò, chiede che il riconoscimento delle nuove terapie si traduca in opportunità concrete senza differenze territoriali.",
+        "resolves": []
+      },
+      {
+        "target": "sentence_17",
+        "after": "Sempre in sanità, alcuni emendamenti della maggioranza al disegno di legge sulla concorrenza propongono di rinnovare senza nuove gare i contratti già in essere tra il Servizio sanitario nazionale e le strutture private accreditate. Le selezioni pubbliche sarebbero riservate ai nuovi bisogni assistenziali e alle prestazioni da riassegnare.",
+        "resolves": [
+          "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+        ]
+      },
+      {
+        "target": "context_7",
+        "after": "I rinnovi proposti riguardano i contratti già in essere con le strutture private accreditate.",
+        "resolves": [
+          "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+        ]
+      }
+    ]
+  },
+  "oldSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "baseSha256",
+      "changes"
+    ],
+    "properties": {
+      "baseSha256": {
+        "type": "string",
+        "enum": [
+          "bae961d6af447b0d8cc8522fe8e578c740613a8ee190978ff4f25d70b7651f43"
+        ]
+      },
+      "changes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 16,
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "after",
+                "resolves"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "description"
+                  ]
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 3500
+                },
+                "resolves": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "after",
+                "resolves"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "sentence_11"
+                  ]
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "resolves": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "after",
+                "resolves"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "sentence_15"
+                  ]
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "resolves": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "after",
+                "resolves"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "sentence_16"
+                  ]
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "resolves": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "after",
+                "resolves"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "sentence_17"
+                  ]
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "resolves": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "after",
+                "resolves"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "context_7"
+                  ]
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150,
+                  "pattern": "[.!?]$"
+                },
+                "resolves": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "om_f271ab3e1ba9c26b2d943b0fef2e77720f39854f7198af309facf1510ff6748d"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

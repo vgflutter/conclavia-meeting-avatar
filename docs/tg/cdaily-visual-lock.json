@@ -60,16 +60,49 @@
     },
     {
       "path": "../conclavia-avatar-kit/src/features/characters/robot/adult-face.ts",
-      "sha256": "11256907f2b582c3f9c12ec004c5c83047063381c7b5870b4d1e81592264f739"
+      "sha256": "6feaf4ce9f9159b243ac39e31510da53418ea226317b7445d2cec321937de83e"
     },
     {
       "path": "../conclavia-avatar-kit/src/features/characters/robot/adult-sleeve.ts",
-      "sha256": "318967ffe86507b15070e37162541caf10573b854e8fbdc66304c8859d9b385b"
+      "sha256": "302f133e05f21faa1ce80b906cdc69469c64d24dccf224de23641dce49b83f98"
     },
     {
       "path": "../conclavia-avatar-kit/src/features/characters/robot/shell-hands.ts",
-      "sha256": "bb231bbc9d1461178ac22d8bac7bc115d33acfcfba142f77a4abf27920e1491c"
+      "sha256": "9f989f82fa118cc1a890302b5da83db89735de5c8aaa88badf85e61991cf5139"
+    },
+    {
+      "path": "public/daily-studio/studio-petrolio-v1.png",
+      "sha256": "fd4eea09daaf6c510d4be81484bada6757c20bfd7849001882a00dc73d49d882"
+    },
+    {
+      "path": "src/components/tg/daily-studio-video-identity.ts",
+      "sha256": "ba5b3d755e64b8db2d437e289a02cd2b2d0e2ce8eb9b08a0170a57938cf40bfe"
+    },
+    {
+      "path": "src/components/tg/daily-studio-trial-theme.ts",
+      "sha256": "dd9017de0cf2780806260d899eb1c894e5d3c92a163581952442954615cb55a3"
+    },
+    {
+      "path": "config/tg/daily-bookends-studio-v1.json",
+      "sha256": "8225cc1b37724317651b94e3278dbe771aa1766dd478cad27216b62463a4d0c0"
+    },
+    {
+      "path": "../conclavia-avatar-kit/src/features/characters/robot/proposals/hybrid-studio.ts",
+      "sha256": "c40785a980d8e9eaad0eb6f2a16c0ae8729cd10f0af7385ee2ba0bd760fd3917"
+    },
+    {
+      "path": "../conclavia-avatar-kit/src/features/characters/robot/studio-tailoring.ts",
+      "sha256": "127b928f9d0f4443738ee2212f36e2665f8b5e3567341384ca7955e804f21c1d"
+    },
+    {
+      "path": "src/components/tg/daily-seated-studio-video-identity.ts",
+      "sha256": "03ebab90c493e738a8055f4ddec78a2847041995742e12884456c21739122069"
+    },
+    {
+      "path": "config/tg/daily-bookends-studio-seated-v1.json",
+      "sha256": "e484e98251ad7ced034339d764ff2ff3c77b6cfde345a8bbf44ab3c59c236c2b"
     }
   ],
-  "avatarAppearanceReview": "2026-10-23 — continuous-light-materials-v1; user requested avatar graphic refinement"
+  "avatarAppearanceReview": "2026-10-23 — continuous-light-materials-v1; user requested avatar graphic refinement",
+  "seatedEdition": "2026-11-22 — cdaily-studio-seated-v1"
 }

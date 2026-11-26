@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "kind": "music-only",
+  "file": "assets/tg/daily-bookends-v1/news-piano-break.wav",
+  "sha256": "6a3fd03fcdfc7a53f4076a23437804a1bd324a69a55d81d3afacfbcfa5400f41",
+  "seconds": 2,
+  "peak": 0.5,
+  "source": {
+    "file": "assets/tg/daily-bookends-v1/opening-piano-only.wav",
+    "sha256": "c356cf32036fb9ea82c558bbb10c85bf444ebe075e5afbebccc67e10ddc82177",
+    "offsetSeconds": 0.12
+  },
+  "reconstruction": {
+    "mixedFile": "assets/tg/daily-bookends-v1/opening-mix.wav",
+    "mixedSha256": "7a94ba440df2e0af0aaa24c00ad7f865d0f90ba2eefccf6f079416ef03a981ec",
+    "voiceFile": "assets/tg/daily-bookends-v1/opening-voice.pcm",
+    "voiceSha256": "38502f04cf8fbba878e14780749c1cb66bedddd14984bc1e8cb21ea72f554c18",
+    "operation": "sample-exact subtraction of the retained original mono voice, resampled by ffmpeg to the same 48k stereo clock",
+    "musicFreeTailResidualPeak": 1.1890369933098555e-7
+  }
+}

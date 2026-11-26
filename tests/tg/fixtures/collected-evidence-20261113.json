@@ -1,0 +1,724 @@
+{
+  "provenance": "Frozen public source excerpts from actual run 6af6a3fc3a80c1de325ac69f; no paid media",
+  "product": {
+    "edition": "it",
+    "name": "Conclavia Daily · Italia",
+    "language": "it",
+    "seconds": 300,
+    "presenters": 1,
+    "editorialProfile": "italia-events-v3",
+    "textReviewMode": "ai",
+    "siteFirst": true,
+    "productionMode": "full",
+    "productionStandard": "cdaily-v1",
+    "productionTime": "06:45",
+    "publicationDriver": "chatgpt-work",
+    "publishTime": "08:15",
+    "timezone": "Europe/Rome",
+    "enabled": true,
+    "automatic": true,
+    "platforms": [
+      "youtube",
+      "instagram",
+      "tiktok",
+      "spotify"
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "at": "2026-11-13T05:45:33.761Z",
+    "expiresAt": "2026-11-13T06:15:33.761Z",
+    "productSha256": "588a48c67de056b077164da3a2b7a88413fc89b23a977c9136c6537ddb6943c7",
+    "configurationSha256": "3fdbbe3dfab701dc21c89a22ff25b81ccc82422c9cefc3f6d61dbed72e298f7a",
+    "round": 1,
+    "target": 14,
+    "allowPartial": true,
+    "previous": "[]",
+    "feedback": "{\"instruction\":\"Return additional candidates distinct from the retained stories. Preserve original dates and uncertainty; a recurring event is not a duplicate merely because it began earlier. Do not return retained stories or unchanged rejected candidates without new supporting evidence. Compare consequential eligible events for the Italian audience with no category or national quotas.\",\"missing\":1,\"previousRounds\":[],\"retained\":[]}",
+    "ledger": [
+      {
+        "id": "3c29c18f1c04e69afa35",
+        "publisher": "ANSA",
+        "independentGroup": "ansa",
+        "url": "https://www.ansa.it/sito/notizie/politica/2026/11/12/palazzo-chigi-allarmi-bomba-in-3.788-scuole-solo-77-evacuate_729bfd9b-5d6f-40b5-bde5-f3fe26c6e741.html",
+        "title": "Palazzo Chigi, allarmi bomba in 3.788 scuole, solo 77 evacuate",
+        "evidence": "36 hanno subito ripreso. 'Le indicazioni a prefetti e presidi hanno funzionato'",
+        "publishedAt": "2026-11-12T16:57:26.000Z",
+        "feedId": "ansa-politica"
+      },
+      {
+        "id": "acefecc9ae34c7269aba",
+        "publisher": "AGI",
+        "independentGroup": "agi",
+        "url": "https://www.agi.it/cronaca/news/2026-11-12/allarmi-bomba-scuola-regole-presidi-evacuare-39995782/",
+        "title": "Cosa devono fare i presidi: evacuazioni o no? La circolare del governo",
+        "evidence": "AGI - Dopo due giorni di disagi e migliaia di studenti fuori dalle aule da Nord a Sud per le segnalazioni a firma Mikhail Andropov, Palazzo Chigi e il ministero dell'Istruzione inviano le linee guida ufficiali agli istituti. Resta in capo ai Prefetti la decisione di sgomberare gli edifici in caso di rischi reali. Arriva la stretta operativa dell'esecutivo per fermare il caos legato alla seconda ondata di messaggi minatori che nelle ultime 48 ore hanno colpito centinaia di istituti da Nord a Sud.&nbsp; In attesa della riunione tecnica del Comitato interministeriale per la sicurezza della Repubblica (CISR), convocata nel pomeriggio di giovedì 12 novembre, e dopo il vertice a Palazzo Chigi con i leader dell'opposizione , una nota ufficiale chiarisce ai dirigenti scolastici come comportarsi di fronte alle segnalazioni ripetute e infondate. Nessuna evacuazione se oltre alla mail di allarme bo",
+        "publishedAt": "2026-11-12T12:14:05.000Z",
+        "feedId": "agi"
+      }
+    ],
+    "eventCatalog": {
+      "sources": [
+        {
+          "id": "3c29c18f1c04e69afa35",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/politica/2026/11/12/palazzo-chigi-allarmi-bomba-in-3.788-scuole-solo-77-evacuate_729bfd9b-5d6f-40b5-bde5-f3fe26c6e741.html",
+          "title": "Palazzo Chigi, allarmi bomba in 3.788 scuole, solo 77 evacuate",
+          "evidence": "36 hanno subito ripreso. 'Le indicazioni a prefetti e presidi hanno funzionato'",
+          "publishedAt": "2026-11-12T16:57:26.000Z",
+          "feedId": "ansa-politica"
+        },
+        {
+          "id": "acefecc9ae34c7269aba",
+          "publisher": "AGI",
+          "independentGroup": "agi",
+          "url": "https://www.agi.it/cronaca/news/2026-11-12/allarmi-bomba-scuola-regole-presidi-evacuare-39995782/",
+          "title": "Cosa devono fare i presidi: evacuazioni o no? La circolare del governo",
+          "evidence": "AGI - Dopo due giorni di disagi e migliaia di studenti fuori dalle aule da Nord a Sud per le segnalazioni a firma Mikhail Andropov, Palazzo Chigi e il ministero dell'Istruzione inviano le linee guida ufficiali agli istituti. Resta in capo ai Prefetti la decisione di sgomberare gli edifici in caso di rischi reali. Arriva la stretta operativa dell'esecutivo per fermare il caos legato alla seconda ondata di messaggi minatori che nelle ultime 48 ore hanno colpito centinaia di istituti da Nord a Sud.&nbsp; In attesa della riunione tecnica del Comitato interministeriale per la sicurezza della Repubblica (CISR), convocata nel pomeriggio di giovedì 12 novembre, e dopo il vertice a Palazzo Chigi con i leader dell'opposizione , una nota ufficiale chiarisce ai dirigenti scolastici come comportarsi di fronte alle segnalazioni ripetute e infondate. Nessuna evacuazione se oltre alla mail di allarme bo",
+          "publishedAt": "2026-11-12T12:14:05.000Z",
+          "feedId": "agi"
+        },
+        {
+          "id": "0e4e23489082f62bb6b0",
+          "publisher": "Governo italiano",
+          "independentGroup": "governo.it",
+          "url": "https://www.governo.it/it/articolo/riunione-del-comitato-interministeriale-la-sicurezza-della-repubblica/33098",
+          "title": "Riunione del Comitato interministeriale per la sicurezza della Repubblica",
+          "evidence": "Si è riunito questo pomeriggio, a Palazzo Chigi, il Comitato interministeriale per la sicurezza della Repubblica (CISR) in sede tecnica, alla presenza del Sottosegretario alla Presidenza del Consiglio e Autorità delegata per la sicurezza della Repubblica, Alfredo Mantovano, del Ministro dell’interno Matteo Piantedosi, del Ministro dell’istruzione e del merito Giuseppe Valditara e dei componenti tecnici. La riunione è stata convocata dopo l’invio massivo di e-mail con minacce di bomba avvenuto ieri e oggi verso le scuole di tutto il territorio nazionale. L’obiettivo è impedire che minacce infondate blocchino servizi essenziali e garantire la sicurezza di studenti, insegnanti, operatori scolastici e famiglie, e più in generale dell’intera comunità nazionale. Oggi le scuole raggiunte da minacce via e-mail sono state 3.778, secondo i dati provvisori. Le evacuazioni sono state 77, e in 36 di ",
+          "publishedAt": "2026-11-12T16:39:47.000Z",
+          "feedId": "governo"
+        },
+        {
+          "id": "9e7f943a2657c42d1c14",
+          "publisher": "Governo italiano",
+          "independentGroup": "governo.it",
+          "url": "https://www.governo.it/it/media/riunione-del-comitato-interministeriale-la-sicurezza-della-repubblica/33101",
+          "title": "Riunione del Comitato interministeriale per la sicurezza della Repubblica",
+          "evidence": "Si è riunito questo pomeriggio, a Palazzo Chigi, il Comitato interministeriale per la sicurezza della Repubblica (CISR) in sede tecnica, alla presenza del Sottosegretario alla Presidenza del Consiglio e Autorità delegata per la sicurezza della Repubblica, Alfredo Mantovano, del Ministro dell’interno Matteo Piantedosi, del Ministro dell’istruzione e del merito Giuseppe Valditara e dei componenti tecnici. Lingua Italiano Immagini Album :&nbsp; Palazzo Chigi, 12/11/2026 - La riunione del Comitato interministeriale per la sicurezza della Repubblica. Immagine in Evidenza:&nbsp; Fonte:&nbsp; Il Governo Tipologia Media:&nbsp; Foto Riunione del Comitato interministeriale per la sicurezza della Repubblica Governo:&nbsp; Meloni",
+          "publishedAt": "2026-11-12T18:45:59.000Z",
+          "feedId": "governo"
+        }
+      ],
+      "sourceVariants": [
+        {
+          "id": "d63763bb24d9568daf61",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/11/12/una-grande-italia-ribalta-la-francia-e-ora-e-prima-in-nations-league.-mancini_9abbe0f2-e908-4b0b-820e-37f829bbca46.html",
+          "title": "Una grande Italia ribalta la Francia e ora è prima in Nations League. Mancini: 'C'è voglia di riscatto'",
+          "evidence": "Doppietta di Pio Esposito che segna un rigore e consola il fratello che l'aveva sbagliato",
+          "publishedAt": "2026-11-12T22:43:36.000Z",
+          "feedId": "ansa-sport"
+        },
+        {
+          "id": "81e034c44e48f6ad99e7",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/12/nuovi-allarmi-bomba-in-3.800-scuole-ma-si-resta-in-classe_8e554317-0de6-4431-82f1-76e9da9afb9d.html",
+          "title": "Nuovi allarmi bomba in 3.800 scuole, ma si resta in classe",
+          "evidence": "Il governo: 'Impedire che le minacce blocchino i servizi'. La firma sempre di Antropov",
+          "publishedAt": "2026-11-12T21:53:54.000Z",
+          "feedId": "ansa-home"
+        },
+        {
+          "id": "7ab58a5486e29946672f",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/economia/2026/11/12/dal-governo-norme-sudamericane-e-scontro-messina-meloni_66cb92ca-cf90-4cae-a644-923b05b820c5.html",
+          "title": "'Dal governo norme sudamericane', è scontro Messina-Meloni",
+          "evidence": "La premier: 'La nostra una scelta di giustizia'. Giorgetti rivendica la sua 'politica asburgica'",
+          "publishedAt": "2026-11-12T20:14:40.000Z",
+          "feedId": "ansa-home"
+        },
+        {
+          "id": "f12bd8b538aa8e51a32d",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/12/maltempo-al-centronord-piena-travolge-migranti-a-ventimiglia_fd1325d7-6a5a-4bce-9871-a73474015925.html",
+          "title": "Maltempo al centronord, piena travolge migranti a Ventimiglia",
+          "evidence": "Fiume Roja straripa in accampamento, 11 in salvo. Si cercano dispersi. Frane e allagamenti",
+          "publishedAt": "2026-11-12T20:13:11.000Z",
+          "feedId": "ansa-home"
+        },
+        {
+          "id": "14c82ce6e73fff868f3b",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/12/caritas-persiste-la-poverta-in-italia-in-particolare-quella-sanitaria_d0c36f21-99e5-45b2-b837-857b63f94f26.html",
+          "title": "La Caritas: \"Persiste la povertà in Italia, in particolare quella sanitaria\"",
+          "evidence": "'In un decennio +69,4% di persone con fragilità legate alla salute'",
+          "publishedAt": "2026-11-12T20:10:22.000Z",
+          "feedId": "ansa-home"
+        },
+        {
+          "id": "2cf96423836fb10db621",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/12/si-toglie-la-vita-a-15-anni-a-roma-la-procura-indaga-per-istigazione-al-suicidio_e60b3704-3b39-4e4e-8d5c-7e76c4c96a30.html",
+          "title": "Si toglie la vita a 15 anni a Roma, la Procura indaga per istigazione al suicidio",
+          "evidence": "Disposta autopsia. La giovane aveva intrapreso percorso di transizione di genere",
+          "publishedAt": "2026-11-12T20:08:27.000Z",
+          "feedId": "ansa-home"
+        },
+        {
+          "id": "26ef50adc883bdc809ef",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/12/persistono-i-disservizi-microsoft-ma-in-via-di-risoluzione_5a79e3ac-8079-48c2-9000-3be74c314bb0.html",
+          "title": "Persistono i disservizi Microsoft, ma in via di risoluzione",
+          "evidence": "L'azienda segnala un \"carico elevato\" in più regioni, qualche ora prima giunta un0'allerta Usa su una falla",
+          "publishedAt": "2026-11-12T20:00:32.000Z",
+          "feedId": "ansa-cronaca"
+        },
+        {
+          "id": "ecc2e7122eaf974a9b69",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/12/si-rientra-in-classe-dopo-gli-allarmi-nelle-scuole-oggi-il-vertice-a-palazzo_cd319cf3-a1cf-4b88-b35a-77a0eaa9c9fc.html",
+          "title": "Meloni chiama all'unità, le opposizioni aprono ma 'niente cambiali in bianco'",
+          "evidence": "Due ore a Palazzo Chigi. La premier chiede toni adeguati. Il governo pronto a riferire in Parlamento",
+          "publishedAt": "2026-11-12T19:48:40.000Z",
+          "feedId": "ansa-home"
+        },
+        {
+          "id": "23de8c8c076f66a24a00",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/12/lagenda-rossa-di-borsellino-perquisizioni-allex-capo-della-polizia-de-gennaro_4f725d2f-4016-4316-9cbb-d99677d42f7c.html",
+          "title": "L'agenda rossa di Borsellino, perquisizioni all'ex capo della Polizia De Gennaro",
+          "evidence": "Disposte dalla Procura di Caltanissetta. Il Pm: \"Preoccupato dalle indagini, ha fatto sparire documenti\"",
+          "publishedAt": "2026-11-12T19:12:29.000Z",
+          "feedId": "ansa-home"
+        },
+        {
+          "id": "7fda53c06e271482a81f",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/cultura/libri/approfondimenti/2026/11/12/dacia-maraini-fa-90-anni-una-mostra-fotografica-e-un-incontro-a-roma-per-festeggiarla_9be5f3ca-c435-44b7-9ad3-a903cebaf7e7.html",
+          "title": "Dacia Maraini fa 90 anni, una mostra fotografica e un incontro a Roma per festeggiarla",
+          "evidence": "Il 14 novembre alla Casa dell'Architettura, 'Agro e Dolce. Una vita in parole e immagini'",
+          "publishedAt": "2026-11-12T18:12:04.000Z",
+          "feedId": "ansa-home"
+        },
+        {
+          "id": "1689cf3a64be7ede6dec",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/cultura/2026/11/12/e-morto-toni-capuozzo-pochi-giorni-fa-lannuncio-del-tumore_d91e7c63-c965-4b50-b4d9-931c2a6fd56f.html",
+          "title": "È morto Toni Capuozzo, poco tempo fa aveva annunciato di avere un tumore",
+          "evidence": "Il giornalista e storico inviato ha lavorato a lungo per Mediaset",
+          "publishedAt": "2026-11-12T17:55:49.000Z",
+          "feedId": "ansa-cultura"
+        },
+        {
+          "id": "0bd30bf6e06752e43528",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/sito/notizie/cronaca/2026/11/12/save-the-children-in-3mila-comuni-a-rischio-lunica-scuola-primaria_9225724b-c41e-4433-9bcd-48630002486f.html",
+          "title": "Save The Children: 'In 3mila comuni a rischio l'unica scuola primaria'",
+          "evidence": "In 10 anni chiusi 1.571 istituti. Il 45% di studenti che usa l'IA studia più spesso da solo",
+          "publishedAt": "2026-11-12T17:39:28.000Z",
+          "feedId": "ansa-home"
+        },
+        {
+          "id": "f063062542728c14751e",
+          "publisher": "ANSA",
+          "independentGroup": "ansa",
+          "url": "https://www.ansa.it/canale_scienza/notizie/terra_poli/2026/11/12/campi-flegrei-riscritta-la-storia-delleruzione-che-formo-il-territorio-di-napoli_51d9210b-ce41-4b63-89eb-06919822dc78.html",
+          "title": "Campi Flegrei, riscritta la storia dell'eruzione che formò il territorio di Napoli",
+          "evidence": "Meno estesa ma più complessa di quanto ritenuto",
+          "publishedAt": "2026-11-12T16:12:33.000Z",
+          "feedId": "ansa-scienza"
+        }
+      ],
+      "events": [],
+      "excerptLimit": 550,
+      "byteLimit": 118578,
+      "baselineBytes": 148223
+    },
+    "collection": {
+      "rawItems": 1265,
+      "limitDropped": 0,
+      "filteredItems": 5,
+      "urlDuplicates": 13,
+      "collectedAt": "2026-11-13T05:45:33.761Z",
+      "feeds": [
+        {
+          "parse": {
+            "rawItems": 10,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 10,
+          "within24Hours": 10,
+          "within36Hours": 10
+        },
+        {
+          "parse": {
+            "rawItems": 40,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "rai",
+          "publisher": "Rai News",
+          "group": "rai",
+          "status": "ok",
+          "articles": 40,
+          "within24Hours": 40,
+          "within36Hours": 40
+        },
+        {
+          "parse": {
+            "rawItems": 50,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "euronews-it",
+          "publisher": "Euronews Italia",
+          "group": "euronews",
+          "status": "ok",
+          "articles": 50,
+          "within24Hours": 50,
+          "within36Hours": 50
+        },
+        {
+          "parse": {
+            "rawItems": 12,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "adnkronos",
+          "publisher": "Adnkronos",
+          "group": "adnkronos",
+          "status": "ok",
+          "articles": 12,
+          "within24Hours": 12,
+          "within36Hours": 12
+        },
+        {
+          "parse": {
+            "rawItems": 20,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "agi",
+          "publisher": "AGI",
+          "group": "agi",
+          "status": "ok",
+          "articles": 20,
+          "within24Hours": 12,
+          "within36Hours": 13
+        },
+        {
+          "parse": {
+            "rawItems": 12,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "sole24ore-it",
+          "publisher": "Il Sole 24 Ore",
+          "group": "ilsole24ore.com",
+          "status": "ok",
+          "articles": 12,
+          "within24Hours": 12,
+          "within36Hours": 12
+        },
+        {
+          "parse": {
+            "rawItems": 10,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "istat",
+          "publisher": "Istat",
+          "group": "istat.it",
+          "status": "ok",
+          "articles": 10,
+          "within24Hours": 6,
+          "within36Hours": 6
+        },
+        {
+          "parse": {
+            "rawItems": 28,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-home",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 28,
+          "within24Hours": 28,
+          "within36Hours": 28
+        },
+        {
+          "parse": {
+            "rawItems": 159,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-cronaca",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 159,
+          "within24Hours": 57,
+          "within36Hours": 69
+        },
+        {
+          "parse": {
+            "rawItems": 29,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-politica",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 29,
+          "within24Hours": 29,
+          "within36Hours": 29
+        },
+        {
+          "parse": {
+            "rawItems": 63,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-economia",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 63,
+          "within24Hours": 61,
+          "within36Hours": 63
+        },
+        {
+          "parse": {
+            "rawItems": 28,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-scienza",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 28,
+          "within24Hours": 6,
+          "within36Hours": 9
+        },
+        {
+          "parse": {
+            "rawItems": 34,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-salute",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 34,
+          "within24Hours": 19,
+          "within36Hours": 21
+        },
+        {
+          "parse": {
+            "rawItems": 23,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-tecnologia",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 23,
+          "within24Hours": 8,
+          "within36Hours": 9
+        },
+        {
+          "parse": {
+            "rawItems": 30,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "repubblica",
+          "publisher": "la Repubblica",
+          "group": "repubblica.it",
+          "status": "ok",
+          "articles": 30,
+          "within24Hours": 30,
+          "within36Hours": 30
+        },
+        {
+          "parse": {
+            "rawItems": 30,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "tgcom24",
+          "publisher": "TGcom24",
+          "group": "mediaset.it",
+          "status": "ok",
+          "articles": 30,
+          "within24Hours": 30,
+          "within36Hours": 30
+        },
+        {
+          "parse": {
+            "rawItems": 12,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "open",
+          "publisher": "Open",
+          "group": "open.online",
+          "status": "ok",
+          "articles": 12,
+          "within24Hours": 12,
+          "within36Hours": 12
+        },
+        {
+          "parse": {
+            "rawItems": 10,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "governo",
+          "publisher": "Governo italiano",
+          "group": "governo.it",
+          "status": "ok",
+          "articles": 10,
+          "within24Hours": 10,
+          "within36Hours": 10
+        },
+        {
+          "parse": {
+            "rawItems": 25,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ilfatto",
+          "publisher": "Il Fatto Quotidiano",
+          "group": "ilfattoquotidiano.it",
+          "status": "ok",
+          "articles": 25,
+          "within24Hours": 25,
+          "within36Hours": 25
+        },
+        {
+          "parse": {
+            "rawItems": 25,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "today",
+          "publisher": "Today",
+          "group": "citynews.it",
+          "status": "ok",
+          "articles": 25,
+          "within24Hours": 25,
+          "within36Hours": 25
+        },
+        {
+          "parse": {
+            "rawItems": 50,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "manifesto",
+          "publisher": "il manifesto",
+          "group": "ilmanifesto.it",
+          "status": "ok",
+          "articles": 50,
+          "within24Hours": 41,
+          "within36Hours": 50
+        },
+        {
+          "parse": {
+            "rawItems": 100,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "domani",
+          "publisher": "Domani",
+          "group": "editorialedomani.it",
+          "status": "ok",
+          "articles": 100,
+          "within24Hours": 36,
+          "within36Hours": 54
+        },
+        {
+          "id": "libero",
+          "publisher": "Libero",
+          "group": "liberoquotidiano.it",
+          "status": "unavailable",
+          "articles": 0,
+          "within24Hours": 0,
+          "within36Hours": 0
+        },
+        {
+          "parse": {
+            "rawItems": 100,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "qn",
+          "publisher": "Quotidiano Nazionale",
+          "group": "quotidiano.net",
+          "status": "ok",
+          "articles": 100,
+          "within24Hours": 100,
+          "within36Hours": 100
+        },
+        {
+          "parse": {
+            "rawItems": 20,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "messaggero",
+          "publisher": "Il Messaggero",
+          "group": "ilmessaggero.it",
+          "status": "ok",
+          "articles": 20,
+          "within24Hours": 19,
+          "within36Hours": 19
+        },
+        {
+          "parse": {
+            "rawItems": 20,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "punto-informatico",
+          "publisher": "Punto Informatico",
+          "group": "punto-informatico.it",
+          "status": "ok",
+          "articles": 20,
+          "within24Hours": 20,
+          "within36Hours": 20
+        },
+        {
+          "parse": {
+            "rawItems": 10,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "quotidiano-sanita",
+          "publisher": "Quotidiano Sanità",
+          "group": "quotidianosanita.it",
+          "status": "ok",
+          "articles": 10,
+          "within24Hours": 5,
+          "within36Hours": 10
+        },
+        {
+          "parse": {
+            "rawItems": 20,
+            "limitDropped": 0,
+            "filteredItems": 5
+          },
+          "id": "hdblog",
+          "publisher": "HDblog",
+          "group": "hdblog.it",
+          "status": "ok",
+          "articles": 15,
+          "within24Hours": 15,
+          "within36Hours": 15
+        },
+        {
+          "parse": {
+            "rawItems": 51,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-sport",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 51,
+          "within24Hours": 51,
+          "within36Hours": 51
+        },
+        {
+          "parse": {
+            "rawItems": 232,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "ansa-cultura",
+          "publisher": "ANSA",
+          "group": "ansa",
+          "status": "ok",
+          "articles": 232,
+          "within24Hours": 96,
+          "within36Hours": 98
+        },
+        {
+          "parse": {
+            "rawItems": 12,
+            "limitDropped": 0,
+            "filteredItems": 0
+          },
+          "id": "sole24ore-economia",
+          "publisher": "Il Sole 24 Ore",
+          "group": "ilsole24ore.com",
+          "status": "ok",
+          "articles": 12,
+          "within24Hours": 10,
+          "within36Hours": 11
+        }
+      ],
+      "articles": 1247,
+      "origins": 20,
+      "within24Hours": 862
+    },
+    "warnings": [
+      "Feed Libero non disponibile"
+    ]
+  },
+  "proposal": {
+    "stories": [
+      {
+        "selectionReason": "Priorità nazionale per l'estensione dei disagi e il cambiamento concreto nella gestione della sicurezza; il confronto politico resta contesto, non una notizia separata.",
+        "id": "school_candidate",
+        "headline": "Allarmi bomba nelle scuole: niente evacuazioni automatiche senza elementi concreti di pericolo",
+        "category": "society",
+        "importance": 95,
+        "facts": [
+          {
+            "text": "La circolare riportata il 12 novembre esclude evacuazioni automatiche in assenza di pericoli concreti, lasciando ai prefetti la facoltà di disporle.",
+            "sourceIds": [
+              "s1"
+            ]
+          },
+          {
+            "text": "Palazzo Chigi ha riferito di 3.788 istituti raggiunti dalle minacce e 77 evacuati nella nuova ondata.",
+            "sourceIds": [
+              "s0"
+            ]
+          }
+        ],
+        "changedSinceYesterday": "Il 12 novembre sono state diffuse indicazioni operative dopo una seconda ondata di minacce; i riferimenti del 13 novembre descrivono protocolli e tavoli tecnici ancora in definizione.",
+        "whyItMatters": "Le indicazioni cercano di evitare che messaggi massivi blocchino i servizi essenziali senza rinunciare alla valutazione del pericolo. I presidi chiedono filtri sulle email e un canale centralizzato di allerta per applicarle.",
+        "uncertainty": "Da verificare il testo operativo vigente il 13 novembre. I conteggi delle diverse ondate non sono sovrapponibili. Autori e matrice delle minacce non sono accertati; gli account utilizzati non dimostrano la provenienza degli attacchi. Il ledger non chiarisce compiutamente la ripartizione delle responsabilità tra prefetti e dirigenti, sulla quale riporta anche posizioni divergenti.",
+        "sourcePair": {
+          "first": "s0",
+          "second": "s1"
+        }
+      }
+    ],
+    "comparison": []
+  },
+  "primaryId": "0e4e23489082f62bb6b0",
+  "actualSelectorBudgetExclusion": {
+    "sourceId": "0e4e23489082f62bb6b0",
+    "decision": "not-presented-budget",
+    "reason": "context-byte-limit"
+  }
+}

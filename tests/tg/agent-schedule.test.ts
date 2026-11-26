@@ -13,20 +13,21 @@ import { tgReadiness } from '../../src/lib/tg/readiness';
 import { saveEditionTexts } from '../../src/lib/tg/edition-text-files';
 
 const plan=parseAgentSchedule(JSON.parse(readFileSync(new URL('../../config/tg/daily-agent.json',import.meta.url),'utf8')));
+const archivedPlan={...plan,product:{...plan.product,productionTime:'06:45',publishTime:'08:15'}};
 test('the Daily model is explicit and scoped to its plan; older schedules keep their configured default',()=>{
- assert.equal(plan.editorialModel,'gpt-5.4');
+ assert.equal(plan.editorialModel,'gpt-5.4-mini');
  const legacy={...plan};delete legacy.editorialModel;
  assert.equal(parseAgentSchedule(legacy).editorialModel,undefined);
  assert.throws(()=>parseAgentSchedule({...plan,editorialModel:'invented-provider-model'}));
 });
-test('07:30 creation is distinct from 08:15 publication across the October DST transition',()=>{
-  const before=editionSlot(plan.product,'2026-10-24'),after=editionSlot(plan.product,'2026-10-25');
-  assert.equal(before.prepareAt,'2026-10-24T05:30:00.000Z');assert.equal(before.scheduledAt,'2026-10-24T06:15:00.000Z');
-  assert.equal(after.prepareAt,'2026-10-25T06:30:00.000Z');assert.equal(after.scheduledAt,'2026-10-25T07:15:00.000Z');
+test('06:45 creation is distinct from 08:15 publication across the October DST transition',()=>{
+  const before=editionSlot(archivedPlan.product,'2026-10-24'),after=editionSlot(archivedPlan.product,'2026-10-25');
+  assert.equal(before.prepareAt,'2026-10-24T04:45:00.000Z');assert.equal(before.scheduledAt,'2026-10-24T06:15:00.000Z');
+  assert.equal(after.prepareAt,'2026-10-25T05:45:00.000Z');assert.equal(after.scheduledAt,'2026-10-25T07:15:00.000Z');
   assert.equal(after.closesAt,'2026-10-25T07:45:00.000Z');
-  assert.equal(agentDecision(plan,new Date('2026-10-24T05:29:59Z')).due,false);
-  assert.equal(agentDecision(plan,new Date('2026-10-24T05:30:00Z')).due,true);
-  assert.equal(agentDecision(plan,new Date('2026-10-24T06:45:01Z')).reason,'closed');
+  assert.equal(agentDecision(archivedPlan,new Date('2026-10-24T04:44:59Z')).due,false);
+  assert.equal(agentDecision(archivedPlan,new Date('2026-10-24T04:45:00Z')).due,true);
+  assert.equal(agentDecision(archivedPlan,new Date('2026-10-24T06:45:01Z')).reason,'closed');
 });
 test('first edition, disabled schedules and actual local date prevent old-news catch-up',()=>{
   assert.equal(agentDecision(plan,new Date('2026-10-23T07:00:00Z')).reason,'before_first_edition');
@@ -35,8 +36,19 @@ test('first edition, disabled schedules and actual local date prevent old-news c
   assert.equal(agentCalendar(plan,new Date('2026-10-23T22:01:00Z'))[0].date,'2026-10-24');
   assert.throws(()=>parseAgentSchedule({...plan,firstEditionDate:'2026-02-31'}));
   assert.throws(()=>parseAgentSchedule({...plan,product:{...plan.product,automatic:false}}));
-  assert.throws(()=>parseProduct({...plan.product,productionTime:'09:01'}));
+  assert.throws(()=>parseProduct({...archivedPlan.product,siteFirst:false,productionTime:'09:01'}));
+  assert.throws(()=>parseProduct({...plan.product,productionTime:undefined}));
+  assert.throws(()=>parseProduct({...plan.product,siteFirst:false}));
   assert.throws(()=>parseProduct({...plan.product,productionTime:'bad'}));
+});
+test('the cutoff prevents new starts, not completion of an existing same-day job',()=>{
+ const now=new Date('2026-10-30T09:00:00Z'),job=reviewFixture(now);
+ job.date='2026-10-30';job.edition=plan.product.edition;job.attempts=2;
+ assert.equal(agentDecision(archivedPlan,now).due,false);
+ assert.equal(agentDecision(archivedPlan,now,job).due,true);
+ assert.equal(agentDecision(archivedPlan,now,{...job,attempts:0,research:undefined,script:undefined}).due,false);
+ assert.equal(agentDecision(archivedPlan,now,{...job,date:'2026-10-29'}).due,false);
+ assert.equal(agentDecision({...archivedPlan,product:{...archivedPlan.product,enabled:false}},now,job).due,false);
 });
 test('social pack includes only spoken stories in spoken order and retains exact reviewed words',()=>{
   const job=reviewFixture(new Date('2026-10-24T06:10:00Z'));
