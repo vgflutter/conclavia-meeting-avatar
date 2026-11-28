@@ -25,6 +25,8 @@ export interface GenerationRequest {
   signal?: AbortSignal;
 }
 
+type OpenAiJsonModel = 'gpt-5.4' | 'gpt-5.4-mini' | 'gpt-6.1-sol' | 'gpt-6.1-terra' | 'gpt-6.2-sol';
+
 interface JsonGenerationRequest extends GenerationRequest {
   /** Opt-in single retry of a positively identified truncated response.
    * Each attempt passes the same telemetry/budget gate; no partial text is used. */
@@ -33,11 +35,11 @@ interface JsonGenerationRequest extends GenerationRequest {
   schema: Record<string, unknown>;
   /** Per-call JSON controls; omitted keeps the existing provider defaults. */
   openai?: {
-    model?: 'gpt-5.4' | 'gpt-5.4-mini' | 'gpt-6.1-sol';
+    model?: OpenAiJsonModel;
     reasoningEffort?: 'none' | 'low' | 'medium' | 'high';
     verbosity?: 'low' | 'medium' | 'high';
     timeoutMs?: number;
-    checkResponse?: (data: unknown, usage: ProviderResponseUsage) => void;
+    checkInputUsage?: (usage: ProviderResponseUsage) => void;
   };
 }
 
@@ -65,7 +67,7 @@ export class ProviderError extends ProviderResponseError {
   }
 }
 
-function configuredModel(model: LlmModelId,override?:'gpt-5.4'|'gpt-5.4-mini'|'gpt-6.1-sol'): string {
+function configuredModel(model: LlmModelId,override?:OpenAiJsonModel): string {
   if(override){if(getLlmModel(model).provider!=='openai')throw new ProviderError('openai','OpenAI model override on another provider');return override;}
   if (getLlmModel(model).provider === "claude") {
     const configured = process.env.PODCAST_CLAUDE_MODEL?.trim();
@@ -371,6 +373,7 @@ async function generateOpenAiJson(
     throw new ProviderHttpError("OpenAI",response.status,payload,response.headers.get("retry-after"));
   }
 
+  request.openai?.checkInputUsage?.(observedUsage);
   const usage = isRecord(payload) && isRecord(payload.usage) ? payload.usage : undefined;
   if (isRecord(payload) && typeof payload.status === "string" && payload.status !== "completed") {
     const detail=isRecord(payload.incomplete_details)?payload.incomplete_details.reason:undefined;
@@ -383,9 +386,6 @@ async function generateOpenAiJson(
   if (refused) throw new ProviderError("openai", "OpenAI declined the structured response",observedUsage);
   const content = extractOpenAiText(payload);
   if (!content) throw new ProviderError("openai", "OpenAI returned no JSON output",observedUsage);
-  if (request.openai?.checkResponse) {
-    request.openai.checkResponse(parseGeneratedJson(content,"openai",observedUsage),observedUsage);
-  }
   return {
     content,
     provider: "openai",
@@ -549,7 +549,7 @@ export async function generateLlmJson<T>(
       requestBytes:{instructions:Buffer.byteLength(request.instructions),input:Buffer.byteLength(request.input),schema:Buffer.byteLength(JSON.stringify(request.schema))}};
     if(provider==='openai')return observeOpenAi({...meta,effort:request.openai?.reasoningEffort??'low',
       ...(request.schemaName==='tg_source_selection'?{requestPayload:selectionPayloadMetrics(request,model)}:{})
-    },{signal:request.signal,timeoutMs:request.openai?.timeoutMs??PROVIDER_TIMEOUT_MS},signal=>generateOpenAiJson(request,model,signal),usage);
+    },{signal:request.signal,timeoutMs:request.openai?.timeoutMs??PROVIDER_TIMEOUT_MS},(signal,attemptModel)=>generateOpenAiJson(request,attemptModel,signal),usage);
     return observeProvider(meta,()=>provider==='claude'?generateClaude(request,request.schema):generateGeminiJson(request),usage);
   };
   let generation:GenerationResult;

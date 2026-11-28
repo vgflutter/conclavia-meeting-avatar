@@ -2,7 +2,7 @@
   "version": 1,
   "firstEditionDate": "2026-10-24",
   "productionDriver": "launchd",
-  "editorialModel": "gpt-5.4-mini",
+  "editorialModel": "gpt-6.1-terra",
   "publicationDriver": "chatgpt-work",
   "product": {
     "edition": "it",

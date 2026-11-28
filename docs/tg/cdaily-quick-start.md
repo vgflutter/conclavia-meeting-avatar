@@ -6,7 +6,7 @@
 
 # Daily — entrata rapida per il testo
 
-> **Configurazione operativa corrente.** Il Mac avvia il Daily alle **06:30 Europe/Rome**. Il sito pubblica l’edizione del giorno appena il pacchetto supera i controlli. La soglia tecnica di 80 richieste governa la produzione fino ai media. Per i controlli di rilascio vale la procedura del produttore Mac. [Produttore Mac e calendario](cdaily-mac-producer.md).
+> **Configurazione operativa corrente.** Il Mac avvia il Daily alle **06:30 Europe/Rome**. Il sito pubblica l’edizione del giorno appena il pacchetto supera i controlli. La soglia tecnica di 80 richieste governa la produzione fino ai media. Il predefinito per le operazioni già assegnate a Mini è GPT-6.1 Terra. Per i controlli di rilascio vale la procedura del produttore Mac. [Produttore Mac e calendario](cdaily-mac-producer.md).
 
 > **14 novembre — ripresa dopo ricarica:** corretto il cutoff incoerente della
 > raccolta per un'edizione odierna già avviata. Prenotazioni nuove, scadenze private

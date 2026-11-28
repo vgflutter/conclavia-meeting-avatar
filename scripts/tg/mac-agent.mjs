@@ -34,7 +34,7 @@ async function status(){
  try{plan=JSON.parse(await daily('status'));}catch{plan={database:'unavailable'};}
  let latest;try{latest=JSON.parse(await readFile(join(state,'mac-last-run.json'),'utf8'));}catch{}
  return {host:'this-mac',prerequisites,services:Object.fromEntries(labels.map(l=>[l,loaded(l)])),database:plan.database,
-  schedule:plan.plan?.product,decision:plan.decision,nextStartAt:plan.calendar?.find(s=>Date.parse(s.prepareAt)>Date.now())?.prepareAt,approvedVoiceVerified:plan.runtime?.approvedVoiceConnected,currentEdition:plan.currentEdition,lastRun:latest,mediaReviewMode:runtime.TG_MEDIA_REVIEW_MODE,websiteAutoPublishing:runtime.TG_MEDIA_REVIEW_MODE!=='manual',websiteUploadAfterApproval:true,socialPublishing:false};
+  schedule:plan.plan?.product,editorialModel:plan.plan?.editorialModel,decision:plan.decision,nextStartAt:plan.calendar?.find(s=>Date.parse(s.prepareAt)>Date.now())?.prepareAt,approvedVoiceVerified:plan.runtime?.approvedVoiceConnected,currentEdition:plan.currentEdition,lastRun:latest,mediaReviewMode:runtime.TG_MEDIA_REVIEW_MODE,websiteAutoPublishing:runtime.TG_MEDIA_REVIEW_MODE!=='manual',websiteUploadAfterApproval:true,socialPublishing:false};
 }
 async function lock(){
  const file=join(state,'mac-producer.lock');await mkdir(state,{recursive:true,mode:0o700});

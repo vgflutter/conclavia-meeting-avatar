@@ -7,6 +7,7 @@ import { publicationCopy } from './presentation';
 import {dailyEditorialQualityEnabled,DAILY_FIXED_OPENING,DAILY_FIXED_CLOSING} from './narrative-policy';
 import {ProviderHttpError,providerResponseUsage} from '../podcast/provider-failure';
 import {observeOpenAi} from '../podcast/provider-telemetry';
+import {DAILY_EDITORIAL_MODEL} from './model-policy';
 import type { TgFinalReview, TgJob } from './types';
 
 const schema = { type: 'object', additionalProperties: false, required: ['checks', 'issues', 'summary'], properties: {
@@ -27,7 +28,7 @@ export async function reviewFinalVideo(job: TgJob, signal: AbortSignal, ports = 
   const current=dailyEditorialQualityEnabled(job.product,job.date);
   const { media, frames,captions } = await ports.inspect(job, signal);
   if(current&&!captionEvidenceIsBound(job,captions))throw Error('Prova di fedeltà e allineamento dei sottotitoli mancante o non valida');
-  const model = process.env.TG_FINAL_REVIEW_MODEL || process.env.PODCAST_OPENAI_MODEL || 'gpt-5.4-mini';
+  const model = process.env.TG_FINAL_REVIEW_MODEL?.trim() || process.env.PODCAST_OPENAI_MODEL?.trim() || DAILY_EDITORIAL_MODEL;
   const publication=job.product.platforms.map(platform=>{
     const {title,description:renderedDescription}=publicationCopy(job,platform);
     return {platform,title,renderedDescription};

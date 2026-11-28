@@ -24,6 +24,16 @@ test('800k is attention only; configured safety ceiling remains finite and provi
  assert.throws(()=>hard.before({operation:'tg_script'}),e=>{assert.ok(e instanceof EditorialBudgetError);assert.equal(classifyProviderFailure(e).code,'editorial_budget_limit');assert.equal(technicalRetryDecision(e,1).retry,false);return true;});
  assert.equal(classifyProviderFailure(new ProviderHttpError('OpenAI',429,{error:{code:'insufficient_quota'}})).kind,'credits_exhausted');
 });
+test('Terra and the Sol fallback reconcile live and cached tokens at their respective Standard prices',()=>{
+ assert.ok(Math.abs(editorialCostEstimate('gpt-6.1-terra',70614,0,1307,0,70611)-.09480175)<1e-10);
+ assert.ok(Math.abs(editorialCostEstimate('gpt-6.2-sol',1000,100,200,1,300)-.01396)<1e-10);
+ for(const model of ['gpt-6.1-terra','gpt-6.2-sol']){
+  const guard=editorialConsumptionGuard([],undefined,{additionalUsd:.5});
+  assert.doesNotThrow(()=>guard.before({operation:'tg_research_corroboration',model,requestBytes:{input:1000,instructions:100,schema:100},maxOutputTokens:1000}));
+  assert.doesNotThrow(()=>guard.record(event(model,{model,operation:'tg_research_corroboration',cacheWriteTokens:20})));
+  assert.ok(guard.snapshot().additionalEstimatedUsd>0);
+ }
+});
 test('checked site release can complete at the cumulative request ceiling and keeps counting usage',()=>{
  const records=Array.from({length:80},(_,i)=>({kind:'provider',...event(String(i))}));
  const guard=editorialConsumptionGuard(records);

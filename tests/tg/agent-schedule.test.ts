@@ -15,7 +15,7 @@ import { saveEditionTexts } from '../../src/lib/tg/edition-text-files';
 const plan=parseAgentSchedule(JSON.parse(readFileSync(new URL('../../config/tg/daily-agent.json',import.meta.url),'utf8')));
 const archivedPlan={...plan,product:{...plan.product,productionTime:'06:45',publishTime:'08:15'}};
 test('the Daily model is explicit and scoped to its plan; older schedules keep their configured default',()=>{
- assert.equal(plan.editorialModel,'gpt-5.4-mini');
+ assert.equal(plan.editorialModel,'gpt-6.1-terra');
  const legacy={...plan};delete legacy.editorialModel;
  assert.equal(parseAgentSchedule(legacy).editorialModel,undefined);
  assert.throws(()=>parseAgentSchedule({...plan,editorialModel:'invented-provider-model'}));

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test,type TestContext} from 'node:test';
+import {withProviderTelemetry} from '../../src/lib/podcast/provider-telemetry';
+import {dailyOpenAiRetry} from '../../src/lib/tg/technical-retry';
 import {patchEdition} from '../../src/lib/tg/agents';
 import {applyEditorialPatch,patchRequestTargets,editorialPatchSchema,canResumeEditorial} from '../../src/lib/tg/editorial-patch';
 import {scriptDigest} from '../../src/lib/tg/editorial';
@@ -18,7 +20,7 @@ function env(t:TestContext){
  const old=Object.fromEntries(Object.keys(values).map(k=>[k,process.env[k]]));Object.assign(process.env,values);
  t.after(()=>{for(const[k,v]of Object.entries(old))if(v===undefined)delete process.env[k];else process.env[k]=v;});
 }
-const answer=(data:unknown)=>Response.json({status:'completed',model:'gpt-5.4-mini',usage:{input_tokens:10,output_tokens:10},output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(data)}]}]});
+const answer=(data:unknown,inputTokens=10,model='gpt-5.4-mini')=>Response.json({status:'completed',model,usage:{input_tokens:inputTokens,output_tokens:10},output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(data)}]}]});
 const forbidden=async():Promise<never>=>assert.fail('No real API, selector, enrichment, corroboration, writer or media');
 function runnerFixture(){
  const j=structuredClone(real.job);
@@ -84,6 +86,29 @@ test('actual adapter requests whole fields, accepts a complete rewrite and never
  });
  const patched=await patchEdition(j.product,j.research!,s,[...issues,'Patch precedente non applicata: Campo non autorizzato title; non ripetere.'],new AbortController().signal,j.date);
  assert.equal(calls,1);assert.equal(patched.cards![5].context,context);assert.equal(patched.cards![5].change,change);assert.equal(patched.title,s.title);
+});
+
+test('the 27 November patch anomaly retries the same request on Sol without an editorial rejection',async t=>{
+ env(t);const j=structuredClone(real.job),script=j.script!,research=j.research!;
+ const context=research.dossier!.find(entry=>entry.storyId===script.cards![5].storyId)!;
+ context.brief+=' Contesto documentato per il test del trasporto.'.repeat(3200);
+ const bodies:string[]=[],models:string[]=[],billedModels:string[]=[],delays:number[]=[];
+ let time=Date.parse(j.audit!.checkedAt);
+ t.mock.method(globalThis,'fetch',async(_url:unknown,init?:RequestInit)=>{
+  const {model,...body}=JSON.parse(String(init?.body));
+  models.push(model);bodies.push(JSON.stringify(body));
+  assert.ok(Buffer.byteLength(body.input)>=128*1024);
+  return bodies.length===1?answer({changes:[{target:'description',after:']'}]},166):answer(fixed(script),69_000,model);
+ });
+ const retry=dailyOpenAiRetry(undefined,async event=>{
+  assert.equal(event.operation,'tg_editorial_patch');
+  assert.equal(event.failure.code,'daily_patch_input_anomaly');
+ },{now:()=>time,wait:async ms=>{delays.push(ms);time+=ms;}});
+ const patched=await withProviderTelemetry(async()=>{},()=>patchEdition(j.product,research,script,issues,new AbortController().signal,j.date),meta=>{billedModels.push(meta.model);},undefined,retry);
+ assert.deepEqual(models,['gpt-5.4-mini','gpt-6.1-sol']);
+ assert.deepEqual(billedModels,models);
+ assert.equal(bodies.length,2);assert.equal(bodies[0],bodies[1]);assert.deepEqual(delays,[30_000]);
+ assert.equal(patched.cards![5].context,fixed(script).changes[0].after);
 });
 
 test('existing runner feeds back the failed no-op once, retains counters and requires new A/B on the corrected hash',async t=>{

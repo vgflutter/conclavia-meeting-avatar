@@ -3,13 +3,14 @@ import {classifyProviderFailure,ProviderResponseError,ProviderRetryWindowError,t
 import type {OpenAiRetry} from '../podcast/provider-telemetry';
 import {dailySiteProduct,localEditionDate} from './schedule';
 import type {TgJob} from './types';
-import {CORROBORATION_INPUT_ANOMALY,CORROBORATION_MAX_ATTEMPTS} from './corroboration-anomaly';
+import {CORROBORATION_INPUT_ANOMALY,CORROBORATION_MAX_ATTEMPTS,EDITORIAL_PATCH_INPUT_ANOMALY} from './corroboration-anomaly';
+import {DAILY_EDITORIAL_MODEL,DAILY_TECHNICAL_FALLBACK} from './model-policy';
 export interface TechnicalFailure extends ProviderFailure {at:string;attempt:number}
 /** Does not mutate counters, claim a lease or schedule a job itself. */
-export function technicalRetryDecision(error:unknown,attempt:number,now=new Date()){
+export function technicalRetryDecision(error:unknown,attempt:number,now=new Date(),persistent=false){
  const failure:TechnicalFailure={...classifyProviderFailure(error),at:now.toISOString(),attempt};
- const retry=failure.retryable&&attempt<3;
- const nextProductionAttemptAt=retry?new Date(now.getTime()+Math.max(60000*2**attempt,failure.retryAfterMs??0)).toISOString():undefined;
+ const retry=failure.retryable&&(persistent||attempt<3);
+ const nextProductionAttemptAt=retry?new Date(now.getTime()+Math.max(persistent?Math.min(60_000*2**Math.min(attempt,3),300_000):60_000*2**attempt,failure.retryAfterMs??0)).toISOString():undefined;
  return {failure,retry,nextProductionAttemptAt};
 }
 
@@ -45,14 +46,15 @@ export function exhaustedDailyRecovery(job:TgJob,now:Date,request:DailyRecoveryR
    &&job.events.some(event=>event.detail.startsWith('Tentativo 4 richiesto dall’utente dopo l’interruzione OpenAI')))return 'corroboration';
 }
 
-/** A retry repeats one provider operation. The corroboration anomaly has its own attempt limit. */
+/** Repeat the same provider operation while the worker retains the lease. */
 export function dailyOpenAiRetry(
  priorDeadline:string|undefined,
  log:(event:{kind:'openai-retry';operation:string;failure:ProviderFailure;retryAt:string;retryUntil?:string})=>Promise<void>,
  clock:{now:()=>number;wait:(ms:number,signal:AbortSignal)=>Promise<void>}={now:Date.now,wait:(ms,signal)=>timers.setTimeout(ms,undefined,{signal})},
+ persistent=false,
 ):OpenAiRetry{
  const trackedDeadline=Date.parse(priorDeadline??'');
- let deadline=Number.isFinite(trackedDeadline)?trackedDeadline:undefined;
+ let deadline=Number.isFinite(trackedDeadline)&&(!persistent||trackedDeadline>clock.now())?trackedDeadline:undefined;
  const stop=new AbortController();
  return async(operation,options,send)=>{
   const waitSignal=options.signal?AbortSignal.any([options.signal,stop.signal]):stop.signal;
@@ -60,7 +62,10 @@ export function dailyOpenAiRetry(
   // known useful timeout while keeping the previous retry deadline.
   const timeoutMs=operation==='tg_editorial_enrichment'&&deadline!==undefined&&deadline<=clock.now()
    ?Math.max(options.timeoutMs,OPENAI_RETRY_TIMEOUT_MS):options.timeoutMs;
-  let delay=OPENAI_RETRY_INITIAL_DELAY_MS,attempt={...options,timeoutMs},corroborationRetry=false;
+  let delay=OPENAI_RETRY_INITIAL_DELAY_MS,attempt={...options,timeoutMs};
+  const fallback=options.model===DAILY_EDITORIAL_MODEL?DAILY_TECHNICAL_FALLBACK:
+   /^gpt-5\.4-mini(?:-\d{4}-\d{2}-\d{2})?$/u.test(options.model??'')?'gpt-6.1-sol':undefined;
+  let inputAnomaly:typeof CORROBORATION_INPUT_ANOMALY|typeof EDITORIAL_PATCH_INPUT_ANOMALY|undefined;
   for(let count=1;;count++){
    waitSignal.throwIfAborted();
    try{return await send(attempt);}
@@ -73,14 +78,16 @@ export function dailyOpenAiRetry(
     }
     waitSignal.throwIfAborted();
     if(!failure.retryable||!temporaryOpenAiFailures.has(failure.kind))throw error;
-    corroborationRetry||=operation==='tg_research_corroboration'&&failure.code===CORROBORATION_INPUT_ANOMALY;
-    if(corroborationRetry&&count>=CORROBORATION_MAX_ATTEMPTS){
+    if(operation==='tg_research_corroboration'&&failure.code===CORROBORATION_INPUT_ANOMALY)inputAnomaly=failure.code;
+    if(operation==='tg_editorial_patch'&&failure.code===EDITORIAL_PATCH_INPUT_ANOMALY)inputAnomaly=failure.code;
+    const corroborationRetry=inputAnomaly===CORROBORATION_INPUT_ANOMALY;
+    if(!persistent&&corroborationRetry&&count>=CORROBORATION_MAX_ATTEMPTS){
      const detail=error instanceof Error?error.message:failure.kind;
      throw new ProviderResponseError(`Corroborazione OpenAI: ${count} tentativi esauriti. ${detail}`,{},'daily_corroboration_attempts_exhausted');
     }
-    const exhausted=()=>new ProviderRetryWindowError(`OpenAI ${operation}: retry terminati entro la finestra di 30 minuti (${failure.kind}${failure.statusCode?`, HTTP ${failure.statusCode}`:''})`,failure,error);
+    const exhausted=()=>persistent?error:new ProviderRetryWindowError(`OpenAI ${operation}: retry terminati entro la finestra di 30 minuti (${failure.kind}${failure.statusCode?`, HTTP ${failure.statusCode}`:''})`,failure,error);
     const now=clock.now();
-    const retryUntil=corroborationRetry?undefined:(deadline??=now+OPENAI_RETRY_WINDOW_MS);
+    const retryUntil=corroborationRetry&&!persistent?undefined:(deadline??=now+OPENAI_RETRY_WINDOW_MS);
     const retryAt=now+Math.max(delay,failure.retryAfterMs??0);
     if(retryUntil!==undefined&&retryAt+1000>retryUntil)throw exhausted();
     await log({kind:'openai-retry',operation,failure,retryAt:new Date(retryAt).toISOString(),...(retryUntil===undefined?{}:{retryUntil:new Date(retryUntil).toISOString()})}).catch(()=>{
@@ -88,14 +95,16 @@ export function dailyOpenAiRetry(
     });
     await clock.wait(Math.max(0,retryAt-clock.now()),waitSignal).catch(error=>{waitSignal.throwIfAborted();throw error;});
     waitSignal.throwIfAborted();
+    const retryOptions={...options,timeoutMs:Math.max(options.timeoutMs,OPENAI_RETRY_TIMEOUT_MS),
+     ...(inputAnomaly?{retryOf:inputAnomaly}:{}),...(inputAnomaly&&fallback?{model:fallback}:{})};
     if(retryUntil===undefined){
-     attempt={...options,timeoutMs:Math.max(options.timeoutMs,OPENAI_RETRY_TIMEOUT_MS),retryOf:CORROBORATION_INPUT_ANOMALY};
+     attempt=retryOptions;
      continue;
     }
     const remaining=retryUntil-clock.now();
     if(remaining<1000)throw exhausted();
     const deadlineSignal=AbortSignal.timeout(remaining);
-    attempt={signal:options.signal?AbortSignal.any([options.signal,deadlineSignal]):deadlineSignal,timeoutMs:Math.max(options.timeoutMs,OPENAI_RETRY_TIMEOUT_MS)};
+    attempt={...retryOptions,signal:options.signal?AbortSignal.any([options.signal,deadlineSignal]):deadlineSignal};
     delay=Math.min(delay*2,OPENAI_RETRY_MAX_DELAY_MS);
    }
   }

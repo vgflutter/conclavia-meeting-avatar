@@ -6,7 +6,7 @@ export interface ProviderObservation {callId?:string;maxOutputTokens?:number;max
 type ProviderMeta=Pick<ProviderObservation,'callId'|'maxOutputTokens'|'maxWebSearchCalls'|'toolInputTokenReserve'|'operation'|'model'|'effort'|'requestPayload'|'requestBytes'|'retryOf'>;
 export type SelectionArtifactKind='rss-feed'|'rss-collection'|'selection-input'|'selection-proposals'|'selection-decisions'|'selector-request'|'selector-response'|'enrichment-request'|'enrichment-response'|'selection-enrichment'|'article-acquisition'|'corroboration-restart'|'openai-run-retry'|'interrupted-run-resume'|'release-copy-follow-up';
 type ArtifactSink=(kind:SelectionArtifactKind,value:unknown)=>Promise<void>;
-type OpenAiAttempt={signal?:AbortSignal;timeoutMs:number;retryOf?:string};
+type OpenAiAttempt={signal?:AbortSignal;timeoutMs:number;retryOf?:string;model?:string};
 export type OpenAiRetry=<T>(operation:string,attempt:OpenAiAttempt,send:(attempt:OpenAiAttempt)=>Promise<T>)=>Promise<T>;
 const scope=new AsyncLocalStorage<{sink:(event:ProviderObservation)=>Promise<void>;before?:(meta:ProviderMeta)=>Promise<void>|void;artifact?:ArtifactSink;openAiRetry?:OpenAiRetry}>();
 export function withProviderTelemetry<T>(sink:(event:ProviderObservation)=>Promise<void>,run:()=>Promise<T>,before?:(meta:ProviderMeta)=>Promise<void>|void,artifact?:ArtifactSink,openAiRetry?:OpenAiRetry){return scope.run({sink,before,artifact,openAiRetry},run);}
@@ -33,16 +33,16 @@ export async function observeProvider<T>(meta:ProviderMeta,run:()=>Promise<T>,us
 }
 
 /** Run the budget guard and journal once per actual OpenAI attempt. */
-export function observeOpenAi<T>(meta:ProviderMeta,options:OpenAiAttempt,run:(signal:AbortSignal)=>Promise<T>,usage?:(value:T)=>Partial<ProviderObservation>){
- const send=async({signal,timeoutMs,retryOf}:OpenAiAttempt)=>{
+export function observeOpenAi<T>(meta:ProviderMeta,options:OpenAiAttempt,run:(signal:AbortSignal,model:string)=>Promise<T>,usage?:(value:T)=>Partial<ProviderObservation>){
+ const send=async({signal,timeoutMs,retryOf,model=meta.model}:OpenAiAttempt)=>{
   signal?.throwIfAborted();
   if(!Number.isInteger(timeoutMs)||timeoutMs<1000||timeoutMs>300_000)throw Error('Provider timeout outside bounded range');
-  return observeProvider(retryOf?{...meta,retryOf}:meta,()=>{
+  return observeProvider({...meta,model,...(retryOf?{retryOf}:{})},()=>{
    signal?.throwIfAborted();
    const timeout=AbortSignal.timeout(timeoutMs);
-   return run(signal?AbortSignal.any([signal,timeout]):timeout);
+   return run(signal?AbortSignal.any([signal,timeout]):timeout,model);
   },usage);
  };
  const retry=scope.getStore()?.openAiRetry;
- return retry?retry(meta.operation,options,send):send(options);
+ return retry?retry(meta.operation,{...options,model:meta.model},send):send(options);
 }

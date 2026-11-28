@@ -12,12 +12,19 @@ export function editorialConsumptionLimits(env:Record<string,string|undefined>=p
 export class EditorialBudgetError extends Error {
  constructor(message:string,readonly code='editorial_budget_limit'){super(message);this.name='EditorialBudgetError';}
 }
-// Standard USD estimates, verified 4 November 2026; not invoice amounts.
+// Standard USD estimates, including 30-minute cache writes.
 // https://developers.openai.com/api/docs/models/gpt-5.4
 // https://developers.openai.com/api/docs/pricing
+function gpt6Rates(model:string){
+ if(/^gpt-6\.1-terra(?:-\d{4}-\d{2}-\d{2})?$/u.test(model))return {input:1,cached:.05,write:1.25,output:5};
+ if(/^gpt-6\.[12]-sol(?:-\d{4}-\d{2}-\d{2})?$/u.test(model))return {input:2,cached:.10,write:2.5,output:10};
+}
 export function editorialCostEstimate(model:string,input:number,cached:number,output:number,web=0,writes=0){
- const sol=/^gpt-6\.1-sol(?:-\d{4}-\d{2}-\d{2})?$/u.test(model);
- if(sol){const long=input>272000,read=Math.min(input,cached),write=Math.min(Math.max(0,input-read),writes);return ((input-read-write)*2+read*.1+write*2.5)*(long?2:1)/1e6+output*10*(long?1.5:1)/1e6+web*.01;}
+ const rates=gpt6Rates(model);
+ if(rates){
+  const long=input>272000,read=Math.min(input,cached),write=Math.min(Math.max(0,input-read),writes);
+  return ((input-read-write)*rates.input+read*rates.cached+write*rates.write)*(long?2:1)/1e6+output*rates.output*(long?1.5:1)/1e6+web*.01;
+ }
  const mini=/^gpt-5\.4-mini(?:-\d{4}-\d{2}-\d{2})?$/u.test(model),full=/^gpt-5\.4(?:-\d{4}-\d{2}-\d{2})?$/u.test(model);
  if(!mini&&!full)throw new EditorialBudgetError('Stima monetaria non disponibile per il modello configurato','editorial_cost_limit');
  const long=full&&input>272000;
@@ -92,8 +99,9 @@ export function editorialConsumptionGuard(records:RecordEntry[],limits:{requests
   const held=reserve(r);
   if(r.inputTokens===undefined&&!r.requestBytes||r.outputTokens===undefined&&r.maxOutputTokens===undefined)
    throw new EditorialBudgetError('Uso monetario sconosciuto senza metadati di prenotazione; nessun nuovo invio consentito','editorial_cost_limit');
-  return editorialCostEstimate(r.responseModel??r.model??'',r.inputTokens??held.input,r.cachedInputTokens??0,r.outputTokens??held.output,
-   r.webSearchCalls??(r.operation==='tg_web_evidence'?r.maxWebSearchCalls??4:0),r.cacheWriteTokens??(/^gpt-6\.1-sol(?:-|$)/u.test(r.responseModel??r.model??'')?Math.max(0,(r.inputTokens??held.input)-(r.cachedInputTokens??0)):0));
+  const model=r.responseModel??r.model??'',input=r.inputTokens??held.input,cached=r.cachedInputTokens??0;
+  return editorialCostEstimate(model,input,cached,r.outputTokens??held.output,
+   r.webSearchCalls??(r.operation==='tg_web_evidence'?r.maxWebSearchCalls??4:0),r.cacheWriteTokens??(gpt6Rates(model)?Math.max(0,input-cached):0));
  };
  if(authorization)for(const r of records.slice(authorizationIndex+1))if(r.kind==='provider'&&operations.has(r.operation??''))additionalUsd+=cost(r);
  for(const r of records)if(r.kind==='provider'&&operations.has(r.operation??'')&&(r.inputTokens===undefined||r.outputTokens===undefined)){
@@ -106,7 +114,8 @@ export function editorialConsumptionGuard(records:RecordEntry[],limits:{requests
  const before=(meta:Meta,siteReleaseCheck=false):void|Promise<void>=>{
   if(!operations.has(meta.operation))return;
   attention();const held=reserve(meta),pending=[...reservations.values()];
-  const usd=additionalUsdLimit===undefined?0:editorialCostEstimate(meta.model??'',held.input,0,held.output,meta.maxWebSearchCalls??(meta.operation==='tg_web_evidence'?4:0),/^gpt-6\.1-sol(?:-|$)/u.test(meta.model??'')?held.input:0);
+  const model=meta.model??'';
+  const usd=additionalUsdLimit===undefined?0:editorialCostEstimate(model,held.input,0,held.output,meta.maxWebSearchCalls??(meta.operation==='tg_web_evidence'?4:0),gpt6Rates(model)?held.input:0);
   const inputBound=input+uncertainInput,outputBound=output+uncertainOutput;
   const exceedsTokens=(reservedInput:number,reservedOutput:number)=>tokenLimitsEnforced&&(inputBound>=limits.inputTokens||outputBound>=limits.outputTokens||inputBound+reservedInput>limits.inputTokens||outputBound+reservedOutput>limits.outputTokens);
   const releaseRequest=siteReleaseCheck&&['tg_web_evidence','tg_freshness_audit','tg_final_video_review','tg_editorial_patch','tg_script_review_b','tg_research_corroboration'].includes(meta.operation);
