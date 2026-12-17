@@ -12,6 +12,14 @@ export const DAILY_OPEN_SCHEDULE_FROM='2026-11-15';
 export function dailySiteProduct(product:Pick<TgProduct,'productionStandard'|'publicationDriver'|'siteFirst'>){
  return product.productionStandard==='cdaily-v1'&&product.publicationDriver==='chatgpt-work'&&product.siteFirst===true;
 }
+export function sourceBasedDailyProduct(product:TgProduct){
+ return product.editorialMode==='source-based'&&product.edition==='it'&&product.automatic
+  &&product.productionMode==='full'&&product.textReviewMode!=='manual'&&!product.programme&&dailySiteProduct(product);
+}
+export function dailyScopedReviewEnabled(product:TgProduct,date:string){
+ return date>='2026-12-04'&&product.edition==='it'&&product.automatic&&dailySiteProduct(product)
+  &&product.textReviewMode!=='manual'&&product.productionMode!=='editorial';
+}
 /** The site releases checked media for the current edition as soon as it is ready. */
 export function dailyOpenSchedule(product:Pick<TgProduct,'productionStandard'|'publicationDriver'|'siteFirst'|'publishTime'>,date:string){
  return dailySiteProduct(product)&&(product.publishTime===undefined||date>=DAILY_OPEN_SCHEDULE_FROM);

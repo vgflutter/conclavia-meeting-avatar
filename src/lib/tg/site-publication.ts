@@ -18,11 +18,14 @@ const hex=/^[a-f0-9]{64}$/u;
 const sha=(value:string)=>createHash('sha256').update(value).digest('hex');
 const esc=(value:unknown)=>String(value).replace(/[&<>"']/gu,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 const mediaNames=['portrait.mp4','landscape.mp4','audio.mp3','captions.vtt'] as const;
+type SiteIndexEntry=Pick<PublicSiteEdition,'edition'|'date'|'title'|'description'|'url'|'releaseUrl'|'publicationKey'|'publishedAt'|'seconds'>&{kind:string;coversUrl?:string};
 export interface SiteRecording {
  mode:'recorded';completedAt:string;label:string;
  updates:{storyId:string;checkedAt:string;text:string;sourceUrls:string[]}[];
  checksAt:{facts:string;editorial:string;video:string};approvalAt:string;
 }
+type SourceBasedPublicReview={mode:'source-based';scope:'website';facts:false;editorial:false;video:false;technicalMedia:true;sourcesCollectedAt:string;
+ freshnessCheckedAt?:never;reference?:never;checkedAt?:never;latestCheck?:never};
 /** Explicit operator handoff of an existing edition, never a new live verdict.
  * Both positive checkpoints and the later negative audit remain immutable. */
 export interface RecordedSiteRequest {
@@ -75,7 +78,7 @@ export function recordedSiteContext(input:RecordedSiteRequest,current:TgJob,now:
 export function assertSiteReady(job:TgJob,history:TgPublishedEdition[],now:Date){
  if(!job.product.siteFirst||!job.product.automatic||job.product.productionMode==='editorial'||job.review?.scope!=='website'
   ||!['ready','publishing','published'].includes(job.state)||!job.script||!job.manifest||job.manifest.demo
-  ||!publicationAuditIsCurrent(job,now,history)||!approvalIsBound(job,{},now)
+  ||job.review.mode!=='source-based'&&!publicationAuditIsCurrent(job,now,history)||!approvalIsBound(job,{},now)
   ||localEditionDate(now,job.product.timezone)!==job.date)throw Error('Edizione non approvata per il sito');
  const slot=editionSlot(job.product,job.date);
  if(now.getTime()<Date.parse(slot.prepareAt)||slotHasClosed(slot,now))throw Error('Finestra sito scaduta');
@@ -95,17 +98,18 @@ export function publicSiteEdition(job:TgJob,publishedAt:string,recording?:SiteRe
  const stories=job.script.headlines?.map(h=>({title:h.title,summary:job.script!.cards?.find(c=>c.storyId===h.storyId)?.context??'',at:job.manifest!.cues.find(c=>c.storyId===h.storyId)?.start??0}))??[];
  const slot=editionSlot(job.product,job.date);
  const description=recording?recording.label+' '+job.script.description:job.script.description;
+ const sourceReview:SourceBasedPublicReview={mode:'source-based',scope:'website',facts:false,editorial:false,video:false,technicalMedia:true,sourcesCollectedAt:job.research.collectedAt};
  const record={schema:1,kind:'daily' as const,edition:job.edition,date:job.date,language:job.product.language,title:dailyEditorialQualityEnabled(job.product,job.date)?publicationCopy(job,'youtube').title:job.script.title,description,
   publicationKey:key,publishedAt,url:DAILY_SITE_ORIGIN+base,releaseUrl:DAILY_SITE_ORIGIN+releasePath+'release.json',seconds:job.manifest.seconds,
   distribution:{eligible:true,notBefore:job.publicationPlan!.scheduledAt,...(slot.closesAt?{notAfter:slot.closesAt}:{window:'open-ended' as const})},
-  review:{facts:true,editorial:true,video:true,mode:'ai',scope:'website',...(job.releaseFreshness?.status==='passed'?{freshnessCheckedAt:job.releaseFreshness.audit!.checkedAt}:{}),...(recording?{reference:'recorded-inputs',checkedAt:recording.checksAt,latestCheck:{at:recording.updates[0]?.checkedAt,current:!recording.updates.length,updatesDisclosed:true}}:{})},...(recording?{recording}:{}),media,stories,sources,
+  review:job.review.mode==='source-based'?sourceReview:{facts:true,editorial:true,video:true,mode:'ai' as const,scope:'website',...(job.releaseFreshness?.status==='passed'?{freshnessCheckedAt:job.releaseFreshness.audit!.checkedAt}:{}),...(recording?{reference:'recorded-inputs',checkedAt:recording.checksAt,latestCheck:{at:recording.updates[0]?.checkedAt,current:!recording.updates.length,updatesDisclosed:true}}:{})},...(recording?{recording}:{}),media,stories,sources,
   transcript:job.script.sentences.map(s=>s.text).join('\n\n'),socialPosts:Object.fromEntries(job.product.platforms.map(p=>{const copy=publicationCopy(job,p);return[p,recording?{...copy,description:[recording.label,copy.description,...recording.updates.map(u=>u.text)].join('\n\n')}:copy]}))};
  return {...record,sha256:sha(JSON.stringify(record))};
 }
 export type PublicSiteEdition=ReturnType<typeof publicSiteEdition>;
-export function publicEditionHtml(m:Pick<PublicSiteEdition,'language'|'title'|'description'|'date'|'url'|'releaseUrl'|'media'|'seconds'|'transcript'|'stories'|'sources'|'recording'>&{kind:'daily'|'demo'}){
+export function publicEditionHtml(m:Pick<PublicSiteEdition,'language'|'title'|'description'|'date'|'url'|'releaseUrl'|'media'|'seconds'|'transcript'|'stories'|'sources'|'recording'>&{kind:'daily'|'demo';review?:PublicSiteEdition['review']}){
  const it=m.language==='it',video=(name:string)=>esc(m.media[name].url),duration=`${Math.floor(m.seconds/60)}:${String(Math.floor(m.seconds%60)).padStart(2,'0')}`;
- const notice=m.recording?`<section id="aggiornamenti" aria-labelledby="edition-reference"><h2 id="edition-reference">${it?'Edizione registrata':'Recorded edition'}</h2><p>${esc(m.recording.label)}</p>${m.recording.updates.map(u=>`<p>${esc(u.text)} ${u.sourceUrls.map(url=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${it?'Fonte dell’aggiornamento':'Update source'}</a>`).join(' · ')}</p>`).join('')}</section>`:'';
+ const notice=m.recording?`<section id="aggiornamenti" aria-labelledby="edition-reference"><h2 id="edition-reference">${it?'Edizione registrata':'Recorded edition'}</h2><p>${esc(m.recording.label)}</p>${m.recording.updates.map(u=>`<p>${esc(u.text)} ${u.sourceUrls.map(url=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${it?'Fonte dell’aggiornamento':'Update source'}</a>`).join(' · ')}</p>`).join('')}</section>`:m.review?.mode==='source-based'?`<p class="source-note">${it?'Edizione generata dalle fonti raccolte al':'Edition generated from sources collected at'} ${esc(m.review.sourcesCollectedAt)}. ${it?'Fonti e copione sono riportati sotto; nessuna revisione AI indipendente successiva.':'Sources and transcript appear below; no subsequent independent AI review.'}</p>`:'';
  return `<!doctype html><html lang="${m.language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(m.title)} · CDaily</title><meta name="description" content="${esc(m.description)}"><link rel="canonical" href="${esc(m.url)}"><meta property="og:title" content="${esc(m.title)}"><meta property="og:description" content="${esc(m.description)}"><meta property="og:type" content="video.other"><link rel="alternate" type="application/json" href="${esc(m.releaseUrl)}"><link rel="stylesheet" href="/assets/daily-edition.css"><script src="/assets/daily-edition.js" defer></script></head><body><header><a href="/"><img src="/assets/daily-edition-logo.svg" alt="CDaily"></a><a href="${it?'/edizioni/':'/en/editions/'}">${it?'Tutte le edizioni':'All editions'} ↗</a></header><main><p class="eyebrow">${esc(m.date)} · ${m.kind==='daily'?(it?'ITALIA':'WORLD'):'DEMO'} · ${duration}</p><h1>${esc(m.title)}</h1><p class="intro">${esc(m.description)}</p>${notice}<nav class="formats" aria-label="${it?'Formato video':'Video format'}"><button data-format="portrait">${it?'Verticale':'Portrait'} · 9:16</button><button data-format="landscape">${it?'Orizzontale':'Landscape'} · 16:9</button></nav><video controls playsinline preload="metadata" data-portrait="${video('portrait.mp4')}" data-landscape="${video('landscape.mp4')}"><source media="(max-width:700px)" src="${video('portrait.mp4')}" type="video/mp4"><source src="${video('landscape.mp4')}" type="video/mp4"><track kind="captions" srclang="${m.language}" label="${it?'Italiano':'English'}" src="${video('captions.vtt')}"></video><p class="downloads"><a data-daily-media="portrait" href="${video('portrait.mp4')}">${it?'Video verticale':'Portrait video'} · 9:16</a> · <a data-daily-media="landscape" href="${video('landscape.mp4')}">${it?'Video orizzontale':'Landscape video'} · 16:9</a></p><nav class="chapters" aria-label="${it?'Scaletta':'Rundown'}">${m.stories.map(s=>`<button data-seek="${s.at}">${esc(s.title)}</button>`).join('')}</nav><section><h2>${it?'La scaletta':'The rundown'}</h2>${m.stories.map(s=>`<article><h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p></article>`).join('')}</section><section><h2>${it?'Da condividere':'Share this edition'}</h2><p>${esc(m.description)}</p></section>${m.sources.length?`<section><h2>${it?'Fonti':'Sources'}</h2><ul>${m.sources.map(s=>`<li><a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.publisher)} · ${esc(s.title)}</a></li>`).join('')}</ul></section>`:''}<section id="copione" aria-labelledby="copione-title"><h2 id="copione-title">${it?'Il copione integrale':'Full transcript'}</h2>${m.transcript.split('\n\n').map(t=>`<p>${esc(t)}</p>`).join('')}</section></main><footer>CDaily · by Conclavia. ${it?'Presentatore e voce AI.':'AI presenter and voice.'}</footer></body></html>\n`;
 }
 async function fileHash(file:string){const hash=createHash('sha256');let bytes=0;for await(const chunk of createReadStream(file)){hash.update(chunk);bytes+=chunk.length;}return{bytes,sha256:hash.digest('hex')};}
@@ -113,21 +117,33 @@ function siteReceipt(job:TgJob,data:PublicSiteEdition){return{url:data.url,relea
 /** Recover a real, committed website receipt after a DB/connection interruption.
  * Expiry blocks NEW publication, never recovery of an already public snapshot. */
 export async function reconcileSitePublication(job:TgJob,root:string,now=new Date()){
- if(!job.product.siteFirst||job.review?.scope!=='website'||!approvalIsBound(job,{},now))return undefined;
- let index:{schema:number;editions:{kind:string;publicationKey:string;edition:string;date:string}[]};
+ const sourceBased=job.review?.mode==='source-based',approved=Date.parse(job.approvedAt??'');
+ if(!job.product.siteFirst||job.review?.scope!=='website'||sourceBased&&(!Number.isFinite(approved)||approved>now.getTime())
+   ||!approvalIsBound(job,{},sourceBased?new Date(approved):now))return undefined;
+ let index:{schema:number;editions:SiteIndexEntry[]};
  try{index=JSON.parse(await readFile(path.join(root,'index.json'),'utf8'));}catch(error){if((error as NodeJS.ErrnoException).code==='ENOENT')return undefined;throw error;}
  if(index.schema!==1||!Array.isArray(index.editions))throw Error('Invalid committed site index');
  if(!index.editions.some(e=>e.kind==='daily'&&e.edition===job.edition&&e.date===job.date&&e.publicationKey===job.review!.bundleSha256))return undefined;
  const folder=path.join(root,siteEditionPath(job.edition,job.date).replace(/^\/edizioni\//u,''),job.review!.bundleSha256!);
  const data=JSON.parse(await readFile(path.join(folder,'release.json'),'utf8')) as PublicSiteEdition;
- if(!Number.isFinite(Date.parse(data.publishedAt))||Date.parse(data.publishedAt)>now.getTime())throw Error('Invalid published clock');
+ const published=Date.parse(data.publishedAt);
+ if(!Number.isFinite(published)||published>now.getTime()||sourceBased&&(published<approved||localEditionDate(new Date(published),job.product.timezone)!==job.date))throw Error('Invalid published clock');
  const expected=publicSiteEdition(job,data.publishedAt),{sha256,...body}=data;
  if(sha(JSON.stringify(body))!==sha256||expected.sha256!==sha256)throw Error('Published receipt differs from approved snapshot');
  for(const name of mediaNames){const actual=await fileHash(path.join(folder,name));if(actual.bytes!==expected.media[name].bytes||actual.sha256!==expected.media[name].sha256)throw Error('Committed website media altered');}
+ const latest=index.editions.find(e=>e.kind==='daily'&&e.edition===job.edition);
+ if(latest?.publicationKey===data.publicationKey)await writeLatestSiteIndex(root,latest);
  return siteReceipt(job,expected);
 }
 async function atomic(file:string,data:string){const temporary=file+'.'+randomUUID()+'.partial';await writeFile(temporary,data,{mode:0o644});await rename(temporary,file);}
-export async function addSiteIndex(root:string,edition:{kind:string;edition:string;date:string;title:string;description:string;url:string;releaseUrl:string;publicationKey:string;publishedAt:string;seconds:number;coversUrl?:string}){
+async function writeLatestSiteIndex(root:string,latest:SiteIndexEntry){
+ const dir=path.join(root,latest.edition),file=path.join(dir,'latest.json'),data=JSON.stringify({schema:1,...latest},null,2)+'\n';
+ const current=await readFile(file,'utf8').catch(error=>{if(error.code!=='ENOENT')throw error;});
+ if(current===data)return;
+ await mkdir(dir,{recursive:true,mode:0o755});
+ await atomic(file,data);
+}
+export async function addSiteIndex(root:string,edition:SiteIndexEntry){
  let index:{schema:number;editions:typeof edition[]}={schema:1,editions:[]};
  try{index=JSON.parse(await readFile(path.join(root,'index.json'),'utf8'));if(index.schema!==1||!Array.isArray(index.editions))throw Error('Invalid site index');}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
  const existing=index.editions.find(e=>e.kind===edition.kind&&e.edition===edition.edition&&e.date===edition.date&&e.publicationKey===edition.publicationKey);
@@ -137,7 +153,7 @@ export async function addSiteIndex(root:string,edition:{kind:string;edition:stri
  await atomic(path.join(root,'index.json'),JSON.stringify(index,null,2)+'\n');
  for(const editionId of ['it','world']){
   const latest=index.editions.find(e=>e.kind==='daily'&&e.edition===editionId);
-  if(latest){await mkdir(path.join(root,editionId),{recursive:true,mode:0o755});await atomic(path.join(root,editionId,'latest.json'),JSON.stringify({schema:1,...latest},null,2)+'\n');}
+  if(latest)await writeLatestSiteIndex(root,latest);
  }
 }
 /** The index is the commit marker. Only whitelisted, hash-checked public files

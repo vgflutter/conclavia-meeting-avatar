@@ -10,7 +10,7 @@ const ease = (value: number) => {
 
 /** Settle on a new support at measured thought boundaries, then hold it.
  * Keep the selected marks independent of render speed, cuts and viewport. */
-export function planDeskSupport(words: Word[], identity: string): SupportShift[] {
+export function planDeskSupport(words: Word[], identity: string, quiet = false): SupportShift[] {
   const plan: SupportShift[] = [];
   const places = [1, 1];
   for (let i = 1; i < words.length; i++) {
@@ -20,9 +20,9 @@ export function planDeskSupport(words: Word[], identity: string): SupportShift[]
     const elapsed = next.start - (previous?.start ?? words[0].start);
     const phraseEnd = /[.!?;…][»”')]*$/u.test(before.text);
     const clauseEnd = /[,.:][»”')]*$/u.test(before.text);
-    if (!(phraseEnd && elapsed >= 4.45)
-      && !(clauseEnd && elapsed >= 5.8 && gap >= .025)
-      && !(elapsed >= 8.4 && gap >= .105)) continue;
+    const shift = quiet ? (phraseEnd && elapsed >= 8.5 && gap >= .145) || (elapsed >= 12.8 && gap >= .18)
+      : (phraseEnd && elapsed >= 4.45) || (clauseEnd && elapsed >= 5.8 && gap >= .025) || (elapsed >= 8.4 && gap >= .105);
+    if (!shift) continue;
     const key = identity + ':' + next.start.toFixed(3);
     const side = previous && seed(key + ':side') < .76
       ? previous.side === -1 ? 1 : -1 : seed(key) < .5 ? -1 : 1;

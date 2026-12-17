@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TG_FEEDS,parseFeed,publicSourceUrl,balancedSourceLedger,independentGroup,collectFeeds,parseFeedDate} from '../../src/lib/tg/sources';
+import {TG_FEEDS,canonicalSources,eventSourceCatalog,parseFeed,publicSourceUrl,balancedSourceLedger,independentGroup,collectFeeds,parseFeedDate} from '../../src/lib/tg/sources';
 import {requireSourcePair} from '../../src/lib/tg/editorial';
 
 const now=new Date('2026-10-24T07:00:00Z');
 test('the expanded catalog admits dated official and editorial feeds in their edition',()=>{
- assert.equal(TG_FEEDS.length,38);assert.equal(new Set(TG_FEEDS.map(f=>f.id)).size,38);
+ assert.equal(TG_FEEDS.length,41);assert.equal(new Set(TG_FEEDS.map(f=>f.id)).size,41);
  for(const id of ['agi','sole24ore-it','istat','ecb','nasa','ansa-scienza','repubblica','tgcom24','open','governo']){
   const feed=TG_FEEDS.find(f=>f.id===id)!;assert.ok(feed);assert.ok(publicSourceUrl(feed.url));
   const url=new URL('/fixture-news',feed.url).href;
@@ -13,6 +13,29 @@ test('the expanded catalog admits dated official and editorial feeds in their ed
   assert.equal(parsed.length,1);assert.equal(parsed[0].independentGroup,feed.group);
  }
 });
+test('national press adds recent article links without displacing existing stories',()=>{
+ const item=(id:string,n:number)=>{
+  const feed=TG_FEEDS.find(f=>f.id===id)!;
+  const link='https://www.'+feed.group+'/synthetic-'+n;
+  const xml='<rss><channel><item><title>Notizia di prova '+n+'</title><link>'+link+'</link><pubDate>'+now.toUTCString()+'</pubDate></item></channel></rss>';
+  const [row]=parseFeed(xml,feed,now);
+  assert.equal(row.independentGroup,feed.group);return row;
+ };
+ const old=Array.from({length:12},(_,n)=>item('sole24ore-it',n));
+ const press=['corriere','lastampa','sole24ore-home'].map((id,i)=>item(id,100+i));
+ const catalog=(rows:typeof old)=>eventSourceCatalog(rows,now,240,+now-86400000).ledger.map(s=>s.id);
+ const base=catalog(old),all=catalog([...press,...old]);
+ assert.deepEqual(all.slice(0,base.length),base);
+ assert.deepEqual(new Set(all.slice(base.length)),new Set(press.map(s=>s.id)));
+ assert.deepEqual(new Set(catalog(press)),new Set(press.map(s=>s.id)));
+ // A newer copy on the homepage belongs to the original section's budget.
+ const newer={...old[0],publishedAt:new Date(+now+1000).toISOString(),feedId:'sole24ore-home'};
+ const {sources,sourceVariants}=canonicalSources([...old,newer,...press]);
+ const result=eventSourceCatalog(sources,now,240,+now-86400000,sourceVariants);
+ assert.deepEqual(new Set(result.ledger.slice(0,result.groupedPrefix).map(s=>s.id)),new Set(base));
+ assert.deepEqual(result.ledger.filter(s=>s.id===newer.id),[newer]);
+});
+
 test('section breadth does not turn one publisher into multiple independent origins',()=>{
  const make=(id:string,feedId:string,publisher:string,group:string)=>({id,feedId,publisher,independentGroup:group,url:'https://www.ansa.it/test-'+id,title:'Fixture',evidence:'Only synthetic evidence.',publishedAt:now.toISOString()});
  const rows=[...Array.from({length:30},(_,i)=>make('a'+i,'ansa-cronaca','ANSA','ansa')),make('science','ansa-scienza','ANSA','ansa'),make('other','rai','Rai News','rai')];
@@ -52,7 +75,7 @@ test('collection diagnostics distinguish unavailable, stale and usable feeds wit
   if(!['rai','istat'].includes(feed.id))return new Response('',{status:503});
   return new Response(`<rss><channel><item><title>Prova sintetica</title><link>${new URL('/synthetic',url).href}</link><description>Riscontro sintetico per test della raccolta.</description><pubDate>${feed.id==='rai'?now.toUTCString():'Mon, 01 Jan 2024 12:00:00 GMT'}</pubDate></item></channel></rss>`);
  });
- assert.equal(result.diagnostics.feeds.length,31);assert.equal(result.diagnostics.articles,1);assert.equal(result.diagnostics.within24Hours,1);
+ assert.equal(result.diagnostics.feeds.length,34);assert.equal(result.diagnostics.articles,1);assert.equal(result.diagnostics.within24Hours,1);
  assert.equal(result.diagnostics.feeds.find(f=>f.id==='rai')?.status,'ok');
  assert.equal(result.diagnostics.feeds.find(f=>f.id==='istat')?.status,'empty-or-stale');
  assert.equal(result.diagnostics.feeds.find(f=>f.id==='ansa')?.status,'unavailable');

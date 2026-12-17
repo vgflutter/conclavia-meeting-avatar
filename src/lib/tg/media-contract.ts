@@ -3,11 +3,15 @@ import {DAILY_OPENING_PAUSE_SECONDS} from './opening-pause';
 import type { TgJob, TgManifest, TgProduct } from './types';
 import {newsSeparatorsAreBound} from './news-separator-policy';
 
-export const naturalDailyClock = (product: TgProduct) => product.productionStandard === 'cdaily-v1';
+export const naturalDailyClock = (product: TgProduct) => product.productionStandard === 'cdaily-v1' || product.programme==='ma-quindi';
+export const validExplainerSeconds=(seconds:number)=>Number.isFinite(seconds)&&seconds>0&&seconds<=300;
 export const dailyRenderFps = (product: TgProduct) => naturalDailyClock(product) ? 50 : 25;
 /** The product keeps its editorial target. The measured master owns its clock. */
 export function validMasterClock(product: TgProduct, manifest?: TgManifest) {
-  if (!manifest || !Number.isFinite(manifest.seconds) || manifest.product.seconds !== (naturalDailyClock(product) ? product.seconds : manifest.seconds)) return false;
+  if (!manifest || !Number.isFinite(manifest.seconds) || manifest.seconds<=0 || manifest.product.seconds !== (naturalDailyClock(product) ? product.seconds : manifest.seconds)) return false;
+  if(product.programme==='ma-quindi')return manifest.product.programme===product.programme&&validExplainerSeconds(manifest.seconds)
+    &&!manifest.bookends&&manifest.fps===50&&manifest.speech?.provider==='elevenlabs'&&manifest.lipSync==='word-anchored-estimate'
+    &&manifest.cues.every(c=>c.alignment==='word');
   if (!naturalDailyClock(product)) return manifest.seconds === product.seconds;
   if(manifest.product.editorialProfile!==product.editorialProfile)return false;
   const firstNews=manifest.cues.findIndex(c=>c.storyId!=='intro'), introEnd=manifest.cues[firstNews-1]?.end, newsStart=manifest.cues[firstNews]?.start;

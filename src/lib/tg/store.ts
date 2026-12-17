@@ -13,9 +13,10 @@ import { TG_PRODUCTS, localEditionDate } from './config';
 import { editionSlot } from './schedule';
 import {exhaustedDailyRecovery,type DailyRecoveryRequest} from './technical-retry';
 import {emptyCoverageRecovery} from './coverage-recovery';
-import {archiveRejectedRelease,jobDirectory,writePrivateSelectionArtifact} from './artifacts';
+import {archiveRejectedRelease,archiveReleaseAssets,jobDirectory,writePrivateSelectionArtifact} from './artifacts';
 import {consumptionJournal,editorialConsumption,editorialConsumptionLimits} from './consumption';
-import {MAX_RELEASE_FRESHNESS_ATTEMPTS,releaseCopyCorrectionPlan} from './release-freshness';
+import {blockedReleaseStoryPlan,MAX_RELEASE_FRESHNESS_ATTEMPTS,releaseCopyCorrectionPlan} from './release-freshness';
+import {documentaryReleaseEnabled} from './freshness';
 import type { TgJob, TgProduct, TgState } from './types';
 export function serializeJob(record: unknown): TgJob {
   const raw = record as TgJob & { _id: {toString(): string}; createdAt: Date; updatedAt: Date };
@@ -41,19 +42,21 @@ export async function queueEdition(product: TgProduct, now = new Date(), date = 
   catch (error) { if ((error as {code?: number}).code === 11000) return TgRunModel.findOne({ edition: product.edition, date }).orFail(); throw error; }
 }
 export const ACTIVE_STATES = ['researching', 'writing', 'verifying', 'voicing', 'rendering', 'reviewing'];
+export const AUTOMATIC_DAILY_SITE_RUN={edition:'it','product.automatic':true,'product.productionStandard':'cdaily-v1','product.publicationDriver':'chatgpt-work','product.siteFirst':true} as const;
 export async function claimJob(now = new Date(), jobId?: string,options:{manualMediaRecovery?:boolean;siteMediaRecovery?:boolean;recovery?:DailyRecoveryRequest;recoverReleaseCopy?:'automatic'|'manual';releaseFollowUpPatch?:EditorialPatch}={}) {
   await connectToDatabase();
   const owner = randomUUID();
   if(options.recoverReleaseCopy&&jobId){
     const manual=options.recoverReleaseCopy==='manual';
     const patch=manual?options.releaseFollowUpPatch:undefined;
-    const available={_id:jobId,state:{$in:manual?['queued','blocked']:['queued']},
+    const available={_id:jobId,state:{$in:['queued','blocked']},
       'releaseFreshness.status':{$in:['unavailable','changed']},'releaseFreshness.copyCorrection.claimedAt':{$exists:!!patch},
       $and:[{$or:[{leaseUntil:{$exists:false}},{leaseUntil:{$lt:now}}]},{$or:[{publicationLeaseUntil:{$exists:false}},{publicationLeaseUntil:{$lt:now}}]}]};
     const record=await TgRunModel.findOne(available).lean();
     const job=record?serializeJob(record):undefined;
-    const receipt=job&&releaseCopyCorrectionPlan(job,now,manual,patch);
-    if(record&&job&&receipt?.copyCorrection){
+    const storyPlan=job&&!patch&&!options.recovery?blockedReleaseStoryPlan(job,now):undefined;
+    const receipt=storyPlan??(job&&releaseCopyCorrectionPlan(job,now,manual,patch));
+    if(record&&job&&receipt&&(receipt.copyCorrection||storyPlan)){
       if(await TgDeliveryModel.exists({jobId}))throw Error('Esiste un invio della versione precedente');
       const corrected=patch?applyEditorialPatch(job.script!,patch,job.product,job.research!,[patch.changes[0].target]):undefined;
       if(corrected)await writePrivateSelectionArtifact(jobId,'release-copy-follow-up',{before:job,patch});
@@ -64,7 +67,7 @@ export async function claimJob(now = new Date(), jobId?: string,options:{manualM
         if(receipt.status==='changed'?checked.length<1||checked.length>2:checked.length!==2)
           throw Error('Il diario non attesta le verifiche di rilascio su questo pacchetto');
       }
-      if(receipt.attempts>=MAX_RELEASE_FRESHNESS_ATTEMPTS&&!receipt.continuedBudgetCheck){
+      if(!documentaryReleaseEnabled(job.product,job.date)&&receipt.attempts>=MAX_RELEASE_FRESHNESS_ATTEMPTS&&!receipt.continuedBudgetCheck){
         const directory='.daily-agent/release-completion-'+jobId;
         const revisions=await readdir(directory).catch(error=>{if(error.code==='ENOENT')return [];throw error;});
         for(const revision of revisions.filter(name=>/^revision-\d+$/u.test(name))){
@@ -84,7 +87,8 @@ export async function claimJob(now = new Date(), jobId?: string,options:{manualM
         $inc:{attempts:1,revision:1,...(corrected?{editorialRepairs:1}:{})},
         $push:{events:{$each:[{at:now.toISOString(),stage:'verifying',
           detail:corrected?'Correzione assistita del passaggio '+patch!.changes[0].target+'. Conservato il rilievo originale. A/B obbligatori.':
-            'Correzione circoscritta al rilascio. Passaggi: '+receipt.copyCorrection.targets.join(', ')+'. Media precedenti archiviati.'}],$slice:-50}},
+            storyPlan?'Recupero circoscritto dei servizi dopo il riscontro di rilascio. Media precedenti archiviati.':
+            'Correzione circoscritta al rilascio. Passaggi: '+receipt.copyCorrection!.targets.join(', ')+'. Media precedenti archiviati.'}],$slice:-50}},
       },{returnDocument:'after'});
       return run?{run,owner}:undefined;
     }
@@ -166,7 +170,7 @@ export async function claimJob(now = new Date(), jobId?: string,options:{manualM
       if(run)return {run,owner};
     }
   }
-  const run = await TgRunModel.findOneAndUpdate({ ...(jobId ? {_id:jobId} : {}), state: { $in: ['queued', ...ACTIVE_STATES] }, $and:[{$or: [{ leaseUntil: { $exists: false } }, { leaseUntil: { $lt: now } }]},{$or:[{publicationLeaseUntil:{$exists:false}},{publicationLeaseUntil:{$lt:now}}]},{$or:[{nextProductionAttemptAt:{$exists:false}},{nextProductionAttemptAt:{$lte:now.toISOString()}}]}], $nor:[{state:'queued','releaseFreshness.copyCorrection.targets.0':{$exists:true},'releaseFreshness.copyCorrection.claimedAt':{$exists:false}}], attempts: { $lt: 3 } }, { $set: { leaseOwner: owner, leaseUntil: new Date(now.getTime() + 120000) }, $unset:{nextProductionAttemptAt:1}, $inc: { attempts: 1 } }, { sort: { createdAt: 1 }, returnDocument: 'after' });
+  const run = await TgRunModel.findOneAndUpdate({ ...(jobId ? {_id:jobId} : {}), state: { $in: ['queued', ...ACTIVE_STATES] }, $and:[{$or: [{ leaseUntil: { $exists: false } }, { leaseUntil: { $lt: now } }]},{$or:[{publicationLeaseUntil:{$exists:false}},{publicationLeaseUntil:{$lt:now}}]},{$or:[{nextProductionAttemptAt:{$exists:false}},{nextProductionAttemptAt:{$lte:now.toISOString()}}]}], $nor:[{state:'queued','releaseFreshness.copyCorrection.targets.0':{$exists:true},'releaseFreshness.copyCorrection.claimedAt':{$exists:false}},{state:'queued','mediaRecovery.status':'authorized'}], $or:[{attempts:{ $lt: 3 }},AUTOMATIC_DAILY_SITE_RUN] }, { $set: { leaseOwner: owner, leaseUntil: new Date(now.getTime() + 120000) }, $unset:{nextProductionAttemptAt:1}, $inc: { attempts: 1 } }, { sort: { createdAt: 1 }, returnDocument: 'after' });
   return run ? { run, owner } : undefined;
 }
 export async function checkpoint(id: string, owner: string, state: TgState, data: Partial<TgJob> = {}, detail: string = state) {
@@ -175,21 +179,31 @@ export async function checkpoint(id: string, owner: string, state: TgState, data
   if (!result.matchedCount) throw new Error('Lease TG persa');
 }
 export async function renewLease(id: string, owner: string) {
-  return (await TgRunModel.updateOne({ _id: id, leaseOwner: owner, leaseUntil: { $gt: new Date() } }, { $set: { leaseUntil: new Date(Date.now() + 120000) } })).matchedCount === 1;
+  return Boolean(await renewLeaseUntil(id,owner));
+}
+export async function renewLeaseUntil(id: string, owner: string) {
+  const now=new Date(),until=new Date(now.getTime()+120000);
+  const {matchedCount}=await TgRunModel.updateOne({ _id:id,leaseOwner:owner,leaseUntil:{$gt:now} },{$set:{leaseUntil:until}});
+  return matchedCount===1?until:undefined;
 }
 
 /** Same CAS/lease rules as the normal runner; never reset attempts or approvals. */
 export async function resumeEditorialJob(id:string,now=new Date(),options:{creditTopUpConfirmed?:boolean;schemaFixConfirmed?:boolean;budgetChangeConfirmed?:boolean;patch?:EditorialPatch}={}){
  await connectToDatabase();const record=await TgRunModel.findById(id).lean().orFail();
- const job=serializeJob(record);if(!canResumeEditorial(job,options,now))throw Error('Ripresa editoriale non ammessa: budget o stato');
+ const job=serializeJob(record);if(!canResumeEditorial(job,options,now))throw Error('Ripresa editoriale non ammessa per lo stato del job');
  if(options.patch&&(job.state!=='blocked'||!job.script||!job.research))throw Error('Patch assistita richiede copione bloccato e fonti conservate');
  // Validate a complete immutable copy before taking any write action. The same CAS consumes one repair.
  const corrected=options.patch?applyEditorialPatch(job.script!,options.patch,job.product,job.research!):undefined;
+ const replaceFinalMedia=corrected&&job.manifest&&job.finalReview;
+ if(replaceFinalMedia){
+  if(await TgDeliveryModel.exists({jobId:id}))throw Error('Esiste un invio della versione precedente');
+  await archiveReleaseAssets(id,replaceFinalMedia.inputSha256,job.assets,{before:job,patch:options.patch});
+ }
  const lastPhase=job.events.findLast(e=>ACTIVE_STATES.includes(e.stage))?.stage;
  const retainReports=!corrected&&['voicing','rendering','reviewing'].includes(lastPhase??'')&&auditIsBound({...job,issues:[]},now);
  const detail=job.state==='blocked'&&!job.script&&options.creditTopUpConfirmed?'Ripresa dopo ricarica: interruzione della raccolta per cutoff precedente; stessa edizione odierna già avviata, fonti e contatori conservati, approvazione manuale invariata':job.state==='failed'&&options.budgetChangeConfirmed?'Modifica del budget interno confermata: ripresa dello stesso copione con fonti, cronologia e contatori conservati; A/B obbligatori, nessuna approvazione implicita':job.state==='failed'&&options.schemaFixConfirmed?'Correzione dello schema tg_editorial_patch confermata: ripresa dello stesso job; errore tecnico, copione, fonti e contatori conservati; A/B obbligatori; nessuna approvazione implicita':job.state==='failed'?'Ricarica crediti confermata esplicitamente dall’utente: ripresa dello stesso job; errore tecnico, fonti e contatori conservati; nessuna approvazione implicita':'Ripresa editoriale standard: copione, fonti e contatori conservati; nessuna approvazione implicita';
  const patchDetail=corrected?`Patch assistita da operatore applicata e validata localmente; ${options.patch!.baseSha256} → ${scriptDigest(corrected)}; campi: ${options.patch!.changes.map(c=>c.target).join(', ')}; A/B da ripetere; nessuna approvazione implicita`:retainReports?'Ripresa tecnica dei media: copione invariato, A/B originali ancora validi, contatori conservati; nessuna approvazione di pubblicazione':detail;
- const changed=await TgRunModel.updateOne({_id:id,state:job.state,revision:job.revision,$and:[{$or:[{leaseUntil:{$exists:false}},{leaseUntil:{$lt:now}}]},{$or:[{publicationLeaseUntil:{$exists:false}},{publicationLeaseUntil:{$lt:now}}]}]},{$set:{state:'queued',nextProductionAttemptAt:now.toISOString(),...(corrected?{script:corrected,issues:[]}:retainReports?{issues:[]}: {})},...(job.state==='blocked'&&!retainReports?{$unset:{audit:1,scriptReview:1}}:{}),$inc:{revision:1,...(corrected?{editorialRepairs:1}:{})},$push:{events:{$each:[{at:now.toISOString(),stage:'queued',detail:patchDetail}],$slice:-50}}});
+ const changed=await TgRunModel.updateOne({_id:id,state:job.state,revision:job.revision,$and:[{$or:[{leaseUntil:{$exists:false}},{leaseUntil:{$lt:now}}]},{$or:[{publicationLeaseUntil:{$exists:false}},{publicationLeaseUntil:{$lt:now}}]}]},{$set:{state:'queued',nextProductionAttemptAt:now.toISOString(),...(corrected?{script:corrected,issues:[]}:retainReports?{issues:[]}: {}),...(replaceFinalMedia?{assets:[]}:{})},...(job.state==='blocked'&&!retainReports?{$unset:{audit:1,scriptReview:1,...(replaceFinalMedia?{manifest:1,finalReview:1,review:1,publicationPlan:1,'editorialRecovery.notice':1}:{})}}:{}),$inc:{revision:1,...(corrected?{editorialRepairs:1}:{})},$push:{events:{$each:[{at:now.toISOString(),stage:'queued',detail:patchDetail}],$slice:-50}}});
  if(changed.modifiedCount!==1)throw Error('Edizione cambiata o impegnata');
 }
 

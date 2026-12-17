@@ -2,11 +2,11 @@ import { createHash } from 'node:crypto';
 import { dailyCopyIssues, dailySummaryIssues, requireDailyCoverage, scriptDigest } from './editorial';
 import { localEditionDate } from './config';
 import { publicationCopy, TG_REVIEW_CHECKS } from './presentation';
-import { finalReviewIsBound } from './final-review-policy';
-import { freshnessIsCurrent } from './freshness';
-import { editionSlot,slotHasClosed } from './schedule';
+import { finalReviewIsBound,releaseVideoIsBound,finalTimelineIsValid } from './final-review-policy';
+import { documentaryReleaseEnabled,freshnessIsCurrent } from './freshness';
+import { dailyScopedReviewEnabled,editionSlot,slotHasClosed,sourceBasedDailyProduct } from './schedule';
 import {scriptReviewIsCurrent} from './script-review';
-import type { TgJob, TgPlatform, TgPublicationPlan, TgPublishedEdition, TgReview } from './types';
+import type { TgAudit,TgJob,TgPlatform,TgPublicationPlan,TgPublishedEdition,TgReview } from './types';
 import { masterSeconds, naturalDailyClock, validMasterClock } from './media-contract';
 import { dailyScriptDepthIssues } from './script-depth';
 import {DAILY_SITE_ORIGIN,siteEditionPath} from './site-contract';
@@ -17,13 +17,13 @@ function reviewDestinations(job:TgJob,plan:TgPublicationPlan,env:Record<string,s
 }
 
 export const AUDIT_MAX_AGE_MS = 6 * 3600000;
-export function factualAuditIsCurrent(job: TgJob, now = new Date()) {
+export function factualAuditIsCurrent(job: TgJob, now = new Date(),baseline?:TgAudit) {
   if (!job.research || !job.script) return false;
   if(dailyScriptDepthIssues(job.product,job.script).length)return false;
   try { requireDailyCoverage(job.product, job.research, job.script); }
   catch { return false; }
   const checked = Date.parse(job.audit?.checkedAt ?? '');
-  return Boolean(freshnessIsCurrent(job,now) && job.script && !dailyCopyIssues(job.script).length && !dailySummaryIssues(job.script).length && job.audit?.passed && !job.audit.issues.length && job.audit.scriptSha256 === scriptDigest(job.script)
+  return Boolean(freshnessIsCurrent(job,now,undefined,baseline) && job.script && !dailyCopyIssues(job.script,dailyScopedReviewEnabled(job.product,job.date)).length && !dailySummaryIssues(job.script).length && job.audit?.passed && !job.audit.issues.length && job.audit.scriptSha256 === scriptDigest(job.script)
     && Number.isFinite(checked) && checked <= now.getTime() + 60000 && now.getTime() - checked < AUDIT_MAX_AGE_MS);
 }
 export function auditIsCurrent(job:TgJob,now=new Date()){
@@ -33,7 +33,8 @@ export function auditIsCurrent(job:TgJob,now=new Date()){
 export function publicationAuditIsCurrent(job:TgJob,now=new Date(),history?:TgPublishedEdition[]){
  if(job.releaseFreshness?.scriptSha256=== (job.script&&scriptDigest(job.script))){
   const refreshed=releaseAuditCandidate(job);
-  return Boolean(refreshed&&auditIsBound({...job,issues:[]},now,history)&&factualAuditIsCurrent(refreshed,now)&&freshnessIsCurrent(refreshed,now,history));
+  const baseline=documentaryReleaseEnabled(job.product,job.date)?job.audit:undefined;
+  return Boolean(refreshed&&auditIsBound({...job,issues:[]},now,history)&&factualAuditIsCurrent(refreshed,now,baseline));
  }
  return auditIsCurrent(job,now)&&freshnessIsCurrent(job,now,history);
 }
@@ -67,7 +68,11 @@ export function approvalIsBound(job: TgJob, env: Record<string,string|undefined>
   if(job.manifest?.historicalRehearsal||job.manifest?.demo)return false;
   if(job.product.productionMode==='editorial')return false;
   if (!job.approvedAt || job.review?.decision !== 'approved' || !job.publicationPlan || !job.review.bundleSha256) return false;
-  if (job.review.mode === 'ai' ? !job.product.automatic || !finalReviewIsBound(job, now, Infinity) : !Object.keys(TG_REVIEW_CHECKS).every(key => job.review?.checks[key] === true)) return false;
+  if(job.review.mode==='source-based'){
+    if(!sourceBasedMediaIsBound(job,now)||job.review.checks.sources!==true||job.review.checks.mediaIntegrity!==true
+      ||Object.keys(job.review.checks).sort().join(',')!=='mediaIntegrity,sources'||job.approvedAt!==job.review.at||job.approvedAt!==job.publicationPlan.scheduledAt
+      ||!Number.isFinite(Date.parse(job.approvedAt))||Date.parse(job.approvedAt)>now.getTime()+60000)return false;
+  }else if(sourceBasedDailyProduct(job.product)||(job.review.mode === 'ai' ? !job.product.automatic || !finalReviewIsBound(job, now, Infinity) : !Object.keys(TG_REVIEW_CHECKS).every(key => job.review?.checks[key] === true)))return false;
   if(Boolean(job.product.siteFirst)!==(job.review.scope==='website')||job.product.siteFirst&&job.publicationPlan.platforms.length)return false;
   const destinations = reviewDestinations(job,job.publicationPlan,env);
   return Object.values(destinations).every(Boolean)
@@ -96,6 +101,33 @@ function requireMediaBundle(job: TgJob) {
     if (name.endsWith('.mp4') && (!Number.isFinite(a.duration) || Math.abs(a.duration! - masterSeconds(job)) > .1)) throw new Error('Durata video non verificata');
   }
 }
+/** Deterministic package integrity, never an independent factual/editorial verdict. */
+export function sourceBasedMediaIsBound(job:TgJob,now=new Date()){
+  if(!sourceBasedDailyProduct(job.product)||job.privateEditorial||job.manifest?.historicalRehearsal||job.manifest?.demo
+    ||!['rendering','reviewing','ready','publishing','published'].includes(job.state)||job.issues.length||!job.research||!job.script||!job.manifest
+    ||localEditionDate(now,job.product.timezone)!==job.date||JSON.stringify(job.manifest.product)!==JSON.stringify(job.product)||!finalTimelineIsValid(job))return false;
+  const collected=Date.parse(job.research.collectedAt),news=job.script.sentences.filter(s=>s.storyId!=='intro'&&s.storyId!=='outro');
+  if(!Number.isFinite(collected)||collected>now.getTime()+60000||!news.length||news.some(s=>!s.sourceIds.length||s.sourceIds.some(id=>{
+    const sources=job.research!.sources.filter(source=>source.id===id);if(sources.length!==1)return true;
+    try{const url=new URL(sources[0].url);return url.protocol!=='https:'||!!url.username||!!url.password;}catch{return true;}
+  })))return false;
+  const names=['landscape.mp4','portrait.mp4','audio.mp3','captions.vtt','manifest.json'],manifest=JSON.stringify(job.manifest);
+  if(job.assets.length!==names.length||names.some(name=>job.assets.filter(a=>a.name===name).length!==1)
+    ||job.assets.some(a=>!Number.isSafeInteger(a.bytes)||a.bytes<=0||a.bytes>1500000000||!/^[a-f\d]{64}$/u.test(a.sha256)
+      ||(a.name.endsWith('.mp4')||a.duration!==undefined)&&(!Number.isFinite(a.duration)||Math.abs(a.duration!-job.manifest!.seconds)>.1)))return false;
+  const asset=job.assets.find(a=>a.name==='manifest.json')!;
+  return asset.bytes===Buffer.byteLength(manifest)&&asset.sha256===createHash('sha256').update(manifest).digest('hex');
+}
+export function createSourceBasedApproval(job:TgJob,now=new Date()){
+  if(!sourceBasedMediaIsBound(job,now))throw Error('Pacchetto Daily basato sulle fonti non integro o non ammissibile');
+  const slot=editionSlot(job.product,job.date);
+  if(now.getTime()<Date.parse(slot.prepareAt)||slotHasClosed(slot,now))throw Error('Edizione fuori dalla finestra di produzione');
+  const publicationPlan:TgPublicationPlan={platforms:[],scheduledAt:now.toISOString()},destinations=reviewDestinations(job,publicationPlan,{});
+  const review:TgReview={mode:'source-based',scope:'website',decision:'approved',reviewer:'Daily · produzione basata sulle fonti',at:now.toISOString(),
+    note:'Copione prodotto dalle fonti raccolte; integrità tecnica verificata senza revisione AI indipendente.',checks:{sources:true,mediaIntegrity:true},destinations};
+  review.bundleSha256=publicationDigest(job,publicationPlan,destinations);
+  return {review,publicationPlan,approvedAt:now.toISOString()};
+}
 export function createEditorialApproval(job: TgJob, input: {reviewer?: unknown; note?: unknown; checks?: unknown; plan?: unknown}, now = new Date(), env: Record<string,string|undefined> = process.env) {
   if(job.privateEditorial)throw Error('Prova editoriale privata: approvazione media e pubblicazione vietate');
   if(job.product.automatic)throw new Error('Edizione autonoma: richiedi una nuova revisione AI, senza sostituirla con un’approvazione umana');
@@ -113,10 +145,11 @@ export function createEditorialApproval(job: TgJob, input: {reviewer?: unknown; 
   return {review,publicationPlan:plan,approvedAt:now.toISOString()};
 }
 /** Machine approval is a distinct provenance, never fabricated human checklist attestations. */
-export function createAiApproval(job: TgJob, now = new Date(), env: Record<string, string | undefined> = process.env) {
+export function createAiApproval(job: TgJob, now = new Date(), env: Record<string, string | undefined> = process.env,{reuseCheckedVideo=true}:{reuseCheckedVideo?:boolean}={}) {
+  if(sourceBasedDailyProduct(job.product))throw Error('Il Daily basato sulle fonti non richiede né attesta una revisione AI indipendente');
   if(job.privateEditorial)throw Error('Prova editoriale privata: approvazione media e pubblicazione vietate');
   if(!publicationAuditIsCurrent(job,now))throw new Error('Verifica di attualità al rilascio assente, scaduta, negativa o non corrispondente al copione');
-  if (!job.product.automatic || !finalReviewIsBound(job, now)) throw new Error('Revisione AI finale assente, scaduta o non corrispondente ai media');
+  if (!job.product.automatic || !(reuseCheckedVideo?releaseVideoIsBound(job,now):finalReviewIsBound(job,now))) throw new Error('Revisione AI finale assente, scaduta o non corrispondente ai media');
   requireMediaBundle(job);
   const slot = editionSlot(job.product, job.date), at = slot.scheduledAt?Math.max(Date.parse(slot.scheduledAt),now.getTime()):now.getTime();
   if (now.getTime() < Date.parse(slot.prepareAt) || slotHasClosed(slot,new Date(at))
@@ -135,7 +168,7 @@ export function createConfirmedAiApproval(job:TgJob,input:{confirmed?:unknown;re
   if(job.state!=='needs_review'||!job.product.siteFirst||!job.product.automatic||job.approvedAt||job.sitePublication)throw Error('Pacchetto non in attesa di conferma per il sito');
   if(input.confirmed!==true||typeof input.reviewer!=='string'||input.reviewer.trim().length<2||input.reviewer.length>80)throw Error('Indica il revisore e conferma di aver controllato entrambi i video');
   if(!job.script||input.scriptSha256!==scriptDigest(job.script)||!job.finalReview||input.finalReviewInputSha256!==job.finalReview.inputSha256)throw Error('Il pacchetto è cambiato: aggiorna la pagina prima di confermare');
-  const approval=createAiApproval(job,now,env);
+  const approval=createAiApproval(job,now,env,{reuseCheckedVideo:false});
   approval.review.note=`Conferma manuale di ${input.reviewer.trim()} sui due formati. Controllo finale AI: ${approval.review.note}`.slice(0,1000);
   return approval;
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test,type TestContext} from 'node:test';
-import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {createPrivateEditorialJob} from '../../src/lib/tg/private-editorial';
@@ -24,7 +24,7 @@ async function setup(t:TestContext){
  return root;
 }
 function fixture(){const j=editorialFixture(now);j.product={...j.product,productionTime:'06:45',publishTime:'08:15',textReviewMode:'manual',productionMode:'full'};j.assets=[];j.scriptReview=scriptReviewFixture(j.product,j.date,j.research!,j.script!,now);return j;}
-test('file-only private job keeps the production configuration, clock and limits; two simultaneous private invocations are rejected',async t=>{
+test('file-only private job preserves the configuration, clock and attempt counts and rejects a second invocation',async t=>{
  const root=await setup(t),p=fixture().product,original=JSON.stringify(p),session=await createPrivateEditorialJob(root,p,now);
  try{
   assert.deepEqual(session.job.product,p);assert.equal(JSON.stringify(p),original);assert.equal(session.job.date,'2026-10-28');
@@ -35,10 +35,34 @@ test('file-only private job keeps the production configuration, clock and limits
   await session.checkpoint('verifying',{editorialRepairs:2},'Fixture persistent counters');
   await session.checkpoint('queued',{nextProductionAttemptAt:now.toISOString()},'Fixture technical retry');
   assert.equal((await session.beginAttempt()).attempts,2);assert.equal((await session.readJob()).editorialRepairs,2);
-  await session.checkpoint('queued',{},'Third bounded attempt');assert.equal((await session.beginAttempt()).attempts,3);
-  await session.checkpoint('queued',{},'Exhausted');await assert.rejects(session.beginAttempt(),/Budget/);
+  await session.checkpoint('queued',{},'Third attempt');assert.equal((await session.beginAttempt()).attempts,3);
+  await session.checkpoint('queued',{},'Transient failure');assert.equal((await session.beginAttempt()).attempts,4);
   assert.deepEqual(EDITORIAL_CONSUMPTION_LIMITS,{requests:80,inputTokens:1600000,outputTokens:150000});
  }finally{await session.release();}
+});
+test('private correction after a legacy internal stop preserves the diary and invalidates old verdicts',async t=>{
+ const root=await setup(t),base=fixture(),session=await createPrivateEditorialJob(root,base.product,now);
+ const ledger='{"kind":"phase","operation":"B"}\n',journal=path.join(session.directory,'provider-calls.jsonl');
+ const patchDirectory=path.join(session.directory,'bozza-corretta'),patchFile=path.join(patchDirectory,'patch.json');
+ const before=base.script!.title,after=before+' · Italia';
+ let failed:TgJob;
+ try{
+  await session.beginAttempt();
+  await session.checkpoint('failed',{script:base.script,research:base.research,scriptReview:{...base.scriptReview!,passed:false},
+   technicalFailure:{kind:'permanent',retryable:false,code:'editorial_budget_limit',at:now.toISOString(),attempt:1}},'Legacy stop');
+  await writeFile(journal,ledger);
+  await mkdir(patchDirectory);
+  await writeFile(patchFile,JSON.stringify({baseSha256:scriptDigest(base.script!),changes:[{target:'title',before,after}]}));
+  failed=await session.readJob();
+ }finally{await session.release();}
+ const resumed=await createPrivateEditorialJob(root,base.product,now,failed.id,false,true);
+ try{
+  const next=await resumed.beginAttempt();
+  assert.equal(next.script!.title,after);assert.equal(next.attempts,2);
+  assert.equal(next.scriptReview,undefined);assert.equal(next.audit,undefined);assert.equal(next.textApproval,undefined);
+  assert.equal(await readFile(journal,'utf8'),ledger);
+  assert.deepEqual(JSON.parse(await readFile(path.join(resumed.directory,`session-before-resume-${failed.revision}.json`),'utf8')),failed);
+ }finally{await resumed.release();}
 });
 test('private persistence rejects media, approval, publication, altered identity and counters',async t=>{
  const root=await setup(t),session=await createPrivateEditorialJob(root,fixture().product,now);
@@ -47,6 +71,44 @@ test('private persistence rejects media, approval, publication, altered identity
   for(const data of [{attempts:0},{textApproval:{}},{approvedAt:now.toISOString()},{assets:[{name:'portrait.mp4'}]},{privateEditorial:{}},{publicationPlan:{}}])await assert.rejects(session.checkpoint('verifying',data as Partial<TgJob>,'Forbidden'),/non consentita/);
   const j=await session.readJob();j.product.productionTime='07:30';await writeFile(path.join(session.directory,'session.json'),JSON.stringify(j));await assert.rejects(session.readJob(),/alterato/);
  }finally{await session.release();}
+});
+test('only the pending factual check can resume from the same private budget stop',async t=>{
+ const root=await setup(t),base=fixture(),session=await createPrivateEditorialJob(root,base.product,now);
+ const journal=path.join(session.directory,'provider-calls.jsonl'),ledger='{"kind":"phase","operation":"B"}\n';
+ let failed:TgJob;
+ try{
+  await session.beginAttempt();
+  await session.checkpoint('failed',{script:base.script,research:base.research,scriptReview:base.scriptReview,issues:['Old token estimate'],
+   technicalFailure:{kind:'permanent',retryable:false,code:'editorial_budget_limit',at:now.toISOString(),attempt:1}},'Fixture budget stop');
+  await writeFile(journal,ledger);
+  failed=await session.readJob();
+ }finally{await session.release();}
+ const resumed=await createPrivateEditorialJob(root,base.product,now,failed.id);
+ try{
+  const next=await resumed.beginAttempt();
+  assert.equal(next.attempts,2);assert.deepEqual(next.script,failed.script);assert.deepEqual(next.scriptReview,failed.scriptReview);
+  assert.deepEqual(next.privateEditorial,failed.privateEditorial);assert.equal(next.technicalFailure,undefined);
+  assert.equal(await readFile(journal,'utf8'),ledger);
+  assert.deepEqual(JSON.parse(await readFile(path.join(resumed.directory,`session-before-resume-${failed.revision}.json`),'utf8')),failed);
+ }finally{await resumed.release();}
+ await assert.rejects(createPrivateEditorialJob(root,base.product,now,failed.id),/Ripresa consentita/);
+});
+test('a limited review can resume the original draft after narrative fallback without resetting its failed A',async t=>{
+ const root=await setup(t),base=fixture(),session=await createPrivateEditorialJob(root,base.product,now);
+ const audit={...base.audit!,passed:false,issues:['Rilevata una data da verificare']};
+ const narrativeRevision={version:1 as const,status:'fallback' as const,originalScript:base.script!,originalSha256:scriptDigest(base.script!)};
+ try{
+  await session.beginAttempt();
+  await session.checkpoint('blocked',{script:base.script,research:base.research,audit,narrativeRevision,issues:['Operazione tg_script_review_b non consentita in questa verifica limitata']},'Paused review');
+  await writeFile(path.join(session.directory,'provider-calls.jsonl'),'{"kind":"phase","operation":"A"}\n');
+ }finally{await session.release();}
+ await assert.rejects(createPrivateEditorialJob(root,base.product,now,session.job.id),/Ripresa consentita/);
+ const resumed=await createPrivateEditorialJob(root,base.product,now,session.job.id,true);
+ try{
+  const next=await resumed.beginAttempt();
+  assert.equal(next.attempts,2);assert.deepEqual(next.audit,audit);assert.deepEqual(next.narrativeRevision,narrativeRevision);
+  assert.equal(next.textApproval,undefined);assert.deepEqual(next.assets,[]);
+ }finally{await resumed.release();}
 });
 test('same production runner: a started same-day job and an explicit private copy can finish outside start hours without provider or media calls',async t=>{
  const root=await setup(t);t.mock.timers.enable({apis:['Date'],now:now.getTime()});
@@ -60,6 +122,7 @@ test('same production runner: a started same-day job and an explicit private cop
   const result=await session.readJob();assert.equal(result.state,'editorial_ready');assert.equal(result.textApproval,undefined);assert.equal(result.approvedAt,undefined);assert.deepEqual(result.assets,[]);
   assert.equal(result.audit!.scriptSha256,result.scriptReview!.scriptSha256);
   const report=JSON.parse(await readFile(path.join(session.directory,'editorial-consumption.json'),'utf8'));assert.equal(report.requests,0);assert.equal(report.manualApprovalPending,true);
+  assert.equal(report.budgetAccounting.requestLimitsEnforced,false);assert.equal(report.budgetAccounting.tokenLimitsEnforced,false);
   const ordinary=structuredClone(base);delete ordinary.privateEditorial;
   await runProductionJob(ordinary,[],{...runtime,readJob:async()=>ordinary,checkpoint:async(state,data)=>{Object.assign(ordinary,data,{state});}});
   assert.equal(ordinary.state,'editorial_ready','The configured start window does not abandon an already started same-day job');
@@ -96,12 +159,13 @@ for(const completedB of [false,true])test(`same production runner: technical quo
   assert.equal(result.audit,undefined);assert.equal(result.textApproval,undefined);assert.deepEqual(result.assets,[]);
   if(completedB){assert.equal(result.scriptReview!.passed,true);assert.equal(result.scriptReview!.scriptSha256,scriptDigest(base.script!));}else assert.equal(result.scriptReview,undefined);
   const report=JSON.parse(await readFile(path.join(session.directory,'editorial-consumption.json'),'utf8'));assert.equal(report.requests,requests);assert.equal(report.byOperation.tg_web_evidence.requests,base.research!.stories.length);assert.equal(report.webSearchCalls,base.research!.stories.length);
+  const selection=JSON.parse(await readFile(path.join(session.directory,'selection-report.json'),'utf8'));assert.equal(selection.state,'failed');assert.ok(Array.isArray(selection.editorialExclusions));
  }finally{await session.release();}
 });
-test('private runs keep their own permit while the ordinary calendar starts at 06:30',async()=>{
+test('private runs keep their own permit while the ordinary calendar starts at 06:00',async()=>{
  const raw=await readFile('config/tg/daily-agent.json','utf8'),plan=parseAgentSchedule(JSON.parse(raw));
- assert.equal(plan.product.productionTime,'06:30');assert.equal(plan.product.timezone,'Europe/Rome');
- const earlyStart=new Date('2026-11-21T05:30:00Z');
+ assert.equal(plan.product.productionTime,'06:00');assert.equal(plan.product.timezone,'Europe/Rome');
+ const earlyStart=new Date('2026-11-21T05:00:00Z');
  assert.equal(agentDecision(plan,earlyStart).due,true);
  const archivedPlan={...plan,product:{...plan.product,productionTime:'06:45',publishTime:'08:15'}};
  assert.equal(agentDecision(archivedPlan,now).reason,'closed');

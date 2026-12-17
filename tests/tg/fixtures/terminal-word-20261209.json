@@ -1,0 +1,123 @@
+{
+  "source": "2026-12-09 saved native/ASR anchors, final clause; times rebased by 120 seconds, PCM is synthetic in regression",
+  "text": "che il governo sta cercando le risorse.",
+  "seconds": 3.2,
+  "prefix": [
+    {
+      "text": "che",
+      "start": 0.6910000000000025,
+      "end": 0.7710000000000008
+    },
+    {
+      "text": "il",
+      "start": 0.811000000000007,
+      "end": 0.8509999999999991
+    },
+    {
+      "text": "governo",
+      "start": 0.8910000000000053,
+      "end": 1.331000000000003
+    },
+    {
+      "text": "sta",
+      "start": 1.4110000000000014,
+      "end": 1.570999999999998
+    },
+    {
+      "text": "cercando",
+      "start": 1.6110000000000042,
+      "end": 1.9710000000000036
+    },
+    {
+      "text": "le",
+      "start": 2.0109999999999957,
+      "end": 2.051000000000002
+    }
+  ],
+  "onset": {
+    "text": "risorse.",
+    "start": 2.1310000000000002
+  },
+  "full": {
+    "text": "che il governo sta cercando le risorse.",
+    "words": [
+      {
+        "word": "che",
+        "start": 0.55999755859375,
+        "end": 0.720001220703125
+      },
+      {
+        "word": "il",
+        "start": 0.720001220703125,
+        "end": 0.9000015258789062
+      },
+      {
+        "word": "governo",
+        "start": 0.9000015258789062,
+        "end": 1.220001220703125
+      },
+      {
+        "word": "sta",
+        "start": 1.220001220703125,
+        "end": 1.5
+      },
+      {
+        "word": "cercando",
+        "start": 1.5,
+        "end": 1.9000015258789062
+      },
+      {
+        "word": "le",
+        "start": 1.9000015258789062,
+        "end": 2.1800003051757812
+      },
+      {
+        "word": "risorse",
+        "start": 2.1800003051757812,
+        "end": 2.4800033569335938
+      }
+    ]
+  },
+  "narrow": {
+    "task": "transcribe",
+    "language": "italian",
+    "duration": 2.299999952316284,
+    "text": "Il Governo sta cercando le risorse.",
+    "words": [
+      {
+        "word": "Il",
+        "start": 0.0,
+        "end": 0.0
+      },
+      {
+        "word": "Governo",
+        "start": 0.0,
+        "end": 0.41999998688697815
+      },
+      {
+        "word": "sta",
+        "start": 0.41999998688697815,
+        "end": 0.6200000047683716
+      },
+      {
+        "word": "cercando",
+        "start": 0.6200000047683716,
+        "end": 1.0399999618530273
+      },
+      {
+        "word": "le",
+        "start": 1.0399999618530273,
+        "end": 1.2400000095367432
+      },
+      {
+        "word": "risorse",
+        "start": 1.2400000095367432,
+        "end": 1.600000023841858
+      }
+    ],
+    "usage": {
+      "type": "duration",
+      "seconds": 3
+    }
+  }
+}

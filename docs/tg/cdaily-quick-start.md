@@ -6,7 +6,7 @@
 
 # Daily — entrata rapida per il testo
 
-> **Configurazione operativa corrente.** Il Mac avvia il Daily alle **06:30 Europe/Rome**. Il sito pubblica l’edizione del giorno appena il pacchetto supera i controlli. La soglia tecnica di 80 richieste governa la produzione fino ai media. Il predefinito per le operazioni già assegnate a Mini è GPT-6.1 Terra. Per i controlli di rilascio vale la procedura del produttore Mac. [Produttore Mac e calendario](cdaily-mac-producer.md).
+> **Configurazione operativa corrente.** Il Mac avvia il Daily alle **06:30 Europe/Rome**. Il sito pubblica l’edizione del giorno appena il pacchetto supera i controlli. Per il Daily automatico i tentativi tecnici e le richieste sono contatori di telemetria. Il predefinito per le operazioni già assegnate a Mini è GPT-6.1 Terra. Per i controlli di rilascio vale la procedura del produttore Mac. [Produttore Mac e calendario](cdaily-mac-producer.md).
 
 > **14 novembre — ripresa dopo ricarica:** corretto il cutoff incoerente della
 > raccolta per un'edizione odierna già avviata. Prenotazioni nuove, scadenze private
@@ -206,7 +206,7 @@ Con `manual`, aprire la GUI privata `/podcast/tg/redazione`, scheda **Testi veri
 
 Ogni copione completo viene salvato nel job prima della validazione locale/A/B, esportato privatamente come `draft-script.json`, `draft-narration.txt` e `draft-status.json` e conservato anche per hash in `drafts/`. In Redazione, i job fermati restano nella scheda **Attenzione**; quelli in lavorazione o in attesa di un retry sono in **In preparazione**. Il pannello mostra la bozza aperta, i download e gli esiti/errore tecnico. La bozza non è un testo approvato e non abilita voce o pubblicazione.
 
-Il produttore Mac ritenta la singola chiamata OpenAI fallita per un errore temporaneo entro la finestra di 30 minuti. Per la specifica anomalia di corroborazione del 26 novembre reinvia lo stesso dossier ogni 30 secondi fino alla prima risposta utilizzabile, al massimo 100 invii. Le risposte JSON troncate di writer/A/B hanno un solo tentativo aggiuntivo della stessa richiesta, con un tetto output esplicito, soggetto alle stesse prenotazioni e al budget cumulativo. Quota esaurita, rifiuto o budget negato fermano gli invii. I singoli risultati A e il rapporto B completati sono riusabili con copia, fonti, dossier e configurazione corrispondenti. Le prove scadute richiedono aggiornamento. In caso di blocco il job conserva bozza e diagnostica per la redazione. [Guida Mac](cdaily-mac-producer.md#diagnostica-e-limiti-verificati)
+Il produttore Mac ritenta la stessa chiamata OpenAI in caso di errore temporaneo. Alla fine della finestra di retry rimette il job in coda dal checkpoint. Per l’anomalia della corroborazione ritenta con lo stesso dossier. I rapporti completati restano riusabili se copia, fonti, dossier e configurazione corrispondono. Quota esaurita, rifiuto e limiti monetari espliciti possono fermare gli invii. [Guida Mac](cdaily-mac-producer.md#diagnostica-e-limiti-verificati)
 
 Per un laboratorio **solo testo**, con chiamate AI esplicite ma media impossibili:
 
@@ -214,7 +214,7 @@ Per un laboratorio **solo testo**, con chiamate AI esplicite ma media impossibil
 npm run daily:editorial
 ```
 
-Per una **nuova prova privata del runner di produzione**, usare `npm run daily:test`. Il comando esegue A/B e recupero con lo stesso runner, applica i tetti della prova e conserva il risultato su file privati. Si ferma prima dei media. [Comando, isolamento e limiti](cdaily-private-editorial.md).
+Per una **nuova prova privata del runner di produzione**, usare `npm run daily:test`. Il comando esegue A/B e recupero con lo stesso runner, registra richieste, token e tentativi e conserva il risultato su file privati. Si ferma prima dei media. [Comando e isolamento](cdaily-private-editorial.md).
 
 Riprendere la sessione privata esistente. Correggere rilievi concreti e conservare errori/contatori; nessun reset o ripetizione alla ricerca di un sì. La copertura ha fino a tre giri di ricerca integrativa, salvati nel medesimo job; è distinta dalle riscritture e dagli errori tecnici. Il recupero del worker standard non ha una quota numerica di correzioni: usa i budget correnti di provider, token, costo e tempo, e si ferma se non progredisce. Il laboratorio storico non usa questo recupero e conserva il proprio limite esplicito. `productionMode: editorial` è un arresto tecnico distinto dal flag manuale.
 
@@ -264,7 +264,7 @@ Esperimento storico separato: `daily:shadow` legge solo archivi JSON locali e co
 
 Nessuna quota globale o per notizia nel profilo Italia: circa cinque minuti è l’obiettivo, 4–6 l’intervallo indicativo. Una puntata completa e verificata può essere più breve dopo esclusioni motivate; restano il pavimento tecnico di un minuto, il massimo inferiore a dieci minuti, A/B e OK manuale. Non aggiungere frasi per raggiungere una quota.
 
-Il worker esporta `editorial-consumption.json` e `.md` nel dossier privato anche in caso di arresto. Le esecuzioni ordinarie registrano i token effettivi, le riserve pendenti e le stime per le chiamate senza ricevuta. La soglia di 800.000 input segnala un avviso. La soglia tecnica di 80 invii governa la produzione fino ai media. Il controllo video e l’attualità possono completarsi oltre soglia. Il diario conta tutti gli invii e applica gli eventuali limiti monetari espliciti. [Produttore Mac](cdaily-mac-producer.md#diagnostica-e-limiti-verificati) · [Limiti delle prove private](cdaily-private-editorial.md).
+Il worker esporta `editorial-consumption.json` e `.md` nel dossier anche in caso di arresto. Il Daily automatico e `daily:test` registrano richieste, token, riserve e tentativi come telemetria. La soglia di 800.000 input genera un avviso. Il diario conserva anche gli eventuali vincoli di spesa espliciti. [Produttore Mac](cdaily-mac-producer.md#diagnostica-e-limiti-verificati) · [Prove private](cdaily-private-editorial.md).
 
 Prima di A/B: controlli locali su presenza della sintesi (100–150 parole indicative, flessibilità fino a circa 180, nessun minimo obbligatorio e nessun blocco per la sola lunghezza), titoli, schede e struttura. Difetti formali e rilievi locali già associati allo stesso hash vengono riuniti nella patch esistente. Una sintesi troppo lunga non diventa da sola un errore globale di copertura; omissioni, giudizi non attribuibili e veri problemi generali continuano a bloccare. A/B finali e conferma manuale restano obbligatori.
 

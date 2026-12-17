@@ -25,3 +25,19 @@ test('the Mac prepares manual editions without a renderer, waits, and resumes me
  assert.equal(macProductionStage({...job.product,textReviewMode:'ai'},undefined,now),'media');
  assert.equal(macProductionStage({...job.product,productionMode:'editorial',textReviewMode:'ai'},undefined,now),'editorial');
 });
+
+test('a matching source-based website receipt is terminal for the producer even when the social state remains ready',()=>{
+ const now=new Date('2026-12-13T06:00:00Z'),job=editorialFixture(now);
+ job.product={...job.product,edition:'it',siteFirst:true,productionMode:'full',textReviewMode:'ai',productionStandard:'cdaily-v1',automatic:true,publicationDriver:'chatgpt-work',editorialMode:'source-based'};
+ const key='a'.repeat(64);
+ job.review={...job.review!,bundleSha256:key};
+ for(const state of ['ready','publishing'] as const){
+  job.state=state;job.sitePublication=undefined;
+  assert.equal(macProductionStage(job.product,job,now),'upload');
+  job.sitePublication={url:'',releaseUrl:'',stories:[],publishedAt:now.toISOString(),bundleSha256:'b'.repeat(64)};
+  assert.equal(macProductionStage(job.product,job,now),'upload');
+  job.sitePublication.bundleSha256=key;
+  assert.equal(macProductionStage(job.product,job,now),'published');
+  assert.equal(macProductionStage(job.product,{...job,product:{...job.product,editorialMode:undefined}},now),'upload');
+ }
+});

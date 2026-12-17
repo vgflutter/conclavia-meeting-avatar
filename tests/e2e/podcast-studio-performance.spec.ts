@@ -7,7 +7,8 @@ import type { TalkRunMessageResponse, TalkRunResponse, TalkRunSentencePerformanc
 const origin = "http://127.0.0.1:3101";
 const talkId = "c".repeat(24), runId = "d".repeat(24);
 const sentences: TalkRunSentencePerformance[] = [
-  { text: "Quale scelta vorresti tenere nelle mani delle persone?", mood: "curiosity", intensity: .8, listenerMood: "attention", listenerIntensity: .4 },
+  { text: "Quale scelta vorresti tenere nelle mani delle persone?", mood: "curiosity", intensity: .8, listenerMood: "attention", listenerIntensity: .4,
+    intent: "question", nuance: "inquiring", listenerNuance: "reflective", gestureWord: "scelta" },
   { text: "Qui non concordo: il giudizio umano resta una responsabilità concreta.", mood: "disagreement", intensity: .85, listenerMood: "empathy", listenerIntensity: .55 },
 ];
 const guestText = "La mia esperienza è diversa: decido io quali compiti delegare.";
@@ -75,6 +76,8 @@ test("studio preserves the final sentence mood after actual PCM ends and a manua
   expect(calls.speech).toEqual([]);
   await play.click();
   await expect(stage).toHaveAttribute("data-podcast-cue", "1:0");
+  await expect(page.getByTestId("podcast-mood-readout").locator("[data-nuance=inquiring]")).toHaveText("Interesse");
+  await expect(page.getByTestId("podcast-mood-readout").locator("[data-listener-nuance=reflective]")).toHaveText("Riflessione");
   await expect(stage).toHaveAttribute("data-podcast-moods", "curiosity,attention");
   await expect(stage).toHaveAttribute("data-podcast-speaking", "true,false");
   await expect(stage).toHaveAttribute("data-podcast-cue", "1:1");
@@ -116,6 +119,7 @@ test("direct broadcast restores the saved scene, follows the spoken AI sentence 
     expect(calls.speech).toEqual([]);
     await studio.getByTestId("podcast-voice-play").click();
     await expect(stage).toHaveAttribute("data-podcast-cue", "1:0");
+    await expect(stage).toHaveAttribute("data-podcast-speaking", "true,false");
     await expect(stage).toHaveAttribute("data-podcast-focus", "host-1");
     await expect(stage).toHaveAttribute("data-podcast-moods", "curiosity,attention");
     await expect(output.getByText(sentences[0].text, { exact: true })).toBeVisible();
@@ -123,7 +127,9 @@ test("direct broadcast restores the saved scene, follows the spoken AI sentence 
     await expect(stage).toHaveAttribute("data-podcast-cue", "1:1");
     await expect(output.getByText(sentences[1].text, { exact: true })).toBeVisible();
     await studio.getByRole("link", { name: /Tutti i podcast/u }).click();
-    await expect(studio).toHaveURL(/\/podcast$/u);
+    // Next dev compiles the library on its first visit. Give only that route
+    // transition a navigation timeout, keeping all acting deadlines unchanged.
+    await expect(studio).toHaveURL(/\/podcast$/u, { timeout: 30_000 });
     await expect(stage).not.toHaveAttribute("data-podcast-cue");
     await expect(stage).toHaveAttribute("data-podcast-speaking", "false,false");
     expect(calls.speech).toEqual([1]);

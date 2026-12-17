@@ -8,7 +8,7 @@ const main = [
   ['/podcast/tg/presentazione', 'Presentazione'],
 ] as const;
 const lab = [
-  ['/podcast/tg/avatar', 'Rifinitura Alex'],
+  ['/podcast/tg/avatar', 'Rifinitura avatar'],
   ['/podcast/tg/performance', 'Prova di recitazione'],
   ['/podcast/tg/espressioni', 'Espressioni e transizioni'],
   ['/podcast/tg/proposte', 'Confronti di recitazione'],

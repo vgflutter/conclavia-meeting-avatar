@@ -60,8 +60,8 @@ export function portraitExpression(points: Point[]) {
 
   return (pose: RobotPose, glance: number, focus: number) => {
     const { face, acting, motion } = pose;
-    const gazeX = bounded(motion.gazeX * 110 + focus * 2.7 - glance * 2.8, 6.1);
-    const gazeY = bounded(motion.gazeY * 102 + acting.downcast * 17 + glance * 6, 5.2);
+    const gazeX = bounded(motion.gazeX * 118 + focus * 3.6 - glance * 2.8, 6.8);
+    const gazeY = bounded(motion.gazeY * 102 + acting.downcast * 17 + glance * 6, 5.4);
     const eyelids = [
       { blink: pose.blink, lower: face.lowerLidLeft },
       { blink: pose.trailingBlink ?? pose.blink, lower: face.lowerLidRight },
@@ -71,7 +71,8 @@ export function portraitExpression(points: Point[]) {
     const corners = [face.cornerLeft, face.cornerRight];
     const lip = corners.map(value => value - .06);
     const cheeks = cheek.map((value, side) => value * .86 + Math.max(0, lip[side]) * .46
-      + face.jawDrop * .025 + Math.max(0, acting.downcast) * .22);
+      + Math.max(0, acting.downcast) * .22);
+    const jaw = unit(face.jawDrop);
     const yaw = bounded(acting.yaw * 107, 7.0);
     const pitch = bounded(acting.pitch * 54, 2.9);
 
@@ -86,7 +87,8 @@ export function portraitExpression(points: Point[]) {
           dx += feature.iris * gazeX * eyelids[side] + outward * (cheekTravel * 3.2 + feature.corner * lip[side] * 5);
           dy += feature.iris * gazeY * eyelids[side] - feature.brow * brow[side] * 8
             - feature.forehead * (brow[side] * 3.8 + face.innerBrow * 4.2)
-            - cheekTravel * 12.5 - feature.corner * lip[side] * 17;
+            - cheekTravel * 12.5 - feature.corner * lip[side] * 17
+            + jaw * (feature.cheek * 2.6 + feature.corner * 1.3);
         }
         return [dx, dy];
       },

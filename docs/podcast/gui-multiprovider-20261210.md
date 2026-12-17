@@ -1,0 +1,53 @@
+# Podcast: GUI originale e interlocutori di provider diversi
+
+Il lavoro del 10 dicembre riprende `/podcast`, il suo editor e lo Studio. Il precedente video Bitcoin rimane un campione montato con tre personaggi dello stesso modello OpenAI; non dimostra un confronto fra tre provider e non viene rigenerato con il suo budget chiuso.
+
+## Configurazione della puntata
+
+Per i successivi controlli di mood, reazioni e interruzioni, e per la nuova prova privata tutta OpenAI, vedere [Mood e interruzioni del 10 dicembre](moods-interruptions-20261210.md).
+
+L’editor espone la scelta fra **due o tre interlocutori AI**. Il comando «Provider API degli interlocutori» assegna lo stesso servizio a tutti i personaggi attivi; ogni scheda conserva il selettore individuale per creare qualsiasi combinazione, anche con provider ripetuti. Sono quindi ammessi tre OpenAI, due Claude, due Gemini, OpenAI + Claude e OpenAI + Claude + Gemini. Impostare tutti sullo stesso provider aggiorna anche il modello predefinito della singola puntata, usato dalla regia. Non cambia la configurazione globale del Daily.
+
+Passando da tre a due si mette da parte il terzo personaggio soltanto nella memoria dell’editor; tornando a tre nella stessa apertura si recuperano identità, personalità, provider e voce. Il personaggio escluso non viene salvato con la puntata. Se nel frattempo cambia il servizio vocale, una voce incompatibile viene riselezionata dal catalogo condiviso. L’ospite umano resta disponibile nel formato con due AI; per passare a tre AI occorre prima deselezionarlo. Il player controlla i provider realmente assegnati agli interlocutori e all’eventuale moderatore, senza richiedere OpenAI quando il predefinito non è usato da nessuno.
+
+Il preset Bitcoin mantiene la scaletta documentata, ma gli obiettivi dei personaggi non impongono più un interlocutore per nome. La regia indica di adattare gli eventuali riferimenti della scaletta ai soli partecipanti presenti, senza inventare l’intervento di una voce esclusa.
+
+`/podcast/new?template=bitcoin` prepara Alex con `openai-default`, Lia con `claude-default` e Nico con `gemini-default`. L'editor mostra sempre il selettore del provider, la versione configurata e ciò che manca. Ogni interlocutore riceve il verbale comune e soltanto il proprio carattere, punto di vista e memoria privata. Il motore, la persistenza delle sessioni e le domande reciproche restano quelli già esistenti.
+
+Calmo, Serrato e Acceso aggiornano i parametri letti dal direttore: ritmo, pazienza, propensione alle interruzioni e tensione. Il testo editoriale del preset segue quelle impostazioni; non impone un'intensità in conflitto con il selettore. È disponibile anche il carattere Combattivo e incalzante. Obiezioni e concessioni devono rispondere alle battute effettive, senza imporre un accordo finale.
+
+I modelli attualmente dichiarati nel runtime locale sono OpenAI `gpt-5.4-mini`, Gemini `gemini-4-hydrogen` e Claude `claude-sonnet-5-5`. Il modello OpenAI condiviso con il Daily è conservato: nessun nuovo override globale. La chiave Anthropic va in `ANTHROPIC_API_KEY` nel file privato `.env.local`; l'utente ha scelto di aggiungerla personalmente. Il controllo pubblico riporta soltanto disponibilità della configurazione e nomi dei modelli, mai le credenziali. Un indicatore Configurato non è una verifica della salute del provider.
+
+ElevenLabs è una scelta esplicita nell'editor originale e nel preset Bitcoin, con le tre voci italiane già disponibili Alex 2, Roberta e Nico. Riusa il trasporto PCM, le parole native, il player e il labiale del Kit. Inworld e Kokoro restano selezionabili; nessuna sostituzione automatica di una voce o di un modello mancante.
+
+## Scena e programma
+
+Gli otto template del catalogo originale sono nel normale editor. Il Kit riceve lo stile effettivo e la composizione: dieci famiglie grafiche e quattro layout, senza ridurli alle tre precedenti direzioni del laboratorio. I tre avatar hanno identità distinte; camera ed espressione manuale includono il terzo interlocutore. Soltanto l'audio effettivamente in riproduzione può aprire la bocca di un personaggio.
+
+Applicare Intervista o Benessere a una puntata con tre AI non aggiunge uno spazio ospite che farebbe ricadere la scena nel vecchio renderer a due conduttori. Due AI con un ospite mantengono il loro comportamento. Tre AI insieme a un quarto ospite non sono il formato collaudato da questa modifica.
+
+La frase pubblica corrente può essere disegnata nel canvas dei tre AI, seguendo il clock del player. Il testo completo e le istruzioni private non vengono passati al motore grafico. Il motore condiviso resta riutilizzabile dal Daily, ma questa attività non cambia la sua identità né lo attiva nella produzione del notiziario. LiveAvatar non è stato riattivato: il confronto corrente usa il renderer illustrato effettivamente provato.
+
+`runPodcastConversation` riusa il ciclo automatico di generazione, anticipo di una risposta, voce e annullamento già esistente. Supporta due o tre AI, con massimo esplicito di 60 interventi, 20 minuti di parlato obiettivo e 20 minuti di tempo reale. La vecchia prova a due conserva i suoi limiti di otto interventi, due minuti stimati e quattro minuti reali. Nessun secondo pianificatore o nuova procedura di produzione.
+
+Lo Studio espone Avvia/Ferma conversazione. La ripresa conserva la sequenza ascoltata e il testo già salvato nella sessione. Non è una garanzia di riuso della sintesi: un audio anticipato ma non ascoltato prima di Stop può essere richiesto nuovamente alla ripresa. La presente modifica non introduce una cache vocale persistente.
+
+Registra scena e voci AI usa lo stesso mix WebAudio dell'ascolto e il canvas effettivo, in un unico MediaRecorder. Registra anche le attese reali; non attiva sintesi, microfono o acquisizione della voce di un ospite. Sono disponibili stop manuale e download, con limite di 20 minuti e 500 MB. Con i tre AI, i sottotitoli sono nel canvas; nel vecchio formato a due restano esterni al file. Il risultato è una cattura locale nel formato supportato dal browser, non il master MP4 deterministico del precedente episodio.
+
+## Prove e limiti della verifica reale
+
+Scelta due/tre e provider ripetuti: 93 test offline positivi (84 motore/sicurezza/player e 9 preset/configurazione/cast), typecheck, lint pertinente e build Meeting isolata `.next-build-podcast-cast-20261210` riusciti. Log build `.local/podcast-gui-final-20261210/cast-choice-build.log`; avviso non bloccante per la copia di un media Daily storico assente, senza modifiche a quei media. Chrome verificato anche tramite interazioni native: tre → due, due Claude, ritorno a tre con Nico/Gemini recuperato, tre OpenAI e ripristino del preset misto. Nessun salvataggio nel database reale o invio provider durante queste verifiche. Pagina attiva 3107 HTTP 200. L’ultima pulizia dei soli testi del preset è coperta dai test successivi alla build. Gemini resta predisposto e verificato offline: questi controlli non aggiungono una prova di dialogo reale multiprovider né riaprono i budget congelati descritti sotto.
+
+Le prove della GUI originale sono in `.local/podcast-poc/20261210/gui-original`: desktop e mobile, selezione indipendente dei provider, toni, voci, conservazione del cast e confronto dei template. Le interazioni grafiche non hanno salvato fixture nel database reale o chiamato provider. Nel Kit, `.local/studio-audit-20261210/styles/proof.json` registra 45 fotogrammi e quattro confronti che conservano esattamente i PNG del Salotto precedente quando non viene scelto uno stile esplicito.
+
+La cattura reale del browser è in `.local/podcast-studio-av/20261210/verification.json`: VP9 1920×1080 e Opus stereo a 48 kHz, tre sorgenti PCM sintetiche riconosciute in ordine con correlazioni 0,935 / 0,947 / 0,972. Verificati nessun quarto anticipo, zero provider o microfoni, tracce e AudioContext chiusi all'uscita, terzo avatar e sottotitolo incisi nel video. La prova usa API intercettate su un server separato con AI e voce disabilitate; non simula un collaudo dei provider reali.
+
+La stessa prova riproduce un trasferimento vocale ancora aperto: il secondo testo parte durante il primo audio, mentre la seconda richiesta vocale aspetta la fine del body precedente. Una sola HTTP vocale attiva e nessun 429; nessun retry o indebolimento del limiter. Il gate è nello stesso player, anche per la prova a due.
+
+Verifiche finali sul Kit `becdb1f71b849a48a43196a096d13647a799059aae6c7b279a225dcb020c1bff`: 303 test condivisi, 77 test engine/sicurezza/player podcast, 23 test preset/configurazione/adapter/registrazione e 31 test player/clock/protocollo positivi. `check:features`, `check:consumers`, typecheck e lint pertinenti positivi. Entrambe le build consumer sono passate in `.next-build-podcast-gui-final-20261210` con provider disabilitati; ciascun repository conserva il log e `build-proof.json` in `.local/podcast-gui-final-20261210`. Configurazioni generate ripristinate, server di fixture 3101 chiuso, anteprima 3107 e app esistente 3000 conservate.
+
+La prova tecnica reale separata è in `.local/podcast-multiprovider-20261210`. Budget congelato: tre richieste complessive, una per provider, 30.000 token input e 6.000 output, senza retry. Non riapre i budget dei video precedenti. Due richieste effettuate: OpenAI positivo con 2.604 input e 163 output; Gemini ha restituito HTTP 400 prima di produrre una battuta. Il vecchio adattatore usava `application/json` dove `generateContent` richiede l'enumerazione `TYPE_APPLICATION_JSON`. Campo corretto e protocollo verificato offline; nessun reinvio nella prova a budget congelato. Il consumo non dichiarato da quella risposta resta registrato come sconosciuto. Claude non è stato chiamato perché la credenziale non è ancora presente. Non dichiarare concluso un dialogo reale a tre provider sulla base dei soli mock.
+
+Riferimenti API verificati: [formato testo del protocollo Google](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Interaction#MimeType_1), [metadati di consumo di generateContent](https://aistudio.google.com/api-reference/generate-content). Il conteggio Gemini include i token di ragionamento oltre alle risposte visibili, conservandoli anche quando la risposta è incompleta.
+
+I test di regressione usano provider sintetici. Le fixture persistenti richiedono esplicitamente Mongo temporaneo su `127.0.0.1:27018`; cinque prove browser/API dell'avatar non sono eseguite in questa sessione perché quel server non è disponibile. Il database reale e l'app sulla porta 3000 non vengono usati come sostituti per quelle fixture.

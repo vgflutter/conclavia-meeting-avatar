@@ -12,7 +12,8 @@ import {scriptDigest} from '../../src/lib/tg/editorial';
 import {jobDirectory} from '../../src/lib/tg/artifacts';
 import {alex2Passages} from '../../src/lib/tg/alex2-speech';
 import {alignAlex2Pcm} from '../../src/lib/tg/alex2-alignment';
-import {DAILY_FIXED_OPENING,DAILY_FIXED_CLOSING,hasDailyFixedBookends} from '../../src/lib/tg/narrative-policy';
+import {dailyBookendCopy,hasDailyFixedBookends} from '../../src/lib/tg/narrative-policy';
+import {dailyBookendRevision} from '../../src/lib/tg/bookend-revision';
 import {elevenLabsSpeechPcm,ElevenLabsSpeechError} from '@conclavia/avatar-kit/speech/server';
 import type {SpeechWord} from '@conclavia/avatar-kit/speech';
 
@@ -31,7 +32,8 @@ async function main(){
   ...(websiteOnly?{manualMediaReview:false,websiteOnly:true}:{manualMediaReview:true})};
  if(!canAuthorizeMediaRecovery(job,preliminary))throw Error('Checkpoint not eligible for the one authorized recovery');
  const directory=jobDirectory(id),speech=path.join(directory,'.speech/alex2'),names=await readdir(speech);
- const groups=alex2Passages(hasDailyFixedBookends(job.script!.sentences)?job.script!.sentences.slice(DAILY_FIXED_OPENING.length,-DAILY_FIXED_CLOSING.length):job.script!.sentences);
+ const revision=job.manifest?.bookends?.revision??dailyBookendRevision(job.date,job.product),{opening,closing}=dailyBookendCopy(revision);
+ const groups=alex2Passages(hasDailyFixedBookends(job.script!.sentences,revision)?job.script!.sentences.slice(opening.length,-closing.length):job.script!.sentences);
  const evidence=[];
  const network=globalThis.fetch;globalThis.fetch=async()=>{throw Error('Network forbidden during offline recovery');};
  try{

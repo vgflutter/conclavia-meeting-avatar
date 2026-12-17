@@ -75,3 +75,15 @@ next-env.d.ts
 /.next*/
 __pycache__/
 *.py[cod]
+
+# Two private studio trials, their scripts and local production notes stay on this Mac.
+/public/podcast/pilot-bitcoin/
+/public/podcast/episodes/bitcoin-01-20261210/
+/src/lib/podcast/pilot-lines.ts
+/docs/podcast/bitcoin-episode-01-20261210.md
+/docs/podcast/bitcoin-first-episode.md
+/docs/podcast/bitcoin-research-models-20261211.md
+
+# Archived experimental identity. Restore only from the private operator backup.
+/assets/tg/daily-bookends-ambra-v1/
+/config/tg/daily-bookends-ambra-v1.json

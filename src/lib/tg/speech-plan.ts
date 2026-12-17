@@ -3,6 +3,9 @@ import type {ElevenLabsAudioTag} from '@conclavia/avatar-kit/speech/server';
 
 /** Existing bounded Alex 2 take size, not an editorial sentence-length target. */
 export const ALEX2_PASSAGE_CHARACTERS=2400;
+export const PCM_TERMINAL_FROM='2026-12-16';
+export const PCM_TERMINAL_SOURCE='elevenlabs-native-characters+pcm-end';
+export type Alex2TimingSource='elevenlabs-native-characters'|'whisper-1-verified-anchors'|'elevenlabs-native-characters+whisper-1-verified-anchors'|'elevenlabs-native-characters+local-whisper-verified-tail'|typeof PCM_TERMINAL_SOURCE;
 
 export const DAILY_VOICE_TONES={engaged:'engaged, conversational',warm:'warm, conversational',serious:'serious, gentle',thoughtful:'thoughtful, composed',firm:'firm, composed',curious:'curious, conversational',light:'light, restrained'} as const;
 export const DAILY_VOICE_PACES={flowing:'a touch faster, connected',measured:'slightly slower, clear diction',brisk:'slightly faster, connected speech'} as const;
@@ -50,7 +53,7 @@ export function alex2AudioTags(sentences:TgSentence[],paces:Readonly<Record<TgVo
 
 /** Daily's casting/direction policy. Transport and synthesis remain in the kit. */
 export function tgSpeechPlan(product:TgProduct):TgSpeechPlan {
-  if(product.productionStandard==='cdaily-v1') return {provider:'elevenlabs',model:'eleven_v4',speakingRate:1,direction:'alex2-connected-v1',voices:['Alex 2 - daily']};
+  if(product.productionStandard==='cdaily-v1'||product.programme==='ma-quindi') return {provider:'elevenlabs',model:'eleven_v4',speakingRate:1,direction:'alex2-connected-v1',voices:['Alex 2 - daily']};
   return {provider:'inworld',model:'inworld-tts-2',speakingRate:1.08,direction:'daily-brisk-v3',
     voices:(product.language==='it'?['Gianni','Orietta']:['Dennis','Olivia']).slice(0,product.presenters)};
 }

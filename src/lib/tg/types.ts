@@ -1,4 +1,4 @@
-import type { GestureIntent, PerformanceChoreography } from '@conclavia/avatar-kit/performance';
+import type { GestureIntent, PerformanceChoreography, PerformanceNuance } from '@conclavia/avatar-kit/performance';
 import type { PodcastEmotion } from '@conclavia/avatar-kit/types/podcast';
 import type { DailyBookendRevision } from './bookend-revision';
 export type TgEdition = 'it' | 'world';
@@ -6,6 +6,7 @@ export type TgPlatform = 'youtube' | 'instagram' | 'tiktok' | 'spotify';
 export type TgState = 'queued' | 'researching' | 'writing' | 'verifying' | 'editorial_ready' | 'voicing' | 'rendering' | 'reviewing' | 'needs_review' | 'ready' | 'publishing' | 'published' | 'blocked' | 'failed' | 'cancelled';
 export interface TgProduct {
   edition: TgEdition; name: string; language: 'it' | 'en'; seconds: number; presenters: 1 | 2;
+  programme?: 'ma-quindi';
   /** Omitted on legacy snapshots: prepare 45 minutes before publication. */
   productionStandard?: 'cdaily-v1';
   /** Versioned editorial coverage/clock; absent on frozen legacy editions. */
@@ -14,6 +15,8 @@ export interface TgProduct {
   productionMode?: 'editorial' | 'full';
   /** Additional user confirmation AFTER AI A/B; omitted/ai continues automatically. */
   textReviewMode?: 'manual' | 'ai';
+  /** Automatic website edition written directly from the collected sources. */
+  editorialMode?: 'source-based';
   productionTime?: string;
   publicationDriver?: 'worker' | 'chatgpt-work';
   /** Publish approved media to the public site; Work consumes that release. */
@@ -41,8 +44,13 @@ export interface TgResearch { dossier?:import('./evidence-cache').TgEvidenceStor
  reservePool?:{story:TgStory;sources:TgSource[];check:import('./selection-review').SourceEditorCheck;checkedAt:string;context?:{storyId:string;brief:string;sourceUrls:string[]}}[] }
 /** Explicit synthesis direction, independent of the face/body emotion. Optional only on archived scores and fixed bookends. */
 export interface TgVoiceDirection { tone:'engaged'|'warm'|'serious'|'thoughtful'|'firm'|'curious'|'light';pace:'flowing'|'measured'|'brisk' }
-export interface TgSentence { voice?:TgVoiceDirection;intent?:GestureIntent;gestureWord?:string;text: string; mood: PodcastEmotion; intensity: number; speaker: 0 | 1; storyId: string; sourceIds: string[] }
-export interface TgScript { cards?:{storyId:string;context:string;change:string}[]; headlines?: {storyId:string;title:string}[]; title: string; description: string; sentences: TgSentence[] }
+export interface TgSentence { voice?:TgVoiceDirection;intent?:GestureIntent;gestureWord?:string;nuance?:PerformanceNuance;itemCount?:2|3;text: string; mood: PodcastEmotion; intensity: number; speaker: 0 | 1; storyId: string; sourceIds: string[] }
+export interface TgScript {
+ shortStoryIds?:string[];
+ cards?:{storyId:string;context:string;change:string}[];
+ headlines?: {storyId:string;title:string}[];
+ title: string; description: string; sentences: TgSentence[];
+}
 export interface TgNarrativeRevision {
  version:1;status:'ready'|'attempted'|'applied'|'fallback';originalSha256:string;originalScript:TgScript;
  attemptedAt?:string;outputSha256?:string;issue?:string;
@@ -59,7 +67,7 @@ export interface TgManifest { version: 1; product: TgProduct; date: string; seco
   bookends?:{revision:DailyBookendRevision;openingSeconds:number;closingStart:number;stingStarts:number[];newsSeparators?:TgNewsSeparators};
   historicalRehearsal?:import('./historical-rehearsal').HistoricalMediaReceipt;
   fps?:25|50; voiceConfigSha256?:string; lipSync?:'word-anchored-estimate'; openingPause?:{atSeconds:number;addedSeconds:number;wordGapSeconds:number;quietRms:number;fadeSeconds:number} }
-export interface TgAuditCheck { key: string; status: 'supported' | 'unsupported' | 'unverifiable'; evidence: string; sourceUrls: string[] }
+export interface TgAuditCheck { key: string; status: 'supported' | 'unsupported' | 'unverifiable'; evidence: string; sourceUrls: string[]; removeUnprovenDate?:string }
 export interface TgPublishedEdition {
   id:string; edition:TgEdition; date:string; publishedAt:string;
   stories:{key:string;headline:string;claims:string[];development?:string}[];
@@ -68,7 +76,7 @@ export interface TgFreshnessCheck {
   storyId:string;status:'new'|'update'|'duplicate'|'stale'|'unverifiable';development:string;eventDate:string;evidence:string;
   sourceIds:string[];webUrls:string[];previousStoryKeys:string[];
   /** Additive detail on new reports; historical reports remain readable. */
-  latest?:{status:'current'|'superseded'|'unverifiable';evidence:string;webUrls:string[];supersededText:string;replacementText:string};
+  latest?:{status:'current'|'documented'|'superseded'|'unverifiable';evidence:string;webUrls:string[];supersededText:string;replacementText:string};
 }
 export interface TgFreshnessReview {
   version:1;checkedAt:string;researchSha256:string;scriptSha256:string;historySha256:string;windowStart:string;
@@ -94,7 +102,7 @@ export interface TgAsset { name: 'landscape.mp4' | 'portrait.mp4' | 'audio.mp3' 
 export interface TgPublicationPlan { platforms: TgPlatform[]; scheduledAt: string }
 export interface TgReview {
   decision: 'approved' | 'changes_requested' | 'withdrawn'; reviewer: string; at: string; note: string;
-  checks: Record<string, boolean>; bundleSha256?: string; destinations?: Partial<Record<TgPlatform | 'website', string>>; mode?: 'human' | 'ai'; scope?: 'website';
+  checks: Record<string, boolean>; bundleSha256?: string; destinations?: Partial<Record<TgPlatform | 'website', string>>; mode?: 'human' | 'ai' | 'source-based'; scope?: 'website';
 }
 export interface TgMediaCheck {
   format: 'landscape' | 'portrait'; width: number; height: number; seconds: number;
@@ -114,6 +122,8 @@ export interface TgFinalReview {
   issues: string[]; summary: string; media: TgMediaCheck[];
   samples: { format: 'landscape' | 'portrait'; at: number }[];
   captions?:TgCaptionEvidence;
+  captionReview?:'measured-vtt';
+  publicationReview?:'checked-copy';
   assessments?:Record<'visual'|'headlines'|'captions'|'emotion'|'publication',TgFinalAssessment>;
 }
 export interface TgJob {

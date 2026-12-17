@@ -1,4 +1,16 @@
 import type { PodcastEmotion } from "@conclavia/avatar-kit/types/podcast";
+import type { PerformanceNuance } from "@conclavia/avatar-kit/performance";
+
+const nuanceLabels:Record<PerformanceNuance,[string,string]>={
+ focused:['Concentrazione','Focus'],inquiring:['Interesse','Interest'],
+ concerned:['Preoccupazione','Concern'],composed:['Calma','Composure'],
+ firm:['Fermezza','Resolve'],reflective:['Riflessione','Reflection'],
+ warm:['Calore','Warmth'],hopeful:['Speranza','Hope'],
+};
+
+export function podcastNuanceLabel(value:PerformanceNuance|undefined,copy:(italian:string,english:string)=>string){
+ return value?copy(...nuanceLabels[value]):undefined;
+}
 
 export const PODCAST_MOOD_OPTIONS = [
   { id: "attention", label: { it: "Attenzione", en: "Attention" }, color: "#71816a", note: { it: "Presenza calma e sguardo stabile", en: "Calm presence and steady gaze" } },

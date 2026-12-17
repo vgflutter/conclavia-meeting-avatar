@@ -1,6 +1,8 @@
 import {punctuateSpeechWordAnchors,type SpeechWord} from '@conclavia/avatar-kit/speech';
 import type {TgManifest} from './types';
 import type {dailyRenderSequence} from './daily-render-sequence';
+import {COPPER_DAILY_BOOKENDS} from './bookend-revision';
+import {usesBriefDaily} from './source-based-brief';
 
 export const DAILY_RENDER_PROFILE='cdaily-combined-adaptive-v1';
 
@@ -14,5 +16,11 @@ export function dailyProductionRenderOptions(manifest:TgManifest,timing:unknown)
  }
  // Validate identity, without changing, resampling or estimating any timing.
  punctuateSpeechWordAnchors(manifest.cues.map(c=>c.text),words);
- return {direction:'adaptive',performance:'conversational',words};
+ const broadcast=manifest.date>='2026-12-12'&&manifest.product.edition==='it'&&manifest.product.productionStandard==='cdaily-v1'&&manifest.product.programme!=='ma-quindi';
+ // Select by edition, including delayed retries. Keep older masters and
+ // other presenters on the direction paired with their recorded bookends.
+ const phrased=manifest.date>='2026-12-17'&&usesBriefDaily(manifest.product,manifest.date)
+  &&manifest.bookends?.revision===COPPER_DAILY_BOOKENDS;
+ return {direction:'adaptive',performance:'conversational',words,
+  ...(broadcast?{presentation:'broadcast' as const}:{}),...(phrased?{motion:'phrased' as const}:{})};
 }

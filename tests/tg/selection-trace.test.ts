@@ -80,7 +80,7 @@ test('RSS to unselected event is reconstructible from private artifacts, includi
  assert.ok(!(await readdir(path.join(jobDirectory(trace.id),'selection-trace'))).some(f=>f.endsWith('.partial')));
 });
 
-test('real archived proposals and local rejections survive unchanged; exact request and response are retained',async t=>{
+test('the archived it12 rejection is reproducible as history, while valid citations now keep the proposal in the pool',async t=>{
  const f=await fixture(),snapshot=f.snapshots[2],at=new Date(snapshot.at),product={...f.job.product,editorialProfile:'italia-events-v3' as const},trace=await setup(t);
  const catalog=eventSourceCatalog(snapshot.ledger,at),handle=(id:string)=>{
   const original=snapshot.ledger.find(s=>s.id===id)!;
@@ -92,7 +92,15 @@ test('real archived proposals and local rejections survive unchanged; exact requ
   request=JSON.parse(String(init?.body));return Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(proposals)}]}]});
  });
  const result=await withProviderTelemetry(async()=>{},()=>researchEdition(product,at,'[]',new AbortController().signal,undefined,{allowPartial:true,feeds:{sources:snapshot.ledger,warnings:[],diagnostics:{collectedAt:at.toISOString(),articles:snapshot.ledger.length,origins:21,within24Hours:snapshot.ledger.length,feeds:[]}}}),undefined,trace.save);
- assert.deepEqual(result.selectionReport!.validationRejections,f.job.research.selectionReport!.validationRejections);
+ // The second anchor in this archived pair was a preference, never a fact citation.
+ assert.deepEqual(f.job.research.selectionReport!.validationRejections!.map(r=>r.candidateId),['it12']);
+ const original=snapshot.selection.stories.find(s=>s.id==='it12')!;
+ const restored=result.stories.find(s=>s.id==='it12')!;
+ assert.deepEqual(result.selectionReport!.validationRejections,[]);
+ assert.equal(restored.headline,original.headline);
+ assert.deepEqual(restored.sourceIds,[original.sourcePair.first]);
+ assert.ok(restored.facts.every(f=>f.sourceIds.every(id=>id===original.sourcePair.first)));
+ assert.ok(!restored.sourceIds.includes(original.sourcePair.second));
  assert.deepEqual((await trace.load('selection-decisions'))[0].selectionReport,result.selectionReport);
  assert.deepEqual((await trace.load('selection-input'))[0].eventCatalog.sources,snapshot.ledger);
  assert.deepEqual((await trace.load('selection-proposals'))[0].data,proposals);

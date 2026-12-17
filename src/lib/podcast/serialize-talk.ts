@@ -1,4 +1,7 @@
+import {podcastVoiceProvider} from '@conclavia/avatar-kit/lib/podcast-voice-catalog';
 import { normalizeVideoTopicMode, normalizeVideoTopicText } from "./video-topic";
+import { podcastPerformanceSettings } from './performance-settings';
+import { podcastResearchSettings } from './research-contract';
 // Recovered from vgflutter/conclavia @ 5d4746f900a106defe1377131bce7ebbc5b69ca3.
 // Namespaced podcast feature; existing Meeting records and runtime stay separate.
 import type { TalkDocument } from "@/models/PodcastTalk";
@@ -29,6 +32,7 @@ export function serializeTalk(talk: TalkDocument): TalkResponse {
     centralQuestion: talk.centralQuestion,
     editorialInstructions: talk.editorialInstructions,
     description: talk.description,
+    ...(talk.research ? { research: JSON.parse(JSON.stringify(talk.research)) } : {}),
     language: talk.language,
     participants: talk.participants.map((participant, index) => ({
       kind:
@@ -42,6 +46,7 @@ export function serializeTalk(talk: TalkDocument): TalkResponse {
             ? "female"
             : "male",
       name: participant.name,
+      ...(participant.studioPortrait ? { studioPortrait: participant.studioPortrait } : {}),
       role: participant.role,
       perspectiveMode: participant.perspectiveMode ?? "custom",
       perspectivePrompt: participant.perspectivePrompt,
@@ -52,7 +57,7 @@ export function serializeTalk(talk: TalkDocument): TalkResponse {
       modelOverride: isLlmModelId(participant.modelOverride)
         ? participant.modelOverride
         : undefined,
-      voiceId: findStudioVoice(participant.voiceId ?? "", talk.settings.voiceProvider === "kokoro" ? "kokoro" : "inworld", talk.language)?.id,
+      voiceId: findStudioVoice(participant.voiceId ?? "", podcastVoiceProvider(talk.settings.voiceProvider), talk.language)?.id,
       voiceDelivery: voiceDelivery(participant.voiceDelivery),
       assertiveness: participant.assertiveness,
       patience: participant.patience,
@@ -75,7 +80,7 @@ export function serializeTalk(talk: TalkDocument): TalkResponse {
       modelOverride: isLlmModelId(talk.moderator?.modelOverride)
         ? talk.moderator.modelOverride
         : undefined,
-      voiceId: findStudioVoice(talk.moderator?.voiceId ?? "", talk.settings.voiceProvider === "kokoro" ? "kokoro" : "inworld", talk.language)?.id,
+      voiceId: findStudioVoice(talk.moderator?.voiceId ?? "", podcastVoiceProvider(talk.settings.voiceProvider), talk.language)?.id,
       voiceDelivery: voiceDelivery(talk.moderator?.voiceDelivery),
       canInterrupt: talk.moderator?.canInterrupt ?? true,
       manageTime: talk.moderator?.manageTime ?? true,
@@ -83,9 +88,12 @@ export function serializeTalk(talk: TalkDocument): TalkResponse {
     },
     status: talk.status,
     settings: {
+      ...(talk.settings.research ? { research: podcastResearchSettings(talk.settings.research) } : {}),
+      ...podcastPerformanceSettings(talk.settings),
       videoTopicMode: normalizeVideoTopicMode(talk.settings.videoTopicMode),
       videoTopicText: normalizeVideoTopicText(talk.settings.videoTopicText),
-      voiceProvider: talk.settings.voiceProvider === "kokoro" ? "kokoro" : "inworld",
+      ...(talk.settings.productionMode ? { productionMode: talk.settings.productionMode } : {}),
+      voiceProvider: podcastVoiceProvider(talk.settings.voiceProvider),
       maxTurns: talk.settings.maxTurns,
       targetDurationMinutes: talk.settings.targetDurationMinutes ?? 30,
       videoMode: "cartoon",

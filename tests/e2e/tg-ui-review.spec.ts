@@ -37,7 +37,7 @@ test('daily studio prioritizes Redazione, preserves lab links and shows the actu
   await expect(page.getByTestId('tg-prepare')).toBeHidden();
   await expect(page.getByText(/Inworld TTS-2|ultimi sette giorni|Obiettivo di durata/)).toHaveCount(0);
   const lab=navigation.locator('summary');await lab.focus();await lab.press('Enter');
-  await expect(navigation.getByRole('link',{name:'Rifinitura Alex'})).toBeVisible();
+  await expect(navigation.getByRole('link',{name:'Rifinitura avatar'})).toBeVisible();
   await expect(navigation.getByRole('link',{name:'Prove di presentazione'})).toBeVisible();
   for(const width of [320,390,1440]){await page.setViewportSize({width,height:1000});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);}
   expect(writes).toEqual([]);

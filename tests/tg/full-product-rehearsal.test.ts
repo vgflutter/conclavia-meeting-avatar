@@ -35,7 +35,7 @@ test('06:45 offline rehearsal: RSS → selection/dossier → writer/save → ind
  const sources=original.research!.sources.map(s=>({...s,publishedAt:new Date(Date.parse(s.publishedAt)+shift).toISOString()}));
  const originalById=new Map(original.research!.stories.map(s=>[s.id,s]));
  job.id=randomBytes(12).toString('hex');job.date='2026-10-30';job.state='queued';job.attempts=1;job.editorialRepairs=0;job.events=[];job.issues=[];job.assets=[];job.deliveries=[];
- const plan=parseAgentSchedule(JSON.parse(readFileSync('config/tg/daily-agent.json','utf8')));job.product={...plan.product};
+ const plan=parseAgentSchedule(JSON.parse(readFileSync('config/tg/daily-agent.json','utf8')));delete plan.product.editorialMode;job.product={...plan.product}; // Explicit legacy AI-review rehearsal.
  for(const key of ['research','script','audit','scriptReview','manifest','textApproval','review','approvedAt','publicationPlan','finalReview','editorialRecovery','coverageRecovery','technicalFailure'] as const)delete job[key];
  assert.equal(agentDecision(plan,at).due,true);assert.equal(macProductionStage(job.product,undefined,at),'editorial');
  let selected=0,written=0,patched=false,patches=0,voices=0,renders=0,finalReviews=0,rss=0;const counts:Record<string,number>={},hashes={A:[] as string[],B:[] as string[]};

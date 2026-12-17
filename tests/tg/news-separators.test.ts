@@ -39,6 +39,26 @@ test('acoustics fix a false timestamp gap without clipping either boundary word'
  assert.deepEqual(pcm,before);assert.deepEqual(words,copy);
  assert.ok(result.words[0].end<=t.start&&result.words[1].start>=t.start+.46);
 });
+test('a final word stamped inside the pause is bounded by the preceding word and measured silence',()=>{
+ const pcm=Buffer.alloc(3*rate*2);voice(pcm,.1,.81);voice(pcm,1.38,2.4);
+ const words=[{text:'alcune',start:.1,end:.49},{text:'case.',start:.97,end:1.46},
+  {text:'In',start:1.61,end:1.62},{text:'Serbia',start:1.74,end:2.4}];
+ const boundary={beforeStoryId:'a',afterStoryId:'b',beforeWord:1,afterWord:2};
+ const result=insertNewsSeparators(pcm,words,rate,[boundary]),t=result.receipt.transitions[0];
+ assert.equal(result.words[1].start,words[0].end);
+ assert.ok(Math.abs(result.words[1].end-.81)<.006);
+ assert.ok(Math.abs(t.nextVoiceStart-1.38-t.addedSeconds)<.006);
+ assert.deepEqual(result.words[0],words[0]);assert.equal(words[1].start,.97);
+ const shifted=Math.round(t.addedSeconds*rate)*2;
+ assert.deepEqual(result.pcm.subarray(0,.81*rate*2),pcm.subarray(0,.81*rate*2));
+ assert.deepEqual(result.pcm.subarray(1.38*rate*2+shifted),pcm.subarray(1.38*rate*2));
+ for(const [left,right] of [[.52,1.38],[.81,1.02],[.81,1.6],[.81,1.75]]){
+  const bad=Buffer.alloc(pcm.length);voice(bad,.1,left);voice(bad,right,2.4);
+  assert.throws(()=>insertNewsSeparators(bad,words,rate,[boundary]),/silenzio acustico/u);
+ }
+ const ambiguous=Buffer.from(pcm);ambiguous.fill(0,Math.round(.56*rate)*2,Math.round(.64*rate)*2);
+ assert.throws(()=>insertNewsSeparators(ambiguous,words,rate,[boundary]),/ambiguo/u);
+});
 test('continuous speech or ambiguous silence stops production rather than omitting or overlapping the cue',()=>{
  const {pcm,words,boundary}=fixture();voice(pcm,.1,1.8);
  assert.throws(()=>insertNewsSeparators(pcm,words,rate,[boundary]),/silenzio acustico assente o ambiguo/);

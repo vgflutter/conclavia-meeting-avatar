@@ -4,11 +4,14 @@ import {randomBytes} from 'node:crypto';
 import mongoose from 'mongoose';
 import {editorialFixture} from './editorial-fixture';
 import {scriptReviewFixture} from './fixtures';
+import {freshnessFixture} from './freshness-fixture';
 import {canAuthorizeMediaRecovery,canClaimMediaRecovery,ASR_PREFIX_RECOVERY_DEFECT,type MediaRecoveryConfirmation} from '../../src/lib/tg/media-recovery';
 import {authorizeMediaRecovery,claimJob,serializeJob} from '../../src/lib/tg/store';
 import {TgRunModel} from '../../src/models/tg/TgRun';
 import {scriptDigest} from '../../src/lib/tg/editorial';
 import {produceTg} from '../../src/lib/tg/pipeline';
+import {CENTRAL_EVIDENCE_WINDOW_MS} from '../../src/lib/tg/editorial-profile';
+import {requireFreshCandidates} from '../../src/lib/tg/freshness';
 
 const issue='Riallineamento Alex 2 non completato: HTTP 200, fase timing, adapter 502; risposta conservata, nessuna nuova sintesi';
 const confirmation:MediaRecoveryConfirmation={confirmed:true,manualMediaReview:true,publicationDisabled:true,reason:'Explicit user authorization: one recovery of corrected ASR defect',evidenceSha256:'a'.repeat(64),fixSha256:'b'.repeat(64)};
@@ -48,6 +51,30 @@ test('existing media continuation preserves original bound A/B after live receip
    verifyPair:forbidden,render:forbidden,voice:async()=>{voices++;return forbidden();},checkpoint:async()=>{}}),/No research/);
   assert.equal(voices,0);
  }
+});
+
+test('claimed media recovery retains A/B and reports a short master without asking the writer',async()=>{
+ const checkedAt=new Date('2026-11-28T07:44:37Z'),now=new Date('2026-11-28T07:47:12Z'),job=candidate(checkedAt);
+ for(const source of job.research!.sources)source.publishedAt=new Date(checkedAt.getTime()-CENTRAL_EVIDENCE_WINDOW_MS+60000).toISOString();
+ job.audit!.freshness=freshnessFixture(job.research!,job.script!,checkedAt);
+ job.scriptReview=scriptReviewFixture(job.product,job.date,job.research!,job.script!,checkedAt);
+ assert.throws(()=>requireFreshCandidates(job.research!,now,[]));
+ const grant={version:1 as const,defect:ASR_PREFIX_RECOVERY_DEFECT,status:'claimed' as const,authorizedAt:now.toISOString(),reason:confirmation.reason,
+  evidenceSha256:confirmation.evidenceSha256,fixSha256:confirmation.fixSha256,scriptSha256:scriptDigest(job.script!),previousAttempts:3 as const,maximumAttempts:4 as const,previousIssues:[issue]};
+ Object.assign(job,{state:'voicing',issues:[],attempts:4,mediaRecovery:grant});
+ const forbidden=async():Promise<never>=>assert.fail('Media-only recovery must preserve the editorial package');
+ let voiced=false;
+ const ports={now:()=>now,editorialRecovery:true,research:forbidden,write:forbidden,audit:forbidden,reviewScript:forbidden,
+  verifyPair:forbidden,patch:forbidden,render:forbidden,checkpoint:async()=>{},
+  voice:async(_research:NonNullable<typeof job.research>,script:NonNullable<typeof job.script>)=>{
+   voiced=true;assert.equal(scriptDigest(script),grant.scriptSha256);
+   throw Object.assign(Error('Short master'),{ratio:52.10/60,actualSeconds:52.10});
+  }};
+ await assert.rejects(produceTg(job,'[]',ports),/Master di 52\.10 s fuori dal minutaggio richiesto/);
+ assert.ok(voiced);
+ voiced=false;
+ await assert.rejects(produceTg({...job,script:{...job.script!,title:'Copione diverso'}},'[]',ports),/A\/B della ripresa media non integro/);
+ assert.equal(voiced,false);
 });
 
 test('isolated Mongo: CAS grant/claim wins once, respects both leases, preserves all counters and consumes exactly the fourth claim',

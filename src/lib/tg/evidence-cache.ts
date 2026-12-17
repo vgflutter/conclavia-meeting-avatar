@@ -12,6 +12,8 @@ export interface TgEvidenceStory {
  /** Separate HTTP provenance; never a hosted-tool receipt or live verdict. */
  acquisition?:ArticleAcquisition;
  storyId:string;brief:unknown;sources:({url:string;title:string}&Partial<Pick<TgResearch['sources'][number],'publisher'|'publishedAt'|'evidence'|'independentGroup'>>)[];
+ /** Source wording from intact receipts combined into this view. */
+ priorSources?:TgEvidenceStory['sources'];
  /** On incremental retrieval, only these freshly consulted URLs can establish
   * latest/freshness. Other sources remain eligible for dated factual context. */
  latestSourceUrls?:string[];
@@ -69,26 +71,41 @@ export interface TgAuditEvidence {
  verification?:{version:1;checkedAt:string;researchSha256:string;scriptSha256:string};
 }
 
-/** Reuse only the actual passages cited by the original factual verdict.
- * The earlier publication/retrieval dates cannot satisfy the live check. */
-export function retainReleaseCitations(current:TgAuditEvidence,dossier:TgEvidenceStory[],citationUrls:ReadonlyMap<string,Set<string>>,checkedAt:number):TgAuditEvidence{
+/** Retain the original cited passages and, when their quote field is empty,
+ * one intact dated retrieval brief. Neither can satisfy the live check. */
+export function retainReleaseCitations(current:TgAuditEvidence,dossier:TgEvidenceStory[],citationUrls:ReadonlyMap<string,Set<string>>,checkedAt:number,research?:TgResearch):TgAuditEvidence{
  if(!Number.isFinite(checkedAt))return current;
  const data=current.data.map(item=>{
   const urls=citationUrls.get(item.storyId);
   if(!urls?.size)return item;
   const cited=new Set<string>();
+  let priorBrief:{brief:unknown;retrievedAt:string;receiptId:string;receiptSha256:string;sourceUrls:string[];
+   verbatim:false;freshnessEvidence:false;independentConfirmation:false}|undefined;
+  let priorBriefSources:TgEvidenceStory['sources']=[];
   const sources=dossier.flatMap(entry=>{
    const receipt=entry.retrieval,at=Date.parse(entry.retrievedAt??'');
-   if(entry.storyId!==item.storyId||!receipt||!Number.isFinite(at)||at>checkedAt||receipt.contentSha256!==evidenceContentDigest(entry,receipt.rawOutput))return [];
-   const observed=new Set(observedEvidenceLinks(receipt.rawOutput,entry.sources).sources.map(source=>source.url));
+   if(entry.storyId!==item.storyId||!Number.isFinite(at)||at>checkedAt)return [];
+   const intact=receipt?.version===1&&typeof receipt.id==='string'&&!!receipt.id.trim()&&Array.isArray(receipt.rawOutput)
+    &&receipt.rawOutput.length>0&&receipt.contentSha256===evidenceContentDigest(entry,receipt.rawOutput);
+   const observed=intact
+    ?new Set(observedEvidenceLinks(receipt.rawOutput,entry.sources).sources.map(source=>source.url))
+    :new Set(research&&acquiredArticleIsIntact(entry,research,new Date(checkedAt))?entry.sources.map(source=>source.url):[]);
+   const withoutQuote=entry.sources.filter(source=>!source.evidence?.trim()&&urls.has(source.url)&&observed.has(publicSourceUrl(source.url)??''));
+   if(intact&&withoutQuote.length&&typeof entry.brief==='string'&&entry.brief.trim()
+    &&(!priorBrief||at>Date.parse(priorBrief.retrievedAt))){
+    priorBrief={brief:entry.brief,retrievedAt:entry.retrievedAt!,receiptId:receipt.id,receiptSha256:receipt.contentSha256,
+     sourceUrls:[...new Set(withoutQuote.map(source=>source.url))],verbatim:false,freshnessEvidence:false,independentConfirmation:false};
+    priorBriefSources=withoutQuote;
+   }
    return entry.sources.filter(source=>{
     if(!source.evidence?.trim()||!urls.has(source.url)||cited.has(source.url)||!observed.has(publicSourceUrl(source.url)??''))return false;
     cited.add(source.url);return true;
-   }).map(source=>({source,retrievedAt:entry.retrievedAt,receiptId:receipt.id}));
+   }).map(source=>({source,retrievedAt:entry.retrievedAt,receiptId:receipt?.id??entry.acquisition?.id}));
   });
-  if(!sources.length)return item;
+  if(!sources.length&&!priorBrief)return item;
   const latestSourceUrls=item.latestSourceUrls??item.sources.map(s=>s.url);
-  return {...item,latestSourceUrls,brief:{currentCheck:item.brief,priorCitedPassages:sources},sources:[...new Map([...sources.map(s=>s.source),...item.sources].map(s=>[s.url,s])).values()]};
+  return {...item,latestSourceUrls,brief:{currentCheck:item.brief,...(sources.length?{priorCitedPassages:sources}:{}),...(priorBrief?{priorCitedBriefs:[priorBrief]}:{})},
+   sources:[...new Map([...sources.map(s=>s.source),...priorBriefSources,...item.sources].map(s=>[s.url,s])).values()]};
  });
  return {...current,data,sources:[...new Map(data.flatMap(item=>item.sources).map(s=>[s.url,{url:s.url,title:s.title}])).values()]};
 }
@@ -110,6 +127,7 @@ export function completeAuditEvidence(research:TgResearch,current:TgAuditEvidenc
   return {storyId:latest.storyId,querySha256:latest.querySha256,
    brief:JSON.stringify({currentCheck:evidenceView([latest])[0],earlierEvidence:evidenceView(earlier),...(acquired.length?{datedAcquiredArticles:evidenceView(acquired)}:{})}),
    sources:[...sources.values()],
+   priorSources:[...earlier,...acquired].flatMap(item=>item.sources),
    latestSourceUrls:[...new Set(parts.flatMap(d=>(d.latestSourceUrls??d.sources.map(s=>s.url)).filter(url=>d.sources.some(s=>s.url===url))))],
    retrievedAt:new Date(Math.min(...parts.map(d=>Date.parse(d.retrievedAt!)))).toISOString()};
  });
@@ -129,13 +147,19 @@ export function reusableVerificationStory(prior:TgAuditEvidence|undefined,storyI
 }
 /** A current completed lookup may have no citations. This validates its
  * identity/clock, not a positive evidentiary verdict: A still checks every story. */
-export function verificationEvidenceIsCurrent(value:unknown,research:TgResearch,script:TgScript,now:Date){
+export function verificationEvidenceStatus(value:unknown,research:TgResearch,script:TgScript,now:Date){
  const e=value as TgAuditEvidence,v=e?.verification,at=Date.parse(v?.checkedAt??'');
- if(!v||v.version!==1||!Number.isFinite(at)||at>now.getTime()+60_000||v.researchSha256!==researchDigest(research)||v.scriptSha256!==scriptDigest(script)||!Array.isArray(e.data)||e.data.length!==research.stories.length)return false;
- return research.stories.every(s=>{
-  const matches=e.data.filter(d=>d.storyId===s.id),t=Date.parse(matches[0]?.retrievedAt??'');
-  return matches.length===1&&Number.isFinite(t)&&t>=at&&t<=now.getTime()+60_000&&now.getTime()-t<=verificationEvidenceMaxAge(research,s.id)&&Array.isArray(matches[0].sources);
- });
+ if(!v||v.version!==1||!Number.isFinite(at)||at>now.getTime()+60_000||v.researchSha256!==researchDigest(research)||v.scriptSha256!==scriptDigest(script)||!Array.isArray(e.data)||e.data.length!==research.stories.length||Math.min(...e.data.map(item=>Date.parse(item?.retrievedAt??'')))!==at)return 'invalid';
+ let expired=false;
+ for(const story of research.stories){
+  const matches=e.data.filter(d=>d?.storyId===story.id),item=matches[0],t=Date.parse(item?.retrievedAt??'');
+  if(matches.length!==1||!Number.isFinite(t)||t<at||t>now.getTime()+60_000||!Array.isArray(item.sources))return 'invalid';
+  if(now.getTime()-t>verificationEvidenceMaxAge(research,story.id))expired=true;
+ }
+ return expired?'expired':'current';
+}
+export function verificationEvidenceIsCurrent(value:unknown,research:TgResearch,script:TgScript,now:Date){
+ return verificationEvidenceStatus(value,research,script,now)==='current';
 }
 export type EvidenceLookup=(key:string,generate:()=>Promise<TgEvidenceStory>)=>Promise<TgEvidenceStory>;
 export const EVIDENCE_CACHE_WINDOW_MS=STATIC_EVIDENCE_MAX_AGE_MS;

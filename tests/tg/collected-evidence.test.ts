@@ -65,7 +65,15 @@ test('a catalog over the selector enum bound remains available without an oversi
  assert.equal(ledger.length,1102);assert.ok(q.input.includes('s1101\t'));assert.equal('enum' in q.schema.$defs.tg_source_id,false);
 });
 
-test('newly available references still reject invented handles rather than dropping a candidate',async t=>{
+test('an invented enrichment handle discards only the enrichment, preserving the original candidate and real citations',async t=>{
  const h=offline(t,p=>p.stories[0].facts.at(-1)!.sourceIds.push('s999999'));
- await assert.rejects(h.run(),/Identificativo fonte non presente nel catalogo di arricchimento/u);assert.equal(h.requests.length,2);
+ const result=await h.run();
+ assert.equal(h.requests.length,2);
+ assert.ok(result.warnings.some(w=>w.includes('Identificativo fonte non presente nel catalogo di arricchimento')));
+ assert.deepEqual(result.stories.map(s=>s.id),fixture.proposal.stories.map(s=>s.id));
+ assert.deepEqual(result.sources.map(s=>s.id),fixture.snapshot.ledger.map(s=>s.id));
+ assert.deepEqual(result.stories[0].facts,fixture.proposal.stories[0].facts.map(f=>({
+  ...f,sourceIds:f.sourceIds.map(id=>fixture.snapshot.ledger[Number(id.slice(1))].id),
+ })));
+ assert.ok(!JSON.stringify(writingEvidence(result)).includes('s999999'));
 });

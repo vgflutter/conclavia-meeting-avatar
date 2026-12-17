@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {mkdtemp,mkdir,readFile,writeFile,rm} from 'node:fs/promises';
+import {mkdtemp,mkdir,readFile,readdir,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -12,6 +12,45 @@ const {mixDailyBookends,renderMedia,wave}=require('../../src/lib/tg/media.ts');
 const {DAILY_RENDER_PROFILE,dailyProductionRenderOptions}=require('../../src/lib/tg/daily-render-profile.ts');
 const {assembleAlex2Take,dailyBookendPassage,readDailyBookends}=require('../../src/lib/tg/alex2-speech.ts');
 const {DAILY_SEATED_STUDIO_STYLE,dailyBookendRevision}=require('../../src/lib/tg/bookend-revision.ts');
+
+test('a renderer deadline while Chromium returns frames rejects through the media entrypoint', {
+ skip:process.env.TG_VISUAL_TESTS!=='1',timeout:15000,
+},async t=>{
+ const directory=await mkdtemp(path.join(tmpdir(),'daily-aborted-render-')),id='000000000000000000000003';
+ const keys=['TG_ARTIFACT_DIR','TG_RENDER_ORIGIN','TG_RENDER_PATH','TG_CHROME_CHANNEL'];
+ const saved=Object.fromEntries(keys.map(key=>[key,process.env[key]]));
+ const controller=new AbortController(),deadline=new DOMException('Fixture rendering deadline','TimeoutError');
+ const server=createServer((request,response)=>{
+  if(request.url==='/frame-begin'){
+   controller.abort(deadline);
+   response.writeHead(204).end();
+   return;
+  }
+  response.setHeader('Content-Type','text/html');
+  response.end(`<script>
+   let started=false;
+   window.conclaviaTgRender={prepare(){},frame(){
+    if(!started){started=true;fetch('/frame-begin');}
+    const stop=performance.now()+30;
+    while(performance.now()<stop){}
+    return '';
+   }};
+  </script>`);
+ });
+ t.after(async()=>{
+  await new Promise(resolve=>server.close(resolve));
+  for(const key of keys)if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key];
+  await rm(directory,{recursive:true,force:true});
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ Object.assign(process.env,{TG_ARTIFACT_DIR:directory,TG_RENDER_ORIGIN:'http://127.0.0.1:'+server.address().port,TG_RENDER_PATH:'/render',TG_CHROME_CHANNEL:'chrome'});
+ const job=path.join(directory,id);
+ await mkdir(job);
+ await writeFile(path.join(job,'track.wav'),wave(Buffer.alloc(24000*2)));
+ const manifest={version:1,seconds:1,date:'2026-10-28',product:{edition:'it',name:'Synthetic fixture'},stories:[],sources:[],cues:[]};
+ await assert.rejects(renderMedia(id,manifest,AbortSignal.any([controller.signal,AbortSignal.timeout(10000)]),['landscape']),error=>error===deadline);
+ assert.ok(!(await readdir(job)).includes('landscape.mp4'));
+});
 
 // Real renderer and mux, synthetic body, no providers or database.
 test('standard Mac media entrypoint renders the combined and seated profiles in both formats',{

@@ -10,11 +10,18 @@ import {requireFreshCandidates,researchDigest,freshnessIsCurrent} from '../../sr
 import {scriptDigest} from '../../src/lib/tg/editorial';
 import {produceTg} from '../../src/lib/tg/pipeline';
 import {verifyEditorialPair} from '../../src/lib/tg/verification-pair';
-import {independentOrigins} from '../../src/lib/tg/sources';
+import {independentGroup,independentOrigins,publicSourceUrl} from '../../src/lib/tg/sources';
 import type {TgResearch,TgJob,TgScript} from '../../src/lib/tg/types';
 import type {TgAuditEvidence} from '../../src/lib/tg/evidence-cache';
 
 const now=new Date('2026-10-31T08:00:00.000Z'),published='2026-10-31T07:20:00.000Z';
+test('the official PNE report and the AGENAS site share a reporting origin',()=>{
+ const report='https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2026.pdf';
+ const agency='https://www.agenas.gov.it/aree-tematiche/comunicazione/comunicati-stampa';
+ assert.equal(publicSourceUrl(report),report);
+ assert.equal(independentGroup(report),independentGroup(agency));
+ assert.equal(independentOrigins({url:report,independentGroup:'report'},{url:agency,independentGroup:'website'}),false);
+});
 type Mode='rss'|'web'|'wire'|'syndicated-rss';
 function setup(t:TestContext,mode:Mode){
  t.mock.timers.enable({apis:['Date'],now:now.getTime()});
@@ -161,6 +168,33 @@ test('unknown publication/authorship, stale/future dates and an uncited source n
  }
  const c=sourceReviewContract(f.research,e,now),checks=Object.fromEntries(c.material.candidates.map(s=>[s.id,{decision:'admit',scope:'italy',reason:'',evidenceRefs:s.refs.slice(0,2)}]));
  assert.equal(c.validate({checks}).checks['story-0'].coherentSources,false,'Metadata alone never admits an uncited web article');
+});
+
+test('a corroborating article can use its documented publication day without an exact clock',()=>{
+ const checkedAt=new Date('2026-11-30T11:02:49Z');
+ const research=reviewFixture(checkedAt).research!,story=research.stories[0];
+ research.stories=[story];
+ research.sources=research.sources.filter(source=>source.id===story.sourceIds[0]);
+ research.sources[0].publishedAt='2026-11-30T06:44:25.000Z';
+ story.sourceIds=research.sources.map(source=>source.id);
+ for(const fact of story.facts)fact.sourceIds=story.sourceIds;
+ const url='https://en.yna.co.kr/view/AEN20261130003756315';
+ const title='Visita di Stato annunciata',publisher='Yonhap News Agency',independentGroup='https://en.yna.co.kr';
+ for(const [raw,accepted] of [
+  ['2026-11-30T16:53','2026-11-30'],
+  ['2026-11-30T16:53+09:00','2026-11-30T16:53+09:00'],
+  ['2026-11-30T16:53Z',undefined],
+  ['2026-11-27T16:53',undefined],
+  ['2026-11-31T16:53',undefined],
+  ['2026-11-30T16:61',undefined],
+ ] as const){
+  const sources=[{url,title,publisher,independentGroup,publishedAt:raw,evidence:'La fonte riferisce l’annuncio della futura visita di Stato, senza confermare l’arrivo.'}];
+  const {validate,material}=sourceReviewContract(research,{data:[{storyId:story.id,brief:'Notizia annunciata',sources}],sources,webByStory:{[story.id]:[url]}},checkedAt);
+  assert.equal(material.references[1].publishedAt,raw);
+  const check=validate({checks:{[story.id]:{decision:'admit',scope:'major-world',reason:'Visita annunciata',evidenceRefs:[0,1]}}}).checks[story.id];
+  assert.equal(check.coherentSources,Boolean(accepted),raw);
+  assert.equal(check.sources?.find(source=>source.url===url)?.publishedAt,accepted,raw);
+ }
 });
 
 test('A still rejects unsupported final wording after positive source corroboration, preserving the draft',async t=>{

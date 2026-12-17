@@ -13,7 +13,7 @@ interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
-export async function GET(_request: Request, context: RouteContext) {
+export async function GET(request: Request, context: RouteContext) {
   const { id } = await context.params;
   if (!Types.ObjectId.isValid(id)) {
     return NextResponse.json({ error: "Talk run not found" }, { status: 404 });
@@ -31,6 +31,11 @@ export async function GET(_request: Request, context: RouteContext) {
       (!run.generationStartedAt ||
         run.generationStartedAt.getTime() < Date.now() - 130_000);
     const serialized = serializeTalkRun(run);
+    // A separate output window must never reconstruct a drafted line from
+    // the original transcript after its speaker, order or score changed.
+    if (new URL(request.url).searchParams.get("output")==="1" && serialized.talkSnapshot?.settings.productionMode==="editorial") {
+      serialized.messages=run.editorialScript?.approved ? JSON.parse(JSON.stringify(run.editorialScript.messages)) : [];
+    }
     // Reading a run never writes it. The next operator action may atomically reclaim
     // the stale lease; a concurrent newer generation cannot be released by GET.
     if (generationIsStale) {

@@ -1,4 +1,14 @@
 import { normalizeVideoTopicMode, normalizeVideoTopicText } from "./video-topic";
+import type {Participant,TalkSettings} from "@/types/podcast";
+
+/** A marked host opts the named house cast into the shared seated rig.
+ * Selecting a different illustration or cast keeps that choice authoritative. */
+export function podcastStudioPortrait(participant:Participant,settings:TalkSettings){
+  if(settings.studioTheme==="original-editorial"&&settings.studioCast==="contemporary"&&
+     participant.kind==="ai"&&participant.sex==="male"&&participant.name.trim()==="Alex"){
+    return participant.studioPortrait;
+  }
+}
 
 /** Scene styling is rendered by the canonical avatar kit, never a provider. */
 export const STUDIO_THEME_IDS = ["clean-line", "soft-editorial", "animated-series", "anime", "original-editorial", "original-anime", "original-comedy", "noir-editorial", "paper-theatre", "digital-neon"] as const;
@@ -98,15 +108,15 @@ export function normalizeStudioTheme(value: unknown): StudioThemeId {
 export const STUDIO_CAST_IDS = ["original", "contemporary", "expressive"] as const;
 export type StudioCast = typeof STUDIO_CAST_IDS[number];
 export const STUDIO_CASTS = [
-  { id: "original", label: { it: "Il duo originale", en: "The original duo" }, description: { it: "Il conduttore calvo e la co-conduttrice dai capelli scuri.", en: "The bald host and the dark-haired co-host." } },
-  { id: "contemporary", label: { it: "Duo contemporaneo", en: "Contemporary duo" }, description: { it: "Nuove capigliature, lineamenti e silhouette più contemporanee.", en: "New hairstyles, facial features, and contemporary silhouettes." } },
-  { id: "expressive", label: { it: "Duo di carattere", en: "Character duo" }, description: { it: "Altri volti e proporzioni, con un’identità più marcata.", en: "Different faces and proportions, with a stronger visual identity." } },
+  { id: "original", label: { it: "Cast originale", en: "Original cast" }, description: { it: "Lineamenti essenziali, capigliature classiche e silhouette sobrie.", en: "Simple features, classic hairstyles, and understated silhouettes." } },
+  { id: "contemporary", label: { it: "Cast contemporaneo", en: "Contemporary cast" }, description: { it: "Nuove capigliature, lineamenti e silhouette più contemporanee.", en: "New hairstyles, facial features, and contemporary silhouettes." } },
+  { id: "expressive", label: { it: "Volti di carattere", en: "Distinctive faces" }, description: { it: "Altri volti e proporzioni, con un’identità più marcata.", en: "Different faces and proportions, with a stronger visual identity." } },
 ] as const;
 export function getStudioCastOptions(theme: StudioThemeId) {
   return theme === "digital-neon" ? [
-    { id: "original" as const, label: { it: "Cupole luminose", en: "Luminous domes" }, description: { it: "Due facce-display dentro gusci arrotondati di vetro scuro.", en: "Two display faces inside rounded dark-glass shells." } },
+    { id: "original" as const, label: { it: "Cupole luminose", en: "Luminous domes" }, description: { it: "Visi-display dentro gusci arrotondati di vetro scuro.", en: "Display faces inside rounded dark-glass shells." } },
     { id: "contemporary" as const, label: { it: "Visori geometrici", en: "Geometric visors" }, description: { it: "Scocche squadrate, visori e spalle costruite per il laboratorio.", en: "Angular shells, visors, and shoulders built for the laboratory." } },
-    { id: "expressive" as const, label: { it: "Gusci asimmetrici", en: "Asymmetric shells" }, description: { it: "Antenne e sagome asimmetriche per due personalità artificiali.", en: "Antennas and asymmetric silhouettes for two artificial personalities." } },
+    { id: "expressive" as const, label: { it: "Gusci asimmetrici", en: "Asymmetric shells" }, description: { it: "Antenne e sagome asimmetriche per personalità artificiali.", en: "Antennas and asymmetric silhouettes for artificial personalities." } },
   ] : STUDIO_CASTS;
 }
 export const STUDIO_GUEST_MODES = ["auto", "reserve", "hidden"] as const;

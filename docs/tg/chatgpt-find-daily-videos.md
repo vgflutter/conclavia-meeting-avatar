@@ -16,8 +16,10 @@ Se non è indicata una data, usa oggi nel fuso Europe/Rome.
    esatta https://daily.conclavia.me e una release della data richiesta.
 
 3. Nel documento release.json verifica schema=1, edition=it, kind=daily,
-   data e publicationKey coerenti con l'indice e review facts/editorial/video
-   tutti true. distribution.eligible deve essere true. Le release correnti
+   data e publicationKey coerenti con l'indice e review.scope=website.
+   Accetta review.mode=source-based con technicalMedia=true e sourcesCollectedAt
+   valido entro publishedAt, oppure mode=ai con facts/editorial/video tutti true.
+   distribution.eligible deve essere true. Le release correnti
    hanno distribution.window=open-ended, senza scadenza oraria notAfter.
    L'eventuale notBefore rimane da rispettare per la distribuzione.
 

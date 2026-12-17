@@ -18,6 +18,7 @@ export class EditorialBudgetError extends Error {
 function gpt6Rates(model:string){
  if(/^gpt-6\.1-terra(?:-\d{4}-\d{2}-\d{2})?$/u.test(model))return {input:1,cached:.05,write:1.25,output:5};
  if(/^gpt-6\.[12]-sol(?:-\d{4}-\d{2}-\d{2})?$/u.test(model))return {input:2,cached:.10,write:2.5,output:10};
+ if(/^gpt-6\.3-astra(?:-\d{4}-\d{2}-\d{2})?$/u.test(model))return {input:8,cached:.40,write:10,output:40};
 }
 export function editorialCostEstimate(model:string,input:number,cached:number,output:number,web=0,writes=0){
  const rates=gpt6Rates(model);
@@ -31,7 +32,7 @@ export function editorialCostEstimate(model:string,input:number,cached:number,ou
  return (Math.max(0,input-cached)*(mini?0.75:2.5)+Math.min(input,cached)*(mini?0.075:0.25))*(long?2:1)/1e6+output*(mini?4.5:15)*(long?1.5:1)/1e6+web*.01;
 }
 const operations=new Set(['tg_source_selection','tg_editorial_enrichment','tg_web_evidence','tg_research_corroboration','tg_script','tg_narrative_revision','tg_editorial_patch','tg_replacement_slot','tg_script_review_b','tg_freshness_audit','tg_independent_audit','tg_final_video_review']);
-type RecordEntry=Partial<ProviderObservation>&{kind?:string;jobId?:string;workerAttempt?:number;retryUntil?:string;maximumAdditionalUsd?:number;baseline?:{requests:number}};
+type RecordEntry=Partial<ProviderObservation>&{kind?:string;jobId?:string;workerAttempt?:number;retryUntil?:string;maximumAdditionalUsd?:number;maximumRequests?:number;baseline?:{requests:number}};
 export function consumptionJournal(text:string,requireHistory=false):RecordEntry[]{
  try{
   if(requireHistory&&!text.trim())throw Error('Diario assente alla ripresa');
@@ -42,6 +43,16 @@ export function consumptionJournal(text:string,requireHistory=false):RecordEntry
  });}catch{
   const error=new Error('Diario provider non valido: budget non ricostruibile, nessun reset consentito');error.name='ProviderError';throw error;
  }
+}
+/** A separately authorized continuation uses the same cumulative journal. */
+export function editorialJobConsumptionLimits(records:RecordEntry[],jobId:string){
+ const limits=editorialConsumptionLimits();
+ const authorization=records.findLast(r=>r.kind==='request-limit-authorization'&&r.jobId===jobId);
+ if(!authorization)return limits;
+ const requests=authorization.maximumRequests;
+ if(typeof requests!=='number'||!Number.isSafeInteger(requests)||requests<limits.requests)
+  throw new EditorialBudgetError('Autorizzazione al limite richieste non valida');
+ return {...limits,requests};
 }
 export function editorialConsumption(records:RecordEntry[]){
  const providers=records.filter(r=>r.kind==='provider'&&operations.has(r.operation??''));
@@ -72,12 +83,13 @@ export function consumptionMarkdown(summary:ReturnType<typeof editorialConsumpti
 }
 /** Reservations are estimates, never actual usage. Reconcile by call identity;
  * retain unknown usage separately, including across resume. */
-export function editorialConsumptionGuard(records:RecordEntry[],limits:{requests:number;inputTokens:number;outputTokens:number}=editorialConsumptionLimits(),options:{enforceTokenLimits?:boolean;additionalUsd?:number;onAttention?:(usage:object)=>void}={}){
+export function editorialConsumptionGuard(records:RecordEntry[],limits:{requests:number;inputTokens:number;outputTokens:number}=editorialConsumptionLimits(),options:{enforceRequestLimits?:boolean;enforceTokenLimits?:boolean;additionalUsd?:number;onAttention?:(usage:object)=>void}={}){
  const initial=editorialConsumption(records);let requests=initial.requests,input=initial.inputTokens,output=initial.outputTokens;
  const isCorroborationRetry=(entry:Pick<Partial<ProviderObservation>,'operation'|'retryOf'>)=>
   entry.operation==='tg_research_corroboration'&&entry.retryOf===CORROBORATION_INPUT_ANOMALY;
  let corroborationRetries=records.filter(entry=>entry.kind==='provider'&&isCorroborationRetry(entry)).length;
  const tokenLimitsEnforced=options.enforceTokenLimits!==false;
+ const requestLimitsEnforced=options.enforceRequestLimits!==false;
  let uncertainInput=0,uncertainOutput=0,additionalUsd=0,warned=false,releaseRequestsBeyondCeiling=0;
  type Reservation={input:number;output:number;usd:number;settled:Promise<void>;release:()=>void};
  const reservations=new Map<string,Reservation>();
@@ -109,7 +121,7 @@ export function editorialConsumptionGuard(records:RecordEntry[],limits:{requests
  }
  const snapshot=()=>({requests,knownInputTokens:input,knownOutputTokens:output,unknownInputReservation:uncertainInput,unknownOutputReservation:uncertainOutput,
   pendingInputReservation:[...reservations.values()].reduce((n,v)=>n+v.input,0),pendingOutputReservation:[...reservations.values()].reduce((n,v)=>n+v.output,0),
-  additionalEstimatedUsd:additionalUsd,pendingEstimatedUsd:[...reservations.values()].reduce((n,v)=>n+v.usd,0),additionalUsdLimit,inputAttentionTokens:EDITORIAL_INPUT_ATTENTION,hardLimits:limits,tokenLimitsEnforced,releaseRequestsBeyondCeiling,corroborationRetries});
+  additionalEstimatedUsd:additionalUsd,pendingEstimatedUsd:[...reservations.values()].reduce((n,v)=>n+v.usd,0),additionalUsdLimit,inputAttentionTokens:EDITORIAL_INPUT_ATTENTION,hardLimits:limits,tokenLimitsEnforced,requestLimitsEnforced,releaseRequestsBeyondCeiling,corroborationRetries});
  const attention=()=>{if(!warned&&input>=EDITORIAL_INPUT_ATTENTION){warned=true;options.onAttention?.(snapshot());}};
  const before=(meta:Meta,siteReleaseCheck=false):void|Promise<void>=>{
   if(!operations.has(meta.operation))return;
@@ -120,9 +132,9 @@ export function editorialConsumptionGuard(records:RecordEntry[],limits:{requests
   const exceedsTokens=(reservedInput:number,reservedOutput:number)=>tokenLimitsEnforced&&(inputBound>=limits.inputTokens||outputBound>=limits.outputTokens||inputBound+reservedInput>limits.inputTokens||outputBound+reservedOutput>limits.outputTokens);
   const releaseRequest=siteReleaseCheck&&['tg_web_evidence','tg_freshness_audit','tg_final_video_review','tg_editorial_patch','tg_script_review_b','tg_research_corroboration'].includes(meta.operation);
   const corroborationRetry=isCorroborationRetry(meta),ordinaryRequests=requests-corroborationRetries;
-  if(corroborationRetry&&corroborationRetries>=CORROBORATION_MAX_ATTEMPTS-1)
+  if(requestLimitsEnforced&&corroborationRetry&&corroborationRetries>=CORROBORATION_MAX_ATTEMPTS-1)
    throw new EditorialBudgetError(`Corroborazione OpenAI: esauriti i ${CORROBORATION_MAX_ATTEMPTS-1} reinvii tecnici dell’edizione`,'daily_corroboration_attempts_exhausted');
-  if((!releaseRequest&&!corroborationRetry&&ordinaryRequests>=limits.requests)||exceedsTokens(held.input,held.output))
+  if((requestLimitsEnforced&&!releaseRequest&&!corroborationRetry&&ordinaryRequests>=limits.requests)||exceedsTokens(held.input,held.output))
    throw new EditorialBudgetError(`Budget tecnico editoriale: limite di sicurezza interno raggiunto; ${ordinaryRequests}/${limits.requests} richieste ordinarie, ${corroborationRetries} reinvii di corroborazione, ${input}/${limits.inputTokens} input noti, ${output}/${limits.outputTokens} output noti; uso sconosciuto riservato ${uncertainInput}/${uncertainOutput}; nuova riserva ${held.input}/${held.output}. Nessun invio; non è quota provider esaurita`);
   if(additionalUsdLimit!==undefined&&additionalUsd+usd>additionalUsdLimit+1e-9)
    throw new EditorialBudgetError(`Budget tecnico monetario interno: stima aggiuntiva ${additionalUsd.toFixed(4)} USD, nuova riserva ${usd.toFixed(4)} USD, limite autorizzato ${additionalUsdLimit.toFixed(2)} USD; nessun nuovo invio`,'editorial_cost_limit');

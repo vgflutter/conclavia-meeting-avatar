@@ -13,6 +13,8 @@ import { advanceHandMotion, fixedHand, handMotionAt, type HandLock, type HandMot
 import { handMesh, poseHandMesh } from './hand-mesh';
 import { phraseMotionAt, phraseBreaths } from './phrase-breath';
 import { lidDisplacement, measuredLids, portraitExpression } from './face-motion';
+import { seatedDirectionAt, seatedScore, seatLimb } from './seated-direction';
+import { portraitSpeechTrack } from './speech-motion';
 
 type Angle = 'front' | 'angle';
 type Layout = 'portrait' | 'landscape';
@@ -76,23 +78,38 @@ uniform sampler2D plate;
 uniform sampler2D raisedPlate;
 uniform sampler2D silhouettes;
 uniform float phase;
+uniform float opacityScale;
 uniform int layer;
 uniform vec4 bounds;
 uniform float handEdge;
 uniform bool slowShadow;
 uniform vec4 contact;
+uniform vec4 seatedContacts[2];
 out vec4 color;
 float handShadow(float x, float lift) {
   vec2 offset=(uv-vec2(x,.918))/vec2(.141+lift*.084,.025+lift*.026);
   return exp(-dot(offset,offset)*1.82)*mix(.34,.083,lift);
 }
+float seatedShadow(vec4 hand) {
+  float lift=hand.w;
+  vec2 broad=(uv-vec2(mix(hand.x,hand.y,.53),hand.z-.008+lift*.013))
+    /vec2(.111+lift*.045,.023+lift*.017);
+  vec2 tips=(uv-vec2(hand.y,hand.z))/vec2(.066,.011);
+  return exp(-dot(broad,broad)*1.8)*mix(.25,.075,lift)
+    +exp(-dot(tips,tips)*1.6)*.25*(1.0-smoothstep(0.0,.25,lift));
+}
 void main() {
   vec4 rest=texture(plate,uv);
-  if (layer==0 || layer==5) { color=rest; return; }
+  if (layer==0 || layer==5) { color=vec4(rest.rgb,rest.a*opacityScale); return; }
   if (layer==6) {
     vec2 elbow=(uv-vec2(.163,.902))/vec2(.21,.019);
     float shadow=handShadow(contact.x,contact.y)+handShadow(contact.z,contact.w)
       +exp(-dot(elbow,elbow)*1.55)*.26;
+    color=vec4(rest.rgb*(1.0-shadow),rest.a);
+    return;
+  }
+  if (layer==7) {
+    float shadow=seatedShadow(seatedContacts[0])+seatedShadow(seatedContacts[1]);
     color=vec4(rest.rgb*(1.0-shadow),rest.a);
     return;
   }
@@ -162,11 +179,13 @@ function paintMeshes(width: number, height: number) {
   gl.uniform1i(gl.getUniformLocation(program,'raisedPlate'),1);
   gl.uniform1i(gl.getUniformLocation(program,'silhouettes'),2);
   const phaseUniform = gl.getUniformLocation(program,'phase');
+  const opacityUniform = gl.getUniformLocation(program,'opacityScale');
   const layerUniform = gl.getUniformLocation(program,'layer');
   const boundsUniform = gl.getUniformLocation(program,'bounds');
   const handEdgeUniform = gl.getUniformLocation(program,'handEdge');
   const slowShadowUniform = gl.getUniformLocation(program,'slowShadow');
   const contactUniform = gl.getUniformLocation(program,'contact');
+  const seatedContactsUniform = gl.getUniformLocation(program,'seatedContacts[0]');
 
   function textureFrom(img: TexImageSource) {
     const texture = gl.createTexture()!;
@@ -203,11 +222,13 @@ function paintMeshes(width: number, height: number) {
   }
 
   function draw(mesh: Mesh, effect?: {
-    phase?: number; layer: 1 | 2 | 3 | 4 | 5 | 6; mask?: WebGLTexture;
+    phase?: number; layer: 1 | 2 | 3 | 4 | 5 | 6 | 7; mask?: WebGLTexture;
     bounds?: NonNullable<Calibration['gesture']>['bounds'];
     handEdge?: number;
     slowShadow?: boolean;
     contact?: [number, number, number, number];
+    seatedContacts?: number[];
+    opacity?: number;
   }) {
     gl.bindVertexArray(mesh.input);
     gl.bindBuffer(gl.ARRAY_BUFFER, mesh.coordinates);
@@ -219,10 +240,12 @@ function paintMeshes(width: number, height: number) {
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, effect?.mask ?? mesh.texture);
     gl.uniform1f(phaseUniform,effect?.phase ?? 0);
+    gl.uniform1f(opacityUniform,effect?.opacity ?? 1);
     gl.uniform1i(layerUniform,effect?.layer ?? 0);
     gl.uniform1f(handEdgeUniform,effect?.handEdge ?? -1);
     gl.uniform1i(slowShadowUniform,effect?.slowShadow ? 1 : 0);
     if (effect?.contact) gl.uniform4fv(contactUniform, effect.contact);
+    if (effect?.seatedContacts) gl.uniform4fv(seatedContactsUniform, effect.seatedContacts);
     if (effect) {
       if (effect.bounds) gl.uniform4fv(boundsUniform,effect.bounds);
       gl.enable(gl.BLEND);
@@ -324,7 +347,7 @@ function deform(plate: Plate, pose: RobotPose, output: Float32Array, body: Retur
     dx += alongLip * (mouth.halfWidth - 12) * .047 * lipWeight;
     // The painted lip contour follows the lower jaw and the cheeks. The
     // actual opening is textured separately from the same character.
-    dy += opening * (jawWeight*.9 + lipWeight*unit((fromLip+7)/20)*.62);
+    dy += opening * (jawWeight*(expression ? 1.08 : .9) + lipWeight*unit((fromLip+7)/20)*.62);
     dy -= lipWeight * mouth.curve * Math.min(1, Math.abs(alongLip)/halfMouth) * 2.9;
 
     for (const wrist of wrists) {
@@ -351,7 +374,7 @@ function deform(plate: Plate, pose: RobotPose, output: Float32Array, body: Retur
 }
 
 function drawMouth(plate: Plate, pose: RobotPose, lip: Calibration['mouth'], surface: Mesh, atlas: Mesh,
-  fitted = false) {
+  fitted = false, blend = 1) {
   const { height } = plate;
   const { opening } = pose.mouth;
   const count = lip.upper.length;
@@ -369,8 +392,9 @@ function drawMouth(plate: Plate, pose: RobotPose, lip: Calibration['mouth'], sur
     // the facial identity, with different opening for A, E, O/U and F/V.
     atlas.position[i*2] = surface.position[upper*2];
     atlas.position[(i+count)*2] = surface.position[lower*2];
-    atlas.position[i*2+1] = displacedY - opening*profile*upperShare/height;
-    atlas.position[(i+count)*2+1] = displacedY + opening*profile*lowerShare/height;
+    const upperRest = surface.position[upper*2+1], lowerRest = surface.position[lower*2+1];
+    atlas.position[i*2+1] = upperRest + (displacedY - opening*profile*upperShare/height - upperRest)*blend;
+    atlas.position[(i+count)*2+1] = lowerRest + (displacedY + opening*profile*lowerShare/height - lowerRest)*blend;
     // Give the photo and the lip insert the same moving boundary, keeping
     // the original lip texture outside the opening and the donor inside.
     if (fitted && upper!==lower) {
@@ -528,10 +552,21 @@ async function prepare(manifest: Manifest, timing: Timeline, layout: Layout, sca
   const lip = renderer.create(donor, data.mouth.atlas, lipIndices);
   const options = dailyProductionRenderOptions(manifest, timing);
   const sequence = { ...dailyRenderSequence(manifest, options), words: options.words };
+  if (followAlex) {
+    const plans = new Map<string, ReturnType<typeof seatedScore>>();
+    for (const cue of sequence.cues) {
+      const original = cue.choreography;
+      if (!original) continue;
+      const plan = plans.get(original.key) ?? seatedScore(original);
+      plans.set(original.key, plan);
+      cue.choreography = plan;
+    }
+  }
   const breaths = refined ? phraseBreaths(options.words) : undefined;
+  const speech = followAlex ? portraitSpeechTrack(sequence.cues, sequence.duration) : undefined;
   const lids = refined ? data.plates.map(plate=>measuredLids(plate.points)) : undefined;
   const faces = study ? data.plates.map(plate => portraitExpression(plate.points)) : undefined;
-  const rests = study ? planDeskSupport(options.words, manifest.date) : undefined;
+  const rests = study ? planDeskSupport(options.words, manifest.date, followAlex) : undefined;
   const alexPalette = followAlex
     ? (dailyStudioStyle(manifest.bookends?.revision) === DAILY_SEATED_STUDIO_STYLE
       ? dailySeatedStudioVideoIdentity : dailyStudioVideoIdentity).palette
@@ -613,16 +648,25 @@ async function prepare(manifest: Manifest, timing: Timeline, layout: Layout, sca
     const phase = layers || (angle === 'angle' && gesture)
       ? inspectPhase === undefined ? motion?.phase ?? lift : unit(inspectPhase) : 0;
     const phrase = breaths && phraseMotionAt(breaths,time);
-    const mouthOpen = actor.mouth.opening>.25;
+    const articulation = speech?.(time);
+    const faceActor = articulation ? { ...actor, mouth: { ...actor.mouth, ...articulation },
+      face: { ...actor.face, jawDrop: unit(articulation.opening / 10) * 5.5 } } : actor;
+    const mouthOpacity = articulation ? ease((articulation.opening - .08) / 1.10) : 1;
+    const mouthOpen = articulation ? mouthOpacity > 0 : actor.mouth.opening > .25;
     if (layers) {
       if (!plate.arms) throw new Error('Missing layered pose calibration');
       const support = rests && deskSupportAt(rests, time);
       const farPhase = far?.phase ?? 0;
-      const source = bindings?.[index]?.(actor);
+      const direction = followAlex ? seatedDirectionAt(frame.speaker.performance) : undefined;
+      let source = bindings?.[index]?.(actor);
+      if (source && direction) {
+        source = { ...source, limbs: [seatLimb(source.limbs[0], direction.weights[0], direction.gestures[0]),
+          seatLimb(source.limbs[1], direction.weights[1], direction.gestures[1])] };
+      }
       const joints = articulations(actor, plate.arms, plate.hands[0],
         phase, travel?.rotation ?? phase, phrase?.breath ?? 0, support && {
           view: angle, farHand: plate.hands[1], farPhase, farRoll: far?.travel.rotation ?? 0, support,
-          source, headCenter: plate.points[168], joined: followAlex,
+          source, headCenter: plate.points[168], joined: followAlex, nod: direction?.nod,
         });
       const transform = (mesh: Mesh, at: (x: number, y: number) => Point, rest?: Point[]) => {
         for (let i = 0; i < mesh.position.length / 2; i++) {
@@ -632,10 +676,10 @@ async function prepare(manifest: Manifest, timing: Timeline, layout: Layout, sca
           mesh.position[i * 2 + 1] = v / height;
         }
       };
-      const expression = faces?.[index](actor, phrase?.glance ?? 0, support?.focus ?? 0);
+      const expression = faces?.[index](faceActor, phrase?.glance ?? 0, support?.focus ?? 0);
       const face = layers.head ?? layers.body;
-      deform(plate, actor, face.position, undefined, true, lids?.[index], phrase?.glance, true, expression);
-      if (mouthOpen) drawMouth(plate, actor, data.mouth, face, lip, true);
+      deform(plate, faceActor, face.position, undefined, true, lids?.[index], phrase?.glance, true, expression);
+      if (mouthOpen) drawMouth(plate, faceActor, data.mouth, face, lip, true, mouthOpacity);
       if (layers.head) {
         transform(layers.body, joints.body, plate.points);
         transform(layers.head, joints.head);
@@ -659,16 +703,31 @@ async function prepare(manifest: Manifest, timing: Timeline, layout: Layout, sca
       if (mouthOpen) {
         transform(lip, (x, y) => followAlex
           ? joinedFrontPoint([x, y], [x, y], joints.body, joints.head) : joints.head(x, y));
-        renderer.draw(lip);
+        renderer.draw(lip, { layer: 5, opacity: mouthOpacity });
       }
-      const palm = (hand: Point[], wrist: Point, rest: Point) => (wrist[0] + hand[9][0] - rest[0]) / width;
-      renderer.draw(layers.desk, { layer: 6, contact: [
-        source ? joints.near(...plate.hands[0][9])[0] / width : palm(plate.hands[0], joints.nearWrist, plate.arms[0][2]),
-        unit(joints.nearLift + (support?.clearance[0] ?? 0) * .12),
-        joints.far ? joints.far(...plate.hands[1][9])[0] / width
-          : layers.far ? palm(plate.hands[1], joints.farWrist, plate.arms[1][2]) : -1,
-        unit(joints.farLift + (support?.clearance[1] ?? 0) * .12),
-      ] });
+      if (followAlex && joints.far) {
+        const contact = (hand: Point[], at: typeof joints.near, wrist: Point) => {
+          const [baseX, baseY] = hand[0];
+          const tips = fingertipIndices.map(i => hand[i]);
+          const x = tips.reduce((sum, tip) => sum + at(...tip, 0)[0], 0) / tips.length;
+          const y = tips.reduce((sum, tip) => sum + tip[1], 0) / tips.length;
+          return [(wrist[0] + (hand[9][0] - baseX) * .60) / width, x / width,
+            (y + 12) / height, unit((baseY - wrist[1]) / 110)];
+        };
+        renderer.draw(layers.desk, { layer: 7, seatedContacts: [
+          ...contact(plate.hands[0], joints.near, joints.nearWrist),
+          ...contact(plate.hands[1], joints.far, joints.farWrist),
+        ] });
+      } else {
+        const palm = (hand: Point[], wrist: Point, rest: Point) => (wrist[0] + hand[9][0] - rest[0]) / width;
+        renderer.draw(layers.desk, { layer: 6, contact: [
+          source ? joints.near(...plate.hands[0][9])[0] / width : palm(plate.hands[0], joints.nearWrist, plate.arms[0][2]),
+          unit(joints.nearLift + (support?.clearance[0] ?? 0) * .12),
+          joints.far ? joints.far(...plate.hands[1][9])[0] / width
+            : layers.far ? palm(plate.hands[1], joints.farWrist, plate.arms[1][2]) : -1,
+          unit(joints.farLift + (support?.clearance[1] ?? 0) * .12),
+        ] });
+      }
       if (layers.far) renderer.draw(layers.far, { layer: 5 });
       renderer.draw(layers.near, { layer: 5 });
     } else {

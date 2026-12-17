@@ -2,6 +2,14 @@
 
 # CDaily — direzione vocale permanente di Alex 2
 
+## Parlato del Daily breve dal 14 dicembre 2026
+
+Alex si presenta con «Ciao, sono Alex.» La voce sintetica resta Alex 2. L’apertura di 5,92 s include il claim. La chiusura di 7,32 s conserva l’audio già registrato. Per entrambi i formati si usano le [sigle di Alex A](../../assets/tg/daily-bookends-alex-v1/README.md). Ambra rimane una prova privata. Le edizioni precedenti conservano le rispettive sigle.
+
+Per `cdaily-bookends-alex-v1`, `cdaily-bookends-ambra-v1` e `cdaily-bookends-brief-v1` il mixer locale tratta il solo parlato dinamico a 24 kHz prima della normalizzazione a −16 LUFS. Un passa-alto a 78 Hz riduce i colpi gravi, una correzione di −1,3 dB a 290 Hz lascia spazio alle parole e un aumento di 2,25 dB a 1.900 Hz mette in risalto le consonanti. Un de-esser attenua le sibilanti forti. Tutti i filtri lavorano nello stesso comando FFmpeg. Le sigle e lo stacco approvato entrano dopo il trattamento, ai tempi e ai livelli già previsti. Restano invariati i take originali, le cache vocali, le indicazioni del writer e i mix delle revisioni precedenti. Il riuso dei video dipende già dall’impronta del master audio.
+
+Prova privata del 13 dicembre con due estratti reali e le sigle brevi. Sui 39,52 s centrali, confrontando lo stesso parlato prima e dopo il trattamento in bande larghe 0,6 ottave, il livello RMS a 2 kHz aumenta di 2,2 dB rispetto a 250 Hz. Il picco nella banda degli 8,4 kHz diminuisce di 2,5 dB. I due master durano 52,76 s e hanno sigle identiche campione per campione. Il nuovo misura −16,4 LUFS e −4,2 dBTP, con stacco verificato sul segnale decodificato. Il confronto privato `.local/daily-mix-20261213/Daily-prima-e-dopo.mp3` ripete lo stesso estratto, con il nuovo mix a 14 s. Le misure descrivono il segnale. La preferenza d’ascolto resta da valutare. Nessuna nuova sintesi o pubblicazione.
+
 > **Aggiornamento autorizzato il 16 novembre, attivo dalle edizioni del17:** `newsroom-connected-v2` rende il fraseggio più collegato e agile, distingue attacco/continuazione e conserva misura nei passaggi delicati. `measured` non chiede più di rallentare o scandire ogni parola. Vecchie date, sigle, take pagati e marker incerti preservati; nessun parametro speed o accelerazione dei media produttivi. Una prova nativa sullo stesso testo registra137,92s contro138,72s; non è una garanzia percettiva o di velocità costante. 53 test, typecheck/lint/build positivi. La logica storica descritta sotto resta per archivi e compatibilità. [Rilascio, confronto e consumi](cdaily-connected-voice-rollout-20261116.md).
 
 > **Scelta approvata all’ascolto il 10 novembre:** tono caldo originale da 0,46 s, circa 0,10 s dopo la fine acustica della voce e circa 0,54 s prima della ripresa, senza sovrapposizioni. Asset di riferimento `news-soft-cue-v1.wav`, già al livello approvato. [Specifiche, conferma dell’utente e stato di integrazione](#suono-e-bilanciamento-rivisti--10-novembre-2026).
@@ -354,3 +362,31 @@ controllo finale positivi, senza approvazione o pubblicazione. Ripresa
 straordinaria singola esplicitamente autorizzata, contatore cumulativo 3→4;
 limiti ordinari, consumi precedenti e A/B intatti.
 [Diagnosi, correzione generale, regressioni e rendicontazione](cdaily-asr-prefix-recovery-20261114.md).
+
+## Fine del parlato del 15 dicembre 2026
+
+Il take italiano del 15 dura 148,80 secondi. Il termine nativo dell’ultima lettera di «europei» cade a 148,984 secondi. La misura remota mirata v3 avviata alle 06:30:03 CET ha lasciato il marcatore di invio senza ricevuta. L’eventuale addebito rimane indeterminato. Conservare il marcatore e il PCM originale.
+
+Nel percorso automatico del Mac il recupero locale può usare gli ultimi cinque secondi dello stesso PCM se il marcatore v3 corrisponde al piano e al PCM, manca il risultato mirato e l’unico dato mancante è la fine dell’ultima parola. Lo script `scripts/tg/local-alex2-terminal.py` usa le copie locali verificate di Whisper Base e Tiny senza credenziali, suggerimenti testuali o download. Entrambi devono riconoscere le quattro parole precedenti e la stessa ultima parola, includerne l’inizio nativo nel proprio intervallo e confermare la fine acustica entro 20 ms. Occorre la quiete misurata sul PCM. Il controllo condiviso degli intervalli resta in Avatar Kit. Una mancata conferma mantiene il blocco e non autorizza una nuova sintesi o un altro invio ASR.
+
+Nella prova locale i due intervalli sono 147,82–148,36 e 147,92–148,38 secondi. L’inizio nativo a 148,104 e la fine acustica a 148,370 lasciano 430 ms di quiete. Sono rimasti identici i 378 riferimenti nativi precedenti e l’intero PCM. Con le sigle e cinque stacchi, la ricostruzione locale conta 404 parole in 164,96 secondi. La provenienza del dato è `elevenlabs-native-characters+local-whisper-verified-tail`. La prova locale documenta la sincronizzazione, senza attestare una risposta API o una consegna al sito.
+
+Il 15 dicembre alle 08:14:50 CET il lavoro originale è tornato in coda. La riserva delle 08:15 ha ripreso l'edizione dal copione e dalla registrazione conservati. Il controllo tecnico si è concluso alle 08:20:18. La [pagina del 15](https://daily.conclavia.me/edizioni/it/2026-12-15/) risulta pubblicata alle 08:21:35. Il controllo pubblico ha confermato i due video, l'audio, i sottotitoli e la corrispondenza tra le impronte del pacchetto e la ricevuta. Alle 08:23 il manifesto di consegna a Work riportava anche le quattro copertine e i due Short, senza elementi in attesa. La consegna del pacchetto non certifica l'uscita sui canali social.
+
+## Misura locale del finale per le edizioni dal 16 dicembre 2026
+
+Il Daily Italia automatico sul Mac richiede a `elevenLabsSpeechPcm` la misura della pausa per le nuove registrazioni da allineare. Se l'ultima parola supera il file, l'adattatore del Kit può restituire direttamente il tempo finale misurato sull'audio. In questi casi non occorre inviare il parlato a un trascrittore. La regola si applica anche a una sostituzione già autorizzata dalle verifiche esistenti. Non autorizza sostituzioni.
+
+Restano obbligatori il testo esatto, la sequenza nativa valida, tutti i tempi precedenti e l'attacco dell'ultima parola. Lo sforamento deve riguardare al massimo gli ultimi due caratteri pronunciati ed essere entro 250 ms. Il Kit verifica l'attività vocale, la sua attenuazione e la pausa successiva. Le code riempite di zeri e i segnali senza pausa sufficiente tornano al percorso di verifica indipendente. La misura del confine acustico non è una trascrizione. La registrazione conserva tutti i campioni.
+
+La fonte dei tempi è `elevenlabs-native-characters+pcm-end`. La ricevuta include il termine nativo, i limiti in campioni della pausa, la parola misurata e l'impronta del PCM. Il riuso verifica nuovamente la misura sull'audio. Le ricevute pregresse, i tentativi incerti e i percorsi manuali conservano la propria precedenza. Il controllo finale conserva i vincoli su testo, tempi, sottotitoli e identità dell'edizione.
+
+### Prove offline del 15 dicembre
+
+Il replay ha simulato un primo allineamento sulle risposte originali conservate. Le 78 registrazioni delle 20 edizioni dal 26 novembre al 15 dicembre includono più versioni della stessa edizione. Il Kit ha mantenuto i 31 allineamenti già validi e misurato i 47 finali fuori durata. In tutte le 78 prove le parole corrispondono al copione, il PCM e i tempi validi sono invariati. Le nove giornate con blocchi di allineamento sono tutte rappresentate.
+
+Nelle 80 registrazioni precedenti, dal 30 ottobre al 25 novembre, 53 avevano tempi nativi validi, 25 sono state misurate e due sono rimaste nel percorso di verifica indipendente. Le ricevute di trascrizione già disponibili hanno risolto entrambi i casi, «permanente» e «Salute». La prima registrazione aveva una pausa troppo breve, la seconda una ripresa di attività di 60 ms.
+
+L'adattatore ha rifiutato la correzione locale in 141 prove negative con audio troncato, assenza della parola o attività finale continua. Il misuratore ha rifiutato anche 3.255 simulazioni di taglio con riempimento digitale. La prova del 15 ha attraversato registrazione simulata, riuso, sigle, cinque stacchi, montaggio e WebVTT. L'audio montato, i tempi delle 404 parole e i 46 sottotitoli coincidono con quelli prodotti. Nessuna pubblicazione o richiesta a pagamento nel replay.
+
+I test riutilizzabili sono `tests/native-terminal-pause.test.ts` nel Kit e `tests/tg/alex2-native-tail.test.ts` in Meeting. Le prove storiche locali e i programmi di riproduzione sono nella cartella privata `.daily-agent/asr-recovery-20261215/terminal-audit/`. Da Meeting si possono ripetere i controlli di montaggio e delle due ricevute con `node --conditions=react-server --import tsx .daily-agent/asr-recovery-20261215/replay-pcm.cjs` e con `legacy-tail-check.cjs` nella stessa directory.

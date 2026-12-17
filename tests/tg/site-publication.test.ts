@@ -33,6 +33,16 @@ test('public metadata is an allowlist and HTML escapes editorial text',()=>{
  assert.match(html,/data-daily-media="portrait"/u);assert.match(html,/data-daily-media="landscape"/u);
  for(const line of job.script!.sentences)assert.ok(html.includes(line.text),'Every spoken passage remains in the public transcript');
 });
+test('the website package requires its four verified media independently of auxiliary covers',()=>{
+ const job=approve(fixture());assert.doesNotThrow(()=>assertSiteReady(job,[],now));
+ const release=publicSiteEdition(job,now.toISOString());
+ assert.deepEqual(Object.keys(release.media).sort(),['audio.mp3','captions.vtt','landscape.mp4','portrait.mp4']);
+ assert.equal(release.distribution.eligible,true);assert.equal(Object.hasOwn(release,'coversUrl'),false);
+ for(const name of Object.keys(release.media)){
+  const broken=structuredClone(job);broken.assets=broken.assets.filter(asset=>asset.name!==name);
+  assert.throws(()=>publicSiteEdition(broken,now.toISOString()),/Asset pubblico non verificato/u);
+ }
+});
 test('hash mismatch or changed approval cannot commit the public index; successful publication is idempotent',async()=>{
  const base=await mkdtemp(path.join(tmpdir(),'cdaily-site-')),old=process.env.TG_ARTIFACT_DIR;process.env.TG_ARTIFACT_DIR=path.join(base,'private');
  try{
@@ -43,7 +53,14 @@ test('hash mismatch or changed approval cannot commit the public index; successf
   await writeFile(path.join(dir,'portrait.mp4'),'synthetic fixture portrait.mp4');await assert.rejects(publishEditionToSite(job,root,[],now,async()=>{throw Error('changed approval')}),/changed approval/u);await assert.rejects(readFile(path.join(root,'index.json')));
   let calls=0;const a=await publishEditionToSite(job,root,[],now,async()=>{calls++}),b=await publishEditionToSite(job,root,[],new Date(now.getTime()+1000),async()=>{calls++});assert.deepEqual(a,b);assert.equal(calls,2);
   const index=JSON.parse(await readFile(path.join(root,'index.json'),'utf8'));assert.equal(index.editions.length,1);assert.equal(index.editions[0].kind,'daily');assert.doesNotMatch(await readFile(path.join(root,'it',job.date,'index.html'),'utf8'),/fixture-only/u);
-  const late=new Date('2026-10-24T11:00:00Z');assert.throws(()=>assertSiteReady(job,[],late));assert.deepEqual(await reconcileSitePublication(job,root,late),a);
+  const late=new Date('2026-10-24T11:00:00Z');assert.throws(()=>assertSiteReady(job,[],late));
+  const latest=path.join(root,'it','latest.json');
+  await rm(latest); // Interrupted after the catalog commit but before the public pointer.
+  assert.deepEqual(await reconcileSitePublication(job,root,late),a);
+  const pointer=JSON.parse(await readFile(latest,'utf8'));
+  assert.equal(pointer.publicationKey,a.bundleSha256);
+  const release=JSON.parse(await readFile(path.join(root,'it',job.date,pointer.publicationKey,'release.json'),'utf8'));
+  assert.equal(release.distribution.eligible,true);
   const changed=structuredClone(job);changed.script!.title='A later unapproved draft';assert.equal(await reconcileSitePublication(changed,root,late),undefined);
  }finally{if(old===undefined)delete process.env.TG_ARTIFACT_DIR;else process.env.TG_ARTIFACT_DIR=old;await rm(base,{recursive:true,force:true});}
 });

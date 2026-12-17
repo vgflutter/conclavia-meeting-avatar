@@ -201,6 +201,7 @@ export function serializeTalkRun(run: TalkRunDocument): TalkRunResponse {
       origin: message.origin ?? (message.provider ? "ai" : "human"),
       provider: message.provider,
       model: message.model,
+      providerModel: message.providerModel,
       content: message.content,
       performance: resolveMessagePerformance({
         origin: message.origin, provider: message.provider, content: message.content,

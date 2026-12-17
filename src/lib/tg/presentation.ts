@@ -1,6 +1,7 @@
 import type { TgJob, TgPlatform } from './types';
-import {DAILY_SITE_ORIGIN,siteEditionPath} from './site-contract';
+import {DAILY_SITE_ORIGIN,maQuindiDisclosure,siteEditionPath} from './site-contract';
 import {dailyEditorialQualityEnabled} from './narrative-policy';
+import {briefEditionTitle} from './brief-distribution';
 
 export const TG_REVIEW_CHECKS = {
   facts: 'Ho controllato fatti, numeri, date e attribuzioni',
@@ -20,10 +21,13 @@ export const TG_DELIVERY_NAMES: Record<string, string> = {
 
 /** Same reviewed summary in the preview and adapters; no new AI copy at posting time. */
 export function publicationCopy(job: Pick<TgJob,'product'|'edition'|'date'|'script'|'research'>, platform: TgPlatform) {
+  if(job.product.programme==='ma-quindi')return {title:job.script?.title??job.product.name,
+    description:[job.script?.description,maQuindiDisclosure].filter(Boolean).join('\n\n')};
   const current=dailyEditorialQualityEnabled(job.product,job.date);
   const first=job.script?.sentences.find(s=>!['intro','outro'].includes(s.storyId));
   const lead=first&&job.script?.headlines?.find(h=>h.storyId===first.storyId)?.title;
-  const baseTitle=current&&lead?lead:job.script?.title||job.product.name;
+  const editionTitle=job.script&&briefEditionTitle(job,job.script);
+  const baseTitle=editionTitle??(current&&lead?lead:job.script?.title||job.product.name);
   const datedTitle=`${baseTitle} | ${job.date}`;
   const title=datedTitle.length<=100?datedTitle:baseTitle.length<=100?baseTitle:`${job.product.name} | ${job.date}`;
   const it = job.product.language === 'it';
@@ -52,4 +56,15 @@ export function publicationCopy(job: Pick<TgJob,'product'|'edition'|'date'|'scri
   }
   if(current&&description.length>limit)throw Error('Copia di pubblicazione oltre il limite del canale: nessun taglio delle frasi');
   return { title, description };
+}
+
+/** The platform copy must contain the entire reviewed summary in its body. */
+export function publicationSummaryIsPreserved(job:Pick<TgJob,'product'|'edition'|'date'|'script'|'research'>){
+  const summary=job.script?.description;
+  if(!summary?.trim())return false;
+  return job.product.platforms.every(platform=>{
+    const {title,description}=publicationCopy(job,platform);
+    const header=platform==='instagram'||platform==='tiktok'?title+'\n\n':'';
+    return description.startsWith(header+summary+'\n\n');
+  });
 }

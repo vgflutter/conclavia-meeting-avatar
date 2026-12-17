@@ -12,7 +12,7 @@ export function Header() {
   const { locale, setLocale } = useTranslations();
   const pathname = usePathname();
   const daily = pathname === "/podcast/tg" || pathname.startsWith("/podcast/tg/");
-  const hidden = pathname === "/podcast/tg/render" || pathname.startsWith("/meeting-room/") || /^\/podcast\/[^/]+\/broadcast\/?$/u.test(pathname);
+  const hidden = pathname === "/podcast/tg/render" || /^\/podcast\/lab\/?$/u.test(pathname) || pathname.startsWith("/meeting-room/") || /^\/podcast\/[^/]+\/broadcast\/?$/u.test(pathname);
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const root = document.documentElement;
@@ -31,7 +31,8 @@ export function Header() {
     { href: "/context", label: it ? "Contesto" : "Context", active: pathname.startsWith("/context") },
     { href: "/avatar", label: "Avatar", active: pathname.startsWith("/avatar") },
   ] : area === "podcast" ? [
-    { href: "/podcast", label: it ? "Puntate" : "Episodes", active: !/^\/podcast\/(?:styles|preview|rehearsal|tg)(?:\/|$)/u.test(pathname) },
+    { href: "/podcast", label: it ? "Puntate" : "Episodes", active: !/^\/podcast\/(?:new|lab|styles|preview|rehearsal|tg)(?:\/|$)/u.test(pathname) },
+    { href: "/podcast/new?template=bitcoin", label: it ? "Nuovo studio" : "New studio", active: /^\/podcast\/new\/?$/u.test(pathname) },
     { href: "/podcast/tg", label: "Conclavia TG", active: pathname.startsWith("/podcast/tg") },
     { href: "/podcast/rehearsal", label: it ? "Prova a due" : "Two-host rehearsal", active: pathname.startsWith("/podcast/rehearsal") },
     { href: "/podcast/styles", label: it ? "Stili e mood" : "Styles & moods", active: /^\/podcast\/(?:styles|preview)(?:\/|$)/u.test(pathname) },

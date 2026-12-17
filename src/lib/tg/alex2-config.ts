@@ -1,7 +1,9 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
-import { elevenLabsVoice, type ElevenLabsSettings } from '@conclavia/avatar-kit/speech/server';
+import timers from 'node:timers/promises';
+import { elevenLabsVoice, ElevenLabsSpeechError, type ElevenLabsSettings } from '@conclavia/avatar-kit/speech/server';
 import { TgEditorialError } from './editorial';
+import {ProviderHttpError} from '../podcast/provider-failure';
 
 export const ALEX2_VOICE_NAME = 'Alex 2 - daily';
 /** This module never exports credential values through status or manifests. */
@@ -29,8 +31,36 @@ export function alex2ConfigStatus(env: Record<string,string|undefined> = process
 }
 export const alex2ConfigDigest = (config: ReturnType<typeof alex2Config>) => createHash('sha256')
   .update(JSON.stringify({voiceId:config.voiceId,model:config.model,settings:config.settings ?? null})).digest('hex');
+/** Only this read-only GET can retry locally. Longer delays stay with the
+ * worker and the paid synthesis keeps its own exclusive attempt marker. */
 export async function verifyAlex2Identity(signal: AbortSignal, config = alex2Config()) {
-  const voice = await elevenLabsVoice(config.voiceId, signal, {apiKey:config.apiKey});
-  if (voice.name !== ALEX2_VOICE_NAME) throw new TgEditorialError('La voce configurata non è Alex 2 - daily: nessuna sostituzione automatica');
-  return config;
+  const delays = [2000, 5000];
+  for (let attempt = 0; ; attempt++) {
+    signal.throwIfAborted();
+    let status: number | undefined, quota = false;
+    try {
+      const voice = await elevenLabsVoice(config.voiceId, signal, {apiKey:config.apiKey, fetcher:async (input, init) => {
+        const response = await fetch(input, init);
+        status = response.status;
+        if (status !== 429) return response;
+        // The shared adapter discards error bodies. Keep only a billing stop.
+        const body = await response.json().catch(() => undefined);
+        const code = body?.detail?.code ?? body?.detail?.status ?? body?.error?.code ?? body?.error?.type;
+        quota = typeof code === 'string' && /^(quota_exceeded|insufficient_quota|billing_hard_limit_reached|billing_not_active|credit_balance_too_low)$/u.test(code);
+        return new Response(null, {status, headers:response.headers});
+      }});
+      signal.throwIfAborted();
+      if (voice.name !== ALEX2_VOICE_NAME) throw new TgEditorialError('La voce configurata non è Alex 2 - daily: nessuna sostituzione automatica');
+      return config;
+    } catch (error) {
+      signal.throwIfAborted();
+      if (!(error instanceof ElevenLabsSpeechError) || error.stage !== 'voice') throw error;
+      const failure = new ProviderHttpError('ElevenLabs', error.status, quota ? {error:{code:'insufficient_quota'}} : undefined, error.retryAfter);
+      const retryAfter = failure.failure.retryAfterMs ?? 0;
+      // A malformed HTTP 200 can also surface as an adapter 502 or 503.
+      if (attempt >= delays.length || !failure.failure.retryable || retryAfter > 5000 ||
+          ![408, 429, 500, 502, 503, 504].includes(status ?? error.status)) throw failure;
+      await timers.setTimeout(Math.max(delays[attempt], retryAfter), undefined, {signal});
+    }
+  }
 }

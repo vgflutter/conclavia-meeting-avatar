@@ -4,13 +4,15 @@ import { adultPresenterArms, advanceRobotPose, type RobotPose } from '@conclavia
 import type { PerformanceChoreography } from '@conclavia/avatar-kit/performance';
 import { dailySeatedStudioVideoIdentity } from '../../src/components/tg/daily-seated-studio-video-identity';
 import { bindAlexMotion } from '../../scripts/tg/portrait-motion-preview/alex-retarget';
-import { articulations, joinedFrontPoint, paintedDigits } from '../../scripts/tg/portrait-motion-preview/articulated-motion';
+import { articulations, joinedFrontPoint, paintedDigits, supportedWrist } from '../../scripts/tg/portrait-motion-preview/articulated-motion';
 import { fittedElbow, type Arm, type Point } from '../../scripts/tg/portrait-motion-preview/body-motion';
 import { deskSupportAt, planDeskSupport } from '../../scripts/tg/portrait-motion-preview/desk-support';
 import { lidDisplacement, measuredLids, portraitExpression } from '../../scripts/tg/portrait-motion-preview/face-motion';
 import { advanceHandMotion, handMotionAt, type HandMotion } from '../../scripts/tg/portrait-motion-preview/hand-lock';
 import { safeFingerWeight } from '../../scripts/tg/portrait-motion-preview/hand-mesh';
 import { phraseBreaths, phraseMotionAt } from '../../scripts/tg/portrait-motion-preview/phrase-breath';
+import { seatedDirectionAt, seatedScore, seatLimb } from '../../scripts/tg/portrait-motion-preview/seated-direction';
+import { portraitSpeechTrack } from '../../scripts/tg/portrait-motion-preview/speech-motion';
 
 test('the raised palm follows the wrist and settles to desk contact', () => {
   let state: HandMotion | undefined;
@@ -93,6 +95,60 @@ test('the painted front follows the original wrist on the correct side and frame
   assert.equal(peak(incoming), peak(outgoing));
   assert.ok(Math.min(...outgoing) < -60);
   assert.ok(largestOther < -Math.min(...outgoing) * .60);
+});
+
+test('a seated heel lands at its mark without inheriting horizontal standing travel', () => {
+  const mark: Point = [259, 1197];
+  assert.deepEqual(supportedWrist(mark, [58, 1.2], 0, 0), mark);
+  assert.deepEqual(supportedWrist(mark, [58, 0], 17, 0), [276, 1197]);
+  const almostLanded = supportedWrist(mark, [58, -.5], 0, 0);
+  assert.ok(almostLanded[0] - mark[0] < .01 && mark[1] - almostLanded[1] < .01);
+  assert.deepEqual(supportedWrist(mark, [34, -70], 17, 0), [310, 1127]);
+  assert.deepEqual(supportedWrist(mark, [0, 0], 17, 1), [276, 1182]);
+});
+
+test('frontal direction holds one hand in place and leaves quiet space between verbal accents', () => {
+  const original: PerformanceChoreography = {
+    version: 1, key: 'direction', durationSeconds: 10, stance: -.3, energy: .9,
+    strokes: [
+      { kind: 'underline', hand: 0, start: .65, apex: 1.4, hold: .2, end: 2, strength: .8, variant: .2 },
+      { kind: 'gather', hand: 1, start: 2.6, apex: 3, hold: .2, end: 4, strength: .7, variant: .2 },
+      { kind: 'offer', hand: 1, start: 5, apex: 6, hold: .2, end: 7.4, strength: .8, variant: .2 },
+    ],
+  };
+  const score = seatedScore(original);
+  const at = (time: number) => seatedDirectionAt({ choreography: score, progress: time / 10 });
+  assert.deepEqual(score.strokes.map(stroke => [stroke.kind, stroke.apex, stroke.hand]), [
+    ['underline', 1.4, -1], ['offer', 6, 1],
+  ]);
+  assert.deepEqual(at(.8), { weights: [0, 0], nod: 0, gestures: [] });
+  assert.deepEqual(at(1.55).weights, [1, 0]);
+  assert.ok(at(1.55).nod > 5);
+  const attack = at(1.22).gestures[0]!, returnToDesk = at(2.015).gestures[0]!;
+  assert.ok(attack.wrist[1] < 0 && returnToDesk.wrist[1] < 0);
+  assert.ok(Math.abs(attack.wrist[0] - returnToDesk.wrist[0]) > 2);
+  assert.deepEqual(at(3), { weights: [0, 0], nod: 0, gestures: [] });
+  assert.deepEqual(at(6.25).weights, [0, 1]);
+  assert.equal(at(6.25).nod, 0);
+  assert.notEqual(at(6.25).gestures[1]?.fingers[0], at(6.25).gestures[1]?.fingers[3]);
+  const limb = seatLimb({ wrist: [18, -38], clavicle: [4, -5], upper: .96, lower: 1.08,
+    palm: .2, clearance: .4, digits: [[.12, .1, .07]] }, at(6.25).weights[0]);
+  assert.deepEqual(limb.wrist.map(value => Math.abs(value)), [0, 0]);
+  assert.equal(limb.upper, 1);
+});
+
+test('painted speech bridges brief level dips and still seals the lips on an aligned stop', () => {
+  const levels = Array.from({ length: 65 }, (_, i) => i === 16 || i === 17 ? 0 : .8);
+  const speech = portraitSpeechTrack([{
+    text: 'a ma', scene: 'intro', mood: 'attention', intensity: .8, start: .10, end: .75, frameSeconds: .01, levels,
+    phones: [{ start: 0, end: .34, viseme: 'a' }, { start: .34, end: .40, viseme: 'mbp' },
+      { start: .40, end: .65, viseme: 'o' }],
+  }], 1);
+  assert.equal(speech(0).opening, 0);
+  assert.ok(speech(.27).opening > 4);
+  assert.equal(speech(.47).opening, 0);
+  assert.ok(speech(.6).halfWidth < 11.5);
+  assert.equal(speech(.9).opening, 0);
 });
 
 test('each painted phalanx keeps its length when the original fingers take different shapes', () => {

@@ -2,11 +2,12 @@
 // Namespaced podcast feature; existing Meeting records and runtime stay separate.
 import "server-only";
 import {observeOpenAi,observeProvider,recordSelectionArtifact,selectionArtifactsEnabled} from "./provider-telemetry";
-import {ProviderHttpError,ProviderResponseError,providerResponseUsage,type ProviderResponseUsage} from "./provider-failure";
+import {ProviderHttpError,ProviderResponseError,providerResponseUsage,type ProviderFailure,type ProviderResponseUsage} from "./provider-failure";
 import {openAiJsonPayload,selectionPayloadMetrics} from './request-metrics';
 import {mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
+import {resolvedPodcastModel,podcastAiConfiguration} from './provider-config';
 
 import {
   getLlmModel,
@@ -25,7 +26,7 @@ export interface GenerationRequest {
   signal?: AbortSignal;
 }
 
-type OpenAiJsonModel = 'gpt-5.4' | 'gpt-5.4-mini' | 'gpt-6.1-sol' | 'gpt-6.1-terra' | 'gpt-6.2-sol';
+type OpenAiJsonModel = 'gpt-5.4' | 'gpt-5.4-mini' | 'gpt-6.1-sol' | 'gpt-6.1-terra' | 'gpt-6.2-sol' | 'gpt-6.2-astra' | 'gpt-6.3-astra';
 
 interface JsonGenerationRequest extends GenerationRequest {
   /** Opt-in single retry of a positively identified truncated response.
@@ -38,6 +39,7 @@ interface JsonGenerationRequest extends GenerationRequest {
     model?: OpenAiJsonModel;
     reasoningEffort?: 'none' | 'low' | 'medium' | 'high';
     verbosity?: 'low' | 'medium' | 'high';
+    promptCache?: 'off';
     timeoutMs?: number;
     checkInputUsage?: (usage: ProviderResponseUsage) => void;
   };
@@ -61,23 +63,17 @@ export class ProviderError extends ProviderResponseError {
     message: string,
     providerUsage:ProviderResponseUsage={},
     code?:string,
+    failure?:ProviderFailure,
   ) {
-    super(message,providerUsage,code);
+    super(message,providerUsage,code,failure);
     this.name = "ProviderError";
   }
 }
 
 function configuredModel(model: LlmModelId,override?:OpenAiJsonModel): string {
   if(override){if(getLlmModel(model).provider!=='openai')throw new ProviderError('openai','OpenAI model override on another provider');return override;}
-  if (getLlmModel(model).provider === "claude") {
-    const configured = process.env.PODCAST_CLAUDE_MODEL?.trim();
-    if (!configured) throw new ProviderError("claude", "PODCAST_CLAUDE_MODEL is not configured");
-    return configured;
-  }
-  const value = getLlmModel(model).provider === "openai"
-    ? process.env.PODCAST_OPENAI_MODEL?.trim() || process.env.OPENAI_MEETING_MODEL?.trim() || "gpt-5.4-mini"
-    : process.env.PODCAST_GEMINI_MODEL?.trim();
-  if (!value) throw new ProviderError("gemini", "PODCAST_GEMINI_MODEL is not configured");
+  const provider=getLlmModel(model).provider,value=resolvedPodcastModel(model);
+  if (!value) throw new ProviderError(provider, provider==='claude'?"PODCAST_CLAUDE_MODEL is not configured":"PODCAST_GEMINI_MODEL is not configured");
   return value;
 }
 
@@ -97,21 +93,23 @@ function integer(value: unknown): number | undefined {
     : undefined;
 }
 
-function providerErrorMessage(
-  provider: LlmProvider,
-  status: number,
-  payload: unknown,
-): string {
-  const nestedError = isRecord(payload) && isRecord(payload.error)
-    ? payload.error
-    : undefined;
-  const message = nestedError && typeof nestedError.message === "string"
-    ? nestedError.message
-    : undefined;
+/** Spoken turns and the transcript-only editorial desk keep their existing
+ * response caps. Research, Daily and other operations retain their defaults. */
+function usesBoundedPodcastReasoning(request: GenerationRequest): boolean {
+  return 'schemaName' in request && (request.schemaName === 'podcast_turn_performance'
+    || request.schemaName === 'conclavia_editorial_review');
+}
 
-  return `${provider === "openai" ? "OpenAI" : provider === "claude" ? "Claude" : "Gemini"} API ${status}${
-    message ? `: ${message.slice(0, 300)}` : ""
-  }`;
+/** Gemini reports generated candidate and thinking tokens separately. Both are output. */
+function geminiUsage(payload:unknown){
+  const usage=isRecord(payload)&&isRecord(payload.usageMetadata)?payload.usageMetadata:undefined;
+  const candidates=integer(usage?.candidatesTokenCount),reasoningTokens=integer(usage?.thoughtsTokenCount);
+  return {
+    inputTokens:integer(usage?.promptTokenCount),
+    outputTokens:candidates===undefined?undefined:candidates+(reasoningTokens??0),
+    cachedInputTokens:integer(usage?.cachedContentTokenCount),reasoningTokens,
+    providerModel:isRecord(payload)&&typeof payload.modelVersion==='string'?payload.modelVersion:undefined,
+  };
 }
 
 function providerSignal(signal?: AbortSignal): AbortSignal {
@@ -237,6 +235,7 @@ async function generateOpenAiStream(
   let content = "";
   let inputTokens: number | undefined;
   let outputTokens: number | undefined;
+  let providerModel:string|undefined;
 
   for await (const event of readServerSentEvents(response)) {
     if (!isRecord(event)) continue;
@@ -245,6 +244,7 @@ async function generateOpenAiStream(
       await onDelta?.(event.delta);
     }
     if (event.type === "response.completed" && isRecord(event.response)) {
+      if(typeof event.response.model==='string')providerModel=event.response.model;
       const usage = isRecord(event.response.usage) ? event.response.usage : undefined;
       inputTokens = integer(usage?.input_tokens);
       outputTokens = integer(usage?.output_tokens);
@@ -264,6 +264,7 @@ async function generateOpenAiStream(
     model: request.model,
     inputTokens,
     outputTokens,
+    providerModel,
   };
 }
 
@@ -299,15 +300,11 @@ async function generateGeminiStream(
   );
 
   if (!response.ok) {
-    throw new ProviderError(
-      "gemini",
-      providerErrorMessage("gemini", response.status, await parseJson(response)),
-    );
+    throw new ProviderHttpError("Gemini",response.status,await parseJson(response),response.headers.get('retry-after'));
   }
 
   let content = "";
-  let inputTokens: number | undefined;
-  let outputTokens: number | undefined;
+  const observed:Record<string,unknown>={usageMetadata:{}};
 
   for await (const chunk of readServerSentEvents(response)) {
     const delta = extractGeminiText(chunk);
@@ -315,9 +312,9 @@ async function generateGeminiStream(
       content += delta;
       await onDelta?.(delta);
     }
-    if (isRecord(chunk) && isRecord(chunk.usageMetadata)) {
-      inputTokens = integer(chunk.usageMetadata.promptTokenCount) ?? inputTokens;
-      outputTokens = integer(chunk.usageMetadata.candidatesTokenCount) ?? outputTokens;
+    if(isRecord(chunk)){
+      if(typeof chunk.modelVersion==='string')observed.modelVersion=chunk.modelVersion;
+      if(isRecord(chunk.usageMetadata))Object.assign(observed.usageMetadata as object,chunk.usageMetadata);
     }
   }
 
@@ -327,8 +324,7 @@ async function generateGeminiStream(
     content,
     provider: "gemini",
     model: request.model,
-    inputTokens,
-    outputTokens,
+    ...geminiUsage(observed),
   };
 }
 
@@ -343,12 +339,14 @@ async function generateOpenAiJson(
   }
 
   const requestBody=openAiJsonPayload(request,model);
+  const serialized=JSON.stringify(requestBody);
   const enrichment=request.schemaName==='tg_editorial_enrichment';
   const selectionTrace=(request.schemaName==='tg_source_selection'||enrichment)&&selectionArtifactsEnabled()?randomUUID():undefined;
   if(selectionTrace)await recordSelectionArtifact(enrichment?'enrichment-request':'selector-request',{selectionTrace,body:requestBody});
+  // This path is an optional runtime output, never a build-time input glob.
   const trace=process.env.TG_RESEARCH_TRACE_DIR&&request.schemaName.startsWith('tg_')
-    ?path.join(process.env.TG_RESEARCH_TRACE_DIR,`${Date.now()}-${request.schemaName}-${randomUUID()}`):undefined;
-  if(trace){await mkdir(path.dirname(trace),{recursive:true,mode:0o700});await writeFile(trace+'.request.json',JSON.stringify(requestBody),{mode:0o600});}
+    ?path.join(/* turbopackIgnore: true */ process.env.TG_RESEARCH_TRACE_DIR,`${Date.now()}-${request.schemaName}-${randomUUID()}`):undefined;
+  if(trace){await mkdir(path.dirname(trace),{recursive:true,mode:0o700});await writeFile(trace+'.request.json',serialized,{mode:0o600});}
 
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
@@ -356,7 +354,7 @@ async function generateOpenAiJson(
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(requestBody),
+    body: serialized,
     signal,
   });
   const responseText=selectionTrace?await response.clone().text().catch(()=>undefined):undefined;
@@ -385,7 +383,7 @@ async function generateOpenAiJson(
       isRecord(part) && part.type === "refusal"));
   if (refused) throw new ProviderError("openai", "OpenAI declined the structured response",observedUsage);
   const content = extractOpenAiText(payload);
-  if (!content) throw new ProviderError("openai", "OpenAI returned no JSON output",observedUsage);
+  if (!content) throw invalidStructuredOutput("openai","OpenAI returned no JSON output",observedUsage,request.schemaName.startsWith('tg_'));
   return {
     content,
     provider: "openai",
@@ -422,9 +420,11 @@ async function generateGeminiJson(
         contents: [{ role: "user", parts: [{ text: request.input }] }],
         generationConfig: {
           maxOutputTokens: request.maxOutputTokens ?? 4_000,
+          ...(usesBoundedPodcastReasoning(request) && ['gemini-4-carbon','gemini-4-neon'].includes(request.model)
+            ? { thinkingConfig: { thinkingLevel: 'low' } } : {}),
           responseFormat: {
             text: {
-              mimeType: "application/json",
+              mimeType: "TYPE_APPLICATION_JSON",
               schema: request.schema,
             },
           },
@@ -436,42 +436,43 @@ async function generateGeminiJson(
   const payload = await parseJson(response);
 
   if (!response.ok) {
-    throw new ProviderError(
-      "gemini",
-      providerErrorMessage("gemini", response.status, payload),
-    );
+    throw new ProviderHttpError("Gemini",response.status,payload,response.headers.get('retry-after'));
   }
 
   const candidate = isRecord(payload) && Array.isArray(payload.candidates)
     ? payload.candidates.find(isRecord) : undefined;
+  const observed=geminiUsage(payload);
   if ((candidate && typeof candidate.finishReason === "string" && candidate.finishReason !== "STOP") ||
     (isRecord(payload) && isRecord(payload.promptFeedback) && payload.promptFeedback.blockReason)) {
-    throw new ProviderError("gemini", "Gemini did not complete the structured response");
+    throw new ProviderError("gemini", "Gemini did not complete the structured response",observed);
   }
   const content = extractGeminiText(payload).trim();
-  if (!content) throw new ProviderError("gemini", "Gemini returned no JSON output");
-  const usage = isRecord(payload) && isRecord(payload.usageMetadata)
-    ? payload.usageMetadata
-    : undefined;
+  if (!content) throw new ProviderError("gemini", "Gemini returned no JSON output",observed);
   return {
     content,
     provider: "gemini",
     model: request.model,
-    inputTokens: integer(usage?.promptTokenCount),
-    outputTokens: integer(usage?.candidatesTokenCount),
+    ...observed,
   };
 }
 
-function parseGeneratedJson<T>(content: string, provider: LlmProvider,usage?:ProviderResponseUsage): T {
+function invalidStructuredOutput(provider:LlmProvider,message:string,usage:ProviderResponseUsage|undefined,retryable:boolean){
+  const code='invalid_structured_output';
+  return new ProviderError(provider,message,usage,code,retryable?{kind:'transient',retryable:true,statusCode:200,code}:undefined);
+}
+
+function parseGeneratedJson<T>(content: string, provider: LlmProvider,usage?:ProviderResponseUsage,requireObject=false,retryable=false): T {
   const normalized = content
     .replace(/^```(?:json)?\s*/u, "")
     .replace(/\s*```$/u, "")
     .trim();
   try {
-    return JSON.parse(normalized) as T;
+    const data=JSON.parse(normalized);
+    if(!requireObject||isRecord(data))return data as T;
   } catch {
-    throw new ProviderError(provider, "The provider returned invalid structured output",usage);
+    // Both invalid JSON and a non-object where the schema requires one are unusable.
   }
+  throw invalidStructuredOutput(provider,"The provider returned invalid structured output",usage,retryable);
 }
 
 /** Claude accepts a smaller schema subset; original constraints are still validated locally. */
@@ -488,31 +489,39 @@ function claudeSchema(value: unknown): unknown {
 async function generateClaude(request: GenerationRequest, schema?: Record<string, unknown>): Promise<GenerationResult> {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) throw new ProviderError("claude", "ANTHROPIC_API_KEY is not configured");
+  const outputConfig = {
+    ...(usesBoundedPodcastReasoning(request) && ['claude-fable-5-2','claude-opus-5-5'].includes(request.model) ? { effort: 'low' } : {}),
+    ...(schema ? { format: { type: 'json_schema', schema: claudeSchema(schema) } } : {}),
+  };
   const response = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST", headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({
       model: configuredModel(request.model), system: request.instructions,
       messages: [{ role: "user", content: request.input }], max_tokens: request.maxOutputTokens ?? 4_000,
-      ...(schema ? { output_config: { format: { type: "json_schema", schema: claudeSchema(schema) } } } : {}),
+      ...(Object.keys(outputConfig).length ? { output_config: outputConfig } : {}),
     }), signal: providerSignal(request.signal),
   });
   const payload = await parseJson(response);
-  if (!response.ok) throw new ProviderError("claude", `Claude API ${response.status}`);
+  const usage = isRecord(payload) && isRecord(payload.usage) ? payload.usage : undefined;
+  const observed: ProviderResponseUsage = {
+    responseModel: isRecord(payload) && typeof payload.model === 'string' ? payload.model : undefined,
+    inputTokens: integer(usage?.input_tokens), outputTokens: integer(usage?.output_tokens),
+    cachedInputTokens: integer(usage?.cache_read_input_tokens), cacheWriteTokens: integer(usage?.cache_creation_input_tokens),
+  };
+  if (!response.ok) throw new ProviderError("claude", `Claude API ${response.status}`, observed);
   if (!isRecord(payload) || payload.stop_reason !== "end_turn" || !Array.isArray(payload.content)) {
-    throw new ProviderError("claude", "Claude did not complete the response");
+    throw new ProviderError("claude", "Claude did not complete the response", observed);
   }
   const content = payload.content.filter(part => isRecord(part) && part.type === "text" && typeof part.text === "string").map(part => part.text).join("").trim();
-  if (!content) throw new ProviderError("claude", "Claude returned no text output");
-  const usage = isRecord(payload.usage) ? payload.usage : undefined;
-  return { content, provider: "claude", model: request.model, inputTokens: integer(usage?.input_tokens), outputTokens: integer(usage?.output_tokens) };
+  if (!content) throw new ProviderError("claude", "Claude returned no text output", observed);
+  return { content, provider: "claude", model: request.model, providerModel:typeof payload.model==='string'?payload.model:undefined,
+    inputTokens: integer(usage?.input_tokens), outputTokens: integer(usage?.output_tokens),
+    cachedInputTokens:integer(usage?.cache_read_input_tokens),cacheWriteTokens:integer(usage?.cache_creation_input_tokens) };
 }
 
-export function isProviderConfigured(provider: LlmProvider): boolean {
-  if (process.env.PODCAST_AI_ENABLED !== "true") return false;
-  if (provider === "claude") return Boolean(process.env.ANTHROPIC_API_KEY?.trim() && process.env.PODCAST_CLAUDE_MODEL?.trim());
-  return provider === "openai"
-    ? Boolean(process.env.OPENAI_API_KEY)
-    : Boolean(process.env.GEMINI_API_KEY && process.env.PODCAST_GEMINI_MODEL);
+export function isProviderConfigured(provider: LlmProvider,selection?:LlmModelId): boolean {
+  const configuration=podcastAiConfiguration();
+  return selection?getLlmModel(selection).provider===provider&&configuration.selections[selection].ready:configuration.providers[provider];
 }
 
 export async function generateLlmTextStream(
@@ -545,20 +554,29 @@ export async function generateLlmJson<T>(
   const usage = (g:GenerationResult)=>({responseModel:g.providerModel,inputTokens:g.inputTokens,outputTokens:g.outputTokens,cachedInputTokens:g.cachedInputTokens,cacheWriteTokens:g.cacheWriteTokens,reasoningTokens:g.reasoningTokens});
   const generate = (request:JsonGenerationRequest) => {
     const model=configuredModel(request.model,request.openai?.model);
+    const daily=request.schemaName.startsWith('tg_');
     const meta={operation:request.schemaName,model,maxOutputTokens:request.maxOutputTokens??DEFAULT_MAX_OUTPUT_TOKENS,
       requestBytes:{instructions:Buffer.byteLength(request.instructions),input:Buffer.byteLength(request.input),schema:Buffer.byteLength(JSON.stringify(request.schema))}};
     if(provider==='openai')return observeOpenAi({...meta,effort:request.openai?.reasoningEffort??'low',
       ...(request.schemaName==='tg_source_selection'?{requestPayload:selectionPayloadMetrics(request,model)}:{})
-    },{signal:request.signal,timeoutMs:request.openai?.timeoutMs??PROVIDER_TIMEOUT_MS},(signal,attemptModel)=>generateOpenAiJson(request,attemptModel,signal),usage);
-    return observeProvider(meta,()=>provider==='claude'?generateClaude(request,request.schema):generateGeminiJson(request),usage);
+    },{signal:request.signal,timeoutMs:request.openai?.timeoutMs??PROVIDER_TIMEOUT_MS},async(signal,attemptModel)=>{
+      const generation=await generateOpenAiJson(request,attemptModel,signal);
+      const data=parseGeneratedJson<T>(generation.content,provider,usage(generation),daily&&request.schema.type==='object',daily);
+      return {data,generation};
+    },result=>usage(result.generation));
+    return observeProvider(meta,async()=>{
+      const generation=await (provider==='claude'?generateClaude(request,request.schema):generateGeminiJson(request));
+      // A received but malformed JSON response is an unsuccessful operation,
+      // with its paid usage preserved just like the OpenAI structured path.
+      const data=parseGeneratedJson<T>(generation.content,provider,usage(generation));
+      return {data,generation};
+    },result=>usage(result.generation));
   };
-  let generation:GenerationResult;
-  try { generation=await generate(request); }
+  try { return await generate(request); }
   catch(error) {
     const cap=request.incompleteOutputLimit,initial=request.maxOutputTokens??DEFAULT_MAX_OUTPUT_TOKENS;
     if(!(error instanceof ProviderResponseError)||error.code!=='max_output_tokens'||provider!=='openai'||typeof cap!=='number'||!Number.isInteger(cap)||cap<=initial||cap>30000||request.signal?.aborted)throw error;
     // A definitive incomplete response can use the explicitly configured output allowance.
-    generation=await generate({...request,maxOutputTokens:cap});
+    return await generate({...request,maxOutputTokens:cap});
   }
-  return { data: parseGeneratedJson<T>(generation.content, provider), generation };
 }

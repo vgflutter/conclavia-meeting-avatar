@@ -5,7 +5,7 @@ import type { VideoTopicSettings } from "@/lib/podcast/video-topic";
 import Link from "next/link";
 import { useState } from "react";
 import { getStudioTheme, STUDIO_THEMES, studioSelectionQuery, type StudioCast, type StudioGuestMode, type StudioThemeId } from "@/lib/podcast/studio-themes";
-import { getStudioStyleGuide, type StudioFormat } from "@/lib/podcast/studio-formats";
+import { applyPodcastFormat, getStudioStyleGuide, type StudioFormat } from "@/lib/podcast/studio-formats";
 import { PodcastFormatPicker } from "./PodcastFormatPicker";
 import { getStudioScenario, normalizeStudioScenario, type StudioScenarioId } from "@/lib/podcast/studio-scenarios";
 import { PODCAST_MOOD_OPTIONS } from "@/lib/podcast/mood-demo";
@@ -37,7 +37,7 @@ export function PodcastStylesGallery({ initialTheme, initialScenario = "studio",
     emotion2: demo.sentence.speakerIndex === 1 ? demo.sentence.mood : demo.sentence.listenerMood,
     intensity2: demo.sentence.speakerIndex === 1 ? demo.sentence.intensity : demo.sentence.listenerIntensity };
   function applyFormat(format: StudioFormat) {
-    const choice = format.selection;
+    const choice = applyPodcastFormat(talk,format);
     setTheme(choice.studioTheme); setCast(choice.studioCast); setGuest(choice.studioGuest);
     setDirection(current => ({ ...current, layout: choice.studioLayout, focus: "all" }));
   }
@@ -58,7 +58,7 @@ export function PodcastStylesGallery({ initialTheme, initialScenario = "studio",
     <details className={design.presets} data-testid="podcast-presets"><summary>{copy("Vuoi partire da una proposta?", "Want a starting suggestion?")}</summary><p className={design.description}>{copy("Ogni proposta imposta insieme stile, personaggi e composizione. Puoi poi cambiare le tre scelte qui sotto.", "Each suggestion sets style, characters, and composition together. You can then adjust the three choices below.")}</p><PodcastFormatPicker settings={talk.settings} onChange={applyFormat} /></details>
     <section id="podcast-live-comparison" className={design.comparison}>
       <div className={design.stageColumn}>
-        <div className={design.stage} data-testid="style-gallery-stage"><PodcastStageView talk={talk} direction={effectiveDirection} performance={manual ? undefined : { speakerIndex: demo.sentence.speakerIndex, mood: demo.sentence.mood, intensity: demo.sentence.intensity, listenerMood: demo.sentence.listenerMood, listenerIntensity: demo.sentence.listenerIntensity, phase: demo.phase, progress: demo.progress, cueId: demo.cueId }} /></div>
+        <div className={design.stage} data-testid="style-gallery-stage"><PodcastStageView talk={talk} direction={{ ...effectiveDirection, automatic: !manual }} performance={manual ? undefined : { speakerIndex: demo.sentence.speakerIndex, mood: demo.sentence.mood, intensity: demo.sentence.intensity, listenerMood: demo.sentence.listenerMood, listenerIntensity: demo.sentence.listenerIntensity, phase: demo.phase, progress: demo.progress, cueId: demo.cueId }} /></div>
         <div className={design.stageLabel} data-testid="style-gallery-label">{copy(selected.label.it, selected.label.en)} · {copy(scenario.label.it, scenario.label.en)}</div>
         <div className={design.guestReserved} data-testid="style-gallery-guest"><span className={design.guestSeatIcon} aria-hidden="true" /><div><strong>{guest === "reserve" ? copy("Spazio video per l’ospite attivo.", "Guest video space enabled.") : copy("La scena è dedicata ai due avatar.", "The scene is dedicated to the two avatars.")}</strong><span>{guest === "reserve" ? copy("Qui vedi il segnaposto della diretta. Nessun accesso a videocamera o microfono.", "This is the live video placeholder. No camera or microphone access.") : copy("Puoi aggiungere lo spazio dell’ospite quando ti serve. Le reazioni restano coordinate fra i conduttori.", "Add a guest space when needed. The hosts’ reactions stay coordinated.")}</span></div></div>
       </div>

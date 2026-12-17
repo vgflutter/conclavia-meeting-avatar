@@ -6,8 +6,10 @@ import { Buffer } from "node:buffer";
 import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
+import { require as requireTs } from "tsx/cjs/api";
 
 const nativeRequire = createRequire(import.meta.url);
+const sharedPerformance = requireTs("@conclavia/avatar-kit/performance", import.meta.url);
 
 /** Execute real recovered TS modules with explicit boundaries; never load env or a DB. */
 function loader({ overrides = {}, env = {}, fetcher = () => { throw new Error("Unstubbed network"); } } = {}) {
@@ -15,10 +17,13 @@ function loader({ overrides = {}, env = {}, fetcher = () => { throw new Error("U
   function load(name) {
     if (Object.hasOwn(overrides, name)) return overrides[name];
     if (name === "server-only") return {};
+    if (name === "@conclavia/avatar-kit/performance") return sharedPerformance;
     if (!name.startsWith("@/") && !name.startsWith("@conclavia/avatar-kit/")) return nativeRequire(name);
-    const path = name.startsWith("@/")
-      ? resolve("src", `${name.slice(2)}.ts`)
-      : resolve("../conclavia-avatar-kit/src", `${name.slice("@conclavia/avatar-kit/".length)}.ts`);
+    const base = name.startsWith("@/")
+      ? resolve("src", name.slice(2))
+      : resolve("../conclavia-avatar-kit/src", name.slice("@conclavia/avatar-kit/".length));
+    // Match the application's file-before-index resolution on a clean checkout.
+    const path = ts.sys.fileExists(base + ".ts") ? base + ".ts" : resolve(base, "index.ts");
     if (cache.has(path)) return cache.get(path).exports;
     const testModule = { exports: {} };
     cache.set(path, testModule);
@@ -127,10 +132,47 @@ test("performance schema and prompt keep all eight emotions bounded to fictional
   assert.equal(schema.additionalProperties, false);
   assert.equal(schema.properties.sentences.items.additionalProperties, false);
   assert.equal(schema.properties.sentences.items.properties.mood.enum.length, 8);
+  const { properties, required } = schema.properties.sentences.items;
+  assert.deepEqual([...required], Object.keys(properties));
+  assert.deepEqual([...properties.intent.enum], [...sharedPerformance.performanceIntents]);
+  assert.deepEqual([...properties.nuance.enum], [...sharedPerformance.performanceNuances]);
+  assert.deepEqual([...properties.listenerNuance.enum], [...sharedPerformance.performanceNuances]);
+  assert.deepEqual([...properties.itemCount.enum], [0, 2, 3]);
+  assert.equal(properties.gestureWord.maxLength, 40);
   const talk = fixture(), run = runFixture(talk, director);
   const built = prompt.buildTurnPrompt(talk, run, director.chooseNextTurn(talk, run));
   assert.match(built.instructions, /Every spoken sentence must have its acting directions/u);
   assert.match(built.instructions, /Never infer or prescribe the real human guest's emotions/u);
+  for (const field of ["intent", "nuance", "listenerNuance", "gestureWord", "itemCount"])
+    assert.ok(built.instructions.includes(field));
+});
+
+test("the shared performance engine binds a literal emphasis to only its own sentence", () => {
+  const hints = { intent: "contrast", nuance: "focused", listenerNuance: "reflective", gestureWord: "due scelte", itemCount: 2 };
+  const text = "Proviamo a capirci. Qui ci sono due scelte, aspettare o partire.";
+  const parsed = performance.parseGeneratedPerformance({ sentences: [acting(text, hints)] });
+  assert.equal(parsed.content, text);
+  const [first, second] = parsed.performance.sentences;
+  assert.equal(first.nuance, "focused");
+  assert.equal(first.listenerNuance, "reflective");
+  assert.equal(first.gestureWord, undefined);
+  assert.equal(first.itemCount, undefined);
+  assert.equal(second.intent, "contrast");
+  assert.equal(second.gestureWord, "due scelte");
+  assert.equal(second.itemCount, 2);
+  const stored = performance.resolveMessagePerformance({ origin: "ai", ...parsed });
+  assert.deepEqual(stored, parsed.performance);
+  assert.equal(performance.resolveMessagePerformance({ origin: "human", ...parsed }), undefined);
+  for (const gestureWord of ["scelte", "altrove", ""]) {
+    const spoken = "Ci sono due scelte e altre due scelte.";
+    const sanitized = performance.parseGeneratedPerformance({ sentences: [
+      acting(spoken, { ...hints, intent: "point-down", gestureWord, listenerNuance: "injected" }),
+    ] }).performance.sentences[0];
+    assert.equal(sanitized.text, spoken);
+    assert.equal(sanitized.mood, "curiosity");
+    assert.equal(sanitized.nuance, "focused");
+    for (const key of ["gestureWord", "itemCount", "intent", "listenerNuance"]) assert.equal(sanitized[key], undefined);
+  }
 });
 
 test("podcast accepts 2–5 participants, preserves human identity and central question", () => {
@@ -420,6 +462,106 @@ test("text and editorial generation refuse before any network when podcast AI op
   assert.equal(network, 0);
 });
 
+test("pinned flagship provider models reach the selected endpoint without alias substitution and keep native provenance",async()=>{
+ const cases=[
+  {selection:'gpt-6.2-astra',provider:'openai',native:'gpt-6.2-astra-2026-12-01',endpoint:'https://api.openai.com/v1/responses',
+   payload:{status:'completed',model:'gpt-6.2-astra-2026-12-01',output:[{type:'message',content:[{type:'output_text',text:'{"ok":true}'}]}]}},
+  {selection:'claude-fable-5-2',provider:'claude',native:'claude-fable-5-2-20261201',endpoint:'https://api.anthropic.com/v1/messages',
+   payload:{model:'claude-fable-5-2-20261201',stop_reason:'end_turn',content:[{type:'text',text:'{"ok":true}'}]}},
+  {selection:'gemini-4-carbon',provider:'gemini',native:'gemini-4-carbon-001',endpoint:'https://generativelanguage.googleapis.com/v1beta/models/gemini-4-carbon:generateContent',
+   payload:{modelVersion:'gemini-4-carbon-001',candidates:[{finishReason:'STOP',content:{parts:[{text:'{"ok":true}'}]}}]}},
+ ];
+ for(const item of cases){
+  let sent;
+  const provider=loader({env:{PODCAST_AI_ENABLED:'true',OPENAI_API_KEY:'synthetic',ANTHROPIC_API_KEY:'synthetic',GEMINI_API_KEY:'synthetic',PODCAST_OPENAI_MODEL:'old-openai',PODCAST_CLAUDE_MODEL:'old-claude',PODCAST_GEMINI_MODEL:'old-gemini'},
+   fetcher:async(url,options)=>{sent={url,body:JSON.parse(options.body)};return Response.json(item.payload);}})('@/lib/podcast/llm-provider');
+  assert.equal(provider.isProviderConfigured(item.provider,item.selection),true);
+  const result=await provider.generateLlmJson({model:item.selection,instructions:'Offline only',input:'Synthetic',maxOutputTokens:1200,schemaName:'podcast_turn_performance',schema:performance.TURN_PERFORMANCE_SCHEMA});
+  const wire=sent.body.text?.format?.schema??sent.body.output_config?.format?.schema??sent.body.generationConfig?.responseFormat?.text?.schema;
+  const items=wire.properties.sentences.items;
+  assert.deepEqual(items.required,[...performance.TURN_PERFORMANCE_SCHEMA.properties.sentences.items.required]);
+  assert.deepEqual(items.properties.intent.enum,[...sharedPerformance.performanceIntents]);
+  assert.deepEqual(items.properties.listenerNuance.enum,[...sharedPerformance.performanceNuances]);
+  assert.equal(sent.url,item.endpoint);
+  if(item.provider!=='gemini')assert.equal(sent.body.model,item.selection);
+  assert.equal(result.generation.providerModel,item.native);
+  assert.equal(result.generation.model,item.selection);
+  assert.equal(result.generation.provider,item.provider);
+  assert.equal(result.data.ok,true);
+  if(item.provider==='claude')for(const forbidden of ['temperature','top_p','top_k','tool_choice'])assert.equal(Object.hasOwn(sent.body,forbidden),false);
+  if(item.provider==='claude'){assert.equal(sent.body.output_config.effort,'low');assert.equal(sent.body.max_tokens,1200);assert.ok(sent.body.output_config.format);}
+  if(item.provider==='gemini'){assert.equal(sent.body.generationConfig.thinkingConfig.thinkingLevel,'low');assert.equal(sent.body.generationConfig.maxOutputTokens,1200);}
+  await provider.generateLlmJson({model:item.selection,instructions:'Offline only',input:'Synthetic',schemaName:'other_operation',schema:{}});
+  if(item.provider==='claude')assert.equal(sent.body.output_config.effort,undefined,'non-dialogue operations preserve their effort default');
+  if(item.provider==='gemini')assert.equal(sent.body.generationConfig.thinkingConfig,undefined,'non-dialogue operations preserve their thinking default');
+ }
+});
+
+test('bounded podcast editorial reasoning merges with its schema only for the four explicit flagship IDs',async()=>{
+ for(const model of ['claude-fable-5-2','claude-opus-5-5','gemini-4-carbon','gemini-4-neon']){
+  const claude=model.startsWith('claude'),alias=claude?'claude-default':'gemini-default';
+  let wire,sends=0;
+  const provider=loader({env:{PODCAST_AI_ENABLED:'true',ANTHROPIC_API_KEY:'synthetic',PODCAST_CLAUDE_MODEL:model,GEMINI_API_KEY:'synthetic',PODCAST_GEMINI_MODEL:model},fetcher:async(_url,options)=>{
+   sends++;wire=JSON.parse(options.body);
+   return Response.json(claude?{model,stop_reason:'end_turn',content:[{type:'text',text:'{"summary":"Synthetic result"}'}]}:{modelVersion:model,candidates:[{finishReason:'STOP',content:{parts:[{text:'{"summary":"Synthetic result"}'}]}}]});
+  }})('@/lib/podcast/llm-provider');
+  const schema={type:'object',additionalProperties:false,properties:{summary:{type:'string',maxLength:100}},required:['summary']};
+  for(const schemaName of ['podcast_turn_performance','conclavia_editorial_review','tg_script_review_b','conclavia_editorial_review-extra','other_operation']){
+   const bounded=schemaName==='podcast_turn_performance'||schemaName==='conclavia_editorial_review';
+   const result=await provider.generateLlmJson({model,instructions:'Offline only',input:'Synthetic transcript',schemaName,schema,maxOutputTokens:2200});
+   assert.equal(result.data.summary,'Synthetic result');
+   if(claude){
+    assert.equal(wire.output_config.effort,bounded?'low':undefined);
+    assert.equal(wire.output_config.format.type,'json_schema');
+    assert.equal(wire.output_config.format.schema.properties.summary.type,'string');
+    assert.equal(wire.max_tokens,2200);
+   }else{
+    assert.equal(wire.generationConfig.thinkingConfig?.thinkingLevel,bounded?'low':undefined);
+    assert.equal(wire.generationConfig.responseFormat.text.schema.properties.summary.type,'string');
+    assert.equal(wire.generationConfig.maxOutputTokens,2200);
+   }
+  }
+  await provider.generateLlmJson({model:alias,instructions:'Offline only',input:'Synthetic transcript',schemaName:'conclavia_editorial_review',schema,maxOutputTokens:2200});
+  if(claude)assert.equal(wire.output_config.effort,undefined,'legacy aliases keep their configured reasoning default');
+  else assert.equal(wire.generationConfig.thinkingConfig,undefined,'legacy aliases keep their configured thinking default');
+  assert.equal(sends,6,'each requested operation has one submission and no implicit retry');
+ }
+});
+
+test('Claude keeps paid usage and native model when output is truncated, refused or empty',async()=>{
+ for(const stop of ['max_tokens','refusal','empty','http']){
+  let calls=0;
+  const provider=loader({env:{PODCAST_AI_ENABLED:'true',ANTHROPIC_API_KEY:'synthetic'},fetcher:async()=>{calls++;return Response.json({
+   model:'claude-fable-5-2-20261201',stop_reason:stop==='empty'?'end_turn':stop,content:[],
+   usage:{input_tokens:50,output_tokens:1200,cache_read_input_tokens:20,cache_creation_input_tokens:10},
+  },{status:stop==='http'?429:200});}})('@/lib/podcast/llm-provider');
+  await assert.rejects(provider.generateLlmJson({model:'claude-fable-5-2',instructions:'Offline only',input:'Synthetic',maxOutputTokens:1200,schemaName:'podcast_turn_performance',schema:{}}),error=>{
+   assert.deepEqual(JSON.parse(JSON.stringify(error.providerUsage)),{responseModel:'claude-fable-5-2-20261201',inputTokens:50,outputTokens:1200,cachedInputTokens:20,cacheWriteTokens:10});return true;
+  });
+  assert.equal(calls,1,'no paid retry or cap increase is introduced');
+ }
+});
+
+test('OpenAI streaming keeps the completed native model rather than the configured selector',async()=>{
+ const text='Risposta sintetica.',native='gpt-6.2-astra-2026-12-01';
+ const events=[{type:'response.output_text.delta',delta:text},{type:'response.completed',response:{model:native,usage:{input_tokens:8,output_tokens:4}}}];
+ const body=events.map(e=>'data: '+JSON.stringify(e)+'\n\n').join('');
+ const provider=loader({env:{PODCAST_AI_ENABLED:'true',OPENAI_API_KEY:'synthetic'},fetcher:async()=>new Response(body,{headers:{'content-type':'text/event-stream'}})})('@/lib/podcast/llm-provider');
+ const generation=await provider.generateLlmTextStream({model:'gpt-6.2-astra',instructions:'Offline',input:'Fixture'});
+ assert.equal(generation.providerModel,native);assert.equal(generation.content,text);
+});
+
+test('run messages and prepared turns preserve native model metadata while old turns stay unlabelled',()=>{
+ const {TalkRunModel}=load('@/models/PodcastRun'),{serializeTalkRun}=load('@/lib/podcast/serialize-talk-run');
+ const talk=fixture(2),plan=director.chooseNextTurn(talk,runFixture(talk,director));
+ const native='gpt-6.2-astra-2026-12-01';
+ const projected=load('@/lib/podcast/talk-run-state').projectedRunAfterTurn(talk,runFixture(talk,director),plan,'Una frase sintetica.',{provider:'openai',model:'gpt-6.2-astra',providerModel:native});
+ const run=new TalkRunModel({talkId:'a'.repeat(24),talkSnapshot:talk,messages:[projected.messages[0]],preparedTurn:{basedOnSequence:1,plan,provider:'openai',model:'gpt-6.2-astra',providerModel:native,content:'Una replica sintetica.'},createdAt:new Date(0),updatedAt:new Date(0)});
+ assert.equal(run.messages[0].providerModel,native);assert.equal(run.preparedTurn.providerModel,native);
+ assert.equal(serializeTalkRun(run).messages[0].providerModel,native);
+ run.messages[0].providerModel=undefined;assert.equal(serializeTalkRun(run).messages[0].providerModel,undefined);
+});
+
 test("structured provider responses reject truncation and refusals even when a valid JSON object is present", async () => {
   const request = { model: "openai-default", instructions: "Offline mock only", input: "Offline mock only", schemaName: "podcast_test", schema: {} };
   const data = { sentences: [acting("Una risposta completa.")] };
@@ -463,8 +605,63 @@ test("Gemini structured responses reject token limits and blocked content withou
   assert.equal((await provider.generateLlmJson(request)).data.sentences[0].text, "Una frase completa.");
 });
 
+test("Gemini receipts include paid thinking tokens and actual model for JSON, truncation and streamed replies", async () => {
+  const env={PODCAST_AI_ENABLED:"true",GEMINI_API_KEY:"offline-test-placeholder",PODCAST_GEMINI_MODEL:"offline-model"};
+  const request={model:"gemini-default",instructions:"Offline only",input:"Offline only",schemaName:"podcast_test",schema:{}};
+  const usageMetadata={promptTokenCount:120,candidatesTokenCount:30,thoughtsTokenCount:70,cachedContentTokenCount:20};
+  const content={parts:[{thought:true,text:"Private reasoning"},{text:'{"answer":"reply"}'}]};
+  let wire;
+  const jsonProvider=loader({env,fetcher:async(_url,options)=>{wire=JSON.parse(options.body);return Response.json({modelVersion:"actual-offline-version",candidates:[{finishReason:"STOP",content}],usageMetadata});}})("@/lib/podcast/llm-provider");
+  const result=await jsonProvider.generateLlmJson(request);
+  assert.equal(result.generation.inputTokens,120);assert.equal(result.generation.outputTokens,100);
+  assert.equal(result.generation.reasoningTokens,70);assert.equal(result.generation.cachedInputTokens,20);
+  assert.equal(result.generation.providerModel,"actual-offline-version");assert.equal(result.data.answer,"reply");
+  assert.equal(wire.generationConfig.responseFormat.text.mimeType,"TYPE_APPLICATION_JSON","generateContent REST expects its enum, not an Interactions MIME string");
+  const incomplete=loader({env,fetcher:async()=>Response.json({candidates:[{finishReason:"MAX_TOKENS",content}],usageMetadata})})("@/lib/podcast/llm-provider");
+  await assert.rejects(incomplete.generateLlmJson(request),error=>error.providerUsage.outputTokens===100&&error.providerUsage.reasoningTokens===70);
+  const chunks=[{modelVersion:"streamed-offline-version",candidates:[{content}],usageMetadata:{thoughtsTokenCount:70}},
+    {usageMetadata:{promptTokenCount:120,candidatesTokenCount:30,cachedContentTokenCount:20}}];
+  const streamed=loader({env,fetcher:async()=>new Response(chunks.map(chunk=>"data: "+JSON.stringify(chunk)+"\n\n").join(""))})("@/lib/podcast/llm-provider");
+  const streamResult=await streamed.generateLlmText(request);
+  assert.equal(streamResult.outputTokens,100);assert.equal(streamResult.reasoningTokens,70);
+  assert.equal(streamResult.providerModel,"streamed-offline-version");assert.equal(streamResult.content,'{"answer":"reply"}');
+  const denied=loader({env,fetcher:async()=>Response.json({error:{code:400,status:"INVALID_ARGUMENT",message:"Invalid output format"}},{status:400})})("@/lib/podcast/llm-provider");
+  await assert.rejects(denied.generateLlmJson(request),error=>error.failure?.statusCode===400&&error.failure?.retryable===false);
+});
+
+test("malformed Claude and Gemini JSON retains actual usage and records failure before returning any result", async () => {
+  for (const provider of ["claude", "gemini"]) {
+    let sends = 0;
+    const actualModel = provider === "claude" ? "claude-fable-5-2" : "gemini-4-carbon";
+    const body = provider === "claude"
+      ? { model: actualModel, stop_reason: "end_turn", usage: { input_tokens: 55, output_tokens: 11, cache_read_input_tokens: 7, cache_creation_input_tokens: 3 }, content: [{ type: "text", text: '{"sentences":' }] }
+      : { modelVersion: actualModel, usageMetadata: { promptTokenCount: 55, candidatesTokenCount: 11, thoughtsTokenCount: 4, cachedContentTokenCount: 7 }, candidates: [{ finishReason: "STOP", content: { parts: [{ text: '{"sentences":' }] } }] };
+    const loadProvider = loader({ env: { PODCAST_AI_ENABLED: "true", ANTHROPIC_API_KEY: "synthetic-claude", PODCAST_CLAUDE_MODEL: actualModel, GEMINI_API_KEY: "synthetic-gemini", PODCAST_GEMINI_MODEL: actualModel }, fetcher: async () => { sends++; return Response.json(body); } });
+    const api = loadProvider("@/lib/podcast/llm-provider"), telemetry = loadProvider("@/lib/podcast/provider-telemetry"), observations = [];
+    let returnedResult = false;
+    await assert.rejects(telemetry.withProviderTelemetry(async event => { observations.push(event); }, async () => {
+      await api.generateLlmJson({ model: provider + "-default", instructions: "Synthetic acting only", input: "No network fixture", schemaName: "podcast_turn_performance", schema: performance.TURN_PERFORMANCE_SCHEMA, maxOutputTokens: 1200, incompleteOutputLimit: 2400 });
+      returnedResult = true;
+    }), error => {
+      assert.equal(error.code, "invalid_structured_output");
+      assert.equal(error.providerUsage.responseModel, actualModel);
+      assert.equal(error.providerUsage.inputTokens, 55);
+      assert.equal(error.providerUsage.outputTokens, provider === "claude" ? 11 : 15);
+      assert.equal(error.providerUsage.cachedInputTokens, 7);
+      if (provider === "claude") assert.equal(error.providerUsage.cacheWriteTokens, 3);
+      else assert.equal(error.providerUsage.reasoningTokens, 4);
+      return true;
+    });
+    assert.equal(returnedResult, false, "invalid provider JSON never becomes an application result or speech input");
+    assert.equal(sends, 1, "a malformed podcast response is not automatically retried");
+    assert.equal(observations.length, 1); assert.equal(observations[0].ok, false);
+    assert.equal(observations[0].responseModel, actualModel); assert.equal(observations[0].inputTokens, 55);
+    assert.equal(observations[0].retryable, false); assert.equal(observations[0].providerCode, "invalid_structured_output");
+  }
+});
+
 /** In-memory persistence boundary exercises orchestration without Mongo or a provider. */
-function orchestrationFixture({ expectHuman = false, aiEnabled = false, generation, review } = {}) {
+function orchestrationFixture({ expectHuman = false, aiEnabled = false, configuredProviders, generation, review } = {}) {
   const { Types } = nativeRequire("mongoose");
   const talk = fixture(), run = runFixture(talk, director);
   const plan = { speakerType: "participant", participantIndex: 2, speakerName: talk.participants[2].name,
@@ -501,14 +698,15 @@ function orchestrationFixture({ expectHuman = false, aiEnabled = false, generati
     "@/models/PodcastTalk": { TalkModel: { findById: () => { throw new Error("Snapshot must isolate live talk changes"); } } },
     "@/models/PodcastAudienceRoom": { AudienceRoomModel: {} },
     "@/lib/podcast/llm-provider": {
-      isProviderConfigured: () => aiEnabled,
+      isProviderConfigured: provider => aiEnabled && (!configuredProviders || configuredProviders.includes(provider)),
       generateLlmJson: async (request) => {
         providerCalls++;
         if (!aiEnabled) throw new Error("No paid calls");
         if (generation) return generation(request);
         const content = "La verifica umana deve seguire criteri chiari, altrimenti rischiamo di approvare ogni suggerimento senza comprenderlo.";
         const data = { sentences: [{ text: content, mood: "doubt", intensity: 0.55,
-          listenerMood: "curiosity", listenerIntensity: 0.35 }] };
+          listenerMood: "curiosity", listenerIntensity: 0.35, intent:"reflect", nuance:"reflective",
+          listenerNuance:"inquiring", gestureWord:"criteri chiari", itemCount:0 }] };
         return { data, generation: { content: JSON.stringify(data), model: "openai-default", provider: "openai", inputTokens: 10, outputTokens: 10 } };
       },
       ProviderError: class ProviderError extends Error {},
@@ -516,6 +714,60 @@ function orchestrationFixture({ expectHuman = false, aiEnabled = false, generati
     "@/lib/podcast/talk-editorial-review": { reviewEditorialArc: (...args) => { providerCalls++; if (review) return review(...args); throw new Error("No paid editorial calls"); } },
   } })("@/lib/podcast/advance-talk-run");
   return { engine, document, id: document._id.toString(), providerCalls: () => providerCalls };
+}
+
+test("the original GUI Bitcoin preset dispatches three real engine turns to their distinct providers and private characters", async () => {
+  const { bitcoinPodcastTemplate } = load("@/lib/podcast/bitcoin-template");
+  const talk = { ...bitcoinPodcastTemplate(), id: "mixed-providers", createdAt: new Date(0).toISOString(), updatedAt: new Date(0).toISOString() };
+  const requests = [];
+  const context = orchestrationFixture({ aiEnabled: true, generation: async request => {
+    const speaker = talk.participants.find(person => request.instructions.includes(`You are ${person.name},`));
+    assert.ok(speaker);
+    assert.equal(request.model, speaker.modelOverride);
+    assert.ok(request.instructions.includes(speaker.personalityPrompt));
+    for (const other of talk.participants.filter(person => person !== speaker)) {
+      assert.ok(!request.instructions.includes(other.personalityPrompt));
+      assert.ok(!request.instructions.includes(other.goals));
+    }
+    requests.push({ speaker: speaker.name, model: request.model });
+    const data = { sentences: [acting("Questa distinzione merita una prova concreta.")] };
+    return { data, generation: { content: JSON.stringify(data), model: request.model,
+      provider: load('@/lib/podcast/llm-models').getLlmModel(request.model).provider,providerModel:request.model,inputTokens: 10, outputTokens: 10 } };
+  } });
+  Object.assign(context.document, runFixture(talk, director), { talkSnapshot: talk,
+    startedAt: new Date(0), createdAt: new Date(0), updatedAt: new Date(0) });
+  for (let index = 0; index < 3; index++) await context.engine.advanceTalkRun(context.id);
+  assert.deepEqual(requests.slice().sort((a, b) => a.speaker.localeCompare(b.speaker)), [
+    { speaker: "Alex", model: "gpt-6.2-astra" }, { speaker: "Lia", model: "claude-fable-5-2" }, { speaker: "Nico", model: "gemini-4-carbon" },
+  ]);
+  assert.equal(context.providerCalls(), 3);
+  assert.equal(new Set(context.document.messages.map(message => message.provider)).size, 3);
+  assert.equal(new Set(context.document.messages.map(message => message.providerModel)).size,3);
+  assert.equal(context.document.discussionState.participantMemories.filter(memory => memory.statements.length).length, 3);
+});
+
+for (const providers of [['openai', 'openai', 'openai'], ['claude', 'claude'], ['gemini', 'gemini'], ['openai', 'claude'], ['openai', 'claude', 'gemini']]) {
+  test(`the engine keeps separate characters with API cast ${providers.join(' + ')}`, async () => {
+    const { bitcoinPodcastTemplate } = load("@/lib/podcast/bitcoin-template");
+    const talk = { ...bitcoinPodcastTemplate(), id: 'provider-cast', createdAt: new Date(0).toISOString(), updatedAt: new Date(0).toISOString() };
+    talk.participants = talk.participants.slice(0, providers.length).map((person, index) => ({ ...person, modelOverride: `${providers[index]}-default` }));
+    const requests = [];
+    const context = orchestrationFixture({ aiEnabled: true, configuredProviders: providers, generation: async request => {
+      const speaker = talk.participants.find(person => request.instructions.includes(`You are ${person.name},`));
+      assert.ok(speaker);
+      assert.equal(request.model, speaker.modelOverride);
+      assert.ok(request.instructions.includes(speaker.personalityPrompt));
+      for (const other of talk.participants.filter(person => person !== speaker)) assert.ok(!request.instructions.includes(other.personalityPrompt));
+      requests.push(speaker.name);
+      const data = { sentences: [acting('Questo argomento richiede un esempio concreto.')] };
+      return { data, generation: { content: JSON.stringify(data), model: request.model, provider: request.model.split('-')[0], inputTokens: 10, outputTokens: 10 } };
+    } });
+    Object.assign(context.document, runFixture(talk, director), { talkSnapshot: talk, startedAt: new Date(0), createdAt: new Date(0), updatedAt: new Date(0) });
+    for (let index = 0; index < providers.length; index++) await context.engine.advanceTalkRun(context.id);
+    assert.deepEqual(requests.sort(), Array.from(talk.participants, person => person.name).sort());
+    assert.equal(context.providerCalls(), providers.length);
+    assert.equal(context.document.discussionState.participantMemories.filter(memory => memory.statements.length).length, providers.length);
+  });
 }
 
 test("human turn is saved once, attributed to the real guest, and returns the floor without model calls", async () => {
@@ -581,6 +833,9 @@ test("one structured generation supplies clean deltas and sentence moods before 
       events.push("speech");
       assert.equal(message.performance.source, "ai");
       assert.equal(message.performance.sentences[0].mood, "doubt");
+      assert.equal(message.performance.sentences[0].gestureWord, "criteri chiari");
+      assert.equal(message.performance.sentences[0].listenerNuance, "inquiring");
+      assert.equal(message.performance.sentences[0].itemCount, undefined);
       assert.equal(message.content, message.performance.sentences.map(sentence => sentence.text).join(" "));
     },
     onTurnSaved(run) { events.push("saved"); assert.equal(run.messages.at(-1).performance.source, "ai"); },
@@ -619,12 +874,14 @@ test("a prepared reply retains sentence moods and is consumed once without a sec
     const first = await context.engine.advanceTalkRun(context.id, {}, { prepareNext: true });
     assert.equal(first.hasPreparedTurn, true);
     assert.equal(context.document.preparedTurn.performance.source, "ai");
+    assert.equal(context.document.preparedTurn.performance.sentences[0].nuance, "reflective");
     assert.equal(context.providerCalls(), 2, "one current and one explicitly requested prepared turn");
     if (legacy) delete context.document.preparedTurn.performance;
     const preparedContent = context.document.preparedTurn.content;
     const second = await context.engine.advanceTalkRun(context.id);
     assert.equal(second.messages.length, 2);
     assert.equal(second.messages[1].content, preparedContent);
+    assert.equal(second.messages[1].performance.sentences[0].intent, legacy ? undefined : "reflect");
     assert.equal(second.messages[1].performance.source, legacy ? "legacy" : "ai");
     assert.equal(second.messages[1].performance.sentences[0].mood, legacy ? "attention" : "doubt");
     assert.equal(second.hasPreparedTurn, false);
@@ -654,7 +911,9 @@ test("Mongoose persists and serializes sentence acting for messages and prepared
   const { TalkRunModel } = load("@/models/PodcastRun");
   const { serializeTalkRun } = load("@/lib/podcast/serialize-talk-run");
   const talk = fixture(), run = runFixture(talk, director), plan = director.chooseNextTurn(talk, run);
-  const annotated = performance.parseGeneratedPerformance({ sentences: [acting("Quale prova proponi?"), acting("Ti ascolto.", { mood: "empathy" })] });
+  const annotated = performance.parseGeneratedPerformance({ sentences: [acting("Quale prova proponi?"),
+    acting("Ti ascolto su due punti.", { mood: "empathy", intent: "acknowledge", nuance: "warm",
+      listenerNuance: "composed", gestureWord: "due punti", itemCount: 2 })] });
   const document = new TalkRunModel({ ...run, _id: new Types.ObjectId(), talkId: new Types.ObjectId(),
     messages: [{ ...plan, ...annotated, origin: "ai", sequence: 1, provider: "openai", model: "openai-default",
       wordCount: 5, estimatedAirtimeSeconds: 3, createdAt: new Date(0) }],
@@ -663,9 +922,11 @@ test("Mongoose persists and serializes sentence acting for messages and prepared
   });
   assert.equal(document.validateSync(["messages", "preparedTurn"]), undefined);
   assert.equal(document.preparedTurn.performance.sentences[1].mood, "empathy");
+  assert.equal(document.preparedTurn.performance.sentences[1].gestureWord, "due punti");
   const serialized = serializeTalkRun(document);
   assert.equal(serialized.messages[0].performance.source, "ai");
   assert.equal(serialized.messages[0].performance.sentences.length, 2);
+  assert.deepEqual(serialized.messages[0].performance.sentences[1], annotated.performance.sentences[1]);
   assert.deepEqual(Object.keys(serialized.messages[0].performance.sentences[0]).sort(),
     ["intensity", "listenerIntensity", "listenerMood", "mood", "text"]);
   document.messages[0].performance.sentences[0].intensity = 2;
@@ -700,6 +961,19 @@ test("new Kokoro settings preserve approved voice IDs while missing provider sta
   assert.equal(validation.validateTalkInput(talk).success, false);
   talk.participants[0].voiceId = "im_nicola"; talk.language = "en";
   assert.equal(validation.validateTalkInput(talk).success, false);
+});
+
+test('explicit ElevenLabs talk settings and stored voice identities survive validation and serialization',()=>{
+ const talk=fixture(2);talk.settings.voiceProvider='elevenlabs';
+ talk.participants[0].voiceId='AoDiNCBmWOepj3vizqi1';talk.participants[1].voiceId='ZzFXkjuO1rPntDj6At5C';
+ const result=validation.validateTalkInput(talk);assert.equal(result.success,true,JSON.stringify(result));
+ assert.equal(result.data.settings.voiceProvider,'elevenlabs');
+ const serializer=load('@/lib/podcast/serialize-talk');
+ const saved=serializer.serializeTalk({...talk,_id:{toString:()=> 'a'.repeat(24)},createdAt:new Date(0),updatedAt:new Date(0)});
+ assert.equal(saved.settings.voiceProvider,'elevenlabs');
+ assert.equal(saved.participants[0].voiceId,'AoDiNCBmWOepj3vizqi1');assert.equal(saved.participants[1].voiceId,'ZzFXkjuO1rPntDj6At5C');
+ talk.participants[0].voiceId='Gianni';assert.equal(validation.validateTalkInput(talk).success,false);
+ talk.participants[0].voiceId='AoDiNCBmWOepj3vizqi1';talk.language='en';assert.equal(validation.validateTalkInput(talk).success,false);
 });
 
 test("visual format presets cover six distinct families and preserve editorial content and voices", () => {

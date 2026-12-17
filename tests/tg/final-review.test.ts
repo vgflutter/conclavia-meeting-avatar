@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import { reviewFixture,scriptReviewFixture } from './fixtures';
 import { finalReviewInputDigest, finalReviewIsBound, mediaCheckIssues, validateFinalReview } from '../../src/lib/tg/final-review-policy';
 import { createAiApproval, approvalIsBound, auditIsBound } from '../../src/lib/tg/review';
-import { measurePcm, reviewSampleTimes } from '../../src/lib/tg/final-review-media';
+import { mediaCommand, measurePcm, reviewSampleTimes } from '../../src/lib/tg/final-review-media';
+import { classifyProviderFailure } from '../../src/lib/podcast/provider-failure';
 import { produceTg } from '../../src/lib/tg/pipeline';
 import { scriptDigest } from '../../src/lib/tg/editorial';
 import { tgSpeechPlan } from '../../src/lib/tg/speech-plan';
@@ -11,6 +12,18 @@ import type { TgFinalReview, TgJob, TgManifest, TgState } from '../../src/lib/tg
 import {freshnessIsCurrent} from '../../src/lib/tg/freshness';
 const now=new Date('2026-10-20T18:50:00Z');
 const env={TG_IT_YOUTUBE_CHANNEL_ID:'fixture-channel'};
+test('a media command deadline stays retryable while cancellation and decode errors stop inspection',async()=>{
+ const pending=['-e','setTimeout(()=>{},1000)'];
+ await assert.rejects(mediaCommand(process.execPath,pending,AbortSignal.timeout(20)),error=>{
+  assert.deepEqual(classifyProviderFailure(error),{kind:'timeout',retryable:true});
+  return true;
+ });
+ await assert.rejects(mediaCommand(process.execPath,pending,AbortSignal.abort()),error=>{
+  assert.deepEqual(classifyProviderFailure(error),{kind:'cancelled',retryable:false});
+  return true;
+ });
+ await assert.rejects(mediaCommand(process.execPath,['-e','process.exit(1)'],AbortSignal.timeout(5000)),/file non decodificabile/u);
+});
 function automaticJob(){const job=reviewFixture(now);job.product={...job.product,automatic:true,publishTime:'19:15',platforms:['youtube']};job.scriptReview=scriptReviewFixture(job.product,job.date,job.research!,job.script!,now);job.manifest={version:1,product:job.product,date:job.date,seconds:job.product.seconds,stories:[],sources:job.research!.sources,cues:job.script!.sentences.map((s,i)=>({...s,start:i*10,end:i*10+9}))};return job;}
 function finalReview(job:TgJob):TgFinalReview{return {version:1,checkedAt:now.toISOString(),inputSha256:finalReviewInputDigest(job),model:'fixture-reviewer',passed:true,
  checks:{visual:true,headlines:true,captions:true,emotion:true,publication:true},issues:[],summary:'Controllo sintetico dei fotogrammi campionati; audio misurato.',

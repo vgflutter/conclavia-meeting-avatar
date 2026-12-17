@@ -29,7 +29,7 @@ export function PodcastVisualSettings({ talk, onChange, direction = DEFAULT_DIRE
   const listId = useId();
   const selected = getStudioTheme(talk.settings.studioTheme);
   const previewDirection = { ...direction, layout: normalizeStudioScenario(talk.settings.studioLayout), focus: "all" as const };
-  const thumbnailKey = JSON.stringify([selected.id, talk.title, talk.topic, talk.settings.videoTopicMode, talk.settings.videoTopicText, talk.settings.studioCast, talk.settings.studioGuest, previewDirection.layout, talk.participants.map(person => [person.name, person.kind, person.sex])]);
+  const thumbnailKey = JSON.stringify([selected.id, talk.title, talk.topic, talk.settings.videoTopicMode, talk.settings.videoTopicText, talk.settings.studioCast, talk.settings.studioGuest, previewDirection.layout, talk.participants.map(person => [person.name, person.kind, person.sex, person.studioPortrait])]);
   function chooseStyle(theme: StudioThemeId) {
     if (theme !== selected.id) onChange({ ...talk.settings, studioTheme: theme });
     if (!expanded) { setOpen(false); summary.current?.focus(); }
@@ -48,7 +48,7 @@ export function PodcastVisualSettings({ talk, onChange, direction = DEFAULT_DIRE
       </div>
       {galleryLink && <Link className={visual.galleryLink} href={`/podcast/styles?${studioSelectionQuery(talk.settings)}`}>{copy("Esplora la galleria animata", "Explore the animated gallery")} ↗</Link>}
     </div>
-    <PodcastVisualOptions settings={talk.settings} onChange={onChange} disabled={disabled}>
+    <PodcastVisualOptions settings={talk.settings} onChange={onChange} disabled={disabled} participantCount={talk.participants.filter(person=>person.kind==='ai').length}>
       <Field label={copy("3. Composizione", "3. Composition")} help={copy("La disposizione dei partecipanti nella scena.", "How participants are arranged in the scene.")}><select className={styles.input} data-testid="podcast-layout" value={previewDirection.layout} onChange={event => onChange({ ...talk.settings, studioLayout: normalizeStudioScenario(event.target.value) })}>{STUDIO_SCENARIOS.map(scenario => <option key={scenario.id} value={scenario.id}>{copy(scenario.label.it, scenario.label.en)}</option>)}</select></Field>
     </PodcastVisualOptions>
     <div className={visual.topic}>

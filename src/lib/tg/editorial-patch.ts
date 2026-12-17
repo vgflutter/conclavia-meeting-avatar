@@ -1,5 +1,6 @@
-import {COVERAGE_WINDOW_CLOSED,localEditionDate} from './schedule';
+import {COVERAGE_WINDOW_CLOSED,dailySiteProduct,localEditionDate} from './schedule';
 import {scriptDigest,validateScript,dailyFormIssues,TgEditorialError} from './editorial';
+import {finalEvidenceCanBeRechecked} from './final-review-policy';
 import {dailyScriptDepthIssues} from './script-depth';
 import {scoredNarration,scriptReviewEvidenceDigest,dossierReviewDigest,dossierReviewReferences} from './script-review';
 import {createHash} from 'node:crypto';
@@ -62,8 +63,10 @@ export function patchRequestTargets(script:TgScript,issues:readonly string[],res
  if(issues.some(s=>/\b(summary|sintesi|riassunto)\b/iu.test(s)))explicit.add('description');
  const depth=issues.some(s=>/troppo breve|troppo compress|profondità|sbilanciat/iu.test(s));
  return patchTargets(script).filter(t=>{
-  if(restrictedTargets&&!restrictedTargets.includes(t.target))return false;
-  if(t.target.startsWith('sentence_'))return !['intro','outro'].includes(script.sentences[Number(t.target.slice(9))].storyId)&&(depth||explicit.has(t.target));
+  const spoken=t.target.startsWith('sentence_');
+  if(spoken&&['intro','outro'].includes(script.sentences[Number(t.target.slice(9))].storyId))return false;
+  if(restrictedTargets)return restrictedTargets.includes(t.target);
+  if(spoken)return depth||explicit.has(t.target);
   return !t.before.trim()&&!t.target.startsWith('change_')||t.before.length>targetMaximum(t.target)||explicit.has(t.target)||
    t.before.length>=12&&issues.some(issue=>issue.includes(t.before));
  });
@@ -182,7 +185,7 @@ export function applyEditorialPatch(script:TgScript,patch:EditorialPatch,product
   throw error;
  }
 }
-export function canResumeEditorial(job:import('./types').TgJob,options:{creditTopUpConfirmed?:boolean;schemaFixConfirmed?:boolean;budgetChangeConfirmed?:boolean}={},now=new Date()){
+export function canResumeEditorial(job:import('./types').TgJob,options:{creditTopUpConfirmed?:boolean;schemaFixConfirmed?:boolean;budgetChangeConfirmed?:boolean;patch?:EditorialPatch}={},now=new Date()){
  const last=job.editorialRecovery?.decisions.at(-1);
  const budgetFailure=job.technicalFailure?.kind==='permanent'&&job.technicalFailure.retryable===false&&(job.technicalFailure.code==='editorial_budget_limit'||!job.technicalFailure.code&&job.issues.some(i=>i.startsWith('Budget tecnico editoriale raggiunto o insufficiente:')));
  // A top-up resume can encounter the old pre-writing cutoff before making
@@ -193,5 +196,10 @@ export function canResumeEditorial(job:import('./types').TgJob,options:{creditTo
   options.creditTopUpConfirmed===true&&job.state==='failed'&&job.technicalFailure?.kind==='credits_exhausted'&&job.technicalFailure.retryable===false&&job.attempts>=1||
   options.schemaFixConfirmed===true&&job.state==='failed'&&!!job.script&&!!job.research&&job.technicalFailure?.kind==='permanent'&&job.technicalFailure.retryable===false&&job.technicalFailure.statusCode===400&&job.technicalFailure.code==='invalid_json_schema'&&job.issues.some(issue=>issue.includes('tg_editorial_patch'))&&job.attempts>=1||
   options.budgetChangeConfirmed===true&&job.state==='failed'&&!!job.script&&!!job.research&&budgetFailure&&job.attempts>=1;
- return eligibleState&&!job.approvedAt&&!job.publishedAt&&!job.manifest&&!job.assets.length&&!job.textApproval&&!job.deliveries.length&&!job.sitePublication&&job.attempts<3&&!(job.script&&last?.action==='no-progress'&&last.beforeSha256===scriptDigest(job.script));
+ const currentDaily=job.edition==='it'&&job.product.automatic&&dailySiteProduct(job.product)&&!job.privateEditorial&&localEditionDate(now,job.product.timezone)===job.date;
+ const finalCopyCorrection=options.patch&&currentDaily&&job.state==='blocked'&&job.manifest&&job.assets.length
+  &&job.finalReview?.checks.captions===true&&job.finalReview.assessments?.publication.status==='failed'
+  &&job.issues.length===1&&job.issues[0]===job.finalReview.issues.join('; ')&&finalEvidenceCanBeRechecked(job,now);
+ return eligibleState&&!job.approvedAt&&!job.publishedAt&&(finalCopyCorrection||!job.manifest&&!job.assets.length)&&!job.textApproval&&!job.deliveries.length&&!job.sitePublication&&(currentDaily||job.attempts<3)
+  &&(!!options.patch&&currentDaily||!(job.script&&last?.action==='no-progress'&&last.beforeSha256===scriptDigest(job.script)));
 }

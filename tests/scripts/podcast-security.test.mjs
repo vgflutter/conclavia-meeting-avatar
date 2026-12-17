@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
+import { require as requireTs } from "tsx/cjs/api";
 
 function load(file, dependencies = {}, env = {}) {
   const compiled = ts.transpileModule(readFileSync(new URL(`../../src/${file}.ts`, import.meta.url), "utf8"), {
@@ -21,20 +22,25 @@ function load(file, dependencies = {}, env = {}) {
 }
 
 const guard = load("lib/podcast/request-guard");
-const performance = load("lib/podcast/performance");
+const acting = { "@conclavia/avatar-kit/performance": requireTs("@conclavia/avatar-kit/performance", import.meta.url) };
+const performance = load("lib/podcast/performance", acting);
+const elevenVoices=[{id:'AoDiNCBmWOepj3vizqi1',sex:'male'},{id:'ZzFXkjuO1rPntDj6At5C',sex:'female'},{id:'W6wuIh5Oj9g0abkoHpfM',sex:'male'}];
 const podcastCatalog = {
-  podcastVoiceProvider: value => value === "kokoro" ? "kokoro" : "inworld",
+  podcastVoiceProvider: value => value === "kokoro" ? "kokoro" : value === 'elevenlabs' ? 'elevenlabs' : "inworld",
+  podcastVoices: (provider,language,sex) => provider==='elevenlabs'&&language==='it'?elevenVoices.filter(voice=>!sex||voice.sex===sex):[],
   KOKORO_PODCAST_SPEED: 1.03,
-  findPodcastVoice: (id, provider, language, sex) => provider === "kokoro" && language === "it" &&
-    ((id === "im_nicola" && sex === "male") || (id === "if_sara" && sex === "female")) ? { id } : undefined,
+  findPodcastVoice: (id, provider, language, sex) => provider==='elevenlabs'&&language==='it'?elevenVoices.find(voice=>voice.id===id&&(!sex||voice.sex===sex))
+    :provider === "kokoro" && language === "it" && ((id === "im_nicola" && sex === "male") || (id === "if_sara" && sex === "female")) ? { id } : undefined,
 };
-const speech = load("lib/podcast/speech", {
+const speechDependencies = {
+  "./vocal-direction": load("lib/podcast/vocal-direction", acting),
   "./performance": performance,
   "@conclavia/avatar-kit/lib/podcast-voice-catalog": podcastCatalog,
   "@conclavia/avatar-kit/lib/local-kokoro-tts": { localKokoroHealth: async () => true },
   "@/lib/avatar-voice-catalog": { isAvatarVoice: (id, language) => (language === "it" ? ["Gianni", "Orietta"] : ["Dennis", "Olivia"]).includes(id) },
   "@/lib/meeting-tts-config": { meetingTtsConfig: () => ({ ready: true, model: "inworld-tts-2-flash" }) },
-});
+};
+const speech = load("lib/podcast/speech", speechDependencies);
 const context = { params: Promise.resolve({ id: "a".repeat(24) }) };
 const voiceUrl = `http://127.0.0.1:3101/api/podcast/runs/${"a".repeat(24)}/speech`;
 
@@ -92,16 +98,17 @@ test("podcast speech selects only stored AI content and a locale-compatible voic
   assert.equal(speech.podcastSpeechOptions(run, 2), undefined);
 });
 
-function voiceRoute({ ready = false, run = fixture() } = {}) {
+function voiceRoute({ ready = false, run = fixture(), elevenReady=ready } = {}) {
   const calls = { database: 0, provider: 0, input: undefined };
   class SpeechServiceError extends Error { status = 503; }
   const route = load("app/api/podcast/runs/[id]/speech/route", {
     mongoose: { Types: { ObjectId: { isValid: id => /^[a-f0-9]{24}$/u.test(id) } } },
     "@/lib/mongodb": { connectToDatabase: async () => { calls.database++; } },
     "@conclavia/avatar-kit/lib/local-kokoro-tts": { LocalKokoroError: class LocalKokoroError extends Error {}, localKokoroSpeechResponse: async input => { calls.provider++; calls.input = input; return new Response('{"done":true}\n'); } },
+    "@conclavia/avatar-kit/speech/server": { ElevenLabsSpeechError: class ElevenLabsSpeechError extends Error {}, elevenLabsSpeechResponse: async input=>{calls.provider++;calls.providerName='elevenlabs';calls.input=input;return new Response('{"done":true}\n');} },
     "@/lib/inworld-tts": { SpeechServiceError, inworldSpeechResponse: async input => { calls.provider++; calls.input = input; return new Response('{"done":true}\n'); } },
     "@/lib/speech-request-limit": { limitedSpeechResponse: async (key, create) => create() },
-    "@/lib/podcast/speech": { ...speech, publicPodcastSpeechConfig: () => ({ enabled: ready, ready, model: "inworld-tts-2-flash", providers: { inworld: ready, kokoro: ready } }) },
+    "@/lib/podcast/speech": { ...speech, publicPodcastSpeechConfig: () => ({ enabled: ready, ready, model: "inworld-tts-2-flash", models:{inworld:'inworld-tts-2-flash',kokoro:null,elevenlabs:'eleven_v4'}, providers: { inworld: ready, kokoro: ready, elevenlabs:elevenReady } }) },
     "@/lib/podcast/request-guard": guard,
     "@/models/PodcastRun": { TalkRunModel: { findById: () => ({ select: () => ({ lean: async () => run }) }) } },
   });
@@ -109,6 +116,36 @@ function voiceRoute({ ready = false, run = fixture() } = {}) {
 }
 const post = (body, headers = {}) => new Request(voiceUrl, {
   method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body),
+});
+
+test('ElevenLabs selection preserves its configured cast and never borrows an Inworld voice',()=>{
+ const run=fixture();run.talkSnapshot.settings={voiceProvider:'elevenlabs'};
+ run.talkSnapshot.participants[0].voiceId='W6wuIh5Oj9g0abkoHpfM';
+ const male=speech.podcastSpeechOptions(run,1),female=speech.podcastSpeechOptions(run,2);
+ assert.equal(male.provider,'elevenlabs');assert.equal(male.voiceId,'W6wuIh5Oj9g0abkoHpfM');assert.equal(male.speakingRate,1);
+ assert.equal(female.provider,'elevenlabs');assert.equal(female.voiceId,'ZzFXkjuO1rPntDj6At5C');
+ assert.equal(male.text,run.messages[0].content);assert.equal(speech.podcastSpeechOptions(run,3),undefined);
+ run.talkSnapshot.language='en';assert.equal(speech.podcastSpeechOptions(run,1),undefined);
+});
+
+test('ElevenLabs readiness reveals only presence and the effective model, without synthesizing configuration',async()=>{
+ const configured=load('lib/podcast/speech',speechDependencies,{PODCAST_SPEECH_ENABLED:'true',ELEVENLABS_API_KEY:'synthetic-secret-never-public'});
+ const config=await configured.publicPodcastSpeechConfig();
+ assert.equal(config.providers.elevenlabs,true);assert.equal(config.models.elevenlabs,'eleven_v4');
+ assert.doesNotMatch(JSON.stringify(config),/synthetic-secret-never-public/u);
+ const disabled=load('lib/podcast/speech',speechDependencies,{PODCAST_SPEECH_ENABLED:'false',ELEVENLABS_API_KEY:'synthetic-secret-never-public'});
+ assert.equal((await disabled.publicPodcastSpeechConfig()).providers.elevenlabs,false);
+});
+
+test('speech route dispatches ElevenLabs once only when explicitly selected and available',async()=>{
+ const run=fixture();run.talkSnapshot.settings={voiceProvider:'elevenlabs'};
+ const selected=voiceRoute({ready:true,run});const response=await selected.POST(post({sequence:1}),context);
+ assert.equal(response.status,200);assert.equal(selected.calls.provider,1);assert.equal(selected.calls.providerName,'elevenlabs');
+ assert.equal(selected.calls.input.model,'eleven_v4');assert.equal(selected.calls.input.text,run.messages[0].content);
+ const missing=voiceRoute({ready:true,run,elevenReady:false});
+ assert.equal((await missing.POST(post({sequence:1}),context)).status,503);assert.equal(missing.calls.provider,0);
+ assert.equal((await selected.POST(post({sequence:3}),context)).status,404);assert.equal(selected.calls.provider,1);
+ assert.equal((await selected.POST(post({sequence:1,text:'Caller rewrite'}),context)).status,400);assert.equal(selected.calls.provider,1);
 });
 
 test("podcast speech is disabled before any database or paid provider access", async () => {
@@ -130,10 +167,36 @@ test("podcast speech adapter voices stored AI turn once and rejects human conten
   assert.equal(calls.input.voiceId, "Orietta");
 });
 
+test("only the current approved revision can synthesize the edited podcast script", async () => {
+  const run = fixture();
+  const { POST, calls } = voiceRoute({ ready: true, run });
+  const attempt = body => POST(post(body), context).then(response => response.status);
+  assert.equal(await attempt({ sequence: 1, revision: 2 }), 409);
+  run.talkSnapshot.settings = { productionMode: "editorial", voiceProvider: "inworld" };
+  run.status = "completed";
+  run.editorialScript = { revision: 2, approved: false, messages: [{ ...run.messages[0], content: "Testo approvato." }] };
+  assert.equal(await attempt({ sequence: 1, revision: 2 }), 409);
+  run.editorialScript.approved = true;
+  assert.equal(await attempt({ sequence: 1 }), 409);
+  assert.equal(await attempt({ sequence: 1, revision: 1 }), 409);
+  assert.equal(await attempt({ sequence: 1, revision: 2, text: "Altro" }), 400);
+  run.status = "generating";
+  assert.equal(await attempt({ sequence: 1, revision: 2 }), 409);
+  run.status = "completed";
+  assert.equal(calls.provider, 0);
+  assert.equal(await attempt({ sequence: 1, revision: 2 }), 200);
+  assert.equal(calls.provider, 1);
+  assert.equal(calls.input.text, "Testo approvato.");
+});
+
 test("podcast readiness exposes flags without credentials or provider calls", async () => {
+  const { podcastAiConfiguration } = load("lib/podcast/provider-config", { "server-only": {}, "./llm-models":load("lib/podcast/llm-models") }, {
+    PODCAST_AI_ENABLED: "true", OPENAI_API_KEY: "never-return-this-key", GEMINI_API_KEY: "never-return-this-other-key", PODCAST_GEMINI_MODEL: "example-model",
+  });
   const { GET } = load("app/api/podcast/config/route", {
     "@/lib/podcast/speech": { publicPodcastSpeechConfig: () => ({ enabled: false, ready: false, model: "inworld-tts-2-flash" }) },
-  }, { PODCAST_AI_ENABLED: "true", OPENAI_API_KEY: "never-return-this-key", GEMINI_API_KEY: "never-return-this-other-key", PODCAST_GEMINI_MODEL: "example-model" });
+    "@/lib/podcast/provider-config": { podcastAiConfiguration },
+  });
   const response = await GET();
   const text = await response.text();
   assert.equal(text.includes("never-return"), false);

@@ -1,8 +1,9 @@
 import type {TgProduct,TgResearch,TgSentence} from './types';
+import {AMBRA_DAILY_BOOKENDS,usesBriefAlexAudio,type DailyBookendRevision} from './bookend-revision';
 
 /** New output contracts only: archived editions retain copy and media digests. */
-export function dailyEditorialQualityEnabled(product:Pick<TgProduct,'productionStandard'>,date:string){
- return product.productionStandard==='cdaily-v1'&&date>='2026-11-12';
+export function dailyEditorialQualityEnabled(product:Pick<TgProduct,'productionStandard'|'programme'>,date:string){
+ return product.programme==='ma-quindi'||product.productionStandard==='cdaily-v1'&&date>='2026-11-12';
 }
 
 /** Approved programme copy, owned by the application rather than the writer. */
@@ -16,16 +17,44 @@ export const DAILY_FIXED_CLOSING:TgSentence[]=[
  {text:'Trovi le fonti su daily.conclavia.me.',mood:'attention',intensity:.45,intent:'explain',storyId:'outro',speaker:0,sourceIds:[]},
  {text:'Grazie di essere stato con noi.',mood:'agreement',intensity:.45,intent:'acknowledge',storyId:'outro',speaker:0,sourceIds:[]},
 ];
-export function hasDailyFixedBookends(sentences:TgSentence[]){
+export const BRIEF_DAILY_CLAIM='Le notizie che contano, spiegate bene.';
+export const BRIEF_DAILY_OPENING:TgSentence[]=[
+ {...DAILY_FIXED_OPENING[0]},
+ {...DAILY_FIXED_OPENING[1],text:`Questo è Conclavia Daily. ${BRIEF_DAILY_CLAIM}`},
+];
+export const BRIEF_DAILY_CLOSING=DAILY_FIXED_CLOSING.slice(0,3);
+export const AMBRA_DAILY_OPENING:TgSentence[]=[
+ {...BRIEF_DAILY_OPENING[0],text:'Ciao, sono Ambra.'},
+ {...BRIEF_DAILY_OPENING[1]},
+];
+/** Resolve the score by the recorded revision. The old boolean API refers
+ * to the original short Alex recording, including on later replay dates. */
+export function dailyBookendCopy(revision:DailyBookendRevision|boolean){
+ if(revision===AMBRA_DAILY_BOOKENDS)return {opening:AMBRA_DAILY_OPENING,closing:BRIEF_DAILY_CLOSING};
+ if(revision===true||revision!==false&&usesBriefAlexAudio(revision))return {opening:BRIEF_DAILY_OPENING,closing:BRIEF_DAILY_CLOSING};
+ return {opening:DAILY_FIXED_OPENING,closing:DAILY_FIXED_CLOSING};
+}
+export function hasDailyFixedBookends(sentences:TgSentence[],revision:DailyBookendRevision|boolean=false){
+ const {opening,closing}=dailyBookendCopy(revision);
  const identity=(s:TgSentence)=>JSON.stringify([s.text,s.storyId,s.speaker,s.mood,s.intensity,s.intent,s.gestureWord??null,s.sourceIds]);
- return sentences.length>DAILY_FIXED_OPENING.length+DAILY_FIXED_CLOSING.length
-  && DAILY_FIXED_OPENING.every((s,i)=>identity(s)===identity(sentences[i]))
-  && DAILY_FIXED_CLOSING.every((s,i)=>identity(s)===identity(sentences[sentences.length-DAILY_FIXED_CLOSING.length+i]));
+ return sentences.length>opening.length+closing.length
+  && opening.every((s,i)=>identity(s)===identity(sentences[i]))
+  && closing.every((s,i)=>identity(s)===identity(sentences[sentences.length-closing.length+i]));
 }
 
 // Bounded Daily overrides: other JSON callers keep the existing low defaults.
 export const DAILY_SELECTION_GENERATION={model:'gpt-6.1-sol',reasoningEffort:'low'} as const;
 export const DAILY_WRITER_GENERATION={reasoningEffort:'low',verbosity:'medium',timeoutMs:240_000} as const;
+/** Explicit overrides for the two calls of the automatic, source-based Daily. */
+export const SOURCE_BASED_GENERATION={
+ selection:{...DAILY_SELECTION_GENERATION,model:'gpt-6.2-sol'},
+ writer:{...DAILY_WRITER_GENERATION,model:'gpt-6.3-astra'},
+} as const;
+// Keep the transport setting outside the paid shortlist's identity. Only a
+// private comparison reusing an identical prompt opts into automatic caching.
+export function sourceBasedGeneration(stage:keyof typeof SOURCE_BASED_GENERATION,repeatPrompt=false){
+ return {...SOURCE_BASED_GENERATION[stage],...(!repeatPrompt&&{promptCache:'off' as const})};
+}
 export const DAILY_REVIEW_GENERATION={reasoningEffort:'low',verbosity:'low',timeoutMs:240_000} as const;
 export const DAILY_SCRIPT_REVIEW_GENERATION={...DAILY_REVIEW_GENERATION,model:'gpt-6.1-sol'} as const;
 
@@ -95,6 +124,13 @@ export function writingEvidence(research:TgResearch){
 /** Contextual judgement shared by the existing source/writer/A/B/patch calls.
  * No numerical tolerance or automatic rounding is computed in application code. */
 export const NUMERICAL_EVIDENCE_POLICY=`Retain conflicting numbers and their provenance in the dossier. Assess editorial materiality by context and actual meaning, never by a fixed numerical tolerance. For the same indicator, population, period and unit, prefer an approximate spoken formulation supported by every credible pertinent version when it preserves scale, essential comparisons and meaning. This is faithful synthesis, not a settled exact value or a substantive omission. With that faithful wording, the immaterial residual discrepancy alone must not reject the story, fail A/B or require exact reconciliation; do not narrate the verification dispute unnecessarily. Do not present an unresolved exact value as settled. Never average incompatible values, invent totals, mix measures, hide material contradictions, cross a decisive threshold or lose important conditions or legal qualifications. Exact precision remains necessary when it determines understanding or outcome.`;
+
+/** New Italian editions only. Prior approved reviews keep their policy identity. */
+export function disputedNumbersPolicy(product:Pick<TgProduct,'edition'|'productionStandard'>,date:string){
+ return product.edition==='it'&&product.productionStandard==='cdaily-v1'&&date>='2026-12-03'
+  ?'When a tally lacks reliable support or the sources give irreconcilable figures, omit that tally and tell the verified event using other supported facts. Apply this to narration, titles, summary and cards. Omit attributed versions of the disputed tally, numerical stand-ins and unsupported live caveats such as “the toll remains uncertain”. When sources agree that people died, report the confirmed deaths without a toll where the number is disputed. Keep reliably supported figures, including explicit preliminary releases with their original attribution, period and scope. If a disputed number determines a claim about the outcome or scale, state only what the evidence establishes. Apply the same rule to optional dates and other details: a recent event can be placed in a supported broad timeframe, or an exact day omitted, unless the missing precision changes its meaning. Keep deadlines, qualifications and attributions that change the meaning of the event. Give the reported date or source where needed instead of claiming an unverified state at the time of broadcast.'
+  :'';
+}
 
 /** Shared by writer and local patch; no new review stage or story-specific rule. */
 export const DAILY_DETAIL_RESOLUTION_POLICY = `Separate the corroborated central development from a disputed operational detail. When sources conflict on a nonessential detail, preserve the verified story and omit that detail or state only the uncertainty actually supported by the evidence. Attribution alone does not make a disputed operational claim safe to present as the settled current position. Do not keep defending or reintroducing a contested description, invent a resolution, or discard the whole story solely because that detail is unresolved. If the central event, its current state or essential facts are themselves unverifiable, retain the blocking finding rather than hiding the gap with vague wording.

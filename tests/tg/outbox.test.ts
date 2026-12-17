@@ -167,13 +167,22 @@ test('published history includes confirmed partial releases and excludes unbroad
  assert.deepEqual(await loadPublishedHistory('world',now.toISOString().slice(0,10),now),[]);
 });
 
-test('a newly published prior edition invalidates the archive checked at approval before any external upload',{skip:!enabled},async()=>{
+test('a new publication for yesterday alone does not invalidate an approved edition', {skip:!enabled},async()=>{
  const job=await createRun(),h=ports(job),now=new Date(),previous=new Date(now.getTime()-86400000),old=reviewFixture(previous);
  old.id='b'.repeat(24);old.state='published';old.publishedAt=previous.toISOString();
  await TgRunModel.create({...old,_id:old.id});
+ const {loadPublishedHistory}=await import('../../src/lib/tg/history');
+ assert.deepEqual((await loadPublishedHistory('it',job.date,now)).map(item=>item.id),[old.id]);
+ await publishReadyTg(new AbortController().signal,h.ports);
+ assert.equal(h.calls.start,1);assert.equal(await TgDeliveryModel.countDocuments({jobId:job.id}),1);
+});
+
+test('an actual change to the approved copy still blocks any external upload', {skip:!enabled},async()=>{
+ const job=await createRun(),h=ports(job);
+ await TgRunModel.updateOne({_id:job.id},{$set:{'script.sentences.0.text':'Testo modificato dopo la revisione.'}});
  await publishReadyTg(new AbortController().signal,h.ports);
  assert.equal(h.calls.start,0);assert.equal(await TgDeliveryModel.countDocuments({jobId:job.id}),0);
- const stopped=await TgRunModel.findById(job.id).lean();assert.equal(stopped?.state,'blocked');assert.match(stopped!.issues.join(' '),/archivio|Attualità/);
+ const stopped=await TgRunModel.findById(job.id).lean();assert.equal(stopped?.state,'blocked');assert.match(stopped!.issues.join(' '),/Approvazione|Attualità/);
 });
 
 test('regenerating a blocked edition discards stale research rather than reusing yesterday sources',{skip:!enabled},async()=>{

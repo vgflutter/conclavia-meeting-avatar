@@ -16,6 +16,11 @@ function publicDevelopmentHost(): string[] {
 const nextConfig: NextConfig = {
   transpilePackages: ['@conclavia/avatar-kit'],
   outputFileTracingRoot: path.resolve(process.cwd(), '..'),
+  // The app and worker read the mutable Daily archive from a runtime volume.
+  // Never ship local drafts, receipts or media in a standalone build.
+  outputFileTracingExcludes: {
+    '/*': ['./.tg-artifacts/**/*', './.daily-agent/**/*', './.tg-test-artifacts/**/*', './.local/**/*'],
+  },
   outputFileTracingIncludes: {
     '/avatars/host-v1/*': ['./node_modules/@conclavia/avatar-kit/assets/host-v1/*', '../conclavia-avatar-kit/assets/host-v1/*'],
     '/avatars/rigged-v1/*': ['./node_modules/@conclavia/avatar-kit/assets/**/*', '../conclavia-avatar-kit/assets/**/*'],

@@ -72,11 +72,34 @@ const PACE_SCALE: Record<TalkPace, number> = {
   deep: 1.04,
 };
 
+// The Italian studio cut from 10 December ran for 173.74s. At this rate,
+// including each turn transition below, the same 14 lines estimate to 173s.
+export const PARTICIPANT_WORDS_PER_MINUTE = 175;
+
+export function podcastTiming(minutes: number) {
+  const total = minutes * 60;
+  const opening = Math.min(45, Math.max(12, Math.round(total * 0.16)));
+  const closing = Math.min(24, Math.max(10, Math.round(total * 0.10)));
+  // Leave the closing voice its own slot, as in transitionAfterTurn.
+  return { total, opening, closing, discussionEnd: total - closing, suggestedTurns: Math.min(50, minutes * 4) };
+}
+
+export function hasClosingVoice(talk: TalkResponse) {
+  return (talk.moderator.kind === "ai" && talk.moderator.summarizeAtEnd) ||
+    (talk.moderator.kind === "none" && talk.participants.some(person => person.kind === "ai"));
+}
+
+// A turn shorter than five seconds cannot develop another complete point.
+export function discussionTimeReached(talk: TalkResponse, minutes: number, elapsed: number) {
+  const timing = podcastTiming(minutes);
+  return hasClosingVoice(talk) ? timing.discussionEnd - elapsed < 5 : elapsed >= timing.total;
+}
+
 export function estimateAirtimeSeconds(
   wordCount: number,
   speakerType: TalkRunTurnPlan["speakerType"],
 ): number {
-  const wordsPerMinute = speakerType === "moderator" ? 200 : 195;
+  const wordsPerMinute = speakerType === "moderator" ? 200 : PARTICIPANT_WORDS_PER_MINUTE;
   const studioTransitionSeconds = 1;
   return Math.max(
     studioTransitionSeconds,
@@ -104,23 +127,45 @@ function editorialLabel(value: string): string {
 
 function wordRange(
   intent: TalkRunIntent,
-  pace: TalkPace,
-  timeRatio = 1,
-  seed: string = intent,
+  talk: TalkResponse,
+  run: TalkRunResponse,
+  seed: string,
 ): [number, number] {
-  const [baseMin, baseMax] = BASE_WORD_RANGES[intent];
-  const timeScale = timeRatio <= 0.1 ? 0.58 : timeRatio <= 0.22 ? 0.76 : 1;
-  const scale = PACE_SCALE[pace] * timeScale;
-  const scaledMin = Math.max(8, Math.round(baseMin * scale));
-  const scaledMax = Math.max(scaledMin + 4, Math.round(baseMax * scale));
-  const spread = scaledMax - scaledMin;
-  const target = scaledMin + Math.round((spread * stableJitter(seed)) / 30);
-  const tolerance = Math.max(3, Math.round(spread * 0.12));
+  const { total, discussionEnd, closing, suggestedTurns } = podcastTiming(run.targetDurationMinutes);
+  const elapsed = run.estimatedAirtimeSeconds;
+  const pace = PACE_SCALE[talk.settings.pace];
+  const [low, high] = BASE_WORD_RANGES[intent];
+  const natural = (low + (high - low) * stableJitter(seed) / 30) * pace;
+  const remaining = (hasClosingVoice(talk) ? discussionEnd : total) - elapsed;
+  const slots = Math.max(1, Math.min(run.maxTurns, suggestedTurns) - run.participantTurnCount);
+  // Recalculate from the words actually spoken. A shorter reply gives the
+  // next speaker room. Keep questions short and preserve the selected pace.
+  const availableWords = (seconds: number) =>
+    Math.max(8, Math.floor((seconds - 1) * PARTICIPANT_WORDS_PER_MINUTE / 60));
+  if (intent === "closing") {
+    const cap = availableWords(Math.min(total - elapsed, closing + 4));
+    return [Math.max(8, Math.round(cap * .76)), cap];
+  }
+  const cap = Math.min(100, availableWords(remaining));
+  const fairShare = availableWords(remaining / slots - .5);
+  const brief = ["question", "interruption", "moderation", "opening"].includes(intent);
+  const target = brief ? natural : Math.max(fairShare * .75,
+    Math.min(fairShare * 1.3, fairShare + (natural - 32) * Math.min(.60, (slots - 1) / 4)));
+  const upper = Math.max(8, Math.min(cap, Math.round(target * 1.12)));
+  return [Math.max(8, Math.min(upper - 2, Math.round(target * .88))), upper];
+}
 
-  return [
-    Math.max(scaledMin, target - tolerance),
-    Math.min(scaledMax, target + tolerance),
-  ];
+// Give even short episodes a fair exchange and a final reply. These phases
+// guide the next question without claiming that agreement has been reached.
+function nextDiscussionPhase(run: TalkRunResponse): TalkRunArcPhase {
+  const { opening, discussionEnd } = podcastTiming(run.targetDurationMinutes);
+  const progress = Math.max(run.participantTurnCount / run.maxTurns, run.estimatedAirtimeSeconds / discussionEnd);
+  const current = run.discussionState.arcPhase;
+  if (!run.participantTurnCount || current === "synthesis") return current;
+  if (progress >= .77 || run.participantTurnCount + 1 >= run.maxTurns) return "synthesis";
+  if (progress >= .42 || current === "examination") return "examination";
+  if (run.estimatedAirtimeSeconds >= opening || progress >= .25) return "conflict";
+  return current;
 }
 
 function stableJitter(seed: string): number {
@@ -188,8 +233,8 @@ function moderatorPlan(
       : undefined;
   const [minWords, maxWords] = wordRange(
     intent,
-    talk.settings.pace,
-    remainingTimeRatio(run),
+    talk,
+    run,
     `${talk.id}:${run.messages.length}:moderator:${intent}`,
   );
   const isPrepared = intent === "opening" || intent === "closing";
@@ -205,7 +250,7 @@ function moderatorPlan(
         ? undefined
         : talk.participants[targetParticipantIndex]?.name,
     threadLabel: discussionFocus(talk, run),
-    arcPhase: run.discussionState.arcPhase,
+    arcPhase: intent === "closing" ? "conclusion" : run.discussionState.arcPhase,
     preparationMode: isPrepared ? "prepared" : "reactive",
     referenceStyle:
       targetParticipantIndex === undefined ? "implicit" : "idea_first",
@@ -301,9 +346,7 @@ function participantIntent(
     return participant.patience >= 65 ? "clarification" : "challenge";
   }
   if (run.discussionState.arcPhase === "synthesis") {
-    return participant.patience >= 55
-      ? "partial_agreement"
-      : "clarification";
+    return "clarification";
   }
 
   const wasDirectlyCalled = lastMessage?.targetParticipantIndex === participantIndex;
@@ -403,8 +446,10 @@ function participantClosingPlan(
   talk: TalkResponse,
   run: TalkRunResponse,
 ): TalkRunTurnPlan | undefined {
+  const last = run.messages.at(-1)?.participantIndex;
+  const alternate = talk.participants.some((person, i) => person.kind === "ai" && i !== last);
   const participantIndex = talk.participants.reduce((selected, participant, index) => {
-    if (participant.kind !== "ai") return selected;
+    if (participant.kind !== "ai" || (alternate && index === last)) return selected;
     if (selected < 0) return index;
     return participant.patience > talk.participants[selected].patience
       ? index
@@ -415,8 +460,8 @@ function participantClosingPlan(
   const participant = talk.participants[participantIndex];
   const [minWords, maxWords] = wordRange(
     "closing",
-    talk.settings.pace,
-    remainingTimeRatio(run),
+    talk,
+    run,
     `${talk.id}:${run.messages.length}:${participantIndex}:closing`,
   );
   return {
@@ -455,8 +500,8 @@ function audiencePlan(
   if (cue.mode === "host" && talk.moderator.kind !== "none") {
     const [minWords, maxWords] = wordRange(
       "moderation",
-      talk.settings.pace,
-      remainingTimeRatio(run),
+      talk,
+      run,
       `${talk.id}:${run.messages.length}:audience:${cue.messageId}:host`,
     );
     return {
@@ -478,8 +523,8 @@ function audiencePlan(
 
   const [minWords, maxWords] = wordRange(
     "answer",
-    talk.settings.pace,
-    remainingTimeRatio(run),
+    talk,
+    run,
     `${talk.id}:${run.messages.length}:audience:${cue.messageId}:${participantIndex}`,
   );
   return {
@@ -515,6 +560,10 @@ export function chooseNextTurn(
       : undefined;
   }
 
+  const arcPhase = nextDiscussionPhase(run);
+  if (arcPhase !== run.discussionState.arcPhase) {
+    run = { ...run, discussionState: { ...run.discussionState, arcPhase } };
+  }
   const audienceTurn = audiencePlan(talk, run);
   if (audienceTurn) return audienceTurn;
 
@@ -535,7 +584,7 @@ export function chooseNextTurn(
         request.expiresAfterSequence >= run.messages.length + 1,
     )
     .sort((left, right) => right.priority - left.priority)[0];
-  const intent = participantIntent(talk, run, participantIndex, floorRequest);
+  const intent = participantIntent(talk, run, participantIndex, arcPhase === "synthesis" ? undefined : floorRequest);
   const preparationMode = intent === "argument" ? "prepared" : "reactive";
   const target = targetForParticipant(
     talk,
@@ -546,8 +595,8 @@ export function chooseNextTurn(
   );
   const [minWords, maxWords] = wordRange(
     intent,
-    talk.settings.pace,
-    remainingTimeRatio(run),
+    talk,
+    run,
     `${talk.id}:${run.messages.length}:${participantIndex}:${intent}`,
   );
 

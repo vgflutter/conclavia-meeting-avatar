@@ -3,6 +3,8 @@
 import type { LlmModelId } from "@/lib/podcast/llm-models";
 import type { StudioCast, StudioGuestMode, StudioThemeId } from "@/lib/podcast/studio-themes";
 import type { PodcastLayout } from "@conclavia/avatar-kit/types/podcast";
+import type {PodcastVoiceProvider} from '@conclavia/avatar-kit/lib/podcast-voice-catalog';
+import type { PodcastResearchRecord, PodcastResearchSettings } from "@/lib/podcast/research-contract";
 
 export type TalkStatus = "draft" | "ready";
 export type PerspectiveMode = "custom" | "automatic" | "random";
@@ -13,9 +15,12 @@ export type ModeratorKind = "none" | "ai" | "human";
 export type ModeratorStyle = "neutral" | "challenging" | "facilitating";
 export type TalkPace = "fast" | "balanced" | "deep";
 export type VideoMode = "cartoon";
+export type TalkMoodStyle = "subtle" | "natural" | "marked";
 
 export interface Participant {
   kind: ParticipantKind;
+  /** Explicit character art in new programme snapshots. Never inferred from a voice. */
+  studioPortrait?: "alex-graphite";
   sex: ParticipantSex;
   name: string;
   role: string;
@@ -49,7 +54,10 @@ export interface ModeratorConfiguration {
 }
 
 export interface TalkSettings {
-  voiceProvider?: "inworld" | "kokoro";
+  /** Older snapshots without a mode keep the live controls. */
+  productionMode?: "editorial" | "live";
+  research?: PodcastResearchSettings;
+  voiceProvider?: PodcastVoiceProvider;
   maxTurns: number;
   targetDurationMinutes: number;
   videoMode: VideoMode;
@@ -61,6 +69,16 @@ export interface TalkSettings {
   videoTopicText?: string;
   defaultModel: LlmModelId;
   allowInterruptions: boolean;
+  /** Authored sentence direction; omitted retains the original restrained prompt. */
+  moodStyle?: TalkMoodStyle;
+  /** Shared studio controls: .5 preserves the original expression/reaction strength. */
+  expressionStrength?: number;
+  listenerReactivity?: number;
+  /** Deliberate hand/body acting and automatic camera energy; .5 retains legacy staging. */
+  gestureStrength?: number;
+  cameraEnergy?: number;
+  /** Actual audible tail overlap; 0 disables it, omitted retains 420 ms. */
+  interruptionOverlapMs?: number;
   pace: TalkPace;
 }
 
@@ -78,11 +96,14 @@ export interface TalkInput {
 }
 
 export interface TalkRecord extends TalkInput {
+  research?: PodcastResearchRecord;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export interface TalkResponse extends Omit<TalkInput, "description"> {
+  /** Server-prepared evidence; client talk saves cannot author or replace it. */
+  readonly research?: PodcastResearchRecord;
   id: string;
   description?: string;
   createdAt: string;

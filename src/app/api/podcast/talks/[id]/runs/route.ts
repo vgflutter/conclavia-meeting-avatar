@@ -2,6 +2,8 @@ import { podcastMutationIsSameOrigin } from "@/lib/podcast/request-guard";
 // Recovered from vgflutter/conclavia @ 5d4746f900a106defe1377131bce7ebbc5b69ca3.
 // Namespaced podcast feature; existing Meeting records and runtime stay separate.
 import { Types } from "mongoose";
+import { isDeepStrictEqual } from "node:util";
+import type { TalkResponse } from "@/types/podcast";
 import { NextResponse } from "next/server";
 import { chooseNextTurn } from "@/lib/podcast/talk-director";
 
@@ -15,11 +17,18 @@ import {
 } from "@/lib/podcast/talk-run-compatibility";
 import { TalkModel } from "@/models/PodcastTalk";
 import { TalkRunModel } from "@/models/PodcastRun";
+import { podcastResearchBlockCode } from "@/lib/podcast/research-service";
 
 export const runtime = "nodejs";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
+}
+
+// A settings save changes updatedAt even when the content and the research
+// receipt are identical. Compare the persisted JSON, ignoring only that timestamp.
+function sessionSetup(talk: TalkResponse) {
+  return JSON.parse(JSON.stringify({ ...talk, updatedAt: undefined }));
 }
 
 export async function GET(_request: Request, context: RouteContext) {
@@ -72,8 +81,30 @@ export async function POST(request: Request, context: RouteContext) {
     })
       .sort({ createdAt: -1 })
       .exec();
-    if (activeRun) {
+    if (activeRun && (!talk.settings.productionMode ||
+        (activeRun.talkSnapshot && isDeepStrictEqual(sessionSetup(activeRun.talkSnapshot), sessionSetup(talk))))) {
       return NextResponse.json({ run: serializeTalkRun(activeRun) });
+    }
+
+    const researchBlock = podcastResearchBlockCode(talk);
+    if (researchBlock) return NextResponse.json({ error: "Apri le impostazioni della puntata e prepara la ricerca aggiornata prima di avviare la sessione.", code: researchBlock }, { status: 409 });
+
+    if (activeRun) {
+      // A newly prepared episode must not inherit a previous topic or mode.
+      // Retire only an unused session. A concurrent first turn wins the race.
+      const retired = await TalkRunModel.updateOne({
+        _id: activeRun._id, status: { $in: ["idle", "waiting_for_human"] },
+        "messages.0": { $exists: false }, participantTurnCount: 0,
+        generationToken: { $exists: false }, preparedTurn: { $exists: false },
+        editorialScript: { $exists: false }, "scriptAttempts.0": { $exists: false },
+      }, {
+        $set: { status: "completed", phase: "completed", completedAt: new Date() },
+        $unset: { activeTurn: 1 },
+      });
+      if (!retired.modifiedCount) return NextResponse.json({
+        error: "C’è già una sessione in corso con altre impostazioni. Entra nello studio e concludila prima di preparare la nuova puntata.",
+        code: "active_session",
+      }, { status: 409 });
     }
 
     const run = await TalkRunModel.create({

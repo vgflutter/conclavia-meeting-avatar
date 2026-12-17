@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import type { TalkRunMessageResponse } from "@/types/podcast-run";
 import { resolveMessagePerformance } from "@/lib/podcast/performance";
-import { getPodcastMood } from "@/lib/podcast/mood-demo";
+import { getPodcastMood, podcastNuanceLabel } from "@/lib/podcast/mood-demo";
 import { usePodcastCopy } from "./PodcastUi";
 import styles from "./PodcastPerformance.module.css";
 
@@ -17,7 +17,8 @@ export function PodcastPerformanceText({ message }: { message: TalkRunMessageRes
   return <div className={styles.performanceText} data-testid="podcast-performance-text" data-source={performance.source}>
     {performance.sentences.map((sentence, index) => {
       const mood = getPodcastMood(sentence.mood);
-      const label = legacy ? copy("Direzione neutra", "Neutral direction") : copy(mood.label.it, mood.label.en);
+      const label = legacy ? copy("Direzione neutra", "Neutral direction") :
+        [copy(mood.label.it, mood.label.en), podcastNuanceLabel(sentence.nuance, copy)].filter(Boolean).join(" · ");
       return <p className={styles.sentence} key={`${message.sequence}:${index}`} data-testid="podcast-performance-sentence" data-mood={legacy ? "neutral" : sentence.mood}>
         <span className={`${styles.moodChip} ${legacy ? styles.neutralChip : ""}`} style={{ "--performance-mood": legacy ? "#8a957e" : mood.color } as CSSProperties}
           aria-label={legacy ? copy("Direzione neutra per un intervento precedente, senza mood annotato", "Neutral direction for an earlier turn without an annotated mood") : `${copy("Mood", "Mood")}: ${label} · ${Math.round(sentence.intensity * 100)}%`}

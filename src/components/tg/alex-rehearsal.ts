@@ -28,6 +28,16 @@ export const alexGestures: Record<AlexGesture, GestureTrial> = {
  interlace: {label:'Intreccia le dita', mood:'attention', hand:0, contact:'interlace'},
  'palms-joined': {label:'Unisci i palmi', mood:'agreement', hand:0},
  'chin-touch': {label:'Tocca il mento', mood:'doubt', hand:1},
+ 'count-two': {label:'Mostra due elementi', mood:'attention', hand:1},
+ 'count-three': {label:'Mostra tre elementi', mood:'attention', hand:1},
+ balance: {label:'Pesa due alternative', mood:'doubt', hand:0},
+ contain: {label:'Delimita un punto', mood:'attention', hand:0},
+ expand: {label:'Allarga il quadro', mood:'curiosity', hand:0},
+ converge: {label:'Avvicina due idee', mood:'agreement', hand:0},
+ chest: {label:'Porta la mano al petto', mood:'empathy', hand:1},
+ vertical: {label:'Segna una distinzione', mood:'attention', hand:1},
+ sweep: {label:'Accompagna un passaggio', mood:'curiosity', hand:-1},
+ listen: {label:'Ascolta', mood:'attention', hand:0},
 };
 
 export const alexGestureDuration = 8;

@@ -1,6 +1,7 @@
 import { TgRunModel } from '@/models/tg/TgRun';
 import { TgDeliveryModel } from '@/models/tg/TgDelivery';
-import { addCalendarDays } from './schedule';
+import { addCalendarDays, sourceBasedDailyProduct } from './schedule';
+import { usesBriefDaily } from './source-based-brief';
 import { TgEditorialError } from './editorial';
 import type { TgEdition, TgJob, TgPublishedEdition } from './types';
 
@@ -30,12 +31,44 @@ export function publishedHistory(jobs:TgJob[],receipts:Receipt[],now:Date):TgPub
     return [{id:job.id,edition:job.edition,date:job.date,publishedAt:new Date(Math.min(...times)).toISOString(),stories}];
   }).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
 }
-export async function loadPublishedHistory(edition:TgEdition,date:string,now=new Date()):Promise<TgPublishedEdition[]> {
-  const records=await TgRunModel.find({edition,date:{$lt:date,$gte:addCalendarDays(date,-7)}})
-    .select('_id edition date state publishedAt sitePublication deliveries research.stories script.sentences script.headlines manifest.cues manifest.stories audit.freshness.checks').sort({date:-1}).limit(7).lean();
+export async function loadPublishedHistory(edition:TgEdition,date:string,now=new Date(),days:1|7=7,mode:'strict'|'ranking'='strict'):Promise<TgPublishedEdition[]> {
+  const first=addCalendarDays(date,-days);
+  const records=await TgRunModel.find({edition,date:days===1?first:{$lt:date,$gte:first}})
+    .select('_id edition date state publishedAt sitePublication deliveries.state research.stories.id research.stories.headline script.sentences.storyId script.sentences.text script.headlines manifest.cues.storyId manifest.cues.text manifest.stories.id manifest.stories.headline audit.freshness.checks.storyId audit.freshness.checks.development').sort({date:-1}).limit(days).lean();
+  if(!records.length)return [];
   const ids=records.map(r=>r._id.toString());
   const receipts=await TgDeliveryModel.find({jobId:{$in:ids},state:'published'}).select('jobId state updatedAt').lean();
-  const history=publishedHistory(records.map(r=>({...r,id:r._id.toString()})) as unknown as TgJob[],receipts,now);
+  const jobs=records.map(r=>({...r,id:r._id.toString()})) as unknown as TgJob[];
+  // Only optional ranking context may skip a damaged day. Publication
+  // and review paths still require the complete, strict history.
+  const history=mode==='strict'?publishedHistory(jobs,receipts,now):jobs.flatMap(job=>{
+    try{
+      const day=publishedHistory([job],receipts,now);
+      if(day.every(item=>Array.isArray(item.stories)&&item.stories.every(story=>
+        Array.isArray(story?.claims)&&story.claims.length&&story.claims.every(text=>typeof text==='string'&&text.trim()))))return day;
+    }catch{/* Never log a private receipt. */}
+    console.warn(JSON.stringify({event:'tg_previous_broadcast_unavailable'}));
+    return [];
+  });
   if(Buffer.byteLength(JSON.stringify(history))>180000)throw new TgEditorialError('Archivio settimanale troppo grande: confronto incompleto non consentito');
   return history;
+}
+/** The Mac and site must use the same history requirement at handoff.
+ * assertSiteReady still checks the approved package on both sides. */
+export async function loadSiteHistory(job:TgJob,now:Date){
+  if(sourceBasedDailyProduct(job.product)&&!job.privateEditorial&&job.review?.mode==='source-based'&&job.review.scope==='website')return [];
+  return loadPublishedHistory(job.edition,job.date,now);
+}
+/** Published history informs ranking only. Once the selection
+ * is saved, a later worker can finish entirely from that checkpoint. */
+export async function loadWorkerHistory(job:Pick<TgJob,'edition'|'date'|'product'|'privateEditorial'|'research'|'script'>,now=new Date()):Promise<TgPublishedEdition[]> {
+  if(job.edition!=='it'||job.privateEditorial||!sourceBasedDailyProduct(job.product))
+    return loadPublishedHistory(job.edition,job.date,now);
+  if(job.research||job.script)return [];
+  try{
+    return await loadPublishedHistory(job.edition,job.date,now,usesBriefDaily(job.product,job.date)?7:1,'ranking');
+  }catch{
+    console.warn(JSON.stringify({event:'tg_previous_broadcast_unavailable'}));
+    return [];
+  }
 }

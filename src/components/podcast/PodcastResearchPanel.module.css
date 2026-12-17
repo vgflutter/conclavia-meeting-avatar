@@ -1,0 +1,28 @@
+.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.heading h2{margin:0!important}
+.status{font-size:10px;line-height:1.4;border:1px solid #dedacb;color:#82704c;background:#faf7ee;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.status[data-ready=true]{background:#edf5e9;border-color:#ccddc2;color:#45653c}
+.intro{font-size:12px;line-height:1.75;color:#74816e;margin:13px 0 20px}
+.controls{margin:17px 0 8px}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.meta{font-size:11px;line-height:1.8;color:#75816e;margin:15px 0 0}
+.meta strong{font-weight:550;color:#455940}
+.dossier{margin-top:24px;border-top:1px solid #e6ebe2;padding-top:22px;overflow-wrap:anywhere}
+.dossier p{font-size:12px;line-height:1.8;color:#65745e}
+.dossier h3{font-size:14px;letter-spacing:-.02em;color:#374b31;margin:26px 0 12px}
+.facts{display:grid;gap:12px;padding:0;list-style:none;margin:0}
+.facts>li{border-left:2px solid #ccd9c3;padding:0 0 0 13px;font-size:12px;line-height:1.75;color:#4d6045}
+.references{display:flex;gap:5px 12px;flex-wrap:wrap;margin-top:5px;font-size:10px}
+.references a,.sources a,.target a{color:#537848;text-decoration:underline;text-underline-offset:3px}
+.scenarios{display:grid;gap:12px}
+.scenario{border:1px solid #dce5d4;border-radius:10px;padding:17px;background:#fcfdf9}
+.scenario[data-kind=bear]{border-color:#e3ddce;background:#fdfbf7}
+.scenario h4{margin:0 0 8px;color:#42623a;font-size:13px}
+.scenario p{margin:7px 0 11px}
+.scenario strong{font-size:11px;color:#52644b;font-weight:600}
+.scenario ul{font-size:11px;line-height:1.8;color:#677561;padding-left:18px;margin:5px 0 13px}
+.target{border-top:1px solid #e2e8db;padding-top:10px;font-size:11px;line-height:1.8;color:#65715b}
+.sources{display:grid;gap:12px;font-size:12px;line-height:1.65;margin:0;padding-left:20px}
+.sources small{display:block;font-size:10px;color:#7a8674;overflow-wrap:anywhere}
+.footnote{font-size:10px!important;color:#7c8776!important;margin-bottom:0}
+@media(max-width:640px){.heading{gap:10px}.actions{align-items:stretch}.actions button{width:100%}.scenario{padding:14px}}

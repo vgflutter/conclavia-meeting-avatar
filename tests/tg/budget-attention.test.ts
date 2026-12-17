@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {editorialConsumptionGuard,editorialConsumptionLimits,editorialConsumption,editorialCostEstimate,EditorialBudgetError} from '../../src/lib/tg/consumption';
+import {editorialConsumptionGuard,editorialConsumptionLimits,editorialJobConsumptionLimits,editorialConsumption,editorialCostEstimate,EditorialBudgetError} from '../../src/lib/tg/consumption';
 import {technicalRetryDecision} from '../../src/lib/tg/technical-retry';
 import {ProviderHttpError,classifyProviderFailure} from '../../src/lib/podcast/provider-failure';
 import {canResumeEditorial,applyEditorialPatch} from '../../src/lib/tg/editorial-patch';
@@ -24,6 +24,13 @@ test('800k is attention only; configured safety ceiling remains finite and provi
  assert.throws(()=>hard.before({operation:'tg_script'}),e=>{assert.ok(e instanceof EditorialBudgetError);assert.equal(classifyProviderFailure(e).code,'editorial_budget_limit');assert.equal(technicalRetryDecision(e,1).retry,false);return true;});
  assert.equal(classifyProviderFailure(new ProviderHttpError('OpenAI',429,{error:{code:'insufficient_quota'}})).kind,'credits_exhausted');
 });
+test('automatic Daily counts requests above the old ceiling and still enforces an authorized spend limit',()=>{
+ const records=Array.from({length:82},(_,i)=>({kind:'provider',...event(String(i))}));
+ const guard=editorialConsumptionGuard(records,undefined,{enforceRequestLimits:false,additionalUsd:.01});
+ assert.doesNotThrow(()=>guard.before({operation:'tg_script',model:'gpt-5.4',requestBytes:{input:10,instructions:10,schema:10},maxOutputTokens:100}));
+ assert.equal(guard.snapshot().requests,83);
+ assert.throws(()=>guard.before({operation:'tg_script',model:'gpt-5.4',requestBytes:{input:10,instructions:10,schema:10},maxOutputTokens:100_000}),/monetario/);
+});
 test('Terra and the Sol fallback reconcile live and cached tokens at their respective Standard prices',()=>{
  assert.ok(Math.abs(editorialCostEstimate('gpt-6.1-terra',70614,0,1307,0,70611)-.09480175)<1e-10);
  assert.ok(Math.abs(editorialCostEstimate('gpt-6.2-sol',1000,100,200,1,300)-.01396)<1e-10);
@@ -33,6 +40,20 @@ test('Terra and the Sol fallback reconcile live and cached tokens at their respe
   assert.doesNotThrow(()=>guard.record(event(model,{model,operation:'tg_research_corroboration',cacheWriteTokens:20})));
   assert.ok(guard.snapshot().additionalEstimatedUsd>0);
  }
+});
+test('Astra 6.3 Standard accounts for cache writes, snapshots and long context while respecting the USD limit',()=>{
+ for(const model of ['gpt-6.3-astra','gpt-6.3-astra-2026-12-01']){
+  assert.equal(editorialCostEstimate(model,19891,0,4079,0,19888),(3*8+19888*10+4079*40)/1e6);
+  assert.ok(Math.abs(editorialCostEstimate(model,300000,50000,10000,0,200000)-5.44)<1e-10);
+  const guard=editorialConsumptionGuard([],undefined,{additionalUsd:.5});
+  const meta={operation:'tg_script',model,callId:'astra',requestBytes:{input:1000,instructions:100,schema:100},maxOutputTokens:20000};
+  assert.throws(()=>guard.before(meta),/monetario/u);
+  assert.equal(guard.snapshot().requests,0);
+  guard.before({...meta,maxOutputTokens:5000});
+  guard.record(event('astra',{model,inputTokens:19891,cachedInputTokens:0,cacheWriteTokens:19888,outputTokens:4079}));
+  assert.ok(Math.abs(guard.snapshot().additionalEstimatedUsd-.362064)<1e-10);
+ }
+ assert.throws(()=>editorialCostEstimate('gpt-6.3-astra-other',1,0,1),/Stima monetaria/u);
 });
 test('checked site release can complete at the cumulative request ceiling and keeps counting usage',()=>{
  const records=Array.from({length:80},(_,i)=>({kind:'provider',...event(String(i))}));
@@ -164,4 +185,11 @@ test('budget recovery preserves the real failed job counters and history under u
   for(const k of ['attempts','editorialRepairs','editorialRecovery','research','script','scriptReview','technicalFailure'] as const)assert.deepEqual(resumed[k],original[k]);
   const claimed=await claimJob(now,id);assert.ok(claimed);assert.equal(claimed.run.attempts,3);assert.equal(claimed.run.editorialRepairs,1);assert.equal(await claimJob(now,id),undefined);
  }finally{if(mongoose.connection.readyState===1)await TgRunModel.deleteOne({_id:id});await mongoose.disconnect();}
+});
+
+test('assisted continuation only increases the cumulative request limit for its recorded job',()=>{
+ const records=[{kind:'request-limit-authorization',jobId:'edition-27',maximumRequests:90}];
+ assert.equal(editorialJobConsumptionLimits(records,'edition-27').requests,90);
+ assert.equal(editorialJobConsumptionLimits(records,'edition-28').requests,80);
+ assert.throws(()=>editorialJobConsumptionLimits([{...records[0],maximumRequests:Infinity}],'edition-27'),EditorialBudgetError);
 });

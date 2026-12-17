@@ -133,7 +133,7 @@ async function main(){
  if(rehearsal)for(const domain of REHEARSAL_EXTRA_DOMAINS)if(!TG_SEARCH_DOMAINS.includes(domain))TG_SEARCH_DOMAINS.push(domain);
  process.env.TG_RESEARCH_TRACE_DIR=path.join(directory,'research-trace');
  const plan=parseAgentSchedule(JSON.parse(await readFile('config/tg/daily-agent.json','utf8')));
- let product=rehearsal?rehearsalProduct(plan.product,now):{...plan.product,productionMode:'editorial' as const,textReviewMode:'manual' as const};
+ let product=rehearsal?rehearsalProduct(plan.product,now):{...plan.product,editorialMode:undefined,productionMode:'editorial' as const,textReviewMode:'manual' as const};
  if(workspace.artifactDirectory)process.env.TG_ARTIFACT_DIR=workspace.artifactDirectory;
  reviewModel=plan.editorialModel||reviewModel;process.env.PODCAST_OPENAI_MODEL=reviewModel;
  await json('review-model',{model:reviewModel,at:new Date().toISOString(),scope:'this-private-editorial-process'});

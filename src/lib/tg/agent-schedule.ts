@@ -18,7 +18,7 @@ export function parseAgentSchedule(raw:unknown):DailyAgentSchedule {
     !['launchd','systemd'].includes(value.productionDriver)||value.publicationDriver!=='chatgpt-work') throw new Error('Piano Daily non valido');
   if(value.editorialModel!==undefined&&!editorialModels.includes(value.editorialModel))throw new Error('Modello editoriale Daily non supportato');
   const product=parseProduct(value.product);
-  if(!product.productionTime||!product.automatic||product.publicationDriver!=='chatgpt-work') throw new Error('Il Daily richiede avvio esplicito e revisione AI, con pubblicazione Work separata');
+  if(!product.productionTime||!product.automatic||product.publicationDriver!=='chatgpt-work') throw new Error('Il Daily richiede un orario di avvio automatico e un ricevitore separato per la pubblicazione');
   return {version:1,firstEditionDate:date,productionDriver:value.productionDriver,publicationDriver:'chatgpt-work',product,...(value.editorialModel?{editorialModel:value.editorialModel}:{})};
 }
 export function agentCalendar(plan:DailyAgentSchedule,now:Date,days=7) {

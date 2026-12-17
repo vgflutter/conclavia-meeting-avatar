@@ -1,18 +1,56 @@
 # Prova editoriale privata con il runner di produzione
 
+## Confrontare una fase del Daily Italia
+
+Per una prova su un'edizione già completata scegliere la fase da valutare.
+Sostituire ID e data con quelli della stessa edizione. I due esempi
+costruiscono la richiesta localmente e si fermano prima dell'invio.
+
+```sh
+npm run daily:test -- --selection-only=ID --date=AAAA-MM-GG --dry-run
+npm run daily:test -- --writing-only=ID --date=AAAA-MM-GG --dry-run
+```
+
+Togliendo `--dry-run` si esegue al massimo **una chiamata a pagamento**.
+
+* `--selection-only` usa Sol con il catalogo completo, l'ora di raccolta,
+  lo storico e le eventuali prime pagine conservate per quel giorno.
+  Si ferma alla scaletta.
+* `--writing-only` usa Astra con la selezione e il dossier originali
+  dell'edizione indicata. Una scaletta sperimentale resta separata.
+
+Per confronti ripetuti a breve distanza sullo stesso materiale aggiungere
+`--repeat-prompt` già alla prima prova. In questo caso OpenAI può riutilizzare
+il prefisso identico della richiesta. La prima scrittura in cache costa di più.
+La scelta vale solo per il singolo comando privato.
+
+La prova verifica data e impronte delle ricevute. Se manca il materiale
+si ferma senza sostituirlo con le notizie di oggi. Si esegue su file locali,
+senza accesso al database, produzione audio o video, né pubblicazione.
+Il risultato e il diario cumulativo delle prove sono in
+`.tg-artifacts/private-editorial/AAAA-MM-GG/trial-ID/`. Il budget tiene conto
+del diario originale e delle prove registrate in questa cartella. Un invio
+ancora privo di esito blocca le prove successive.
+
+## Prova completa con revisione manuale
+
 ```sh
 npm run daily:test
 ```
 
-Una nuova prova, con notizie e orario reali. Non richiede opzioni, non riprende job precedenti e non altera il calendario. Configurazione editoriale dal backend e modello dal piano corrente, come `daily:agent`. Database operativo usato soltanto in lettura, con auto-creazione/indicizzazione disabilitate; archivio pubblicato letto tramite la funzione ordinaria. Un job privato vive esclusivamente in `.tg-artifacts/private-editorial/AAAA-MM-GG/ID/`, con `session.json`, `isolation.json`, telemetria e dossier. Nessuna registrazione nell'indice univoco pubblico edizione/data.
+Senza opzioni, avvia una nuova prova con notizie e orario reali. Configurazione editoriale dal backend e modello dal piano corrente, come `daily:agent`. Database operativo usato soltanto in lettura, con auto-creazione/indicizzazione disabilitate; archivio pubblicato letto tramite la funzione ordinaria. Un job privato vive esclusivamente in `.tg-artifacts/private-editorial/AAAA-MM-GG/ID/`, con `session.json`, `isolation.json`, telemetria e dossier.
 
-`production-runner.ts` contiene gli stessi adapter precedentemente nel worker: raccolta/selezione/corroborazione, writer, patch, riserve, prove riutilizzabili, A/B concorrenti sullo stesso hash, esportazione e budget. Il worker ordinario e questo comando chiamano la stessa funzione; non ci sono prompt o modelli alternativi. Nessuna quota numerica di revisioni editoriali: prosegue il recupero esistente entro i budget di richieste/token/costo e la deadline privata, con arresto per assenza di progresso. Restano al massimo tre tentativi tecnici e due patch strutturalmente invalide. Nessuna risposta precedente è un esito preimpostato.
+`production-runner.ts` è condiviso con il worker ordinario per raccolta, selezione, corroborazione, scrittura, correzioni, riserve e verifiche A/B. Dal 30 novembre richieste, token e tentativi sono registrati a fini diagnostici. Gli errori tecnici temporanei possono essere ritentati entro la sessione privata. Il recupero editoriale si ferma per assenza di progresso o quando le verifiche documentano un rilievo sostanziale irrisolto.
 
-Il permesso `privateEditorial` richiede `editorialOnly` e gate manuale. La prova parte dall’ora reale e dura due ore nel profilo corrente. Applica i limiti di token e di costo della prova. Il Daily `siteFirst` ordinario parte alle 06:30 Europe/Rome dal 21 novembre e pubblica sul sito al termine dei controlli.
+Il permesso `privateEditorial` richiede `editorialOnly` e gate manuale. La sessione parte dall’ora reale e dura due ore nel profilo corrente. Eventuali limiti di spesa espliciti e quote effettive del provider continuano ad applicarsi. Il [Daily automatico Italia](cdaily-automatic-release.md) parte alle 06:00 Europe/Rome.
 
-Il lock su file impedisce due prove private simultanee. Una produzione/pubblicazione operativa già attiva impedisce l'avvio; se diventa attiva durante la prova, il controllo periodico interrompe il privato dando priorità alla produzione. Il percorso privato non dispone di adapter multimediali, rifiuta checkpoint media/approvazione/pubblicazione e i gate di approvazione pubblica rifiutano il flag privato. L'OK sul testo non può avviare media da questo comando.
+Il lock su file impedisce due prove private simultanee. Una produzione/pubblicazione operativa già attiva impedisce l'avvio; se diventa attiva durante la prova, il controllo periodico interrompe il privato dando priorità alla produzione. `daily:test` si ferma al copione verificato e salva i risultati su file. I gate del publisher rifiutano il checkpoint privato.
 
-Arresto positivo: `editorial_ready`, in attesa della lettura dell'utente. Altrimenti rimangono motivi, contatori e consumi. Solo gli errori tecnici ripetibili seguono i tempi di retry ordinari nel medesimo job; quota esaurita e limiti esauriti fermano il giro. Nessuna nuova edizione automatica al fallimento, nessun recovery manuale.
+Per il Daily automatico in modalità AI, `npm run daily:rehearsal-media -- --verified-daily --source-job=ID --script-sha256=HASH` rende il copione odierno già approvato da A e B. Usa Alex 2, le sigle registrate, i due formati di produzione e il revisore video AI. Il comando conserva l'identità del copione e dello score esaminati, senza generare una conferma umana. Audio, master e rapporto vengono salvati in `.tg-artifacts/verified-daily-media/`; la ripresa riusa gli asset integri. Il rilascio sul sito è un'operazione separata.
+
+Se il revisore video contesta soltanto la descrizione, salva la descrizione aggiornata in `publication-description.txt` nella cartella del lavoro e aggiungi `--recheck-description` al comando. I nuovi controlli conservano il testo parlato, le fonti e tutti gli hash dei media. Il primo rapporto resta disponibile.
+
+L'esito positivo è `editorial_ready`, con A e B legati allo stesso copione. Per le interruzioni avvenute con le vecchie regole, `npm run daily:test -- --resume=ID` completa A su una bozza con B positivo. `--resume-review=ID` completa i controlli sulla bozza originale ripristinata dopo il rifiuto della revisione narrativa. `--resume-corrected=ID` riprende un'interruzione tecnica documentata applicando una correzione locale legata all'hash del copione. I nuovi A/B giudicano il testo risultante. Il comando archivia il checkpoint precedente e conserva il diario e la scadenza della sessione.
 
 File principali: `narration.txt`, `script.json`, `edition-dossier.md`, `selection-report.json/.md`, `editorial-consumption.json/.md`, `provider-calls.jsonl`, `session.json`. Il dossier testuale esiste come approvabile soltanto dopo A/B positivi; in caso negativo, il testo di lavoro eventualmente presente resta nel `session.json`. `isolation-result.json` confronta configurazione/job operativi prima/dopo, hash del piano, assenza del job privato nel database e numero di comandi DB di scrittura osservati. Un esito diverso da invariato va segnalato, non corretto automaticamente.
 

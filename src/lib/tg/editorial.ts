@@ -1,13 +1,18 @@
 import {CENTRAL_EVIDENCE_WINDOW_MS,broadItalia,eventItalia} from './editorial-profile';
-import { gestureIntents } from '@conclavia/avatar-kit/performance';
+import { gestureIntents, performanceIntents, performanceMoods } from '@conclavia/avatar-kit/performance';
 import { createHash } from 'node:crypto';
 import { publicSourceUrl, independentGroup, independentOrigins } from './sources';
 import {dailyStoryRange,requiresDailyCoverage} from './format';
 import {ALEX2_PASSAGE_CHARACTERS,DAILY_VOICE_TONES,DAILY_VOICE_PACES} from './speech-plan';
-import {DAILY_FIXED_OPENING,DAILY_FIXED_CLOSING} from './narrative-policy';
+import {dailyBookendCopy} from './narrative-policy';
+import {BRIEF_DAILY_BOOKENDS,dailyBookendRevision,type DailyBookendRevision} from './bookend-revision';
+import {sourceBasedDailyProduct} from './schedule';
+import {usesBriefDaily} from './source-based-brief';
+import {shortPreferences} from './brief-distribution';
+import {briefDirectionFields,normalizeBriefDirection} from './source-based-direction';
 import type { TgAudit, TgProduct, TgResearch, TgScript, TgStory, TgSource } from './types';
-const moods = ['attention', 'curiosity', 'doubt', 'agreement', 'amusement', 'empathy', 'disagreement', 'surprise'];
-export const dailyEditorialIntents=['explain','question','contrast','emphasize','reassure','invite','reflect','acknowledge'] as const;
+const moods:readonly string[]=performanceMoods;
+export const dailyEditorialIntents=performanceIntents;
 /** New writer output is scored. Historical saved scripts remain compatible
  * with validateScript; app-owned physical pointers are appended afterward. */
 export function requireEditorialScore(script:Pick<TgScript,'sentences'>,requireVoice=false){
@@ -38,7 +43,7 @@ export function requireDailyCoverage(product: TgProduct, research: Pick<TgResear
 export const RESEARCH_SCHEMA = object({ sources: { type: 'array', items: object({ id: string, publisher: string, url: string, title: string, publishedAt: string, evidence: string }) }, stories: { type: 'array', items: object({ id: string, headline: string, category: { type: 'string', enum: ['world', 'economy', 'society', 'science', 'culture'] }, importance: { type: 'integer' }, changedSinceYesterday: string, whyItMatters: string, uncertainty: string, sourceIds: strings, facts: { type: 'array', items: object({ text: string, sourceIds: strings }) } }) } });
 // Legacy candidate-pool cap; current uncorroborated candidates use their catalog.
 export const MAX_CANDIDATE_SOURCES=72;
-export function catalogResearchSchema(catalog: TgSource[], now = new Date(), maximumStories=9,compactReferences=false) {
+export function catalogResearchSchema(catalog: TgSource[], now = new Date(), maximumStories=9,compactReferences=false,allowSingleOrigin=false) {
   const schema = JSON.parse(JSON.stringify(RESEARCH_SCHEMA)) as unknown as {properties:{stories:{items:{properties:Record<string,unknown>;required:string[];additionalProperties:boolean}}}};
   const story=schema.properties.stories.items;
   story.properties.id={type:'string',minLength:1,maxLength:40,pattern:'^[A-Za-z0-9_-]+$'};
@@ -48,7 +53,7 @@ export function catalogResearchSchema(catalog: TgSource[], now = new Date(), max
   story.properties.facts={type:'array',minItems:1,maxItems:8,items:object({text:{type:'string',minLength:1,maxLength:600},sourceIds:{type:'array',minItems:1,items:string}})};
   const current=catalog.filter(s=>new Date(s.publishedAt).getTime()>=now.getTime()-CENTRAL_EVIDENCE_WINDOW_MS);
   const groups=[...new Set(current.map(s=>s.independentGroup))];
-  if(groups.length<2)fail('Mancano due editori con notizie attuali');
+  if(groups.length<(allowSingleOrigin&&compactReferences?1:2))fail('Mancano due editori con notizie attuali');
   delete story.properties.sourceIds;
   // Reference each origin's IDs once; structured output cannot pair two copies
   // from that origin. Local evidence/independence validation remains mandatory.
@@ -76,38 +81,58 @@ export function requireSourcePair(value:unknown,catalog:TgSource[],now:Date,fact
  return [first.id,second.id];
 }
 export const SCRIPT_SCHEMA = object({ title: string, description: string, headlines:{type:'array',items:object({storyId:string,title:{type:'string',maxLength:82}})}, sentences: { type: 'array', items: object({ text: string, mood: { type: 'string', enum: moods }, intensity: { type: 'number' }, speaker: { type: 'integer', enum: [0, 1] }, storyId: string, sourceIds: strings }) } });
-export function scriptSchema(product:TgProduct,research:TgResearch,compose=eventItalia(product)){
+const DAILY_MAX_SEGMENTS=70;
+export function scriptSchema(product:TgProduct,research:TgResearch,compose=eventItalia(product),editionDate?:string){
   const schema=structuredClone(SCRIPT_SCHEMA) as {properties:Record<string,unknown>};
+  const sourceBased=sourceBasedDailyProduct(product);
+  const brief=!compose&&editionDate&&usesBriefDaily(product,editionDate);
+  const nonblank=sourceBased&&!compose?{pattern:'\\S'}:{};
   schema.properties.description={type:'string',minLength:1,maxLength:3500,description:'A standalone social summary of this edition, in the edition language: a short opening and one concise point per covered news item, using only claims actually spoken. No source URLs, credits, hashtags or calls to action; the application appends those separately.'};
-  const line=(id:string,ids:string[],factual:boolean)=>object({text:{type:'string',minLength:5,maxLength:product.productionStandard==='cdaily-v1'?ALEX2_PASSAGE_CHARACTERS:450},mood:{type:'string',enum:moods,...(product.productionStandard==='cdaily-v1'?{description:'Visible presenter attitude, independently of vocal tone. Apply the delivery meanings in the instructions. Factual accuracy and impartiality do not imply attention: interested explanation can use curiosity, human concern empathy, and an unresolved outcome doubt. Choose the attitude of this passage; no obligatory rotation or minimum number of moods.'}:{})},intensity:{type:'number',minimum:0,maximum:1,...(product.productionStandard==='cdaily-v1'?{description:'Readable visible involvement within the chosen attitude, not confidence in the facts. Natural restraint is not a requirement to keep the whole broadcast at low intensity.'}:{})},intent:{type:'string',enum:dailyEditorialIntents,description:'Communicative intention of this clause, judged from its meaning. The renderer chooses a compatible gesture or quiet; never select by news category or topic.'},...(product.productionStandard==='cdaily-v1'?{voice:object({tone:{type:'string',enum:Object.keys(DAILY_VOICE_TONES),description:'Vocal colour for this passage, chosen from its meaning independently of the face/body mood. Engaged is present and conversational; serious is respectful, thoughtful reflective, firm clear without aggression, curious interested, warm welcoming, light restrained. Never imply partisan approval or sensationalize.'},pace:{type:'string',enum:Object.keys(DAILY_VOICE_PACES),description:'Natural phrasing: flowing connects the account, measured gives dense explanations or distinctions room, brisk keeps straightforward developments moving. Choose for the passage, not by topic or a mandatory rotation; no added pauses or target duration.'}})}:{}),speaker:{type:'integer',enum:product.presenters===1?[0]:[0,1]},storyId:{type:'string',enum:[id]},sourceIds:{type:'array',minItems:factual?1:0,maxItems:8,items:{type:'string',enum:ids}}});
+  const line=(id:string,ids:string[],factual:boolean)=>object({text:{type:'string',minLength:5,maxLength:product.productionStandard==='cdaily-v1'?ALEX2_PASSAGE_CHARACTERS:450},mood:{type:'string',enum:moods,...(product.productionStandard==='cdaily-v1'?{description:'Visible presenter attitude, independently of vocal tone. Apply the delivery meanings in the instructions. Factual accuracy and impartiality do not imply attention: interested explanation can use curiosity, human concern empathy, and an unresolved outcome doubt. Choose the attitude of this passage; no obligatory rotation or minimum number of moods.'}:{})},intensity:{type:'number',minimum:0,maximum:1,...(product.productionStandard==='cdaily-v1'?{description:'Readable visible involvement within the chosen attitude, not confidence in the facts. Natural restraint is not a requirement to keep the whole broadcast at low intensity.'}:{})},intent:{type:'string',enum:dailyEditorialIntents,description:'Communicative intention of this clause, judged from its meaning. The renderer chooses a compatible gesture or quiet; never select by news category or topic.'},...(product.productionStandard==='cdaily-v1'?{voice:object({tone:{type:'string',enum:Object.keys(DAILY_VOICE_TONES),description:'Vocal colour for this passage, chosen from its meaning independently of the face/body mood. Engaged is present and conversational; serious is respectful, thoughtful reflective, firm clear without aggression, curious interested, warm welcoming, light restrained. Never imply partisan approval or sensationalize.'},pace:{type:'string',enum:Object.keys(DAILY_VOICE_PACES),description:'Natural phrasing: flowing connects the account, measured gives dense explanations or distinctions room, brisk keeps straightforward developments moving. Choose for the passage, not by topic or a mandatory rotation; no added pauses or target duration.'}})}:{}),
+    ...(brief&&factual?briefDirectionFields:{}),speaker:{type:'integer',enum:product.presenters===1?[0]:[0,1]},storyId:{type:'string',enum:[id]},sourceIds:{type:'array',minItems:factual?1:0,maxItems:8,items:{type:'string',enum:ids}}});
   const all=research.sources.map(s=>s.id);
   schema.properties.sentences={type:'array',minItems:8,maxItems:46,items:{anyOf:[...research.stories.map(s=>line(s.id,s.sourceIds,true)),line('intro',all,false)]}};
   if(product.productionStandard==='cdaily-v1'){
     // Every verified candidate has a key. Current event editions may leave a
     // secondary candidate empty instead of compressing all of them into briefs.
-    const maximumSegments=Math.min(8,Math.floor((70-5)/research.stories.length));
-    schema.properties.sentences=object(Object.fromEntries(research.stories.map(s=>[
-      s.id,{type:'array',minItems:compose?0:1,maxItems:maximumSegments,items:line(s.id,s.sourceIds,true)},
+    // The source-based writer returns the body once. Reserve the fixed clips
+    // and the spoken date, then give any spare segments to the leading items.
+    const count=research.stories.length;
+    const {opening,closing}=dailyBookendCopy(brief&&editionDate?dailyBookendRevision(editionDate,product):false);
+    const available=DAILY_MAX_SEGMENTS-(sourceBased?opening.length+1+closing.length:5);
+    const perStory=Math.floor(available/count),extra=sourceBased?available%count:0;
+    schema.properties.sentences=object(Object.fromEntries(research.stories.map((s,i)=>[
+      s.id,{type:'array',minItems:compose?0:1,maxItems:Math.min(8,perStory+(i<extra?1:0)),items:line(s.id,s.sourceIds,true)},
     ])));
   }
-  schema.properties.title={type:'string',minLength:5,maxLength:110};
-  schema.properties.headlines=object(Object.fromEntries(research.stories.map(s=>[s.id,{type:'string',minLength:compose?0:5,maxLength:82}])));
+  schema.properties.title={type:'string',minLength:5,maxLength:brief?82:110,...nonblank};
+  schema.properties.headlines=object(Object.fromEntries(research.stories.map(s=>[s.id,{type:'string',minLength:compose?0:5,maxLength:82,...nonblank}])));
   schema.properties.cards=object(Object.fromEntries(research.stories.map(s=>[s.id,object({context:{type:'string',maxLength:150,pattern:compose?'^$|[.!?]$':'[.!?]$'},change:{type:'string',maxLength:110,pattern:'^$|[.!?]$'}})])));
   (schema as unknown as {required:string[]}).required.push('cards');
+  if(brief&&research.stories.length){
+    schema.properties.shortStoryIds={type:'array',maxItems:Math.min(2,research.stories.length),
+      items:{type:'string',enum:research.stories.map(s=>s.id)}};
+    (schema as unknown as {required:string[]}).required.push('shortStoryIds');
+  }
   return schema;
 }
+type DailyCopyStyle='reviewed'|'brief'|DailyBookendRevision;
+function editorialBookends(style?:DailyCopyStyle){
+  if(!style||style==='reviewed')return dailyBookendCopy(false);
+  return dailyBookendCopy(style==='brief'?BRIEF_DAILY_BOOKENDS:style);
+}
 /** App-owned opening; included in the clock and in every subsequent AI audit. */
-export function dailyGreeting(language: TgProduct['language'],date?:string,style?:'reviewed') {
+export function dailyGreeting(language: TgProduct['language'],date?:string,style?:DailyCopyStyle) {
   const greeting=language === 'it' ? 'Ciao, questo è Conclavia Daily.' : 'Hi, this is Conclavia Daily.';
   if(date===undefined)return greeting; // Historical saved scripts keep their original greeting.
   const at=new Date(`${date}T12:00:00Z`);
   if(!/^\d{4}-\d{2}-\d{2}$/u.test(date)||!Number.isFinite(at.getTime())||at.toISOString().slice(0,10)!==date)throw new TgEditorialError('Data dell’edizione non valida');
   if(language==='en')return style==='reviewed'?`Hi everyone, this is Conclavia Daily. Less noise, more context. Today is ${new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',timeZone:'UTC'}).format(at)}.`:`${greeting} Today is ${new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',timeZone:'UTC'}).format(at)}.`;
   const days=['','primo','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici','dodici','tredici','quattordici','quindici','sedici','diciassette','diciotto','diciannove','venti','ventuno','ventidue','ventitré','ventiquattro','venticinque','ventisei','ventisette','ventotto','ventinove','trenta','trentuno'];
-  const day=days[at.getUTCDate()],dated=`Oggi è ${/^[aeiou]/u.test(day)?'l’':'il '}${day} ${new Intl.DateTimeFormat('it',{month:'long',timeZone:'UTC'}).format(at)}${style==='reviewed'?` ${at.getUTCFullYear()}`:''}.`;
-  return `${style==='reviewed'?DAILY_FIXED_OPENING.map(s=>s.text).join(' '):greeting} ${dated}`;
+  const day=days[at.getUTCDate()],dated=`Oggi è ${/^[aeiou]/u.test(day)?'l’':'il '}${day} ${new Intl.DateTimeFormat('it',{month:'long',timeZone:'UTC'}).format(at)}${style?` ${at.getUTCFullYear()}`:''}.`;
+  return `${style?editorialBookends(style).opening.map(s=>s.text).join(' '):greeting} ${dated}`;
 }
-export function withDailyGreeting(script: TgScript, language: TgProduct['language'],date?:string,style?:'reviewed'): TgScript {
+export function withDailyGreeting(script: TgScript, language: TgProduct['language'],date?:string,style?:DailyCopyStyle): TgScript {
   const text = dailyGreeting(language,date,style);
   const greeting: TgScript['sentences'][number] = {
     text, storyId: 'intro', speaker: 0, mood: 'agreement', intensity: .45, intent:'acknowledge',sourceIds: [],
@@ -116,19 +141,20 @@ export function withDailyGreeting(script: TgScript, language: TgProduct['languag
   // or stripping any factual body sentence, even if that sentence mentions the brand.
   const body = [...script.sentences];
   const ownedGreeting=language==='it'?/^Ciao, questo è Conclavia Daily\.(?: Oggi è (?:il |l['’])[\p{L}]+ [\p{L}]+\.)?$/u:/^Hi, this is Conclavia Daily\.(?: Today is [A-Za-z]+ \d{1,2}\.)?$/u;
-  const registered=new Set([text,...DAILY_FIXED_OPENING.map(s=>s.text)]);
-  if(language==='it'&&style==='reviewed'&&date)registered.add(`Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. ${dailyGreeting(language,date).split('. ').at(-1)}`);
-  while (body[0]?.storyId === 'intro' && !body[0].sourceIds.length && (ownedGreeting.test(body[0].text.trim())||registered.has(body[0].text.trim())||style==='reviewed'&&language==='it'&&/^Oggi è (?:il |l['’])[\p{L}]+ [\p{L}]+(?: \d{4})?\.$/u.test(body[0].text.trim()))) body.shift();
-  if(language==='it'&&style==='reviewed'&&date){
-    const prefix=DAILY_FIXED_OPENING.map(s=>s.text).join(' ');
-    return {...script,sentences:[...DAILY_FIXED_OPENING.map(s=>({...s,sourceIds:[]})),{...greeting,text:text.slice(prefix.length+1)},...body]};
+  const {opening}=editorialBookends(style);
+  const registered=new Set([text,...opening.map(s=>s.text)]);
+  if(language==='it'&&style&&date)registered.add(`Ciao a tutti, è Conclavia Daily. Meno rumore, più contesto. ${dailyGreeting(language,date).split('. ').at(-1)}`);
+  while (body[0]?.storyId === 'intro' && !body[0].sourceIds.length && (ownedGreeting.test(body[0].text.trim())||registered.has(body[0].text.trim())||style&&language==='it'&&/^Oggi è (?:il |l['’])[\p{L}]+ [\p{L}]+(?: \d{4})?\.$/u.test(body[0].text.trim()))) body.shift();
+  if(language==='it'&&style&&date){
+    const prefix=opening.map(s=>s.text).join(' ');
+    return {...script,sentences:[...opening.map(s=>({...s,sourceIds:[]})),{...greeting,text:text.slice(prefix.length+1)},...body]};
   }
   return { ...script, sentences: [greeting, ...body] };
 }
 /** Fixed programme invitation; never promises an individual reply to every comment. */
-export function dailyClosing(language:TgProduct['language'],style?:'reviewed'):TgScript['sentences'] {
+export function dailyClosing(language:TgProduct['language'],style?:DailyCopyStyle):TgScript['sentences'] {
   const it=language==='it';
-  if(it&&style==='reviewed')return DAILY_FIXED_CLOSING.map(s=>({...s,sourceIds:[]}));
+  if(it&&style)return editorialBookends(style).closing.map(s=>({...s,sourceIds:[]}));
   return [
     ...(style==='reviewed'?[{text:it?'Fonti e approfondimenti su daily.conclavia.me.':'Sources and further reading at daily.conclavia.me.',storyId:'outro',speaker:0 as const,mood:'attention' as const,intensity:.35,sourceIds:[],intent:'explain' as const}]:[]),
     {text:it?'Scrivici nei commenti cosa vuoi approfondire:':"Tell us in the comments what you'd like us to explore.",storyId:'outro',speaker:0,mood:'curiosity',intensity:.64,sourceIds:[],intent:'point-down',gestureWord:it?'commenti':'comments'},
@@ -136,7 +162,7 @@ export function dailyClosing(language:TgProduct['language'],style?:'reviewed'):T
     {text:style==='reviewed'?(it?'Segui Conclavia Daily. Ciao a tutti, a domani!':'Follow Conclavia Daily. See you tomorrow!'):(it?'Meno rumore, più contesto.':'Less noise. More context.'),storyId:'outro',speaker:0,mood:'agreement',intensity:.44,sourceIds:[],intent:'acknowledge'},
   ];
 }
-export function withDailyClosing(script:TgScript,language:TgProduct['language'],style?:'reviewed'):TgScript {
+export function withDailyClosing(script:TgScript,language:TgProduct['language'],style?:DailyCopyStyle):TgScript {
   // Only replace nonfactual closing copy. Keep any explicitly sourced passage.
   return {...script,sentences:[...script.sentences.filter(s=>s.storyId!=='outro'||s.sourceIds.length>0),...dailyClosing(language,style)]};
 }
@@ -251,10 +277,11 @@ export function validateResearch(value: unknown, retrievedUrls: Set<string>, now
   const balanceWarning = new Set(stories.map(s => s.category)).size < 2 ? ['Editoriale: scaletta concentrata su un solo ambito; richiede una valutazione editoriale aggiuntiva'] : [];
   return { sources, stories: stories.sort((a, b) => b.importance - a.importance), collectedAt: now.toISOString(), searchCalls: 1, warnings: balanceWarning };
 }
-export function validateScript(value: unknown, product: TgProduct, research: TgResearch,options:{deferFormRepair?:boolean}={}): TgScript {
+export function validateScript(value: unknown, product: TgProduct, research: TgResearch,options:{deferFormRepair?:boolean;editionDate?:string}={}): TgScript {
   if (!value || typeof value !== 'object') fail('Copione non valido');
-  const s = value as TgScript;
-  if (typeof s.title !== 'string' || typeof s.description !== 'string' || s.description.length > 3500 || !Array.isArray(s.sentences) || s.sentences.length < (eventItalia(product)?3:8) || s.sentences.length > (product.productionStandard==='cdaily-v1'?70:50)) fail('Copione non valido');
+  const raw=value as TgScript,brief=options.editionDate&&usesBriefDaily(product,options.editionDate);
+  const s=brief&&Array.isArray(raw.sentences)?{...raw,sentences:raw.sentences.map(normalizeBriefDirection)}:raw;
+  if (typeof s.title !== 'string' || typeof s.description !== 'string' || s.description.length > 3500 || !Array.isArray(s.sentences) || s.sentences.length < (eventItalia(product)?3:8) || s.sentences.length > (product.productionStandard==='cdaily-v1'?DAILY_MAX_SEGMENTS:50)) fail('Copione non valido');
   const ids = new Set(research.sources.map(source => source.id));
   if(s.cards&&(!Array.isArray(s.cards)||s.cards.length>research.stories.length||new Set(s.cards.map(c=>c.storyId)).size!==s.cards.length||s.cards.some(c=>!research.stories.some(r=>r.id===c.storyId)||typeof c.context!=='string'||typeof c.change!=='string')))fail('Schede video non valide');
   if (s.headlines && (!Array.isArray(s.headlines) || s.headlines.length > research.stories.length || new Set(s.headlines.map(h=>h.storyId)).size !== s.headlines.length || s.headlines.some(h=>!research.stories.some(r=>r.id===h.storyId)||typeof h.title!=='string'))) fail('Titoli video non validi');
@@ -269,10 +296,12 @@ export function validateScript(value: unknown, product: TgProduct, research: TgR
   requireDailyCoverage(product, research, s);
   const words = s.sentences.reduce((sum, line) => sum + line.text.split(/\s+/u).length, 0);
   if (!broadItalia(product)&&(words < Math.min(80,product.seconds) || words > (product.productionStandard==='cdaily-v1'?1350:product.seconds * 3))) fail('Il copione non è compatibile con il minutaggio');
-  return { title: s.title, description: s.description, ...(s.cards?{cards:s.cards.map(c=>({storyId:c.storyId,context:c.context.trim(),change:c.change.trim()}))}:{}), ...(s.headlines?{headlines:s.headlines.map(h=>({storyId:h.storyId,title:h.title.trim()}))}:{}), sentences: s.sentences.map(x => ({ text: x.text.trim(), storyId: x.storyId, speaker: x.speaker, mood: x.mood, intensity: x.intensity, sourceIds: [...x.sourceIds],...(x.intent?{intent:x.intent}:{}),...(x.gestureWord?{gestureWord:x.gestureWord}:{}),...(x.voice?{voice:{tone:x.voice.tone,pace:x.voice.pace}}:{}) })) };
+  return { title: s.title, description: s.description, ...(brief?shortPreferences(s.shortStoryIds,research.stories.map(story=>story.id)):{}), ...(s.cards?{cards:s.cards.map(c=>({storyId:c.storyId,context:c.context.trim(),change:c.change.trim()}))}:{}), ...(s.headlines?{headlines:s.headlines.map(h=>({storyId:h.storyId,title:h.title.trim()}))}:{}), sentences: s.sentences.map(x => ({ text: x.text.trim(), storyId: x.storyId, speaker: x.speaker, mood: x.mood, intensity: x.intensity, sourceIds: [...x.sourceIds],...(x.intent?{intent:x.intent}:{}),...(x.gestureWord?{gestureWord:x.gestureWord}:{}),...(brief&&x.nuance?{nuance:x.nuance}:{}),...(brief&&x.itemCount?{itemCount:x.itemCount}:{}),...(x.voice?{voice:{tone:x.voice.tone,pace:x.voice.pace}}:{}) })) };
 }
+// The existing publisher verifies this exact spoken-score digest. Optional
+// renderer hints travel in the separately hashed manifest, never in speech.
 export function sentenceDigest(sentences: TgScript['sentences']) { return createHash('sha256').update(JSON.stringify(sentences.map(s=>({text:s.text,mood:s.mood,intensity:s.intensity,speaker:s.speaker,storyId:s.storyId,sourceIds:[...s.sourceIds].sort(),...(s.intent?{intent:s.intent}:{}),...(s.gestureWord?{gestureWord:s.gestureWord}:{}),...(s.voice?{voice:{tone:s.voice.tone,pace:s.voice.pace}}:{})})))).digest('hex'); }
-export function scriptDigest(script: TgScript) { return createHash('sha256').update(JSON.stringify({title:script.title,description:script.description,cards:script.cards?.map(c=>({storyId:c.storyId,context:c.context,change:c.change})).sort((a,b)=>a.storyId.localeCompare(b.storyId)),headlines:script.headlines?.map(h=>({storyId:h.storyId,title:h.title})).sort((a,b)=>a.storyId.localeCompare(b.storyId)),sentences:sentenceDigest(script.sentences)})).digest('hex'); }
+export function scriptDigest(script: TgScript) { return createHash('sha256').update(JSON.stringify({title:script.title,description:script.description,...(script.shortStoryIds?{shortStoryIds:script.shortStoryIds}:{}),cards:script.cards?.map(c=>({storyId:c.storyId,context:c.context,change:c.change})).sort((a,b)=>a.storyId.localeCompare(b.storyId)),headlines:script.headlines?.map(h=>({storyId:h.storyId,title:h.title})).sort((a,b)=>a.storyId.localeCompare(b.storyId)),sentences:sentenceDigest(script.sentences)})).digest('hex'); }
 export function validateAudit(value: unknown, script: TgScript, citations: {url: string; title: string}[], now: Date,citationScopes?:Record<string,string[]>,options:{substantiveOnly?:boolean}={}): TgAudit {
   const v = value as {issues:string[];checks:Record<string,{status:'supported'|'unsupported'|'unverifiable';evidence:string;sourceUrls:string[]}>};
   const count = script.sentences.filter(x => x.storyId !== 'intro' && x.storyId !== 'outro').length;

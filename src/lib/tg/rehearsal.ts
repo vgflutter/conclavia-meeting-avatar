@@ -17,5 +17,5 @@ export function rehearsalProduct(product:TgProduct,now:Date):TgProduct{
  const later=new Date(now.getTime()+90*60000),closes=new Date(later.getTime()+30*60000);
  if(localEditionDate(now,product.timezone)!==localEditionDate(closes,product.timezone))throw Error('Troppo tardi per una prova completa datata oggi');
  const time=(at:Date)=>new Intl.DateTimeFormat('en-GB',{timeZone:product.timezone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(at);
- return {...product,enabled:false,productionMode:'full',textReviewMode:'manual',productionTime:time(now),publishTime:time(later)};
+ return {...product,editorialMode:undefined,enabled:false,productionMode:'full',textReviewMode:'manual',productionTime:time(now),publishTime:time(later)};
 }

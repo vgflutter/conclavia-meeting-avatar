@@ -5,7 +5,8 @@ import {randomUUID,createHash} from 'node:crypto';
 import mongoose from 'mongoose';
 import {connectToDatabase} from '../../src/lib/mongodb';
 import {TgRunModel} from '../../src/models/tg/TgRun';
-import {serializeJob,checkpoint,renewLease} from '../../src/lib/tg/store';
+import {serializeJob,checkpoint,renewLeaseUntil} from '../../src/lib/tg/store';
+import {watchWorkerLease} from '../../src/lib/tg/worker-lease';
 import {runProductionJob,saveProductionDiagnostics} from '../../src/lib/tg/production-runner';
 import {scriptDigest,TgEditorialError} from '../../src/lib/tg/editorial';
 import {researchDigest} from '../../src/lib/tg/freshness';
@@ -17,7 +18,6 @@ import {jobDirectory,inspectArtifact} from '../../src/lib/tg/artifacts';
 import {loadPublishedHistory} from '../../src/lib/tg/history';
 import {reviewFinalVideo} from '../../src/lib/tg/final-review';
 import {inspectFinalMedia} from '../../src/lib/tg/final-review-media';
-import {alex2Config,alex2ConfigDigest} from '../../src/lib/tg/alex2-config';
 import {observeProvider} from '../../src/lib/podcast/provider-telemetry';
 import {ProviderHttpError} from '../../src/lib/podcast/provider-failure';
 import {consumptionJournal,editorialConsumption} from '../../src/lib/tg/consumption';
@@ -45,14 +45,14 @@ async function main(){
  const before=editorialConsumption(consumptionJournal(await readFile(path.join(artifacts,'provider-calls.jsonl'),'utf8'),true));
  const inspect=async()=>{for(const asset of original.assets){const actual=await inspectArtifact(id!,asset.name);if(actual.sha256!==asset.sha256||actual.bytes!==asset.bytes)throw Error('Existing media changed');}};
  await inspect();
- if(alex2ConfigDigest(alex2Config())!==original.manifest!.voiceConfigSha256)throw Error('Voice identity changed; no synthesis permitted');
+ const recordedVoiceConfig=original.manifest!.voiceConfigSha256;
+ if(typeof recordedVoiceConfig!=='string'||!/^[a-f0-9]{64}$/u.test(recordedVoiceConfig))throw Error('Recorded voice identity missing; no synthesis permitted');
  const owner=randomUUID(),claim=await TgRunModel.findOneAndUpdate({_id:id,state:original.state,revision:original.revision,...(finalizing?{attempts:original.attempts,approvedAt:original.approvedAt,'review.bundleSha256':original.review!.bundleSha256}:{attempts:{$lt:3},approvedAt:{$exists:false}}),sitePublication:{$exists:false},$and:[{$or:[{leaseUntil:{$exists:false}},{leaseUntil:{$lt:now}}]},{$or:[{publicationLeaseUntil:{$exists:false}},{publicationLeaseUntil:{$lt:now}}]}]},{$set:{state:'verifying',leaseOwner:owner,leaseUntil:new Date(now.getTime()+120000),issues:[]},$unset:{audit:1,finalReview:1,review:1,approvedAt:1,publicationPlan:1,...(!scriptReviewIsCurrent(original,now)?{scriptReview:1}:{})},$inc:{revision:1,...(!finalizing?{attempts:1}:{})},$push:{events:{$each:[{at:now.toISOString(),stage:'verifying',detail:finalizing?'Finalizzazione del rilascio richiesto: rinnovo delle sole ricevute scadute, B valido riutilizzato, generatore chiuso e contatore di produzione conservato.':'Rilascio sul sito richiesto dall’utente: rinnovo dei controlli scaduti, ricevute precedenti archiviate e copione/media conservati; nessun reset dei consumi.'}],$slice:-50}}},{returnDocument:'after'}).lean();
  if(!claim)throw Error('Package changed before revalidation');
  await appendFile(path.join(artifacts,'provider-calls.jsonl'),JSON.stringify({kind:'release-validation',at:now.toISOString(),workerAttempt:claim.attempts,scope:finalizing?'publication-completion':'checked-media-release',generationForbidden:true,budgetReset:false})+'\n',{mode:0o600});
- const controller=new AbortController(),signal=controller.signal;
+ const controller=new AbortController(),lease=watchWorkerLease(claim.leaseUntil,()=>renewLeaseUntil(id!,owner));
+ const signal=AbortSignal.any([controller.signal,lease.signal]);
  for(const event of ['SIGINT','SIGTERM'] as const)process.once(event,()=>controller.abort());
- let renewing=false;
- const heartbeat=setInterval(()=>{if(renewing)return;renewing=true;void renewLease(id!,owner).then(ok=>{if(!ok)controller.abort()}).catch(()=>controller.abort()).finally(()=>{renewing=false})},30000);
  const readJob=async()=>serializeJob(await TgRunModel.findById(id).lean().orFail());
  const runtime={signal,editorialOnly:false,manualMediaReview:false,allowedProviderOperations:['tg_web_evidence','tg_freshness_audit','tg_script_review_b','tg_final_video_review'],verificationCacheScope:'website-release-refresh-v1-'+original.revision,readJob,
   checkpoint:async(state:TgJob['state'],data:Partial<TgJob>,detail:string)=>{
@@ -61,7 +61,7 @@ async function main(){
    await checkpoint(id!,owner,state,{...data,...(state==='blocked'?{manifest:original.manifest,assets:original.assets}:{})},detail);
    console.log(JSON.stringify({event:'website_revalidation',state,scriptSha256:hash}));
   },
-  media:{voiceConfigurationSha256:()=>alex2ConfigDigest(alex2Config()),voice:async():Promise<never>=>{throw new TgEditorialError('Sintesi vietata durante il rinnovo del rilascio')},render:async()=>{await inspect();return original.assets},
+  media:{voiceConfigurationSha256:()=>recordedVoiceConfig,voice:async():Promise<never>=>{throw new TgEditorialError('Sintesi vietata durante il rinnovo del rilascio')},render:async()=>{await inspect();return original.assets},
    finalReview:(candidate:TgJob)=>reviewFinalVideo(candidate,signal,{inspect:inspectFinalMedia,fetch:async(url:Parameters<typeof fetch>[0],init?:Parameters<typeof fetch>[1])=>{
     const body=JSON.parse(String(init?.body));let usage:{input_tokens?:number;output_tokens?:number;input_tokens_details?:{cached_tokens?:number}}={};
     const text=JSON.stringify(body.input,(_key,value)=>typeof value==='string'&&value.startsWith('data:image/')?'[measured image]':value);
@@ -74,7 +74,7 @@ async function main(){
  };
  try{await runProductionJob(serializeJob(claim),await loadPublishedHistory(original.edition,original.date,now),runtime)}
  catch(error){const latest=await readJob(),reason=error instanceof TgEditorialError?error.message:'Rinnovo dei controlli interrotto; media conservati';await checkpoint(id!,owner,'blocked',{issues:[reason,...latest.audit?.issues??[],...latest.scriptReview?.issues??[]].slice(0,12),manifest:original.manifest,assets:original.assets,review:undefined,approvedAt:undefined,publicationPlan:undefined},'Rilascio fermato senza riscrittura o rigenerazione');}
- finally{try{await saveProductionDiagnostics(id!,runtime)}finally{clearInterval(heartbeat);await TgRunModel.updateOne({_id:id,leaseOwner:owner},{$unset:{leaseOwner:1,leaseUntil:1}});}}
+ finally{try{await saveProductionDiagnostics(id!,runtime)}finally{lease.stop();await TgRunModel.updateOne({_id:id,leaseOwner:owner},{$unset:{leaseOwner:1,leaseUntil:1}});}}
  const result=await readJob();
  const after=editorialConsumption(consumptionJournal(await readFile(path.join(artifacts,'provider-calls.jsonl'),'utf8'),true));
  await writeFile(path.join(directory,'result.json'),JSON.stringify({at:new Date().toISOString(),jobId:id,state:result.state,issues:result.issues,scriptSha256:scriptDigest(result.script!),scriptUnchanged:scriptDigest(result.script!)===hash,mediaUnchanged:sha(result.assets)===assetsHash,A:result.audit?.passed,B:result.scriptReview?.passed,final:result.finalReview?.passed,before,after,providerCallsAdded:after.requests-before.requests},null,2)+'\n',{mode:0o600});

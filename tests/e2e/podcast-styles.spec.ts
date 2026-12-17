@@ -121,6 +121,28 @@ for (const locale of ["it", "en"] as const) {
   });
 }
 
+test("the Alex, Lia and Nico preset paints the graphite presenter without starting a conversation", async ({page},info)=>{
+  const requests=await silentBrowsing(page);
+  await page.goto("/podcast/new?template=bitcoin");
+  const stage=page.getByTestId("podcast-editor-stage").locator("canvas[data-studio-stage]");
+  await expect(stage).toHaveAccessibleName(/Alex · Lia · Nico$/);
+  await expect(stage).toHaveAttribute("data-studio-painted-shot", /.+/);
+  await expect(stage).toHaveAttribute("data-studio-style", "editorial");
+  // The small turquoise emitter is visible even in the three-person shot.
+  const illuminated=await stage.evaluate((canvas:HTMLCanvasElement)=>{
+    const pixels=canvas.getContext("2d")!.getImageData(0,0,canvas.width,canvas.height).data;
+    let count=0;
+    for(let i=0;i<pixels.length;i+=4){
+      if(pixels[i+1]>195&&pixels[i+2]>175&&pixels[i+1]-pixels[i]>70)count++;
+    }
+    return count;
+  });
+  expect(illuminated).toBeGreaterThan(10);
+  await stage.screenshot({path:info.outputPath("alex-graphite.png")});
+  expect(requests.mutations).toEqual([]);
+  expect(requests.external).toEqual([]);
+});
+
 test("gallery links carry the selected artwork, cast and optional guest scene into rehearsal and a new episode without starting either", async ({ page }) => {
   await page.context().addCookies([{ name: "conclavia_locale", value: "it", url: origin }]);
   const requests = await silentBrowsing(page);
@@ -146,11 +168,18 @@ test("gallery links carry the selected artwork, cast and optional guest scene in
   await expect(page).toHaveURL(/\/podcast\/new\?style=soft-editorial&scenario=table&cast=expressive&guest=hidden$/u);
   await expect(page.getByTestId("podcast-style-chooser")).toHaveAttribute("data-style", "soft-editorial");
   await expect(page.getByTestId("podcast-style-option-soft-editorial")).toBeChecked();
-  await expect(page.getByTestId("podcast-editor-stage").locator("canvas[data-podcast-stage]")).toHaveAttribute("data-podcast-style", "soft");
-  await expect(page.getByTestId("podcast-editor-stage").locator("canvas[data-podcast-stage]")).toHaveAttribute("data-podcast-layout", "table");
+  const editor = page.getByTestId("podcast-editor-stage").locator("canvas[data-studio-stage]");
+  await expect(editor).toHaveAttribute("data-studio-style", "soft");
+  await expect(editor).toHaveAttribute("data-studio-layout", "table");
   await expect(page.getByTestId("podcast-cast")).toHaveValue("expressive");
   await expect(page.getByTestId("podcast-guest-mode")).toHaveValue("hidden");
-  await expect(page.getByTestId("podcast-editor-stage").locator("canvas[data-podcast-stage]")).toHaveAttribute("data-podcast-guest", "false");
+  await expect(editor).toHaveAttribute("data-studio-cast", "2");
+  await expect(editor).toHaveAccessibleName(/Alex · Lia$/u);
+  await expect(page.getByTestId("podcast-mode-editorial")).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/podcast/new?style=original-anime&scenario=lounge&cast=contemporary&guest=reserve");
+  await expect(page.getByTestId("podcast-mode-live")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("podcast-guest-mode")).toHaveValue("reserve");
+  await expect(page.getByTestId("podcast-editor-stage").locator("canvas[data-podcast-stage]")).toHaveAttribute("data-podcast-guest", "true");
   expect(await permissionsRequested(page)).toBe(0);
   expect(requests.mutations).toEqual([]);
   expect(requests.external).toEqual([]);
@@ -178,10 +207,12 @@ test("the visual picker persists artwork and composition when the episode is reo
   await expect(page).toHaveURL(new RegExp(`/podcast/${talk.id}$`, "u"));
   await page.reload();
   await expect(page.getByTestId("podcast-style-option-original-comedy")).toBeChecked();
-  await expect(page.getByTestId("podcast-editor-stage").locator("canvas[data-podcast-stage]")).toHaveAttribute("data-podcast-style", "comedy");
+  const editor = page.getByTestId("podcast-editor-stage").locator("canvas[data-studio-stage]");
+  await expect(editor).toHaveAttribute("data-studio-style", "comedy");
   await expect(page.getByTestId("podcast-cast")).toHaveValue("contemporary");
   await expect(page.getByTestId("podcast-guest-mode")).toHaveValue("hidden");
-  await expect(page.getByTestId("podcast-editor-stage").locator("canvas[data-podcast-stage]")).toHaveAttribute("data-podcast-layout", "lounge");
+  await expect(editor).toHaveAttribute("data-studio-layout", "lounge");
+  await page.getByTestId("podcast-mode-live").click();
   await chooseStyle(page, "soft-editorial");
   await page.getByTestId("podcast-cast").selectOption("expressive");
   await page.getByTestId("podcast-guest-mode").selectOption("reserve");
@@ -202,6 +233,7 @@ test("the visual picker persists artwork and composition when the episode is reo
   await expect(page.getByTestId("podcast-guest-mode")).toHaveValue("reserve");
   await expect(page.getByTestId("podcast-layout")).toHaveValue("table");
   await expect(page.getByTestId("podcast-editor-stage").locator("canvas[data-podcast-stage]")).toHaveAttribute("data-podcast-layout", "table");
+  await expect(page.getByTestId("podcast-editor-stage").locator("canvas[data-podcast-stage]")).toHaveAttribute("data-podcast-guest", "true");
 });
 
 test("unknown style links safely restore a supported gallery and editor selection", async ({ page }) => {
@@ -210,12 +242,15 @@ test("unknown style links safely restore a supported gallery and editor selectio
   for (const path of ["/podcast/styles?style=not-a-renderer&scenario=unknown-scene&cast=unknown&guest=unknown", "/podcast/new?style=not-a-renderer&scenario=unknown-scene&cast=unknown&guest=unknown"]) {
     await page.goto(path);
     await expect(page.getByTestId("podcast-style-option-clean-line")).toBeChecked();
-    const stage = path.startsWith("/podcast/styles")
+    const gallery = path.startsWith("/podcast/styles");
+    const stage = gallery
       ? page.getByTestId("style-gallery-stage").locator("canvas[data-podcast-stage]")
-      : page.getByTestId("podcast-editor-stage").locator("canvas[data-podcast-stage]");
-    await expect(stage).toHaveAttribute("data-podcast-style", "clean");
-    await expect(stage).toHaveAttribute("data-podcast-layout", "studio");
-    await expect(stage).toHaveAttribute("data-podcast-cast", "original");
+      : page.getByTestId("podcast-editor-stage").locator("canvas[data-studio-stage]");
+    const prefix = gallery ? "data-podcast" : "data-studio";
+    await expect(stage).toHaveAttribute(`${prefix}-style`, "clean");
+    await expect(stage).toHaveAttribute(`${prefix}-layout`, "studio");
+    await expect(stage).toHaveAttribute(`${prefix}-cast`, gallery ? "original" : "2");
+    await expect(page.getByTestId("podcast-cast")).toHaveValue("original");
   }
   expect(requests.mutations).toEqual([]);
   expect(await permissionsRequested(page)).toBe(0);

@@ -1,4 +1,7 @@
+import {podcastVoiceProvider,PODCAST_VOICE_PROVIDERS,type PodcastVoiceProvider} from '@conclavia/avatar-kit/lib/podcast-voice-catalog';
 import { isVideoTopicMode, normalizeVideoTopicMode, normalizeVideoTopicText, VIDEO_TOPIC_MAX_LENGTH } from "./video-topic";
+import { podcastPerformanceSettings, validatePodcastPerformanceSettings } from './performance-settings';
+import { podcastResearchSettings, PODCAST_RESEARCH_LOOKBACK_DAYS, PODCAST_RESEARCH_HORIZON_MONTHS } from './research-contract';
 // Recovered from vgflutter/conclavia @ 5d4746f900a106defe1377131bce7ebbc5b69ca3.
 // Namespaced podcast feature; existing Meeting records and runtime stay separate.
 import type {
@@ -92,7 +95,7 @@ function optionalVoiceId(
   sex: ParticipantSex,
   field: string,
   issues: string[],
-  provider: "inworld" | "kokoro" = "inworld",
+  provider: PodcastVoiceProvider = "inworld",
   language?: string,
 ): string | undefined {
   const voiceId = optionalString(value, field, issues);
@@ -200,7 +203,7 @@ function parseParticipant(
   value: unknown,
   index: number,
   issues: string[],
-  provider: "inworld" | "kokoro",
+  provider: PodcastVoiceProvider,
   language: string,
 ): Participant {
   const field = `participants[${index}]`;
@@ -215,6 +218,9 @@ function parseParticipant(
     `${field}.perspectiveMode`,
     issues,
   );
+  if (participant.studioPortrait !== undefined && participant.studioPortrait !== "alex-graphite") {
+    issues.push(`${field}.studioPortrait is not supported`);
+  }
   const kind = participantKind(participant.kind, `${field}.kind`, issues);
   const name =
     kind === "unassigned"
@@ -236,6 +242,8 @@ function parseParticipant(
     kind,
     sex,
     name,
+    ...(kind === "ai" && sex === "male" && name === "Alex" && participant.studioPortrait === "alex-graphite"
+      ? { studioPortrait: participant.studioPortrait } : {}),
     role,
     personalityPrompt,
     perspectiveMode: kind === "ai" ? mode : "custom",
@@ -316,7 +324,7 @@ function parseParticipant(
 function parseModerator(
   value: unknown,
   issues: string[],
-  provider: "inworld" | "kokoro",
+  provider: PodcastVoiceProvider,
   language: string,
 ): ModeratorConfiguration {
   if (value === undefined) {
@@ -413,6 +421,7 @@ function parseModerator(
 
 function parseSettings(value: unknown, issues: string[]): TalkSettings {
   const settings = isRecord(value) ? value : {};
+  validatePodcastPerformanceSettings(settings, issues);
 
   if (!isRecord(value)) {
     issues.push("settings must be an object");
@@ -476,7 +485,8 @@ function parseSettings(value: unknown, issues: string[]): TalkSettings {
     issues.push("settings.studioTheme must be one of the supported themes");
   }
 
-  if (settings.voiceProvider !== undefined && settings.voiceProvider !== "inworld" && settings.voiceProvider !== "kokoro") issues.push("settings.voiceProvider must be inworld or kokoro");
+  if (settings.productionMode !== undefined && settings.productionMode !== "editorial" && settings.productionMode !== "live") issues.push("Unsupported podcast production mode");
+  if (settings.voiceProvider !== undefined && !PODCAST_VOICE_PROVIDERS.includes(settings.voiceProvider as PodcastVoiceProvider)) issues.push("settings.voiceProvider must be inworld, kokoro or elevenlabs");
   if (settings.studioLayout !== undefined && !isStudioLayout(settings.studioLayout)) {
     issues.push("settings.studioLayout must be one of the supported studio layouts");
   }
@@ -485,10 +495,17 @@ function parseSettings(value: unknown, issues: string[]): TalkSettings {
   if (settings.videoTopicMode !== undefined && !isVideoTopicMode(settings.videoTopicMode)) issues.push("settings.videoTopicMode must be episode, conversation, custom, or hidden");
   if (settings.videoTopicText !== undefined && (typeof settings.videoTopicText !== "string" || settings.videoTopicText.length > VIDEO_TOPIC_MAX_LENGTH)) issues.push("settings.videoTopicText must be a string of at most 80 characters");
   if (settings.videoTopicMode === "custom" && !normalizeVideoTopicText(settings.videoTopicText)) issues.push("settings.videoTopicText is required for a custom video topic");
+  const research = settings.research;
+  if (research !== undefined && (!isRecord(research) || typeof research.enabled !== "boolean"
+    || !PODCAST_RESEARCH_LOOKBACK_DAYS.includes(research.lookbackDays as 1 | 7 | 30)
+    || !PODCAST_RESEARCH_HORIZON_MONTHS.includes(research.horizonMonths as 1 | 6 | 12))) issues.push("settings.research must contain enabled, lookbackDays (1, 7, 30), and horizonMonths (1, 6, 12)");
   return {
+    ...(research === undefined ? {} : { research: podcastResearchSettings(isRecord(research) ? research : undefined) }),
+    ...podcastPerformanceSettings(settings as Partial<TalkSettings>),
     videoTopicMode: normalizeVideoTopicMode(settings.videoTopicMode),
     videoTopicText: normalizeVideoTopicText(settings.videoTopicText),
-    voiceProvider: settings.voiceProvider === "kokoro" ? "kokoro" : "inworld",
+    ...(settings.productionMode === "editorial" || settings.productionMode === "live" ? { productionMode: settings.productionMode } : {}),
+    voiceProvider: podcastVoiceProvider(settings.voiceProvider),
     maxTurns: Number.isInteger(maxTurns) ? (maxTurns as number) : 1,
     targetDurationMinutes: Number.isInteger(targetDurationMinutes)
       ? (targetDurationMinutes as number)
@@ -514,9 +531,9 @@ export function validateTalkInput(value: unknown): ValidationResult {
     return { success: false, issues: ["Request body must be an object"] };
   }
 
-  const provider = isRecord(value.settings) && value.settings.voiceProvider === "kokoro" ? "kokoro" : "inworld";
+  const provider = podcastVoiceProvider(isRecord(value.settings) ? value.settings.voiceProvider : undefined);
   const language = typeof value.language === "string" ? value.language.trim() : "";
-  if (provider === "kokoro" && language !== "it") issues.push("Kokoro podcast voices currently support Italian only");
+  if (provider !== "inworld" && language !== "it") issues.push(`${provider === "kokoro" ? "Kokoro" : "ElevenLabs"} podcast voices currently support Italian only`);
   let participants: Participant[] = [];
   if (!Array.isArray(value.participants) || value.participants.length < 2 || value.participants.length > 5) {
     issues.push("participants must contain between two and five items");
@@ -553,6 +570,10 @@ export function validateTalkInput(value: unknown): ValidationResult {
     settings: parseSettings(value.settings, issues),
   };
 
+  if (data.settings.productionMode === "editorial" &&
+      (participants.length > 3 || participants.some(p=>p.kind !== "ai") || data.moderator.kind !== "none")) {
+    issues.push("Editorial production requires two or three AI participants without an extra moderator");
+  }
   if (data.title.length > 200 || data.topic.length > 2000 || (data.centralQuestion?.length ?? 0) > 2000) issues.push("Title/topic/question exceed their maximum length");
   return issues.length > 0
     ? { success: false, issues }

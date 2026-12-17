@@ -8,12 +8,15 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseAgentSchedule, agentCalendar, agentDecision, type DailyAgentSchedule } from '../../src/lib/tg/agent-schedule';
 import { parseProduct } from '../../src/lib/tg/config';
-import { localEditionDate } from '../../src/lib/tg/schedule';
+import { localEditionDate, sourceBasedDailyProduct } from '../../src/lib/tg/schedule';
+import {prepareSourceBasedJournal} from '../../src/lib/tg/source-based-journal';
+import {SOURCE_BASED_GENERATION} from '../../src/lib/tg/narrative-policy';
 import { alex2ConfigStatus } from '../../src/lib/tg/alex2-config';
 import { alex2SynthesisVerified } from '../../src/lib/tg/alex2-proof';
 import {macProductionStage} from '../../src/lib/tg/mac-production-stage';
 import {exhaustedDailyRecovery} from '../../src/lib/tg/technical-retry';
-import {releaseCopyCorrectionPlan} from '../../src/lib/tg/release-freshness';
+import {blockedReleaseStoryPlan,releaseCopyCorrectionPlan} from '../../src/lib/tg/release-freshness';
+import {canFinalizeDailyRelease} from '../../src/lib/tg/release-completion';
 
 class DailyAgentStop extends Error {}
 const root=path.resolve(fileURLToPath(new URL('../..',import.meta.url)));
@@ -78,13 +81,13 @@ async function main(){
     if(dryRun)return output({action:'configure',plan:configured});
     await database();const {TgEditionModel}=await import('../../src/models/tg/TgEdition');
     const current=await TgEditionModel.findOne({edition:configured.product.edition}).lean().orFail();
-    const fields=['productionTime','productionMode','productionStandard','editorialProfile','publicationDriver','siteFirst','enabled','automatic','textReviewMode'] as const;
+    const fields=['productionTime','productionMode','productionStandard','editorialProfile','editorialMode','publicationDriver','siteFirst','enabled','automatic','textReviewMode'] as const;
     // Older newsroom and publisher builds still need the stored field to read
     // the product. The open Daily slot never uses it as a release time.
     const product=parseProduct({...current.product,...Object.fromEntries(fields.map(k=>[k,configured.product[k]])),publishTime:configured.product.publishTime??current.product.publishTime});
     const result=await TgEditionModel.updateOne({_id:current._id,revision:current.revision},{$set:{product,updatedAt:now},$inc:{revision:1}});
     if(result.modifiedCount!==1)throw new DailyAgentStop('Configurazione cambiata durante il salvataggio');
-    return output({configured:true,edition:configured.product.edition,productionTime:configured.product.productionTime,publishTime:configured.product.publishTime,timezone:configured.product.timezone,publicationDriver:configured.publicationDriver,productionMode:product.productionMode??'full',textReviewMode:product.textReviewMode??'ai'});
+    return output({configured:true,edition:product.edition,productionTime:product.productionTime,publishTime:configured.product.publishTime,timezone:product.timezone,publicationDriver:configured.publicationDriver,productionMode:product.productionMode??'full',editorialMode:product.editorialMode??'agent-reviewed'});
   }
   if(command==='install'||command==='uninstall'||command==='persist'){
     if(command!=='uninstall'&&configured.productionDriver==='launchd'&&configured.product.productionMode==='full')throw new DailyAgentStop('Per il produttore completo usare npm run daily:mac -- install');
@@ -122,6 +125,21 @@ async function main(){
     const receipt={installed:true,at:now.toISOString(),service,plist,persistentAcrossLogin:false,workTaskVerified:false};
     await writeState('installation.json',receipt);return output(receipt);
   }
+  if(command==='recovery-status'){
+    // A small, read-only projection for the independent LaunchAgent. Never
+    // report a configured fallback as proof that Mongo or a lease is healthy.
+    const plan=await effectivePlan(configured),decision=agentDecision(plan,now);
+    const {TgRunModel}=await import('../../src/models/tg/TgRun');
+    const job=await TgRunModel.findOne({edition:plan.product.edition,date:decision.date})
+      .select('state product revision leaseUntil publicationLeaseUntil nextProductionAttemptAt review.bundleSha256 sitePublication.bundleSha256').lean();
+    const product=job?.product??plan.product;
+    const current=plan.product.enabled&&sourceBasedDailyProduct(plan.product)&&sourceBasedDailyProduct(product)&&product.enabled
+      &&plan.product.timezone==='Europe/Rome'&&product.timezone===plan.product.timezone;
+    return output({date:decision.date,due:decision.due,automatic:current,state:job?.state??'missing',revision:job?.revision,
+      leased:[job?.leaseUntil,job?.publicationLeaseUntil].some(until=>until!=null&&!(until<now)),
+      deferred:job?.nextProductionAttemptAt!=null&&!(Date.parse(job.nextProductionAttemptAt)<=now.getTime()),
+      receipt:!!job?.sitePublication,publicationKey:job?.sitePublication?.bundleSha256===job?.review?.bundleSha256?job?.sitePublication?.bundleSha256:undefined});
+  }
   if(command==='status'){
     let plan=configured,databaseStatus='unavailable';
     try{plan=await effectivePlan(configured);databaseStatus='connected';}catch{}
@@ -129,38 +147,63 @@ async function main(){
     const loaded=service?(await spawnCommand('/bin/launchctl',['print',service])).code===0:false;
     const controller=databaseStatus==='connected'?(await (await import('../../src/lib/tg/runtime-readiness')).productionRuntime()).controller:undefined;
     const {TgRunModel}=await import('../../src/models/tg/TgRun');
-    const current=databaseStatus==='connected'?await TgRunModel.findOne({edition:plan.product.edition,date:localEditionDate(now,plan.product.timezone)}).select('date state issues editorialRecovery product.productionMode product.textReviewMode').lean():undefined;
+    const current=databaseStatus==='connected'?await TgRunModel.findOne({edition:plan.product.edition,date:localEditionDate(now,plan.product.timezone)}).select('date state issues editorialRecovery product.productionMode product.editorialMode product.textReviewMode sitePublication.bundleSha256 review.bundleSha256').lean():undefined;
     const decision=agentDecision(plan,now);
     const {publishTime,...product}=plan.product;
     const visiblePlan=decision.slot.scheduledAt?{...plan,product:{...product,publishTime}}:{...plan,product};
-    return output({at:now.toISOString(),database:databaseStatus,plan:visiblePlan,calendar:agentCalendar(plan,now),decision,
-      currentEdition:current?{date:current.date,state:current.state,issues:current.issues,mode:current.product.productionMode,textReviewMode:current.product.textReviewMode,editorialRecovery:current.editorialRecovery}:undefined,
+    const editorialModels=sourceBasedDailyProduct(plan.product)
+      ?{selection:SOURCE_BASED_GENERATION.selection.model,writer:SOURCE_BASED_GENERATION.writer.model}:undefined;
+    return output({at:now.toISOString(),database:databaseStatus,plan:visiblePlan,editorialModels,calendar:agentCalendar(plan,now),decision,
+      currentEdition:current?{id:current._id.toString(),date:current.date,state:current.state,issues:current.issues,mode:current.product.productionMode,editorialMode:current.product.editorialMode,textReviewMode:current.product.textReviewMode,editorialRecovery:current.editorialRecovery,
+        approvalKey:current.product.editorialMode==='source-based'?current.review?.bundleSha256:undefined,
+        websiteKey:current.sitePublication?.bundleSha256===current.review?.bundleSha256?current.sitePublication?.bundleSha256:undefined}:undefined,
       timer:{scope:'local',loaded,installation:await localState('installation.json'),lastTick:await localState('last-tick.json'),lastProduction:await localState('last-production.json'),lastError:await localState('last-error.json')},runtime:{...runtimeReadiness(),productionController:controller}});
   }
   if(!['tick','run','publish','package','channels','preflight'].includes(command))throw new DailyAgentStop('Comandi: plan, status, configure, install, persist, uninstall, tick, run, package, channels, preflight, publish. Aggiungere --dry-run per anteprima senza effetti.');
   let plan=configured;
   if(!dryRun)plan=await effectivePlan(configured);
+  if(command==='tick'&&!dryRun&&args.includes('--heartbeat-only')){
+    // A terminal preflight can race a new revision. An idle heartbeat must
+    // never fall through to a live production command without its render host.
+    const {TgControllerModel}=await import('../../src/models/tg/TgController');
+    await TgControllerModel.updateOne({key:'daily-production'},{$set:{heartbeatAt:now,mode:plan.product.productionMode??'full',driver:'launchd'}},{upsert:true});
+    return output({action:'heartbeat'});
+  }
   const commissioned=args.find(a=>a.startsWith('--commission='))?.slice(13);
   if(commissioned&&!dryRun){if(!['preflight','tick','run'].includes(command))throw new DailyAgentStop('Comando non previsto per la commissione');plan=await commissionedPlan(plan,commissioned);}
   const {TgRunModel}=await import('../../src/models/tg/TgRun');
   const {serializeJob}=await import('../../src/lib/tg/store');
-  const existing= dryRun?undefined:await TgRunModel.findOne({edition:plan.product.edition,date:localEditionDate(now,plan.product.timezone)}).lean();
+  const query=dryRun?undefined:TgRunModel.findOne({edition:plan.product.edition,date:localEditionDate(now,plan.product.timezone)});
+  if(command==='preflight')query?.select('+publicationLeaseUntil');
+  const existing=await query?.lean();
   const jobForPreflight=existing?serializeJob(existing):undefined;
   const decision=agentDecision(plan,now,jobForPreflight),requested=args.find(a=>a.startsWith('--date='))?.slice(7)??'today';
   const date=requested==='today'?localEditionDate(now,plan.product.timezone):requested;
   if(!validDate(date)||date!==decision.date)throw new DailyAgentStop('Il runner opera solo sull’edizione di oggi nel fuso configurato; nessuna notizia riciclata o produzione retrodatata');
   if(dryRun)return output({action:command,date,decision,mutation:false,runtime:runtimeReadiness()});
   const followUpPatch=recoveryFlag==='--recover-release'&&editorialPatchFile?JSON.parse(await readFile(path.resolve(root,editorialPatchFile),'utf8')):undefined;
-  if(recoveryJob&&(jobForPreflight?.id!==recoveryJob||!(recoveryFlag==='--recover-release'?releaseCopyCorrectionPlan(jobForPreflight,now,true,followUpPatch)
+  if(recoveryJob&&(jobForPreflight?.id!==recoveryJob||!(recoveryFlag==='--recover-release'?(releaseCopyCorrectionPlan(jobForPreflight,now,true,followUpPatch)
+    ??(!followUpPatch&&blockedReleaseStoryPlan(jobForPreflight,now)))
     :exhaustedDailyRecovery(jobForPreflight,now,recoveryFlag==='--resume-interrupted'?'interrupted':'openai'))))throw new DailyAgentStop('Job odierno non idoneo alla ripresa richiesta');
+  const automaticReleaseRecovery=!recoveryJob&&!commissioned&&process.env.TG_MEDIA_REVIEW_MODE==='ai'
+    &&(command==='preflight'||command==='tick')&&jobForPreflight
+    &&(blockedReleaseStoryPlan(jobForPreflight,now)||releaseCopyCorrectionPlan(jobForPreflight,now));
   if(command==='preflight'){
     const {productionRuntime,readinessWithRuntime}=await import('../../src/lib/tg/runtime-readiness');
     const {publicationControl}=await import('../../src/lib/tg/newsroom');
     const runtime=await productionRuntime();
     const job=jobForPreflight;
-    const pending=recoveryJob&&job?{...job,state:'researching' as const}:job;
+    const pending=(recoveryJob||automaticReleaseRecovery)&&job?{...job,state:'researching' as const}:job;
     return output({at:now.toISOString(),edition:plan.product.edition,mode:job?.product.productionMode??plan.product.productionMode??'full',decision,
-      stage:macProductionStage(plan.product,pending,now),currentEdition:job?{date:job.date,state:job.state,textReviewMode:job.product.textReviewMode,issues:job.issues}:undefined,
+      sourceBased:sourceBasedDailyProduct(job?.product??plan.product),
+      automaticSite:sourceBasedDailyProduct(plan.product)&&plan.product.enabled&&plan.product.timezone==='Europe/Rome'
+        &&(!job||job.product.enabled&&sourceBasedDailyProduct(job.product)&&job.product.timezone===plan.product.timezone),
+      stage:macProductionStage(plan.product,pending,now),currentEdition:job?{
+        id:job.id,date:job.date,state:job.state,textReviewMode:job.product.textReviewMode,issues:job.issues,
+        leased:[existing?.leaseUntil,existing?.publicationLeaseUntil].some(until=>until!=null&&!(until<now)),
+        nextProductionAttemptAt:job.nextProductionAttemptAt,retryable:job.technicalFailure?.retryable===true,
+        receipt:!!job.sitePublication,approvalKey:job.review?.bundleSha256,websiteKey:job.sitePublication?.bundleSha256,
+      }:undefined,
       runtime,readiness:readinessWithRuntime(plan.product,runtime),distribution:await publicationControl(),mutations:false,providerGeneration:false});
   }
   if(command==='channels'){
@@ -173,7 +216,16 @@ async function main(){
     await TgControllerModel.updateOne({key:'daily-production'},{$set:{heartbeatAt:now,mode:plan.product.productionMode??'full',driver:'launchd'}},{upsert:true});
     if(!decision.due)return output({action:'skipped',date,reason:decision.reason});
     if(!plan.product.automatic||plan.product.publicationDriver!=='chatgpt-work'||plan.product.productionStandard!=='cdaily-v1')throw new DailyAgentStop('Configurazione non autonoma CDaily/Work: applicare il piano deliberato prima di avviare la produzione');
-    if(!process.env.OPENAI_API_KEY)throw new DailyAgentStop('Ricerca AI non configurata; nessuna sintesi o pubblicazione avviata');
+    // A terminal/waiting edition needs only the controller heartbeat. Keep
+    // provider prerequisites on paths that actually create or resume work.
+    if(existing&&!recoveryJob&&!automaticReleaseRecovery&&!args.includes('--resume-editorial')
+      &&!['queued','researching','writing','verifying','voicing','rendering','reviewing'].includes(existing.state)){
+      if(existing.product.productionStandard!=='cdaily-v1'||existing.product.publicationDriver!=='chatgpt-work')throw new DailyAgentStop('Edizione esistente con un altro contratto: non sovrascrivere o pubblicare automaticamente');
+      return output({action:'existing',job:existing._id.toString(),date,state:existing.state,issues:existing.issues});
+    }
+    const finalizeRelease=process.env.TG_MEDIA_REVIEW_MODE==='ai'&&!recoveryJob&&!automaticReleaseRecovery
+      &&!args.includes('--resume-editorial')&&jobForPreflight&&canFinalizeDailyRelease(jobForPreflight,new Date());
+    if(!process.env.OPENAI_API_KEY&&!finalizeRelease)throw new DailyAgentStop('Ricerca AI non configurata; nessuna sintesi o pubblicazione avviata');
     const {queueEdition}=await import('../../src/lib/tg/store');
     const run=existing??await queueEdition(plan.product,now,date);
     const id=run._id.toString();
@@ -185,10 +237,18 @@ async function main(){
       await resumeEditorialJob(id,now,{creditTopUpConfirmed,schemaFixConfirmed,budgetChangeConfirmed,patch});
       run.state='queued';
     }
-    if(!recoveryJob&&!['queued','researching','writing','verifying','voicing','rendering','reviewing'].includes(run.state))return output({action:'existing',job:id,date,state:run.state,issues:run.issues});
+    // queueEdition may reconcile a concurrently completed edition.
+    if(!recoveryJob&&!automaticReleaseRecovery&&!['queued','researching','writing','verifying','voicing','rendering','reviewing'].includes(run.state))return output({action:'existing',job:id,date,state:run.state,issues:run.issues});
+    if(command==='tick'&&!commissioned&&!recoveryJob&&!automaticReleaseRecovery&&sourceBasedDailyProduct(plan.product)
+      &&run.state==='queued'&&run.attempts===0&&process.env.TG_MEDIA_REVIEW_MODE==='ai'){
+      // Publication leases and manual commissions are hidden on ordinary reads.
+      const fresh=await TgRunModel.findOne({_id:run._id,state:'queued',attempts:0,revision:0,
+        publicationOwner:{$exists:false},publicationLeaseUntil:{$exists:false},commissioning:{$exists:false}}).lean();
+      if(fresh)await prepareSourceBasedJournal(id,fresh,now);
+    }
     const controllerBeat=setInterval(()=>void TgControllerModel.updateOne({key:'daily-production'},{$set:{heartbeatAt:new Date(),driver:'launchd',mode:plan.product.productionMode??'full'}}).catch(()=>undefined),30000);
     let result:{code:number;stdout:string};
-    try{result=await spawnCommand(process.execPath,['--conditions=react-server','--import','tsx','scripts/tg/worker.ts','--once',`--job=${id}`,'--no-schedule','--no-publish','--approved-daily',...(recoveryFlag?[recoveryFlag]:[]),...(followUpPatch?['--editorial-patch='+path.resolve(root,editorialPatchFile!)]:[])],{inherit:true,environment:{...env,...(plan.editorialModel?{PODCAST_OPENAI_MODEL:plan.editorialModel,TG_RESEARCH_MODEL:plan.editorialModel}:{}),TG_WORKER_ENABLED:'true',TG_AI_ENABLED:'true',PODCAST_AI_ENABLED:'true',TG_AUTOMATIC_REVIEW_ENABLED:'true',...(args.includes('--resume-editorial')?{TG_EDITORIAL_ONLY:'true',PODCAST_SPEECH_ENABLED:'false',TG_PUBLISH_ENABLED:'false'}:{})}});}
+    try{result=await spawnCommand(process.execPath,['--conditions=react-server','--import','tsx','scripts/tg/worker.ts','--once',`--job=${id}`,'--no-schedule','--no-publish','--approved-daily',...(finalizeRelease?['--finalize-release']:[]),...(recoveryFlag?[recoveryFlag]:[]),...(followUpPatch?['--editorial-patch='+path.resolve(root,editorialPatchFile!)]:[])],{inherit:true,environment:{...env,...(plan.editorialModel?{PODCAST_OPENAI_MODEL:plan.editorialModel,TG_RESEARCH_MODEL:plan.editorialModel}:{}),TG_WORKER_ENABLED:'true',TG_AI_ENABLED:'true',PODCAST_AI_ENABLED:'true',TG_AUTOMATIC_REVIEW_ENABLED:'true',...(args.includes('--resume-editorial')?{TG_EDITORIAL_ONLY:'true',PODCAST_SPEECH_ENABLED:'false',TG_PUBLISH_ENABLED:'false'}:{})}});}
     finally{clearInterval(controllerBeat);}
     const latest=await TgRunModel.findById(id).lean().orFail();
     const job=serializeJob(latest);
@@ -222,5 +282,6 @@ async function main(){
 main().catch(async(error:unknown)=>{
   // Do not echo arbitrary provider/DB errors, URLs, credentials or child env.
   const report={at:new Date().toISOString(),command,state:'blocked',issue:error instanceof DailyAgentStop?error.message:'Comando Daily non completato. Controllare status, configurazione e redazione; nessuna riuscita presunta.'};
-  await writeState('last-error.json',report).catch(()=>undefined);output(report);process.exitCode=1;
+  if(command!=='recovery-status')await writeState('last-error.json',report).catch(()=>undefined);
+  output(report);process.exitCode=1;
 }).finally(async()=>{const {default:mongoose}=await import('mongoose');await mongoose.disconnect();});

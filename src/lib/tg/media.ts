@@ -1,7 +1,7 @@
 import 'server-only';
 import {minimumDailySeconds} from './editorial-profile';
 import { spawn } from 'node:child_process';
-import { once } from 'node:events';
+import {observeDailyEncoder,shutdownDailyEncoder,waitForEncoderDrain} from './encoder-shutdown';
 import { writeFile, readFile, rename, mkdir } from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
@@ -9,30 +9,37 @@ import { inworldSpeechResponse } from '@conclavia/avatar-kit/speech/server';
 import { readSpeechLines, SPEECH_SAMPLE_RATE, alignSpeechSegments, type SpeechFrame, type SpeechWord, type SpeechPhone } from '@conclavia/avatar-kit/speech';
 import { buildAudioLipSync } from '@conclavia/avatar-kit/speech';
 import { jobDirectory, inspectArtifact, writeArtifact } from './artifacts';
+import {readRenderBundleCache,writeRenderBundleReceipt} from './render-bundle-cache';
+import {completeDailyVideos,readVideo,recordVideo,renderInputBinding,type DailyVideoFormat} from './render-format-cache';
+import {renderWatchdog,renderWatchdogEnabled} from './render-watchdog';
 import { captionsVtt } from './timeline';
 import {tgSpeechPlan,directedTgPassage,tgSpeechPassages} from './speech-plan';
 import type { TgAsset, TgCue, TgManifest, TgProduct, TgResearch, TgScript } from './types';
 import {directDailyCueMotion} from './performance-direction';
 import {scoredNarration} from './script-review';
 import { assembleAlex2Take, recordAlex2Passages,readDailyBookends,dailyBookendPassage,type DailyBookendAssets } from './alex2-speech';
-import { dailyRenderFps, naturalDailyClock } from './media-contract';
+import { dailyRenderFps, naturalDailyClock, validExplainerSeconds } from './media-contract';
 import { alex2Config, alex2ConfigDigest } from './alex2-config';
 import {wave} from './wave';
 import {DAILY_RENDER_PROFILE,dailyProductionRenderOptions} from './daily-render-profile';
 import {manualTextApprovalIsCurrent} from './text-approval';
-import {assertHistoricalMediaPermit,type HistoricalMediaPermit} from './historical-rehearsal';
-import {DAILY_FIXED_OPENING,DAILY_FIXED_CLOSING,hasDailyFixedBookends} from './narrative-policy';
+import {assertHistoricalMediaPermit,assertVerifiedDailyMediaSource,type HistoricalMediaPermit} from './historical-rehearsal';
+import {dailyBookendCopy,hasDailyFixedBookends} from './narrative-policy';
 import {newsSeparatorsEnabled,newsSeparatorsAreBound} from './news-separator-policy';
-import {dailyStudioStyle,dailyBookendRevision} from './bookend-revision';
+import {programmeStudioStyle,dailyBookendRevision,isBriefDailyBookendRevision} from './bookend-revision';
 export {wave} from './wave';
 export async function command(file: string, args: string[], signal: AbortSignal) {
+  signal.throwIfAborted();
   const child = spawn(file, args, { stdio: ['ignore', 'pipe', 'pipe'], signal });
+  const {closed,completed}=observeDailyEncoder(child);
   let output = '', error = '';
   child.stdout.on('data', b => { output = (output + String(b)).slice(-100000); });
   child.stderr.on('data', b => { error = (error + String(b)).slice(-3000); });
-  const [code] = await once(child, 'close');
-  if (code !== 0) throw new Error(`${path.basename(file)}: elaborazione media non riuscita (${code}); ${error.includes('No such file') ? 'file non disponibile' : 'verificare il worker'}`);
-  return output;
+  try{
+    const {code}=await completed;
+    if (code !== 0) throw new Error(`${path.basename(file)}: elaborazione media non riuscita (${code}); ${error.includes('No such file') ? 'file non disponibile' : 'verificare il worker'}`);
+    return output;
+  }catch(failure){await shutdownDailyEncoder(child,closed);signal.throwIfAborted();throw failure;}
 }
 export class TgDurationError extends Error { constructor(public ratio: number, public actualSeconds: number) { super('Il parlato richiede una revisione del minutaggio'); } }
 /** Legacy placement for archived mixes. Future editions use measured acoustic
@@ -47,12 +54,29 @@ export function dailyStingStarts(pcm:Buffer,cues:TgCue[],seconds=2){
  }
  return starts;
 }
+// Alex's 24 kHz mono take only. Stay in floating point for the presence lift
+// and catch strong sibilants before loudness matching. No lookahead or change
+// of clock. The approved cue and both saved mixes enter downstream.
+const briefVoiceFilters=[
+  'aformat=sample_fmts=fltp',
+  'highpass=f=78:p=2',
+  'equalizer=f=290:t=q:w=0.95:g=-1.3',
+  'equalizer=f=1900:t=q:w=0.84:g=2.25',
+  'deesser=i=0.275:m=0.29:f=0.54',
+];
+
 /** Existing local mix, reusable without contacting a speech provider. */
 export async function mixDailyBookends(dir:string,bookends:DailyBookendAssets,receipt:NonNullable<TgManifest['bookends']>,signal:AbortSignal){
   const length=receipt.closingStart-receipt.openingSeconds,n=receipt.stingStarts.length;
   // loudnorm/resampler flush PTS can jump despite an intact PCM sample count.
   // Keep that unchanged sample clock before trimming or joining fixed video.
-  const filter=[`[0:a]atrim=start=${receipt.openingSeconds}:end=${receipt.closingStart},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo,asetpts=N/SR/TB,apad,atrim=duration=${length}[voice]`,
+  const voice=[
+    `[0:a]atrim=start=${receipt.openingSeconds}:end=${receipt.closingStart},asetpts=PTS-STARTPTS`,
+    ...(isBriefDailyBookendRevision(receipt.revision)?briefVoiceFilters:[]),
+    'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo',
+    `asetpts=N/SR/TB,apad,atrim=duration=${length}[voice]`,
+  ];
+  const filter=[voice.join(','),
     '[1:a]aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo[opening]',
     '[2:a]aresample=48000,aformat=sample_fmts=s32:channel_layouts=stereo[closing]'];
   const separator=receipt.newsSeparators?bookends.newsSeparator:undefined;
@@ -64,9 +88,10 @@ export async function mixDailyBookends(dir:string,bookends:DailyBookendAssets,re
   filter.push('[opening][middle][closing]concat=n=3:v=0:a=1[master]');
   await command('ffmpeg',['-y','-v','error','-i',path.join(dir,'raw.wav'),'-i',path.resolve(bookends.opening.audio),'-i',path.resolve(bookends.closing.audio),...(n?['-i',path.resolve(separator?.file??bookends.sting.file)]:[]),'-filter_complex',filter.join(';'),'-map','[master]','-ar','48000','-ac','2','-c:a','pcm_s24le',path.join(dir,'track.wav')],signal);
 }
-export async function synthesize(id: string, product: TgProduct, date: string, research: TgResearch, script: TgScript, signal: AbortSignal, options:{naturalDuration?:boolean;textApproval?:import('./types').TgJob['textApproval'];historicalRehearsal?:HistoricalMediaPermit}={}): Promise<TgManifest> {
+export async function synthesize(id: string, product: TgProduct, date: string, research: TgResearch, script: TgScript, signal: AbortSignal, options:{naturalDuration?:boolean;textApproval?:import('./types').TgJob['textApproval'];historicalRehearsal?:HistoricalMediaPermit;verifiedDailySource?:import('./types').TgJob;retryRefusedVoice?:boolean}={}): Promise<TgManifest> {
   const historical=options.historicalRehearsal?assertHistoricalMediaPermit(id,product,date,research,script,options.historicalRehearsal):undefined;
-  if(!historical&&product.textReviewMode==='manual'&&!manualTextApprovalIsCurrent({product,date,script,textApproval:options.textApproval}))throw new Error('Serve l’OK manuale dell’utente sul testo e sullo score prima di creare la voce');
+  if(options.verifiedDailySource)assertVerifiedDailyMediaSource(options.verifiedDailySource,id,product,date,research,script);
+  else if(!historical&&product.textReviewMode==='manual'&&!manualTextApprovalIsCurrent({product,date,script,textApproval:options.textApproval}))throw new Error('Serve l’OK manuale dell’utente sul testo e sullo score prima di creare la voce');
   if (process.env.PODCAST_SPEECH_ENABLED !== 'true') throw new Error('Voci TG non abilitate');
   const narration=scoredNarration(script);
   const speech=tgSpeechPlan(product),cache=path.join(jobDirectory(id),'.speech');
@@ -77,12 +102,17 @@ export async function synthesize(id: string, product: TgProduct, date: string, r
     if (product.edition !== 'it' || product.language !== 'it' || product.presenters !== 1) throw new Error('Alex 2 è approvato per Italia con un presentatore; configurare separatamente gli altri cast');
     const voiceConfigSha256=alex2ConfigDigest(alex2Config());
     const separators=newsSeparatorsEnabled(product,date);
-    const bookends=hasDailyFixedBookends(narration.sentences)?await readDailyBookends(date,dailyBookendRevision(date)):undefined;
+    const revision=dailyBookendRevision(date,product),brief=isBriefDailyBookendRevision(revision);
+    const {opening,closing}=dailyBookendCopy(revision);
+    const bookends=hasDailyFixedBookends(narration.sentences,revision)?await readDailyBookends(date,revision):undefined;
     if(separators&&!bookends)throw new Error('Le nuove edizioni Daily richiedono sigle e stacchi approvati prima della voce');
     if(bookends&&bookends.voiceConfigSha256!==voiceConfigSha256)throw new Error('La configurazione Alex 2 differisce dalle sigle approvate: nessuna sostituzione o nuova sintesi automatica');
-    const passages=await recordAlex2Passages(id,bookends?narration.sentences.slice(DAILY_FIXED_OPENING.length,-DAILY_FIXED_CLOSING.length):narration.sentences,signal,{editionDate:date,...(bookends?{previousText:DAILY_FIXED_OPENING.map(s=>s.text).join(' '),nextText:DAILY_FIXED_CLOSING.map(s=>s.text).join(' ')}:{})});
-    const take = assembleAlex2Take(bookends?[await dailyBookendPassage(bookends,'opening'),...passages,await dailyBookendPassage(bookends,'closing')]:passages,date,{newsSeparators:separators});
-    if(take.seconds<minimumDailySeconds(product)||take.seconds>=600)throw new TgDurationError(take.seconds/product.seconds,take.seconds);
+    const passages=await recordAlex2Passages(id,bookends?narration.sentences.slice(opening.length,-closing.length):narration.sentences,signal,{editionDate:date,retryRefusedVoice:options.retryRefusedVoice,...(bookends?{previousText:opening.map(s=>s.text).join(' '),nextText:closing.map(s=>s.text).join(' ')}:{})});
+    const explainer=product.programme==='ma-quindi';
+    const take = assembleAlex2Take(bookends?[await dailyBookendPassage(bookends,'opening'),...passages,await dailyBookendPassage(bookends,'closing')]:passages,date,{newsSeparators:separators,...(brief?{style:'expressive' as const}:{}),...(explainer?{openingPause:false as const}:{})});
+    const minimumSeconds=minimumDailySeconds(product);
+    if(explainer?!validExplainerSeconds(take.seconds):take.seconds<minimumSeconds)throw new TgDurationError(take.seconds/product.seconds,take.seconds);
+    if(take.seconds>=600)throw new TgDurationError(take.seconds/product.seconds,take.seconds);
     const dir=jobDirectory(id);
     await writeFile(path.join(dir,'raw.wav'),wave(take.pcm),{mode:0o600});
     await writeFile(path.join(dir,'word-timings.json'),JSON.stringify({version:1,sources:take.timingSources,words:take.words}),{mode:0o600});
@@ -156,7 +186,12 @@ export async function joinDailyVideo(dir:string,format:'landscape'|'portrait',ma
   await writeFile(list,files.map((file,i)=>`file '${file.replace(/'/gu,"'\\''")}'\nduration ${durations[i]}\n`).join(''),{mode:0o600});
   await command('ffmpeg',['-y','-v','error','-f','concat','-safe','0','-i',list,'-i',path.join(dir,'track.wav'),'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t',String(manifest.seconds),'-movflags','+faststart',path.join(dir,format+'.mp4.partial.mp4')],signal);
 }
-export async function renderMedia(id: string, manifest: TgManifest, signal: AbortSignal, formats:readonly ('landscape'|'portrait')[]=['landscape','portrait'], onVideosReady?:(videos:TgAsset[])=>Promise<void>): Promise<TgAsset[]> {
+export async function renderMedia(id: string, manifest: TgManifest, signal: AbortSignal, formats:readonly ('landscape'|'portrait')[]=['landscape','portrait'], onVideosReady?:(videos:TgAsset[])=>Promise<void>,options:{reuseCompletedBundle?:boolean}={}): Promise<TgAsset[]> {
+  const cache=options.reuseCompletedBundle===true&&formats.length===2&&formats.includes('landscape')&&formats.includes('portrait');
+  const guarded=renderWatchdogEnabled(manifest,cache),watchdog=renderWatchdog(signal,guarded);
+  const renderer=process.env.TG_DAILY_RENDER_SHA256;
+  const legacyCache=cache&&!guarded;
+  if(legacyCache){const completed=await readRenderBundleCache(id,manifest,signal);if(completed)return completed;}
   const { chromium } = await import('@playwright/test');
   const origin = new URL(process.env.TG_RENDER_ORIGIN || 'http://127.0.0.1:3105');
   if (!['http:', 'https:'].includes(origin.protocol) || origin.username || origin.password || origin.pathname !== '/') throw new Error('Origine renderer TG non valida');
@@ -164,64 +199,106 @@ export async function renderMedia(id: string, manifest: TgManifest, signal: Abor
   if(!newsSeparatorsAreBound(manifest))throw new Error('Stacchi Daily non conformi: rendering fermato');
   const bookends=manifest.bookends?await readDailyBookends(manifest.date,manifest.bookends.revision):undefined;
   if(bookends&&bookends.revision!==manifest.bookends!.revision)throw new Error('Le sigle del master non corrispondono agli asset approvati');
-  const studio=dailyStudioStyle(bookends?.revision);
+  const studio=programmeStudioStyle(manifest);
   const renderOptions=naturalDailyClock(manifest.product)?dailyProductionRenderOptions(manifest,JSON.parse(await readFile(path.join(dir,'word-timings.json'),'utf8'))):undefined;
+  const captionVtt=captionsVtt(manifest,renderOptions?.words);
   const renderReceipt=renderOptions?{version:1,profile:DAILY_RENDER_PROFILE,state:'video-rendered',
    manifestSha256:createHash('sha256').update(JSON.stringify(manifest)).digest('hex'),
    wordTimingsSha256:createHash('sha256').update(JSON.stringify(renderOptions.words)).digest('hex'),
    direction:renderOptions.direction,performance:renderOptions.performance,cardLabels:renderOptions.cardLabels,
+   ...(renderOptions.motion?{motion:renderOptions.motion}:{}),
    ...(studio?{styleReference:studio}:{})}:undefined;
-  const browser = await chromium.launch({ ...(process.env.TG_CHROME_CHANNEL ? { channel: process.env.TG_CHROME_CHANNEL } : {}) });
-  const assets: TgAsset[] = [];
-  const fps=dailyRenderFps(manifest.product);
-  try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-    await page.route('**/*',route=>route.request().method()==='GET'&&new URL(route.request().url()).origin===origin.origin?route.continue():route.abort());
-    const renderPath=process.env.TG_RENDER_PATH||'/podcast/tg/render';
-    if(!/^\/[a-zA-Z0-9/_-]+\/?$/u.test(renderPath))throw new Error('Percorso renderer non valido');
-    await page.goto(new URL(renderPath, origin).toString());
-    await page.waitForFunction(() => Boolean((window as unknown as {conclaviaTgRender?: unknown}).conclaviaTgRender));
-    for (const format of formats) {
-      const portrait=format==='portrait';
-      signal.throwIfAborted();
-      const prepared=await page.evaluate(({ manifest, portrait, renderOptions }) => (window as unknown as {conclaviaTgRender: {prepare(m: unknown, p: boolean,o?:unknown):{profile?:string;styleReference?:string}|undefined}}).conclaviaTgRender.prepare(manifest, portrait,renderOptions), { manifest, portrait,renderOptions });
-      if(renderOptions&&prepared?.profile!==DAILY_RENDER_PROFILE)throw Error('Renderer non aggiornato al profilo Combinata: nessun ritorno silenzioso alla vecchia regia');
-      if(studio&&prepared?.styleReference!==studio)throw Error('Il renderer non ha caricato lo studio delle sigle selezionate');
-      const name = portrait ? 'portrait.mp4' as const : 'landscape.mp4' as const, temporary = path.join(dir, name + '.partial.mp4');
-      const from=manifest.bookends?.openingSeconds??0,to=manifest.bookends?.closingStart??manifest.seconds,length=to-from;
-      if(bookends)await page.evaluate(({from,fps})=>{const api=(window as unknown as {conclaviaTgRender:{frame(t:number,capture?:boolean):string}}).conclaviaTgRender;for(let t=Math.max(0,from-3);t<from-1e-7;t+=1/fps)api.frame(t,false);},{from,fps});
-      const rendered=bookends?path.join(dir,'dynamic-'+name):temporary;
-      const streamOptions=bookends?[
-       ...(!studio?['-vf',`fade=t=in:st=0:d=0.16:color=0xfafbfc,fade=t=out:st=${Math.max(0,length-.16)}:d=0.16:color=0xfafbfc`]:[]),'-an',
-      ]:['-c:a','aac','-b:a','160k'];
-      const encoder = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-vcodec', 'mjpeg', '-i', 'pipe:0',...(bookends?[]:['-i',path.join(dir,'track.wav')]),'-c:v', 'libx264', '-preset', 'veryfast', '-crf',studio?'17':'20','-pix_fmt', 'yuv420p',...streamOptions,'-t', String(length), '-movflags', '+faststart', rendered], { stdio: ['pipe', 'ignore', 'pipe'], signal });
-      encoder.stderr.resume(); const closed = once(encoder, 'close');
-      try { for (let frame = Math.round(from*fps); frame < Math.round(to * fps); frame+=12) {
+  // A missing production identity means a fresh sequential render. Never
+  // restore an old manifest-only receipt for the guarded Daily.
+  const inputBinding=async()=>guarded&&bookends&&renderer&&/^[a-f0-9]{64}$/u.test(renderer)
+    ?renderInputBinding(id,manifest,renderer,{renderReceipt,renderOptions},bookends,signal):undefined;
+  const binding=await inputBinding();
+  const ensureUnchanged=async()=>{
+    signal.throwIfAborted();
+    if(binding&&binding!==await inputBinding())throw Error('Traccia Daily cambiata durante il rendering');
+  };
+  if(binding){
+    const complete=await readRenderBundleCache(id,manifest,signal,binding);
+    if(complete)return complete;
+  }
+  const renderPass=async(batch:readonly DailyVideoFormat[]):Promise<TgAsset[]>=>{
+    const browser = await chromium.launch({ ...(process.env.TG_CHROME_CHANNEL ? { channel: process.env.TG_CHROME_CHANNEL } : {}) });
+    const assets: TgAsset[] = [];
+    const fps=dailyRenderFps(manifest.product);
+    let preserveFailure=false;
+    try {
+      const page = await watchdog.wait('apertura pagina',()=>browser.newPage({ viewport: { width: 1280, height: 800 } }));
+      await watchdog.wait('configurazione pagina',()=>page.route('**/*',route=>route.request().method()==='GET'&&new URL(route.request().url()).origin===origin.origin?route.continue():route.abort()));
+      const renderPath=process.env.TG_RENDER_PATH||'/podcast/tg/render';
+      if(!/^\/[a-zA-Z0-9/_-]+\/?$/u.test(renderPath))throw new Error('Percorso renderer non valido');
+      await watchdog.wait('caricamento pagina',()=>page.goto(new URL(renderPath, origin).toString()));
+      await watchdog.wait('avvio renderer',()=>page.waitForFunction(() => Boolean((window as unknown as {conclaviaTgRender?: unknown}).conclaviaTgRender)));
+      for (const format of batch) {
+        const portrait=format==='portrait';
         signal.throwIfAborted();
-        const batch=await page.evaluate(({from,count,fps})=>{
-         const api=(window as unknown as {conclaviaTgRender:{frame(t:number):string;sample?():{texts?:{overflow:boolean}[]}}}).conclaviaTgRender;
-         const frames:string[]=[];for(let i=0;i<count;i++){frames.push(api.frame((from+i)/fps));if(api.sample?.().texts?.some(t=>t.overflow))throw Error('Testo oltre il layout approvato');}return frames;
-        },{from:frame,count:Math.min(12,Math.round(to*fps)-frame),fps});
-        for(const data of batch)if (!encoder.stdin.write(Buffer.from(data, 'base64'))) await Promise.race([once(encoder.stdin, 'drain'),closed.then(()=>{throw new Error('Encoder TG interrotto durante il rendering');})]);
-      } encoder.stdin.end(); const [code] = await closed; if (code !== 0) throw new Error('Encoder TG non riuscito'); }
-      catch (error) { encoder.kill('SIGTERM'); await closed.catch(() => undefined); throw error; }
-      if(bookends)await joinDailyVideo(dir,portrait?'portrait':'landscape',manifest,bookends,signal);
-      const probe = JSON.parse(await command('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=width,height,codec_name,avg_frame_rate', '-of', 'json', temporary], signal));
-      const video=probe.streams.find((s:{codec_name:string})=>s.codec_name==='h264'), rate=String(video?.avg_frame_rate).split('/').map(Number);
-      if(!Number.isFinite(rate[0]/rate[1])||Math.abs(rate[0]/rate[1]-fps)>.01)throw new Error('Frequenza video TG non conforme');
-      const duration = Number(probe.format.duration);
-      if (Math.abs(duration - manifest.seconds) > .1 || !probe.streams.some((s: {codec_name: string}) => s.codec_name === 'aac') || !probe.streams.some((s: {codec_name: string; width: number; height: number}) => s.codec_name === 'h264' && s.width === (portrait ? 1080 : 1920) && s.height === (portrait ? 1920 : 1080))) throw new Error('Durata o formato TG non conformi');
-      await rename(temporary, path.join(dir, name)); assets.push(await inspectArtifact(id, name, duration));
+        const prepared=await watchdog.wait('preparazione '+format,()=>page.evaluate(({ manifest, portrait, renderOptions }) => (window as unknown as {conclaviaTgRender: {prepare(m: unknown, p: boolean,o?:unknown):{profile?:string;styleReference?:string}|undefined}}).conclaviaTgRender.prepare(manifest, portrait,renderOptions), { manifest, portrait,renderOptions }));
+        if(renderOptions&&prepared?.profile!==DAILY_RENDER_PROFILE)throw Error('Renderer non aggiornato al profilo Combinata: nessun ritorno silenzioso alla vecchia regia');
+        if(studio&&prepared?.styleReference!==studio)throw Error('Il renderer non ha caricato lo studio delle sigle selezionate');
+        const name = portrait ? 'portrait.mp4' as const : 'landscape.mp4' as const, temporary = path.join(dir, name + '.partial.mp4');
+        const from=manifest.bookends?.openingSeconds??0,to=manifest.bookends?.closingStart??manifest.seconds,length=to-from;
+        if(bookends)await watchdog.wait('preriscaldamento '+format,()=>page.evaluate(({from,fps})=>{const api=(window as unknown as {conclaviaTgRender:{frame(t:number,capture?:boolean):string}}).conclaviaTgRender;for(let t=Math.max(0,from-3);t<from-1e-7;t+=1/fps)api.frame(t,false);},{from,fps}));
+        const rendered=bookends?path.join(dir,'dynamic-'+name):temporary;
+        const streamOptions=bookends?[
+         ...(!studio?['-vf',`fade=t=in:st=0:d=0.16:color=0xfafbfc,fade=t=out:st=${Math.max(0,length-.16)}:d=0.16:color=0xfafbfc`]:[]),'-an',
+        ]:['-c:a','aac','-b:a','160k'];
+        const encoder = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-vcodec', 'mjpeg', '-i', 'pipe:0',...(bookends?[]:['-i',path.join(dir,'track.wav')]),'-c:v', 'libx264', '-preset', 'veryfast', '-crf',studio?'17':'20','-pix_fmt', 'yuv420p',...streamOptions,'-t', String(length), '-movflags', '+faststart', rendered], { stdio: ['pipe', 'ignore', 'pipe'], signal });
+        encoder.stderr.resume(); const {closed,completed}=observeDailyEncoder(encoder);
+        try { for (let frame = Math.round(from*fps); frame < Math.round(to * fps); frame+=12) {
+          signal.throwIfAborted();
+          const batch=await watchdog.wait(`fotogrammi ${format} ${frame}`,()=>page.evaluate(({from,count,fps})=>{
+           const api=(window as unknown as {conclaviaTgRender:{frame(t:number):string;sample?():{texts?:{overflow:boolean}[]}}}).conclaviaTgRender;
+           const frames:string[]=[];for(let i=0;i<count;i++){frames.push(api.frame((from+i)/fps));if(api.sample?.().texts?.some(t=>t.overflow))throw Error('Testo oltre il layout approvato');}return frames;
+          },{from:frame,count:Math.min(12,Math.round(to*fps)-frame),fps}));
+          signal.throwIfAborted();
+          for(const data of batch)if (!encoder.stdin.write(Buffer.from(data, 'base64'))) await watchdog.wait('scrittura '+format,()=>waitForEncoderDrain(encoder.stdin));
+        } encoder.stdin.end(); const {code} = await watchdog.wait('chiusura encoder '+format,()=>completed); if (code !== 0) throw new Error('Encoder TG non riuscito'); }
+        catch (error) { await shutdownDailyEncoder(encoder,closed); signal.throwIfAborted(); throw error; }
+        if(bookends)await watchdog.child('montaggio '+format,childSignal=>joinDailyVideo(dir,format,manifest,bookends,childSignal));
+        const probe = JSON.parse(await watchdog.child('verifica '+format,childSignal=>command('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=width,height,codec_name,avg_frame_rate', '-of', 'json', temporary], childSignal)));
+        const video=probe.streams.find((s:{codec_name:string})=>s.codec_name==='h264'), rate=String(video?.avg_frame_rate).split('/').map(Number);
+        if(!Number.isFinite(rate[0]/rate[1])||Math.abs(rate[0]/rate[1]-fps)>.01)throw new Error('Frequenza video TG non conforme');
+        const duration = Number(probe.format.duration);
+        if (Math.abs(duration - manifest.seconds) > .1 || !probe.streams.some((s: {codec_name: string}) => s.codec_name === 'aac') || !probe.streams.some((s: {codec_name: string; width: number; height: number}) => s.codec_name === 'h264' && s.width === (portrait ? 1080 : 1920) && s.height === (portrait ? 1920 : 1080))) throw new Error('Durata o formato TG non conformi');
+        signal.throwIfAborted();
+        await rename(temporary, path.join(dir, name));
+        const videoAsset=await inspectArtifact(id,name,duration);
+        if(binding){
+          await ensureUnchanged();
+          await recordVideo(id,binding,format,manifest.seconds,videoAsset,signal);
+        }
+        assets.push(videoAsset);
+      }
+    } catch(error) {
+      preserveFailure=guarded;
+      throw error;
+    } finally {
+      // A browser that has already disconnected must not hide the reason for
+      // this retry. Playwright closes this dedicated browser and owns its kill.
+      try{await browser.close();}catch(error){if(!preserveFailure)throw error;}
     }
-  } finally { await browser.close(); }
+    return assets;
+  };
+  const assets=binding?await completeDailyVideos(formats,process.env.TG_DAILY_PARALLEL_RENDER==='true',signal,
+   format=>readVideo(id,binding,format,manifest.seconds,signal,async file=>{
+    await watchdog.child('verifica integrale '+format,child=>command('ffmpeg',
+      ['-nostdin','-v','error','-xerror','-i',file,'-map','0:v:0','-map','0:a:0','-f','null','-'],child));
+   }),async format=>(await renderPass([format]))[0]):await renderPass(formats);
+  await ensureUnchanged();
   const covers=onVideosReady?.([...assets]).catch(error=>{
     console.warn('Copertine Daily da ritentare:',error instanceof Error?error.message:'errore sconosciuto');
   });
   if(renderReceipt)await writeFile(path.join(dir,'render-profile.json'),JSON.stringify(renderReceipt),{mode:0o600});
-  await command('ffmpeg', ['-y', '-v', 'error', '-i', path.join(dir, 'track.wav'), '-c:a', 'libmp3lame', '-b:a', '160k', path.join(dir, 'audio.mp3')], signal);
+  await watchdog.child('codifica MP3',childSignal=>command('ffmpeg', ['-y', '-v', 'error', '-i', path.join(dir, 'track.wav'), '-c:a', 'libmp3lame', '-b:a', '160k', path.join(dir, 'audio.mp3')], childSignal));
   assets.push(await inspectArtifact(id, 'audio.mp3', manifest.seconds));
-  assets.push(await writeArtifact(id, 'captions.vtt', captionsVtt(manifest,renderOptions?.words)));
+  assets.push(await writeArtifact(id, 'captions.vtt', captionVtt));
   assets.push(await writeArtifact(id, 'manifest.json', JSON.stringify(manifest)));
+  await ensureUnchanged();
+  if(legacyCache||binding)await writeRenderBundleReceipt(id,manifest,assets,signal,binding);
   await covers;
   return assets;
 }

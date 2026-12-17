@@ -15,10 +15,16 @@ export function insertNewsSeparators(pcm:Buffer,sourceWords:SpeechWord[],rate:nu
  for(const boundary of boundaries){
   const before=words[boundary.beforeWord],after=words[boundary.afterWord];
   if(!before||!after||boundary.afterWord!==boundary.beforeWord+1)throw Error('Confine delle notizie non verificabile');
+  const previous=words[boundary.beforeWord-1];
   const lo=Math.max(0,Math.ceil((before.start+.025)*rate)),hi=Math.min(audio.length/2,Math.floor((after.end-.025)*rate));
+  // Occasionally the final word is timestamped inside the inter-story
+  // pause. Inspect only the otherwise unassigned audio since the previous
+  // word. A normal boundary must retain its original search grid.
+  const gap=previous?before.start-previous.end:0;
+  const scanFrom=gap>=.25&&gap<=.8?lo-Math.floor(gap*rate/step)*step:lo;
   const corridors:{from:number;to:number;power:number;peak:number}[]=[];
   let run:{from:number;to:number;power:number;peak:number}|undefined;
-  for(let at=lo;at+step<=hi;at+=step){
+  for(let at=scanFrom;at+step<=hi;at+=step){
    let power=0,peak=0;for(let n=at;n<at+step;n++){const v=audio.readInt16LE(n*2)/32768;power+=v*v;peak=Math.max(peak,Math.abs(v));}
    if(Math.sqrt(power/step)<=NEWS_SEPARATOR.quietRms&&peak<=NEWS_SEPARATOR.quietPeak){
     if(!run)run={from:at,to:at,power:0,peak:0};run.to=at+step;run.power+=power;run.peak=Math.max(run.peak,peak);
@@ -27,7 +33,23 @@ export function insertNewsSeparators(pcm:Buffer,sourceWords:SpeechWord[],rate:nu
   if(run&&run.to-run.from>=minimum)corridors.push(run);
   // A corridor at the search edge has no measured voice on both sides.
   const ranked=corridors.filter(c=>c.from>lo&&c.to<hi-step).sort((a,b)=>(b.to-b.from)-(a.to-a.from));
-  const quiet=ranked[0],other=ranked[1];
+  let quiet=ranked[0];
+  const other=ranked[1];
+  if(!quiet&&scanFrom<lo&&corridors.length===1){
+   const pause=corridors[0];
+   // Both sides must contain voice. Never shorten the preceding word or
+   // borrow its samples. Require a single sustained pause spanning the
+   // reported start, followed by a measured onset before the next word.
+   if(pause.from-scanFrom>=rate*.12&&pause.to-pause.from>=rate*.30&&hi-pause.to>=rate*.06
+     &&pause.from/rate<before.start&&pause.to/rate>before.start&&pause.to/rate<=after.start){
+    let energy=0;
+    for(let n=scanFrom;n<pause.from;n++){const v=audio.readInt16LE(n*2)/32768;energy+=v*v;}
+    if(Math.sqrt(energy/(pause.from-scanFrom))>.01){
+     before.start=previous.end;
+     quiet=pause;
+    }
+   }
+  }
   if(!quiet||other&&quiet.to-quiet.from-(other.to-other.from)<minimum)throw Error(`Stacco ${boundary.beforeStoryId} → ${boundary.afterStoryId}: silenzio acustico assente o ambiguo; produzione fermata, nessuna nuova sintesi`);
   const left=quiet.from/rate,right=quiet.to/rate;
   if(before.start>=left||after.end<=right||words[boundary.beforeWord-1]?.end>left||words[boundary.afterWord+1]?.start<right)throw Error('Il silenzio acustico non separa con certezza le parole delle due notizie');

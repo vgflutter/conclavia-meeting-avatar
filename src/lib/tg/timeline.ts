@@ -48,6 +48,12 @@ const captionLines=(text:string)=>{
 /** Captions follow measured word groups, never proportional passage timing.
  * ASR spellings have already been checked/restored before this receipt is saved. */
 export function measuredCaptionCues(manifest:TgManifest,words:SpeechWord[]){
+  return groupMeasuredCaptions(manifest,words,manifest.date>='2026-12-03'?'short-phrase':'single-word');
+}
+const wordsText=(words:SpeechWord[])=>words.map(word=>word.text).join(' ');
+const endsPhrase=(word:SpeechWord)=>/[.!?;:]$/u.test(word.text);
+const fitsCaption=(words:SpeechWord[])=>words.at(-1)!.end-words[0].start<=6&&captionLines(wordsText(words)).length<=2;
+function groupMeasuredCaptions(manifest:TgManifest,words:SpeechWord[],rebalance:'unbalanced'|'single-word'|'short-phrase'){
   if(!words.length||words.some((w,i)=>!w.text.trim()||!Number.isFinite(w.start)||!Number.isFinite(w.end)||w.start<0||w.end<=w.start||w.end>manifest.seconds+.02||i>0&&w.start<words[i-1].end-.03)
     ||captionText(words.map(w=>w.text).join(' '))!==captionText(manifest.cues.map(c=>c.text).join(' ')))throw Error('Parole misurate diverse dal copione o tempi non validi');
   const result:{start:number;end:number;text:string}[]=[];let cursor=0;
@@ -56,13 +62,29 @@ export function measuredCaptionCues(manifest:TgManifest,words:SpeechWord[]){
     while(actual.length<expected.length&&cursor<words.length){group.push(words[cursor++]);actual=captionText(group.map(w=>w.text).join(' '));}
     if(actual!==expected||!group.length||Math.abs(group[0].start-cue.start)>.03||Math.abs(group.at(-1)!.end-cue.end)>.03)throw Error('Sottotitoli non allineati ai confini del parlato verificato');
     let chunk:SpeechWord[]=[];
-    const flush=()=>{if(!chunk.length)return;const lines=captionLines(chunk.map(w=>w.text).join(' '));if(lines.length>2)throw Error('Gruppo vocale non segmentabile in due righe senza inventare tempi');result.push({start:chunk[0].start,end:chunk.at(-1)!.end,text:lines.join('\n')});chunk=[];};
+    const chunks:SpeechWord[][]=[];
+    const flush=()=>{if(chunk.length)chunks.push(chunk);chunk=[];};
     for(const word of group){
       const last=chunk.at(-1);
-      if(last&&(captionLines([...chunk,word].map(w=>w.text).join(' ')).length>2||word.end-chunk[0].start>6||word.start-last.end>.8||/[.!?;:]$/u.test(last.text)))flush();
+      if(last&&(!fitsCaption([...chunk,word])||word.start-last.end>.8||endsPhrase(last)))flush();
       chunk.push(word);
     }
     flush();
+    for(let i=1;rebalance!=='unbalanced'&&i<chunks.length;i++){
+      const current=chunks[i],previous=chunks[i-1],last=previous.at(-1)!;
+      if((rebalance==='single-word'&&current.length!==1)||current.at(-1)!.end-current[0].start>=1||endsPhrase(last)||current[0].start-last.end>.8)continue;
+      // Move the break within the same passage so a short tail stays readable.
+      for(let moved=1;moved<previous.length;moved++){
+        const tail=[...previous.slice(-moved),...current],head=previous.slice(0,-moved);
+        if(!fitsCaption(tail)||head.at(-1)!.end-head[0].start<1)break;
+        if(tail.at(-1)!.end-tail[0].start>=1&&moved>=2){chunks[i-1]=head;chunks[i]=tail;break;}
+      }
+    }
+    for(const block of chunks){
+      const lines=captionLines(wordsText(block));
+      if(lines.length>2)throw Error('Gruppo vocale non segmentabile in due righe senza inventare tempi');
+      result.push({start:block[0].start,end:block.at(-1)!.end,text:lines.join('\n')});
+    }
   }
   if(cursor!==words.length)throw Error('Parole misurate aggiunte dopo la fine del copione');
   for(const [i,cue] of result.entries()){
@@ -84,9 +106,21 @@ export function captionsVtt(manifest: TgManifest,words?:SpeechWord[]) {
   }
   return renderCaptions(manifest.cues);
 }
+/** Match only layouts produced from these exact measured words. */
+export function findMeasuredCaptionLayout(manifest:TgManifest,words:SpeechWord[],matches:(vtt:string)=>boolean){
+  let cues=measuredCaptionCues(manifest,words);
+  if(matches(renderCaptions(cues,true)))return cues;
+  // Saved, previously reviewed sidecars keep their original measured segmentation.
+  if(manifest.date>='2026-12-03'){
+    cues=groupMeasuredCaptions(manifest,words,'single-word');
+    if(matches(renderCaptions(cues,true)))return cues;
+  }
+  cues=groupMeasuredCaptions(manifest,words,'unbalanced');
+  if(matches(renderCaptions(cues,true)))return cues;
+}
 export function inspectCaptionText(manifest:TgManifest,words:SpeechWord[],vtt:string){
-  const cues=measuredCaptionCues(manifest,words);
-  if(vtt!==renderCaptions(cues,true))throw Error('Sottotitoli diversi dal testo o dai tempi misurati');
+  const cues=findMeasuredCaptionLayout(manifest,words,candidate=>candidate===vtt);
+  if(!cues)throw Error('Sottotitoli diversi dal testo o dai tempi misurati');
   return {mode:'separate-webvtt' as const,textVerified:true as const,timingVerified:true as const,
     words:captionText(manifest.cues.map(c=>c.text).join(' ')).split(' ').length,measuredAnchors:words.length,cues:cues.length,
     maxLines:Math.max(...cues.map(c=>c.text.split('\n').length)),maxLineCharacters:Math.max(...cues.flatMap(c=>c.text.split('\n').map(l=>l.length))),

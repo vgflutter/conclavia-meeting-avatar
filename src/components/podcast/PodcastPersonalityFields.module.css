@@ -4,3 +4,10 @@
 .viewpoint{min-height:78px}
 .advanced{margin-top:18px}
 .advanced summary{line-height:1.6}
+.model{border:1px solid #d9e2d3;border-radius:9px;background:#fff;padding:14px;margin-bottom:20px}
+.modelSummary{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:13px;flex-wrap:wrap}
+.modelSummary>strong{font-size:12px;font-weight:650;color:#284f3c}
+.modelSummary>span{font-size:9px;border:1px solid #e2d9bf;background:#f8f3e7;color:#8a7645;padding:3px 6px;border-radius:4px;white-space:nowrap}
+.modelSummary>span[data-ready=true]{border-color:#d2e0c7;background:#eef5e7;color:#507346}
+.modelVersion{font-size:10px;color:#7a8773;line-height:1.6;margin:9px 0 0;overflow-wrap:anywhere}
+.modelVersion strong{color:#506b47;font-weight:550;margin-left:6px}

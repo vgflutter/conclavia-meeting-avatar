@@ -9,14 +9,65 @@ async function selectAnatomicalTrial(page:Page){
  await expect(page.locator('canvas')).toHaveAttribute('data-finish','sculpted');
 }
 
+test('the frontal portraits share the recorded voice, clock and expressions in both formats',async({page})=>{
+ await page.goto('/podcast/tg/avatar');await page.waitForFunction(()=>window.conclaviaAvatarReview);
+ const canvas=page.locator('canvas'),sound=await page.locator('audio').getAttribute('src');
+ await expect(canvas).toHaveAccessibleName('Alex Rame nello studio CDaily');
+ const button=(name:string)=>page.getByRole('button',{name,exact:true});
+ const select=async(label:string,key:string)=>{
+  await button(label).click();await expect(canvas).toHaveAttribute('data-finish',key);
+  await expect(canvas).toHaveAccessibleName(label+' nello studio CDaily');
+ };
+ for(const vertical of [false,true]){
+  if(vertical)await page.setViewportSize({width:390,height:1000});
+  await button(vertical?'9:16':'16:9').click();
+  const signatures=new Set<string>();
+  const samples:RobotPose[]=[];
+  for(const [label,key] of [['Alex Rame','copper'],['Alex Grafite','graphite'],['Alex','alex'],['Alex magnetico','magnetic'],['Alex classico','daily'],['Ambra','amber'],['Titanio','titanium']]){
+   await select(label,key);
+   const data=await page.evaluate(async()=>{
+    const review=window.conclaviaAvatarReview!;
+    const frame=review.frame(8.8);
+    const sample=review.sample() as Sample;
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(frame));
+    return {sample,signature:Array.from(new Uint8Array(digest)).join('.')};
+   });
+   expect(data.sample.texts).toHaveLength(0);
+   expect(data.sample.regions).toHaveLength(1);
+   samples.push(data.sample.actor);signatures.add(data.signature);
+  }
+  expect(signatures.size).toBe(7);
+  // The new Alex has wider shoulders and different hand placement. Compare
+  // the measured performance independently of those body proportions.
+  const facial=({seconds,face,blink,trailingBlink,viseme,mouth,mouthOpen,mouthAmplitude,mouthSupport}:RobotPose)=>
+   ({seconds,face,blink,trailingBlink,viseme,mouth,mouthOpen,mouthAmplitude,mouthSupport});
+  for(const sample of samples.slice(1))expect(facial(sample)).toEqual(facial(samples[0]));
+  expect(await page.locator('audio').getAttribute('src')).toBe(sound);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+ }
+ await button('Mezzo busto').click();
+ await page.waitForFunction(()=>!!window.conclaviaAvatarReview&&(window.conclaviaAvatarReview.sample() as Sample).texts.length>0);
+ await page.getByText('Prova le otto espressioni',{exact:true}).click();
+ for(const [label,key] of [['Alex Rame','copper'],['Alex Grafite','graphite'],['Alex','alex'],['Alex magnetico','magnetic'],['Ambra','amber'],['Titanio','titanium']]){
+  await select(label,key);
+  const faces=new Set<string>();
+  for(const [mood,name] of Object.entries(names)){
+   await button(name).click();await expect(canvas).toHaveAttribute('data-mood',mood);
+   const actor=await page.evaluate(()=>{const api=window.conclaviaAvatarReview!;api.frame(8.8,false);return (api.sample() as Sample).actor;});
+   faces.add(JSON.stringify(actor.face));expect(actor.headGeometry).toBeUndefined();
+  }
+  expect(faces.size).toBe(8);
+ }
+});
+
 test('Alex finish comparison preserves the rig and cached audio; every mood remains expressive in both formats',async({page})=>{
  const errors:string[]=[],writes:string[]=[],external:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*',r=>{const q=r.request();if(q.method()!=='GET'){writes.push(q.method()+' '+new URL(q.url()).pathname);return r.abort();}if(new URL(q.url()).origin!=='http://127.0.0.1:3101'){external.push(q.url());return r.abort();}return r.continue();});
  await page.goto('/podcast/tg/avatar');await page.waitForFunction(()=>window.conclaviaAvatarReview);
  const audio=await page.locator('audio').getAttribute('src');
- await expect(page.locator('canvas')).toHaveAttribute('data-finish','sculpted');
- await expect(page.getByRole('button',{name:'Mani rifinite',exact:true})).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('canvas')).toHaveAttribute('data-finish','copper');
+ await expect(page.getByRole('button',{name:'Alex Rame',exact:true})).toHaveAttribute('aria-pressed','true');
  await expect(page.getByRole('button',{name:'Gusci · prova scartata',exact:true})).not.toBeVisible();
  await page.getByRole('button',{name:'Versione precedente',exact:true}).click();
  await expect(page.locator('canvas')).toHaveAttribute('data-finish','original');
@@ -62,7 +113,8 @@ test('Studio renders the eight moods and the full anatomical gesture catalogue',
  expect(faces.size).toBe(8);
  await page.getByRole('button',{name:'Segue il copione',exact:true}).click();
  await page.getByText('Prova le pose delle mani',{exact:true}).click();
- expect(Object.keys(alexGestures)).toHaveLength(17);
+ expect(Object.keys(alexGestures)).toHaveLength(27);
+ expect(Object.keys(alexGestures)).toEqual(expect.arrayContaining(['count-two','count-three','balance','contain','expand','converge','chest','vertical','sweep','listen']));
  for(const [move,trial] of Object.entries(alexGestures)){
   await page.getByRole('button',{name:trial.label,exact:true}).click();
   await expect(canvas).toHaveAttribute('data-gesture',move);

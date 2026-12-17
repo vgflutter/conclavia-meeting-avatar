@@ -7,7 +7,7 @@ export const SELECTION_SNAPSHOT_TTL_MS=30*60_000;
 export interface SelectionSnapshot {
  version:1;at:string;expiresAt:string;productSha256:string;configurationSha256:string;
  round:number;target:number;allowPartial:true;previous:string;feedback:string;
- eventCatalog?:{sources:TgSource[];sourceVariants?:TgSource[];events:ReturnType<typeof import('./sources').eventSourceCatalog>['events'];excerptLimit:number;byteLimit:number;baselineBytes:number};
+ eventCatalog?:{sources:TgSource[];sourceVariants?:TgSource[];events:ReturnType<typeof import('./sources').eventSourceCatalog>['events'];excerptLimit:number;byteLimit:number;baselineBytes:number;groupedPrefix?:number};
  ledger:TgSource[];warnings:string[];collection:FeedCollectionHealth;
 }
 export const selectionProductDigest=(product:TgProduct)=>createHash('sha256').update(JSON.stringify(product)).digest('hex');

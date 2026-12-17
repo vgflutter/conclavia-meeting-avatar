@@ -15,3 +15,10 @@ dist
 
 .tg-test-artifacts
 .daily-agent
+
+# Exclude private studio media and scripts from application images.
+public/podcast/pilot-bitcoin
+public/podcast/episodes/bitcoin-01-20261210
+src/lib/podcast/pilot-lines.ts
+assets/tg/daily-bookends-ambra-v1
+config/tg/daily-bookends-ambra-v1.json

@@ -6,11 +6,11 @@ import {tmpdir} from 'node:os';
 import {test,type TestContext} from 'node:test';
 import {retrieveAuditEvidence,judgeEdition,reviewEditionScript} from '../../src/lib/tg/agents';
 import {verificationEvidenceIsCurrent,dossierStory} from '../../src/lib/tg/evidence-cache';
-import {requireFreshCandidates} from '../../src/lib/tg/freshness';
+import {requireFreshCandidates,verificationEvidenceMaxAge} from '../../src/lib/tg/freshness';
 import {runProductionJob,recordProductionFailure} from '../../src/lib/tg/production-runner';
 import {classifyEditorialFindings} from '../../src/lib/tg/editorial-recovery';
 import {targetStoryId} from '../../src/lib/tg/audit-context';
-import {scriptDigest,requireDailyCoverage} from '../../src/lib/tg/editorial';
+import {scriptDigest,requireDailyCoverage,TgEditorialError} from '../../src/lib/tg/editorial';
 import {independentOrigins} from '../../src/lib/tg/sources';
 import {editorialConsumptionGuard} from '../../src/lib/tg/consumption';
 import {withProviderTelemetry} from '../../src/lib/podcast/provider-telemetry';
@@ -38,13 +38,14 @@ function subset(j:TgJob,count:number){
  r.sources=r.sources.filter(v=>r.stories.some(story=>story.sourceIds.includes(v.id)));r.dossier=r.dossier?.filter(d=>kept.has(d.storyId));
  s.sentences=s.sentences.filter(v=>['intro','outro'].includes(v.storyId)||kept.has(v.storyId));s.headlines=s.headlines?.filter(v=>kept.has(v.storyId));s.cards=s.cards?.filter(v=>kept.has(v.storyId));s.description=s.headlines!.map(v=>v.title).join('. ');
 }
-function provider(t:TestContext,research:TgResearch,empty:Set<string>,adversarial=false,proofGap?:{storyId:string;permanent?:boolean}){
+function provider(t:TestContext,research:TgResearch,empty:Set<string>,adversarial=false,proofGap?:{storyId:string;permanent?:boolean},onWeb?:()=>void){
  const counts={web:0,A:0,B:0,byStory:{} as Record<string,number>,hashes:[] as string[]};
  t.mock.method(globalThis,'fetch',async(url:unknown,init?:RequestInit)=>{
   assert.equal(String(url),'https://api.openai.com/v1/responses','No live RSS, provider, or other network access');const q=JSON.parse(String(init?.body));
   const response=(data:unknown)=>Response.json({status:'completed',model:q.model,usage:{input_tokens:100,output_tokens:50},output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(data)}]}]});
   if(q.tools){
    counts.web++;const id=q.input.match(/"storyId":"([^"]+)"/u)![1];counts.byStory[id]=(counts.byStory[id]??0)+1;
+   onWeb?.();
    const sources=empty.has(id)?[]:research.sources.filter(s=>research.stories.find(v=>v.id===id)!.sourceIds.includes(s.id)).slice(0,2);
    return Response.json({status:'completed',model:q.model,usage:{input_tokens:100,output_tokens:50},output:[{type:'web_search_call',action:{type:'search',sources:sources.map(({url,title})=>({url,title}))}},{type:'message',content:[{type:'output_text',text:sources.length?sources.map(v=>v.evidence+' '+v.url).join('\n'):'Completed lookup with no usable citation: observed failure shape, not a confirmation of any fact.'}]}]});
   }
@@ -95,6 +96,47 @@ test('valid previous evidence keeps its original clock; a separate empty lookup 
  assert.equal(a.passed,true,a.issues.join('; '));assert.equal(p.web,before+r.stories.length,'A uses retained valid evidence without another search');
 });
 
+test('A renews a receipt that just expired during another story’s refresh before judging the edition',async t=>{
+ const j=setup(t);subset(j,3);
+ const r=j.research!,s=j.script!,signal=new AbortController().signal;
+ delete r.dossier;
+ let renewing=false;
+ const p=provider(t,r,new Set<string>(),false,undefined,()=>{if(renewing)t.mock.timers.tick(1738);});
+ const evidence=await retrieveAuditEvidence(r,s,signal,undefined,'verification');
+ const [first,second,third]=evidence.data;
+ first.retrievedAt=new Date(now.getTime()-300_001).toISOString();
+ second.retrievedAt=new Date(now.getTime()-299_131).toISOString();
+ evidence.verification!.checkedAt=first.retrievedAt;
+ renewing=true;
+ const a=await judgeEdition(j.product,r,s,evidence,signal,[],now);
+ assert.equal(a.passed,true,a.issues.join('; '));
+ assert.equal(p.A,1);
+ assert.deepEqual(p.byStory,{[first.storyId]:2,[second.storyId]:2,[third.storyId]:1});
+ assert.equal(a.freshness!.evidenceRetrievedAt![third.storyId],third.retrievedAt);
+ assert.ok(Date.parse(a.freshness!.evidenceRetrievedAt![second.storyId])>now.getTime());
+});
+
+test('release A and the targeted lookup retry bound expired evidence but reject a mismatched snapshot',async t=>{
+ const j=setup(t);subset(j,2);
+ const r=j.research!,s=j.script!,signal=new AbortController().signal,p=provider(t,r,new Set());
+ const evidence=await retrieveAuditEvidence(r,s,signal,undefined,'verification');
+ const baseline=await judgeEdition(j.product,r,s,evidence,signal,[],now);
+ const findings={...baseline,passed:false,issues:['Riscontro necessario'],researchRequired:[r.stories[1].id]};
+ const earlier=evidence.data.map(item=>item.retrievedAt);
+ t.mock.timers.tick(Math.max(...r.stories.map(story=>verificationEvidenceMaxAge(r,story.id)))+1);
+ const expired=(error:unknown)=>{
+  assert.deepEqual(classifyProviderFailure(error),{kind:'transient',retryable:true,code:'daily_verification_evidence_expired'});
+  return true;
+ };
+ const mismatched={...evidence,verification:{...evidence.verification!,scriptSha256:'0'.repeat(64)}};
+ await assert.rejects(judgeEdition(j.product,r,s,evidence,signal,[],new Date(),undefined,baseline),expired);
+ await assert.rejects(judgeEdition(j.product,r,s,mismatched,signal,[],new Date(),undefined,baseline),TgEditorialError);
+ await assert.rejects(retrieveAuditEvidence(r,s,signal,undefined,'verification',evidence,findings.researchRequired,r.dossier,{baseline,findings}),expired);
+ await assert.rejects(retrieveAuditEvidence(r,s,signal,undefined,'verification',mismatched,findings.researchRequired,r.dossier,{baseline,findings}),TgEditorialError);
+ assert.deepEqual(evidence.data.map(item=>item.retrievedAt),earlier);
+ assert.equal(p.A,1,'None of the stale or mismatched evidence reaches the model A adapter');
+});
+
 test('completed empty update is judged once by A/B, reused as a negative receipt, and cannot pass even if A claims success',async t=>{
  const j=setup(t);subset(j,1);const r=j.research!,s=j.script!,id=r.stories[0].id,p=provider(t,r,new Set([id]),true);
  const e=await retrieveAuditEvidence(r,s,new AbortController().signal,undefined,'verification');assert.deepEqual(e.sources,[]);assert.equal(verificationEvidenceIsCurrent(e,r,s,now),true);
@@ -115,6 +157,13 @@ test('actual eight-story text: three empty searches -> existing three local excl
  assert.equal(j.state,'editorial_ready',j.issues.join('; '));assert.equal(j.research!.stories.length,5);assert.equal(j.editorialRepairs,3);assert.equal(j.attempts,1);
  assert.equal(p.web,8);assert.equal(p.A,2);assert.equal(p.B,2);assert.equal(new Set(p.hashes).size,2);assert.equal(j.audit!.scriptSha256,scriptDigest(j.script!));assert.equal(j.scriptReview!.scriptSha256,j.audit!.scriptSha256);assert.ok(j.audit!.passed&&j.scriptReview!.passed);
  assert.deepEqual(j.script!.sentences,initial.sentences.filter(s=>!bad.has(s.storyId)),'Only contested stories removed; no whole-script rewrite');assert.deepEqual(states.filter((n,i)=>!i||n!==states[i-1]).slice(-3),[7,6,5]);
+ const summary=j.script!.description.split('\n\n');
+ assert.equal(summary.length,5);
+ for(const [index,card] of j.script!.cards!.entries()){
+  const headline=j.script!.headlines!.find(item=>item.storyId===card.storyId)!.title;
+  assert.ok(summary[index].startsWith('• '+headline),'The summary identifies the retained story without the video');
+  assert.ok(summary[index].includes(card.context)&&summary[index].includes(card.change));
+ }
  assert.equal(j.textApproval,undefined);assert.equal(j.approvedAt,undefined);assert.deepEqual(j.assets,[]);
  const draft=JSON.parse(await readFile(path.join(root,j.id,'draft-script.json'),'utf8'));assert.deepEqual(draft.script??draft,j.script!);
  const words=j.script!.sentences.map(s=>s.text).join(' ').split(/\s+/u).length;t.diagnostic(`Real preserved text after exclusions: ${words} words, ~${(words/140).toFixed(1)} min planning only. Simulated A/B validates orchestration, not live factual quality or measured audio.`);

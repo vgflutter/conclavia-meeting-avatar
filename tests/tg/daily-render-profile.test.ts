@@ -55,3 +55,20 @@ test('Studio keeps the full measured sentence with its subject, period and sourc
  assert.equal(card?.displayText,excerpt);
  assert.equal(card?.source,'Quotidiano Sanità');
 });
+
+test('broadcast composition starts with future Italian Daily editions and leaves old renders and other programmes intact',()=>{
+ const timing={version:1,words};
+ const current={...manifest,date:'2026-12-11'},next={...manifest,date:'2026-12-12'};
+ assert.equal(dailyProductionRenderOptions(current,timing).presentation,undefined);
+ assert.equal(dailyProductionRenderOptions(next,timing).presentation,'broadcast');
+ assert.equal(dailyRenderSequence(next,dailyProductionRenderOptions(next,timing)).presentation,'broadcast');
+ for(const product of [{...next.product,edition:'world'}, {...next.product,programme:'ma-quindi'}, {...next.product,productionStandard:undefined}]){
+  assert.equal(dailyProductionRenderOptions({...next,product} as TgManifest,timing).presentation,undefined);
+ }
+ const old=dailyRenderSequence(current,dailyProductionRenderOptions(current,timing));
+ const preview=dailyRenderSequence(current,{...dailyProductionRenderOptions(current,timing),presentation:'broadcast'});
+ assert.equal(old.presentation,undefined);
+ assert.equal(preview.presentation,'broadcast');
+ assert.deepEqual(old.cues,preview.cues);
+ assert.deepEqual(old.scenes,preview.scenes);
+});

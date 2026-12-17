@@ -6,13 +6,14 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {classifyEditorialFindings} from '../../src/lib/tg/editorial-recovery';
 import {patchRequestTargets,applyEditorialPatch,editorialPatchSchema,canResumeEditorial} from '../../src/lib/tg/editorial-patch';
-import {patchEdition,writeEdition} from '../../src/lib/tg/agents';
+import {buildScriptReviewRequest,judgeEdition,patchEdition,writeEdition} from '../../src/lib/tg/agents';
 import {scriptDigest,validateScript} from '../../src/lib/tg/editorial';
+import {researchDigest} from '../../src/lib/tg/freshness';
 import {factualAuditIsCurrent} from '../../src/lib/tg/review';
 import {scriptReviewIsCurrent} from '../../src/lib/tg/script-review';
 import {produceTg} from '../../src/lib/tg/pipeline';
 import {runProductionJob} from '../../src/lib/tg/production-runner';
-import {DAILY_DETAIL_RESOLUTION_POLICY} from '../../src/lib/tg/narrative-policy';
+import {DAILY_DETAIL_RESOLUTION_POLICY,disputedNumbersPolicy} from '../../src/lib/tg/narrative-policy';
 import type {TgJob,TgScript} from '../../src/lib/tg/types';
 const base=JSON.parse(readFileSync(new URL('./fixtures/budget-partial-b-20261029.json',import.meta.url),'utf8')) as {job:TgJob};
 const capture=JSON.parse(readFileSync(new URL('./fixtures/detail-resolution-20261029.json',import.meta.url),'utf8'));
@@ -81,6 +82,48 @@ test('actual writer receives the same general rule; no new factual explanations 
   return answer({...s,sentences:Object.fromEntries(j.research!.stories.map(story=>[story.id,s.sentences.filter(v=>v.storyId===story.id)])),headlines:Object.fromEntries(s.headlines!.map(h=>[h.storyId,h.title])),cards:Object.fromEntries(s.cards!.map(({storyId,...card})=>[storyId,card]))});
  });
  const written=await writeEdition(j.product,j.research!,new AbortController().signal,undefined,j.date);assert.equal(calls,1);assert.equal(written.cards![2].change,'');assert.deepEqual(written.headlines,s.headlines);
+});
+
+test('new Italian Daily requests omit disputed tallies and keep a verified story eligible for a local correction',async t=>{
+ mockEnvironment(t);
+ const j=fixture(),date='2026-12-03',now=new Date(date+'T06:00:00Z');
+ const research={...j.research!,collectedAt:now.toISOString()},script=j.script!,numbers=disputedNumbersPolicy(j.product,date);
+ const patch=correction(script);
+ patch.changes=patch.changes.filter(change=>change.target==='sentence_8');
+ const corrected=applyEditorialPatch(script,patch,j.product,research);
+ const operations:string[]=[];
+ const stop=Error('Offline request captured');
+ t.mock.method(globalThis,'fetch',async(_url:unknown,init?:RequestInit)=>{
+  const q=JSON.parse(String(init?.body)),schema=q.text.format.name;
+  operations.push(schema);
+  assert.ok(q.instructions.includes(numbers));
+  if(schema==='tg_editorial_patch')return answer(patch);
+  if(schema==='tg_freshness_audit'){
+   assert.match(q.instructions,/mark only the affected fields unsupported/u);
+   assert.match(q.instructions,/solely for that removable detail/u);
+   throw stop;
+  }
+  assert.equal(schema,'tg_script');
+  return answer({...corrected,sentences:Object.fromEntries(research.stories.map(s=>[s.id,corrected.sentences.filter(line=>line.storyId===s.id)
+   .map(line=>({...line,voice:{tone:'serious',pace:'measured'}}))])),
+   headlines:Object.fromEntries(corrected.headlines!.map(h=>[h.storyId,h.title])),
+   cards:Object.fromEntries(corrected.cards!.map(({storyId,...card})=>[storyId,card]))});
+ });
+ assert.match(numbers,/omit that tally and tell the verified event/u);
+ assert.match(numbers,/narration, titles, summary and cards/u);
+ assert.match(numbers,/Keep reliably supported figures, including explicit preliminary releases/u);
+ const signal=new AbortController().signal;
+ await writeEdition(j.product,research,signal,undefined,date);
+ const patched=await patchEdition(j.product,research,script,['sentence_8: Eliminare il dettaglio contestato.'],signal,date);
+ assert.deepEqual([...new Set(patched.sentences.map(s=>s.storyId))],[...new Set(script.sentences.map(s=>s.storyId))]);
+ const live={data:research.stories.map(story=>({storyId:story.id,retrievedAt:now.toISOString(),brief:'Dossier test',sources:research.sources.filter(s=>story.sourceIds.includes(s.id))})),
+  sources:research.sources,verification:{version:1 as const,checkedAt:now.toISOString(),researchSha256:researchDigest(research),scriptSha256:scriptDigest(script)}};
+ await assert.rejects(judgeEdition(j.product,research,script,live,signal,[],now),error=>error===stop||error instanceof Error&&error.cause===stop);
+ assert.deepEqual(operations,['tg_script','tg_editorial_patch','tg_freshness_audit']);
+ const review=buildScriptReviewRequest(j.product,date,research,corrected,script);
+ assert.ok(review.instructions.includes(numbers));
+ assert.match(review.instructions,/Do not request it under substantialOmissions or dossierChecks/u);
+ assert.equal(disputedNumbersPolicy(j.product,'2026-12-02'),'');
 });
 
 test('real runner applies the coordinated patch before any renewed search, then requires final A/B with current evidence',async t=>{

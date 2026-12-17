@@ -6,6 +6,7 @@ import { freshnessFixture } from './freshness-fixture';
 import { freshnessIsCurrent, freshnessSchema, requireFreshCandidates, validateFreshness, historyDigest, researchDigest } from '../../src/lib/tg/freshness';
 import { publishedHistory } from '../../src/lib/tg/history';
 import { auditIsCurrent, auditIsBound } from '../../src/lib/tg/review';
+import { auditTargets } from '../../src/lib/tg/editorial';
 import { produceTg } from '../../src/lib/tg/pipeline';
 import {unavailableSourceFindings} from '../../src/lib/tg/editorial-recovery';
 import type { TgFreshnessCheck,TgResearch,TgScript,TgJob, TgPublishedEdition, TgState } from '../../src/lib/tg/types';
@@ -36,6 +37,21 @@ test('fresh sources cannot override stale, unverifiable or invalid chronology ve
   const copy=structuredClone(checks);Object.assign(copy['story-0'],patch);
   assert.equal(validateFreshness({checks:copy},r,s,history,web,now).passed,false);
  }
+});
+test('a documentary renewal needs the original verified evidence and rejects a superseding update',()=>{
+ const {job,r,s,web,checks,history}=context();
+ const baseline={...structuredClone(job.audit!),checks:auditTargets(s).map(target=>({key:target.key,status:'supported' as const,
+  evidence:'Riscontro sintetico verificato.',sourceUrls:[r.sources[0].url]}))};
+ const retrieved=Object.fromEntries(r.stories.map(story=>[story.id,now.toISOString()]));
+ const first=checks[r.stories[0].id];
+ first.latest!.status='documented';
+ const check=(prior?:typeof baseline)=>validateFreshness({checks},r,s,history,web,now,now.toISOString(),retrieved,prior);
+ assert.equal(check(baseline).passed,true);
+ assert.equal(check().passed,false);
+ first.latest!.status='superseded';
+ first.latest!.supersededText='Il valore originariamente comunicato.';
+ first.latest!.replacementText='Il valore corretto nel nuovo comunicato.';
+ assert.equal(check(baseline).passed,false);
 });
 test('a corroborated previous-afternoon event needs no invented exact clock time; source recency and negative verdicts remain binding',()=>{
  const morning=new Date('2026-10-21T08:00:00Z');

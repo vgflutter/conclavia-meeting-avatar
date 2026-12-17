@@ -19,7 +19,13 @@ test('schema-fix recovery is explicit, limited to this known technical failure, 
  const j=structuredClone(capture.job),original=JSON.stringify(j);
  assert.equal(canResumeEditorial(j),false);assert.equal(canResumeEditorial(j,{creditTopUpConfirmed:true}),false);
  assert.equal(canResumeEditorial(j,{schemaFixConfirmed:true}),true);
- const changes:Partial<TgJob>[]=[{attempts:0},{attempts:3},{editorialRepairs:3},{script:undefined},{research:undefined},{state:'verifying'},
+ // Since 3 November editorialRepairs is cumulative telemetry. It neither
+ // grants a retry nor vetoes the explicit schema repair on this older job.
+ const repaired={...j,editorialRepairs:3};
+ assert.equal(canResumeEditorial(repaired),false);
+ assert.equal(canResumeEditorial(repaired,{schemaFixConfirmed:true}),true);
+ assert.equal(canResumeEditorial({...repaired,attempts:3},{schemaFixConfirmed:true}),false);
+ const changes:Partial<TgJob>[]=[{attempts:0},{attempts:3},{script:undefined},{research:undefined},{state:'verifying'},
   {technicalFailure:{...j.technicalFailure!,code:'other'}},{technicalFailure:{...j.technicalFailure!,statusCode:429}},
   {technicalFailure:{...j.technicalFailure!,retryable:true}},{issues:['invalid_json_schema for another schema']},
   {textApproval:{} as NonNullable<TgJob['textApproval']>},{approvedAt:'now'},{publishedAt:'now'},

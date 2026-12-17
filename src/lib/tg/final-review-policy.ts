@@ -3,9 +3,15 @@ import { sentenceDigest } from './editorial';
 import type { TgCaptionEvidence,TgFinalAssessment,TgFinalReview, TgJob, TgMediaCheck } from './types';
 import { masterSeconds, naturalDailyClock, validMasterClock } from './media-contract';
 import {dailyEditorialQualityEnabled} from './narrative-policy';
-import {publicationCopy} from './presentation';
+import {publicationCopy,publicationSummaryIsPreserved} from './presentation';
+import {PCM_TERMINAL_FROM,PCM_TERMINAL_SOURCE} from './speech-plan';
+import {dailySiteProduct,localEditionDate} from './schedule';
 
 export const FINAL_REVIEW_CHECKS = ['visual', 'headlines', 'captions', 'emotion', 'publication'] as const;
+export type LocalFinalAssessments=Partial<Record<'captions'|'publication',TgFinalAssessment>>;
+export function modelReviewChecks(local:LocalFinalAssessments){
+  return FINAL_REVIEW_CHECKS.filter(key=>!Object.hasOwn(local,key));
+}
 export function finalTimelineIsValid(job: TgJob) {
   const manifest=job.manifest;
   return Boolean(job.script&&manifest&&!manifest.demo&&validMasterClock(job.product,manifest)&&manifest.date===job.date
@@ -46,7 +52,10 @@ export function captionEvidenceIsBound(job:TgJob,caption:TgCaptionEvidence|undef
     &&caption.words===copy.split(' ').length&&[caption.cues,caption.measuredAnchors,caption.maxLines,caption.maxLineCharacters].every(n=>Number.isInteger(n)&&n>0)
     &&caption.maxLines<=2&&caption.maxLineCharacters<=42&&/^[a-f0-9]{64}$/u.test(caption.timingSha256)&&/^[a-f0-9]{64}$/u.test(caption.vttSha256)
     &&caption.vttSha256===job.assets.find(a=>a.name==='captions.vtt')?.sha256&&Array.isArray(caption.timingSources)&&caption.timingSources.length>0
-    &&caption.timingSources.every(s=>['elevenlabs-native-characters','whisper-1-verified-anchors','elevenlabs-native-characters+whisper-1-verified-anchors'].includes(s))
+    &&caption.timingSources.every(s=>['elevenlabs-native-characters','whisper-1-verified-anchors','elevenlabs-native-characters+whisper-1-verified-anchors'].includes(s)
+      || (job.edition==='it' && job.product.automatic && dailySiteProduct(job.product) && (
+        s==='elevenlabs-native-characters+local-whisper-verified-tail' && job.date>='2026-12-15' ||
+        s===PCM_TERMINAL_SOURCE && job.date>=PCM_TERMINAL_FROM)))
     &&Array.isArray(caption.samples)&&caption.samples.length>0&&caption.samples.every(s=>s&&typeof s.text==='string'&&Number.isFinite(s.start)&&Number.isFinite(s.end)&&s.start>=0&&s.end>s.start&&s.end<=masterSeconds(job)+.02&&s.text.trim()&&copy.includes(s.text.normalize('NFC').replace(/\s+/gu,' ').trim())));
 }
 function finalReviewEvidenceIsBound(job:TgJob,report:TgFinalReview,now:Date,maxAge=6*3600000){
@@ -56,6 +65,7 @@ function finalReviewEvidenceIsBound(job:TgJob,report:TgFinalReview,now:Date,maxA
     if(!captionEvidenceIsBound(job,report.captions)
       ||audio.length!==2||audio.some(hash=>!hash||!/^[a-f0-9]{64}$/u.test(hash))||audio[0]!==audio[1])return false;
   }
+  if(report.publicationReview==='checked-copy'&&report.checks.publication!==publicationSummaryIsPreserved(job))return false;
   return finalTimelineIsValid(job)&&report.version===1
     && Number.isFinite(checked) && checked <= now.getTime() + 60000 && now.getTime() - checked < maxAge
     && report.inputSha256 === finalReviewInputDigest(job)
@@ -71,20 +81,42 @@ export function finalReviewIsBound(job:TgJob,now=new Date(),maxAge=6*3600000){
   return Boolean(report?.passed&&!report.issues.length&&FINAL_REVIEW_CHECKS.every(key=>structured?finalCheckPassed(report,key):report.checks[key]===true)
     &&finalReviewEvidenceIsBound(job,report,now,maxAge));
 }
-/** A new verdict can be requested on the same checked files after a publication-only finding. */
-export function finalPublicationCanBeRechecked(job:TgJob,now=new Date()){
-  const report=job.finalReview,publication=report?.assessments?.publication;
-  return Boolean(dailyEditorialQualityEnabled(job.product,job.date)&&report&&!report.passed&&report.checks.publication===false
-    &&publication?.status==='failed'&&Array.isArray(publication.findings)&&publication.findings.length>0
-    &&JSON.stringify(report.issues)===JSON.stringify(publication.findings.map(finding=>`publication: ${finding}`))
-    &&FINAL_REVIEW_CHECKS.every(key=>key==='publication'||finalCheckPassed(report,key))&&finalReviewEvidenceIsBound(job,report,now));
+/** A same-day automatic Daily can retain its original positive media proof.
+ * This checks frozen inputs, not whether the news is still current: release
+ * must separately pass publicationAuditIsCurrent with current evidence. */
+export function releaseVideoIsBound(job:TgJob,now=new Date()){
+  const reusable=dailySiteProduct(job.product)&&job.edition==='it'&&job.product.automatic
+    &&job.product.programme!=='ma-quindi'&&job.product.productionMode!=='editorial'
+    &&job.product.textReviewMode!=='manual'&&!job.textApproval&&!job.privateEditorial
+    &&!job.manifest?.historicalRehearsal&&!job.manifest?.demo
+    &&job.date===localEditionDate(now,job.product.timezone);
+  return finalReviewIsBound(job,now,reusable?Infinity:6*3600000);
 }
-export function validateFinalReview(value: unknown,structured=false): Pick<TgFinalReview, 'checks' | 'issues' | 'summary' | 'passed'|'assessments'> {
+/** Recheck bound media after a copy finding or a sidecar issue. */
+export function finalEvidenceCanBeRechecked(job:TgJob,now=new Date(),repairCaptions=false){
+  const report=job.finalReview;
+  if(!dailyEditorialQualityEnabled(job.product,job.date)||!report||report.passed||!report.issues.length)return false;
+  if(repairCaptions&&report.assessments?.captions.status!=='failed')return false;
+  const findings:string[]=[];
+  for(const key of FINAL_REVIEW_CHECKS){
+    if(finalCheckPassed(report,key))continue;
+    const assessment=report.assessments?.[key];
+    const eligible=key==='publication'&&assessment?.status==='failed'
+      ||key==='captions'&&(assessment?.status==='inconclusive'||repairCaptions&&assessment?.status==='failed');
+    if(!eligible||report.checks[key]!==false||!assessment?.findings.length)return false;
+    findings.push(...assessment.findings.map(finding=>`${key}: ${finding}`));
+  }
+  return JSON.stringify(report.issues)===JSON.stringify(findings)&&finalReviewEvidenceIsBound(job,report,now);
+}
+export function validateFinalReview(value: unknown,structured=false,local:LocalFinalAssessments={}): Pick<TgFinalReview, 'checks' | 'issues' | 'summary' | 'passed'|'assessments'> {
   if(structured){
+    const requested=modelReviewChecks(local);
     const raw=value as {assessments?:Record<string,{status?:unknown;findings?:unknown}>}|null;
-    if(!raw||Object.keys(raw).length!==1||!raw.assessments||Object.keys(raw.assessments).length!==FINAL_REVIEW_CHECKS.length
-      ||FINAL_REVIEW_CHECKS.some(k=>{const a=raw.assessments![k];return !a||Object.keys(a).length!==2||!['passed','failed','inconclusive'].includes(String(a.status))||!Array.isArray(a.findings)||a.findings.length>2||a.findings.some(f=>typeof f!=='string'||!f.trim()||f.length>500);}))throw Error('Esito strutturato del revisore finale non valido');
+    if(!raw||Object.keys(raw).length!==1||!raw.assessments||Object.keys(raw.assessments).length!==requested.length
+      ||requested.some(k=>{const a=raw.assessments![k];return !a||Object.keys(a).length!==2||!['passed','failed','inconclusive'].includes(String(a.status))||!Array.isArray(a.findings)||a.findings.length>2||a.findings.some(f=>typeof f!=='string'||!f.trim()||f.length>500);}))throw Error('Esito strutturato del revisore finale non valido');
     const assessments=Object.fromEntries(FINAL_REVIEW_CHECKS.map(k=>{
+      const verified=k==='captions'||k==='publication'?local[k]:undefined;
+      if(verified)return [k,verified];
       const a=raw.assessments![k],findings=[...(a.findings as string[])],status=a.status as TgFinalAssessment['status'];
       // A positive label cannot conceal substantive findings. No keyword or
       // sentiment heuristic, automatic retry, or promotion to harmless advice.

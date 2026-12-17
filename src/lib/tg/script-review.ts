@@ -3,14 +3,19 @@ import {formatPerformanceMarkup,parsePerformanceMarkup} from '@conclavia/avatar-
 import {scriptDigest,TgEditorialError} from './editorial';
 import type {TgJob,TgProduct,TgResearch,TgScript,TgScriptReview,TgSentence} from './types';
 import {tgSpeechPassages} from './speech-plan';
-import {DAILY_CONTEXT_POLICY,DAILY_NARRATIVE_REVIEW,DAILY_REVIEW_SCOPE,NUMERICAL_EVIDENCE_POLICY,editorialContent,DAILY_SCRIPT_REVIEW_GENERATION} from './narrative-policy';
+import {DAILY_CONTEXT_POLICY,DAILY_NARRATIVE_REVIEW,DAILY_REVIEW_SCOPE,NUMERICAL_EVIDENCE_POLICY,disputedNumbersPolicy,editorialContent,DAILY_SCRIPT_REVIEW_GENERATION} from './narrative-policy';
 import {DAILY_TIMELINE_POLICY} from './freshness';
 import {SCRIPT_QUALITY_CHECKS,SCRIPT_QUALITY_PROTOCOL,QUALITY_PARENT} from './script-quality';
 import {narrativePreservationPolicy,narrativeEvidence,narrativeOriginal} from './narrative-revision';
 import {editorialEconomySelected,EDITORIAL_ECONOMY_VERSION,MATERIAL_OMISSION_CRITERION,SUBSTANTIVE_DOSSIER_POLICY,type EditorialEconomyOptions} from './editorial-economy';
+import {eventItalia} from './editorial-profile';
 export interface ScriptReviewOptions extends EditorialEconomyOptions {dossierReview?:boolean}
 
 export const SCRIPT_REVIEW_CHECKS=['coherence','impartiality','opening','closing','coverage'] as const;
+export const STANDALONE_DESCRIPTION_POLICY='Each item in script.description must be understandable without the video or other items. Name the essential actor, event and place when otherwise ambiguous. Preserve material attribution, conditional or provisional status, and cover every narrated story. Assess material omissions only. Length, wording and style alone cannot fail this check.';
+export function standaloneDescriptionReview(product:TgProduct,date:string){
+ return eventItalia(product)&&product.productionStandard==='cdaily-v1'&&date>='2026-12-02';
+}
 export {SCRIPT_QUALITY_CHECKS,SCRIPT_QUALITY_PROTOCOL} from './script-quality';
 export function compileEditorialPassage(markup:string,context:Pick<TgSentence,'speaker'|'storyId'|'sourceIds'>):TgSentence[]{
  return parsePerformanceMarkup(markup).map(s=>({...context,...s,sourceIds:[...context.sourceIds]}));
@@ -28,7 +33,8 @@ export function scriptReviewInputDigest(product:TgProduct,date:string,research:T
  const editorialEconomy=editorialEconomySelected(product,date,options.editorialEconomy),dossierReview=editorialEconomy||(options.dossierReview??dossierReviewEnabled(product,date));
  const score=scoredNarration(script),material={...research};
  if(material.retrievedContext==null)delete material.retrievedContext;
- return createHash('sha256').update(JSON.stringify({version:2,references:"exact-text-v1",qualityProtocol:SCRIPT_QUALITY_PROTOCOL,contextPolicy:DAILY_CONTEXT_POLICY,narrativeReview:DAILY_NARRATIVE_REVIEW,reviewScope:DAILY_REVIEW_SCOPE,timelinePolicy:DAILY_TIMELINE_POLICY,reviewGeneration:editorialEconomy?DAILY_SCRIPT_REVIEW_GENERATION:{reasoningEffort:'none',verbosity:'low',timeoutMs:240000},schema:editorialEconomy?scriptReviewSchema(script,original,research,dossierReview):scriptReviewSchema(script,original),...(editorialEconomy?{editorialEconomy:{version:EDITORIAL_ECONOMY_VERSION,dossierPolicy:dossierReviewDigest(true)}}:{}),product,date,research:material,script:scriptDigest(script),narrationText:score.narrationText,scoreMarkup:score.scoreMarkup,...(original?{preservation:{version:1,policy:narrativePreservationPolicy(editorialEconomy),originalScriptSha256:scriptDigest(original)}}:{})})).digest('hex');
+ const description=standaloneDescriptionReview(product,date);
+ return createHash('sha256').update(JSON.stringify({version:2,references:"exact-text-v1",qualityProtocol:SCRIPT_QUALITY_PROTOCOL,contextPolicy:DAILY_CONTEXT_POLICY,narrativeReview:DAILY_NARRATIVE_REVIEW,reviewScope:DAILY_REVIEW_SCOPE,timelinePolicy:DAILY_TIMELINE_POLICY,reviewGeneration:editorialEconomy?DAILY_SCRIPT_REVIEW_GENERATION:{reasoningEffort:'none',verbosity:'low',timeoutMs:240000},schema:scriptReviewSchema(script,original,editorialEconomy?research:undefined,editorialEconomy&&dossierReview,description),...(description?{descriptionPolicy:STANDALONE_DESCRIPTION_POLICY}:{}),...(editorialEconomy?{editorialEconomy:{version:EDITORIAL_ECONOMY_VERSION,dossierPolicy:dossierReviewDigest(true)}}:{}),product,date,research:material,script:scriptDigest(script),narrationText:score.narrationText,scoreMarkup:score.scoreMarkup,...(original?{preservation:{version:1,policy:narrativePreservationPolicy(editorialEconomy),originalScriptSha256:scriptDigest(original)}}:{})})).digest('hex');
 }
 /** Bind the actual evidence view without changing the report identity understood
  * by already deployed newsroom readers. Older partial-context results are not
@@ -38,8 +44,8 @@ export function scriptReviewEvidenceDigest(research:TgResearch){
 }
 export function scriptReviewCacheDigest(product:TgProduct,date:string,research:TgResearch,script:TgScript,original?:TgScript,options:ScriptReviewOptions={}){
  const input=scriptReviewInputDigest(product,date,research,script,original,options),editorialEconomy=editorialEconomySelected(product,date,options.editorialEconomy),dossierReview=editorialEconomy||(options.dossierReview??dossierReviewEnabled(product,date));
- const content=requiredContent(research).length;
- return original||content||dossierReview?createHash('sha256').update(JSON.stringify([input,scriptReviewEvidenceDigest(research),...(content?[scriptReviewContentDigest(research)]:[]),...(dossierReview?[dossierReviewDigest(editorialEconomy)]:[])])).digest('hex'):input;
+ const content=requiredContent(research).length,numbers=disputedNumbersPolicy(product,date);
+ return original||content||dossierReview||numbers?createHash('sha256').update(JSON.stringify([input,scriptReviewEvidenceDigest(research),...(content?[scriptReviewContentDigest(research)]:[]),...(dossierReview?[dossierReviewDigest(editorialEconomy)]:[]),...(numbers?[numbers]:[])])).digest('hex'):input;
 }
 // Independent of the disabled writer content plan; activated only after validation.
 export const DOSSIER_REVIEW_FROM:string|undefined='2026-11-14';
@@ -61,10 +67,11 @@ export function scriptReviewContentDigest(research:TgResearch){
  return createHash('sha256').update(JSON.stringify({version:1,policy:CONTENT_REVIEW_POLICY,contentPlan:editorialContent(research)})).digest('hex');
 }
 const object=(properties:Record<string,unknown>)=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
-export function scriptReviewSchema(script:TgScript,original?:TgScript,research?:TgResearch,dossierReview=false){
+export function scriptReviewSchema(script:TgScript,original?:TgScript,research?:TgResearch,dossierReview=false,descriptionReview=false){
  const required=research?requiredContent(research):[];
  const sourceRefs=research?Object.keys(dossierReviewReferences(research)):[];
  return object({...(dossierReview&&research?{dossierChecks:object(Object.fromEntries(research.stories.map(s=>[s.id,object({omissions:{type:'array',maxItems:8,items:object({missingInformation:{type:'string',minLength:1,maxLength:350},reason:{type:'string',minLength:20,maxLength:400},sourceRefs:{type:'array',minItems:1,maxItems:4,items:{type:'string',enum:sourceRefs}}})}})])))}:{}),...(required.length?{contentChecks:object(Object.fromEntries(required.map(c=>[c.id,object({preserved:{type:'boolean'},reason:{type:'string',maxLength:400}})])))}:{}),...(original?{originalScriptSha256:{type:'string',enum:[scriptDigest(original)]},substantialOmissions:{type:'array',maxItems:32,items:object({storyId:{type:'string',enum:[...new Set(original.sentences.map(s=>s.storyId))]},missingInformation:{type:'string',minLength:1,maxLength:700},reason:{type:'string',minLength:20,maxLength:700}})}}:{}),reviewedSentenceCount:{type:'integer',enum:[script.sentences.length]},summary:{type:'string',minLength:20,maxLength:900},
+  ...(descriptionReview?{descriptionIssue:{type:'string',maxLength:500,description:'Empty when script.description stands alone. Otherwise explain the material omission in that summary, identifying the affected stories.'}}:{}),
   findings:{type:'array',maxItems:12,items:object({severity:{type:'string',enum:['blocking','advisory'],description:'Blocking only for substantive comprehension or impartiality; other criteria are advisory.'},criterion:{type:'string',enum:['comprehension','impartiality','naturalness','rhythm','repetition','informationValue']},reason:{type:'string',minLength:20,maxLength:700,description:'Explain the material misunderstanding or unfairness, not just a preference. Quotations must be verbatim current text; do not invent a premise.'},passages:{type:'array',maxItems:script.sentences.length,items:{type:'string',minLength:1,maxLength:450},description:'Copy the exact contested sentence or a unique verbatim excerpt. For a contradiction include all conflicting premises. No indices or paraphrases. Empty only for a genuinely global finding.'}})}});
 }
 /** Ordinals are hints only. Bind actual text, never the nearest sentence. */
@@ -111,7 +118,11 @@ export function validateScriptReview(raw:unknown,product:TgProduct,date:string,r
   });
   dossierPreservation={protocolSha256:dossierReviewDigest(editorialEconomy),documentedContextSha256:scriptReviewEvidenceDigest(research),reviewedStoryIds:research.stories.map(s=>s.id),writerOmissions,onlyWriterOmissions:false};
  }
- const compact=raw as {reviewedSentenceCount?:unknown;summary?:unknown;findings?:{severity:string;criterion:string;reason:string;passages?:string[];clauseIndices?:number[]}[]}|null;
+ const compact=raw as {reviewedSentenceCount?:unknown;summary?:unknown;descriptionIssue?:unknown;findings?:{severity:string;criterion:string;reason:string;passages?:string[];clauseIndices?:number[]}[]}|null;
+ const descriptionReview=standaloneDescriptionReview(product,date),descriptionIssue=compact?.descriptionIssue;
+ if(descriptionReview&&(!compact||!('reviewedSentenceCount' in compact)||typeof descriptionIssue!=='string'||descriptionIssue.length>500))
+  throw new TgEditorialError('B: verifica del riepilogo autonomo mancante');
+ const descriptionFinding=descriptionReview&&typeof descriptionIssue==='string'?descriptionIssue.trim():'';
  if(compact&&'reviewedSentenceCount' in compact){
   if(compact.reviewedSentenceCount!==script.sentences.length||typeof compact.summary!=='string'||compact.summary.length<20||compact.summary.length>900||!Array.isArray(compact.findings)||compact.findings.length>12)throw new TgEditorialError('Revisione narrativa completa non attestata');
   for(const f of compact.findings)if(!['blocking','advisory'].includes(f.severity)||!['comprehension','impartiality','naturalness','rhythm','repetition','informationValue'].includes(f.criterion)||typeof f.reason!=='string'||f.reason.length<20||f.reason.length>700||f.passages!==undefined&&(!Array.isArray(f.passages)||f.passages.some(s=>typeof s!=='string'||!s.trim()||s.length>450)))throw new TgEditorialError('Rilievo narrativo non valido');
@@ -128,10 +139,11 @@ export function validateScriptReview(raw:unknown,product:TgProduct,date:string,r
    findings.push({severity:'blocking',criterion:'comprehension',clauseIndices:script.sentences.flatMap((s,i)=>s.storyId===c.storyId?[i]:[]),reason:`Contenuto essenziale non preservato: ${claim.text}. ${c.reason}`});
   }
   if(dossierPreservation){
-   dossierPreservation.onlyWriterOmissions=dossierPreservation.writerOmissions.length>0&&!findings.some(f=>f.severity==='blocking')&&!preservation?.substantialOmissions.length;
+   dossierPreservation.onlyWriterOmissions=dossierPreservation.writerOmissions.length>0&&!findings.some(f=>f.severity==='blocking')&&!preservation?.substantialOmissions.length&&!descriptionFinding;
    for(const o of dossierPreservation.writerOmissions)findings.push({severity:'blocking',criterion:'comprehension',clauseIndices:script.sentences.flatMap((s,i)=>s.storyId===o.storyId?[i]:[]),reason:`Completezza della bozza writer: ${o.missingInformation}. ${o.reason}`});
   }
   const blocking=findings.filter(f=>f.severity==='blocking'),issues=[...blocking.map(f=>`${f.clauseIndices.map(i=>`sentence_${i}`).join(', ')||'Intero copione'}: ${f.reason}`),...(preservation?.substantialOmissions.map(o=>`Omissione sostanziale ${o.storyId}: ${o.missingInformation}. ${o.reason}`)??[])];
+  if(descriptionFinding)issues.push('description: '+descriptionFinding);
   const {scoreMarkup,narrationText}=scoredNarration(script);
   // Compatibility expansion of the explicitly reviewed whole text; not more
   // provider judgements. Only actual negative findings carry clause reasons.

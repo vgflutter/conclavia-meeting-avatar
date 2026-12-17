@@ -1,3 +1,5 @@
+import { ELEVENLABS_PODCAST_VOICES } from '@conclavia/avatar-kit/lib/podcast-voice-catalog';
+import {DEFAULT_PODCAST_RESEARCH} from '@/lib/podcast/research-view';
 import type { Participant, TalkInput } from "@/types/podcast";
 import { DEFAULT_LLM_MODEL } from "@/lib/podcast/llm-models";
 import { personalityProfile } from "@/lib/podcast/personality-presets";
@@ -21,4 +23,25 @@ export function defaultPodcast(english = false): TalkInput {
     language: english ? "en" : "it", status: "ready", participants: [defaultParticipant(0, english), defaultParticipant(1, english), defaultParticipant(2, english)],
     moderator: { kind: "none", style: "facilitating", canInterrupt: false, manageTime: true, summarizeAtEnd: true },
     settings: { maxTurns: 12, targetDurationMinutes: 5, videoMode: "cartoon", studioTheme: "clean-line", studioLayout: "studio", studioCast: "original", studioGuest: "auto", defaultModel: DEFAULT_LLM_MODEL, allowInterruptions: false, pace: "balanced" } };
+}
+
+/** New episodes only. Gallery demos, rehearsals and saved talks keep their own cast. */
+export function newPodcast(english = false):TalkInput {
+  const base=defaultPodcast(english);
+  const participants=base.participants.slice(0,2).map((person,index):Participant=>({
+    ...person,name:index===0?'Alex':'Lia',
+    ...(index===0?{studioPortrait:'alex-graphite' as const}:{}),
+    ...(!english?{voiceId:ELEVENLABS_PODCAST_VOICES[index].id}:{}),
+    goals:index===0
+      ?(english?'Open with a concrete question and test each objection.':'Apri con una domanda concreta e metti alla prova ogni obiezione.')
+      :(english?'Test the argument with a specific example and propose alternatives.':'Verifica gli argomenti con esempi concreti e proponi alternative.'),
+  }));
+  return {...base,participants,centralQuestion:'',
+    editorialInstructions:english?'Respond to what was said, one point at a time. Close with the key takeaway or the remaining question.':
+      'Riprendi ciò che ha detto l’altro, un punto alla volta. Chiudi con la conclusione più utile o la domanda rimasta aperta.',
+    settings:{...base.settings,productionMode:'editorial',research:{...DEFAULT_PODCAST_RESEARCH,enabled:true},
+      voiceProvider:english?'inworld':'elevenlabs',studioTheme:'original-editorial',studioCast:'contemporary',studioLayout:'table',
+      moodStyle:'marked',expressionStrength:.95,gestureStrength:.85,listenerReactivity:.9,cameraEnergy:.8,
+      targetDurationMinutes:3,allowInterruptions:true,interruptionOverlapMs:450},
+  };
 }

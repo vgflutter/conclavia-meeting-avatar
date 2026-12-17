@@ -1,7 +1,10 @@
 import {createHash} from 'node:crypto';
-export interface JsonRequestShape {instructions:string;input:string;schemaName:string;schema:Record<string,unknown>;maxOutputTokens?:number;openai?:{reasoningEffort?:string;verbosity?:string}}
+export interface JsonRequestShape {instructions:string;input:string;schemaName:string;schema:Record<string,unknown>;maxOutputTokens?:number;openai?:{reasoningEffort?:string;verbosity?:string;promptCache?:'off'}}
 export function openAiJsonPayload(request:JsonRequestShape,model:string){
- return {model,instructions:request.instructions,input:request.input,reasoning:{effort:request.openai?.reasoningEffort??'low'},text:{verbosity:request.openai?.verbosity??'low',format:{type:'json_schema',name:request.schemaName,schema:request.schema,strict:true}},max_output_tokens:request.maxOutputTokens??4000,store:false};
+ // A string input has no explicit breakpoints. In explicit mode it incurs
+ // neither cache reads nor writes. store:false separately controls responses.
+ return {model,instructions:request.instructions,input:request.input,reasoning:{effort:request.openai?.reasoningEffort??'low'},text:{verbosity:request.openai?.verbosity??'low',format:{type:'json_schema',name:request.schemaName,schema:request.schema,strict:true}},max_output_tokens:request.maxOutputTokens??4000,store:false,
+  ...(request.openai?.promptCache==='off'?{prompt_cache_options:{mode:'explicit'}}:{})};
 }
 const size=(text:string)=>({characters:text.length,utf8Bytes:Buffer.byteLength(text),jsonUtf8Bytes:Buffer.byteLength(JSON.stringify(text))});
 /** Exact wire bytes, not token estimates. Records sizes/hashes/counts only. */

@@ -3,3 +3,13 @@
 .root button.studioChoice{background:#e9f0ef;border-color:#72989c;font-weight:700}.root button.studioChoice[aria-pressed=true]{background:#154450;border-color:#154450;color:#fff}
 @media(max-width:1060px){.toolbar{flex-wrap:wrap}}
 .angles{margin-bottom:14px}
+.studies{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin:0 0 18px;padding:15px;background:#edf2f2;border-radius:12px}
+.studies button[data-portrait]{display:inline-flex;align-items:center;gap:8px;font-weight:650}
+.studies button[data-portrait]::before{content:"";width:12px;height:12px;border-radius:50%;background:linear-gradient(145deg,#fff6e8,#ad9c82);box-shadow:0 0 0 1px #173e4c27}
+.studies button[data-portrait=amber]::before{background:linear-gradient(145deg,#ffeac3,#cc7736)}
+.studies button[data-portrait=alex]::before{background:linear-gradient(145deg,#ffdda0,#805634 54%,#173c47 55%)}
+.studies button[data-portrait=magnetic]::before{background:radial-gradient(circle,#163743 30%,#73f6e1 36% 51%,#0a2831 57%)}
+.studies button[data-portrait=copper]::before{background:linear-gradient(130deg,#ffe5b6,#ca6333 52%,#0d3340 53%)}
+.studies button[data-portrait=graphite]::before{background:linear-gradient(130deg,#96e8e3,#526679 48%,#192433 49%)}
+.studies button[data-portrait=titanium]::before{background:linear-gradient(145deg,#bbffff,#238899)}
+@media(max-width:460px){.studies{padding:10px}.studies button[data-portrait]{gap:5px;padding:10px 8px}}

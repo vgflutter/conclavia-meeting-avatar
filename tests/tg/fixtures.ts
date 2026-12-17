@@ -3,7 +3,7 @@ import { TG_PRODUCTS } from '../../src/lib/tg/config';
 import { scriptDigest } from '../../src/lib/tg/editorial';
 import { createEditorialApproval } from '../../src/lib/tg/review';
 import { TG_REVIEW_CHECKS } from '../../src/lib/tg/presentation';
-import {validateScriptReview,dossierReviewEnabled,SCRIPT_REVIEW_CHECKS,SCRIPT_QUALITY_CHECKS} from '../../src/lib/tg/script-review';
+import {validateScriptReview,dossierReviewEnabled,standaloneDescriptionReview,SCRIPT_REVIEW_CHECKS,SCRIPT_QUALITY_CHECKS} from '../../src/lib/tg/script-review';
 import type { TgJob, TgAsset, TgProduct, TgResearch, TgScript } from '../../src/lib/tg/types';
 export const qualityFixture=()=>Object.fromEntries(SCRIPT_QUALITY_CHECKS.map(k=>[k,{passed:true,reason:'Valutazione sintetica esplicita delle clausole di prova.',clauseIndices:[] as number[]}]));
 /** Mock the existing retrieval wire contract without inventing article metadata. */
@@ -17,7 +17,7 @@ export function factReferenceField(def:unknown){
  return (p.evidenceIds??p.sourceUrls)!;
 }
 export function scriptReviewFixture(product:TgProduct,date:string,research:TgResearch,script:TgScript,now=new Date()){
-  if(dossierReviewEnabled(product,date))return validateScriptReview({reviewedSentenceCount:script.sentences.length,summary:'Giudizio sintetico esplicito per il solo percorso di test, con confronto del dossier per ogni notizia.',findings:[],dossierChecks:Object.fromEntries(research.stories.map(s=>[s.id,{omissions:[]}]))},product,date,research,script,'fixture/editor-B',now);
+  if(dossierReviewEnabled(product,date))return validateScriptReview({reviewedSentenceCount:script.sentences.length,summary:'Giudizio sintetico esplicito per il solo percorso di test, con confronto del dossier per ogni notizia.',findings:[],...(standaloneDescriptionReview(product,date)?{descriptionIssue:''}:{}),dossierChecks:Object.fromEntries(research.stories.map(s=>[s.id,{omissions:[]}]))},product,date,research,script,'fixture/editor-B',now);
   return validateScriptReview({issues:[],quality:qualityFixture(),checks:Object.fromEntries(SCRIPT_REVIEW_CHECKS.map(k=>[k,true])),clauses:Object.fromEntries(script.sentences.map((_,i)=>[`sentence_${i}`,{content:true,form:true,delivery:true,reason:'Revisione sintetica esplicita del materiale di test.'}]))},product,date,research,script,'fixture/editor-B',now);
 }
 export function reviewFixture(now=new Date()):TgJob{

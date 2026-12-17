@@ -8,11 +8,11 @@ import { randomUUID } from "node:crypto";
 import {
   chooseNextTurn,
   createInitialDiscussionState,
+  discussionTimeReached,
   estimateAirtimeSeconds,
-  minimumMeaningfulTurns,
   shouldReviewAfterTurn,
-  updateDiscussionState,
 } from "@/lib/podcast/talk-director";
+import {projectedRunAfterTurn,transitionAfterTurn} from "./talk-run-state";
 import { reviewEditorialArc } from "@/lib/podcast/talk-editorial-review";
 import { getLlmModel } from "@/lib/podcast/llm-models";
 import {
@@ -40,7 +40,6 @@ import type { TalkResponse } from "@/types/podcast";
 import type {
   TalkRunDiscussionState,
   TalkRunMessageResponse,
-  TalkRunPhase,
   TalkRunResponse,
   TalkRunIntent,
   TalkRunPerformance,
@@ -81,20 +80,13 @@ interface AdvanceOptions {
   signal?: AbortSignal;
 }
 
-interface RunTransition {
-  phase: TalkRunPhase;
-  participantTurnCount: number;
-  nextParticipantIndex: number;
-  estimatedAirtimeSeconds: number;
-  completed: boolean;
-}
 
 interface PerformedGeneration extends GenerationResult {
   performance: TalkRunPerformance;
 }
 
 /** One provider request produces both the spoken text and its sentence-level acting. */
-async function generatePerformedTurn(request: GenerationRequest): Promise<PerformedGeneration> {
+export async function generatePerformedTurn(request: GenerationRequest): Promise<PerformedGeneration> {
   const { data, generation } = await generateLlmJson<unknown>({
     ...request,
     schemaName: "podcast_turn_performance",
@@ -182,7 +174,7 @@ function normalizePlan(plan: TalkRunTurnPlan): TalkRunTurnPlan {
   };
 }
 
-function modelForPlan(talk: TalkResponse, plan: TalkRunTurnPlan) {
+export function modelForPlan(talk: TalkResponse, plan: TalkRunTurnPlan) {
   return plan.speakerType === "moderator"
     ? talk.moderator.modelOverride ?? talk.settings.defaultModel
     : talk.participants[plan.participantIndex ?? 0].modelOverride ??
@@ -219,117 +211,6 @@ function requestWasAborted(error: unknown, signal?: AbortSignal): boolean {
   );
 }
 
-function transitionAfterTurn(
-  talk: TalkResponse,
-  run: TalkRunResponse,
-  plan: TalkRunTurnPlan,
-  discussionState: TalkRunDiscussionState,
-  interventionAirtimeSeconds: number,
-): RunTransition {
-  let phase = run.phase;
-  let participantTurnCount = run.participantTurnCount;
-  let nextParticipantIndex = run.nextParticipantIndex;
-  const estimatedAirtimeSeconds =
-    run.estimatedAirtimeSeconds + interventionAirtimeSeconds;
-
-  if (plan.intent === "opening") {
-    phase = "discussion";
-  } else if (plan.intent === "closing") {
-    phase = "completed";
-  } else if (plan.speakerType === "participant") {
-    participantTurnCount += 1;
-    nextParticipantIndex = ((plan.participantIndex ?? 0) + 1) % talk.participants.length;
-    const hardLimitReached =
-      participantTurnCount >= run.maxTurns ||
-      estimatedAirtimeSeconds >= run.targetDurationMinutes * 60;
-    const semanticConclusionReached =
-      participantTurnCount >= minimumMeaningfulTurns(run.maxTurns) &&
-      (discussionState.conclusionReadiness === "ready" ||
-        discussionState.conclusionReadiness === "forced");
-    if (hardLimitReached || semanticConclusionReached) {
-      const hasAiClosingVoice =
-        (talk.moderator.kind === "ai" && talk.moderator.summarizeAtEnd) ||
-        (talk.moderator.kind === "none" &&
-          talk.participants.some((participant) => participant.kind === "ai"));
-      phase = hasAiClosingVoice ? "closing" : "completed";
-    }
-  } else {
-    phase = "discussion";
-  }
-
-  return {
-    phase,
-    participantTurnCount,
-    nextParticipantIndex,
-    estimatedAirtimeSeconds,
-    completed: phase === "completed",
-  };
-}
-
-function projectedRunAfterTurn(
-  talk: TalkResponse,
-  run: TalkRunResponse,
-  plan: TalkRunTurnPlan,
-  content: string,
-  generation: Pick<GenerationResult, "provider" | "model"> & { performance?: TalkRunPerformance },
-  origin: "ai" | "human" = "ai",
-): TalkRunResponse {
-  const wordCount = content.split(/\s+/u).filter(Boolean).length;
-  const estimatedAirtime = estimateAirtimeSeconds(wordCount, plan.speakerType);
-  const discussionState = updateDiscussionState(
-    run.discussionState,
-    plan,
-    content,
-    run.messages.length + 1,
-  );
-  const transition = transitionAfterTurn(
-    talk,
-    run,
-    plan,
-    discussionState,
-    estimatedAirtime,
-  );
-  const now = new Date().toISOString();
-  const message: TalkRunMessageResponse = {
-    sequence: run.messages.length + 1,
-    speakerType: plan.speakerType,
-    participantIndex: plan.participantIndex,
-    speakerName: plan.speakerName,
-    speakerRole: plan.speakerRole,
-    intent: plan.intent,
-    targetParticipantIndex: plan.targetParticipantIndex,
-    targetSpeakerName: plan.targetSpeakerName,
-    threadLabel: plan.threadLabel,
-    arcPhase: plan.arcPhase,
-    preparationMode: plan.preparationMode,
-    referenceStyle: plan.referenceStyle,
-    wordCount,
-    estimatedAirtimeSeconds: estimatedAirtime,
-    origin,
-    provider: origin === "ai" ? generation.provider : undefined,
-    model: origin === "ai" ? generation.model : undefined,
-    audienceCue: plan.audienceCue,
-    content,
-    performance: origin === "ai" ? generation.performance : undefined,
-    createdAt: now,
-  };
-
-  return {
-    ...run,
-    status: transition.completed ? "completed" : "idle",
-    phase: transition.phase,
-    participantTurnCount: transition.participantTurnCount,
-    nextParticipantIndex: transition.nextParticipantIndex,
-    estimatedAirtimeSeconds: transition.estimatedAirtimeSeconds,
-    activeTurn: undefined,
-    audienceCue: undefined,
-    hasPreparedTurn: false,
-    discussionState,
-    messages: [...run.messages, message],
-    completedAt: transition.completed ? now : undefined,
-    updatedAt: now,
-  };
-}
 
 async function prepareTurnFromProjectedRun(
   talk: TalkResponse,
@@ -373,6 +254,7 @@ async function prepareTurnFromProjectedRun(
     plan: nextPlan,
     provider: generation.provider,
     model: generation.model,
+    providerModel: generation.providerModel,
     content: generation.content,
     performance: generation.performance,
     inputTokens: generation.inputTokens,
@@ -426,7 +308,7 @@ function fallbackEditorialState(
 ): TalkRunDiscussionState {
   const hardLimitReached =
     run.participantTurnCount >= run.maxTurns ||
-    run.estimatedAirtimeSeconds >= run.targetDurationMinutes * 60;
+    discussionTimeReached(talk, run.targetDurationMinutes, run.estimatedAirtimeSeconds);
   const progress = Math.max(
     run.participantTurnCount / run.maxTurns,
     run.estimatedAirtimeSeconds / (run.targetDurationMinutes * 60),
@@ -456,8 +338,8 @@ function fallbackEditorialState(
     conclusionReadiness: hardLimitReached ? "forced" : "developing",
     conclusionReason: hardLimitReached
       ? italian
-        ? "Raggiunto il numero massimo di interventi."
-        : "The maximum number of interventions was reached."
+        ? "È il momento di chiudere il confronto."
+        : "It is time to close the discussion."
       : run.discussionState.conclusionReason,
     conclusion: hardLimitReached
       ? {
@@ -588,7 +470,7 @@ export async function submitHumanTalkRunTurn(
       "human",
     );
     let discussionState = projected.discussionState;
-    if (isProviderConfigured(getLlmModel(talk.settings.defaultModel).provider) && shouldReviewAfterTurn(run, plan)) {
+    if (isProviderConfigured(getLlmModel(talk.settings.defaultModel).provider,talk.settings.defaultModel) && shouldReviewAfterTurn(run, plan)) {
       try {
         discussionState = (await reviewEditorialArc(talk, projected, options.signal)).state;
       } catch (error) {
@@ -827,7 +709,7 @@ export async function advanceTalkRun(
     }
 
     const model = storedPrepared?.model ?? modelForPlan(talk, plan);
-    if (!isProviderConfigured(getLlmModel(model).provider)) {
+    if (!isProviderConfigured(getLlmModel(model).provider,model)) {
       const restored = await TalkRunModel.findOneAndUpdate(leaseFilter(claimed), {
         $set: { status: "idle" },
         $unset: { generationStartedAt: 1, generationToken: 1, activeTurn: 1 },
@@ -900,6 +782,7 @@ export async function advanceTalkRun(
         content: storedPrepared.content,
         provider: storedPrepared.provider,
         model: storedPrepared.model,
+        providerModel: storedPrepared.providerModel,
         inputTokens: storedPrepared.inputTokens,
         outputTokens: storedPrepared.outputTokens,
         performance: performance!,
@@ -1010,6 +893,7 @@ export async function advanceTalkRun(
             origin: "ai",
             provider: generation.provider,
             model: generation.model,
+            providerModel: generation.providerModel,
             content: generation.content,
             performance: generation.performance,
             inputTokens: generation.inputTokens,

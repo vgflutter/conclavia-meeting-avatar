@@ -1,11 +1,10 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
 import {stat} from 'node:fs/promises';
-import path from 'node:path';
 import { TgRunModel } from '@/models/tg/TgRun';
 import { TgDeliveryModel } from '@/models/tg/TgDelivery';
 import { TgPublicationControlModel } from '@/models/tg/TgPublicationControl';
-import { inspectArtifact,jobDirectory } from './artifacts';
+import { artifactPath,inspectArtifact } from './artifacts';
 import { createEditorialApproval, createAiApproval,createConfirmedAiApproval,approvalIsBound, auditIsBound, auditIsCurrent } from './review';
 import { serializeJob } from './store';
 import {createManualTextApproval} from './text-approval';
@@ -37,7 +36,13 @@ export async function authoritativeJob(id:string) {
   if(job.state==='needs_review'&&job.product.automatic&&job.product.siteFirst){
     try{
       createAiApproval(job);
-      aiMediaConfirmable=(await Promise.all(['landscape.mp4','portrait.mp4','audio.mp3','captions.vtt','manifest.json'].map(async name=>{const asset=job.assets.find(a=>a.name===name);if(!asset)return false;const file=await stat(path.join(jobDirectory(id),name));return file.isFile()&&file.size===asset.bytes;}))).every(Boolean);
+      const files=['landscape.mp4','portrait.mp4','audio.mp3','captions.vtt','manifest.json'] as const;
+      aiMediaConfirmable=(await Promise.all(files.map(async name=>{
+        const asset=job.assets.find(a=>a.name===name);
+        if(!asset)return false;
+        const file=await stat(/* turbopackIgnore: true */ artifactPath(id,name));
+        return file.isFile()&&file.size===asset.bytes;
+      }))).every(Boolean);
     }catch{/* Missing, stale or unavailable packages cannot be confirmed here. */}
   }
   return {...job,editorialVerified:auditIsBound(job),aiMediaConfirmable};

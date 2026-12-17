@@ -1,8 +1,7 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { jobDirectory } from './artifacts';
+import { artifactPath } from './artifacts';
 import { publicationCopy } from './presentation';
 import type { TgJob } from './types';
 import type { DeliveryReceipt } from './publishers';
@@ -38,7 +37,7 @@ function trustedStorage(raw:unknown){
 }
 /** Uploads local media into Metricool storage; no expiring public draft links. */
 async function uploadVideo(job:TgJob,signal:AbortSignal,beforeMutation:()=>Promise<void>){
-  const data=await readFile(path.join(jobDirectory(job.id),'portrait.mp4'));
+  const data=await readFile(artifactPath(job.id,'portrait.mp4'));
   if(!data.length||data.length>200*1024*1024)throw new Error('Dimensione video TikTok non supportata');
   const chunks=Array.from({length:Math.ceil(data.length/(5*1024*1024))},(_,i)=>{
     const startByte=i*5*1024*1024,endByte=Math.min(data.length,startByte+5*1024*1024);

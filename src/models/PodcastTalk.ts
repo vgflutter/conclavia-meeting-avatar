@@ -1,6 +1,7 @@
 // Recovered from vgflutter/conclavia @ 5d4746f900a106defe1377131bce7ebbc5b69ca3.
 // Namespaced podcast feature; existing Meeting records and runtime stay separate.
 import {
+  deleteModel,
   type HydratedDocument,
   type Model,
   Schema,
@@ -30,6 +31,7 @@ const scoreField = {
 
 const participantSchema = new Schema<Participant>(
   {
+    studioPortrait: { type: String, enum: ["alex-graphite"] },
     kind: {
       type: String,
       enum: ["ai", "human", "unassigned"],
@@ -107,6 +109,7 @@ const talkSchema = new Schema<TalkRecord>(
     centralQuestion: { type: String, trim: true, maxlength: 2000 },
     editorialInstructions: { type: String, trim: true, maxlength: 8000 },
     description: { type: String, trim: true },
+    research: { type: Schema.Types.Mixed },
     language: { type: String, required: true, trim: true },
     participants: {
       type: [participantSchema],
@@ -127,9 +130,14 @@ const talkSchema = new Schema<TalkRecord>(
       required: true,
     },
     settings: {
+      research: {
+        type: new Schema({ enabled: { type: Boolean, required: true }, lookbackDays: { type: Number, enum: [1, 7, 30], required: true }, horizonMonths: { type: Number, enum: [1, 6, 12], required: true } }, { _id: false }),
+        default: undefined,
+      },
       videoTopicMode: { type: String, enum: ["episode", "conversation", "custom", "hidden"], default: "episode" },
       videoTopicText: { type: String, trim: true, maxlength: 80, default: "" },
-      voiceProvider: { type: String, enum: ["inworld", "kokoro"], default: "inworld" },
+      productionMode: { type: String, enum: ["editorial", "live"] },
+      voiceProvider: { type: String, enum: ["inworld", "kokoro", "elevenlabs"], default: "inworld" },
       maxTurns: { type: Number, required: true, min: 1, validate: Number.isInteger },
       targetDurationMinutes: {
         type: Number,
@@ -166,6 +174,12 @@ const talkSchema = new Schema<TalkRecord>(
         trim: true,
       },
       allowInterruptions: { type: Boolean, required: true },
+      moodStyle: { type: String, enum: ['subtle', 'natural', 'marked'] },
+      expressionStrength: { type: Number, min: 0, max: 1 },
+      listenerReactivity: { type: Number, min: 0, max: 1 },
+      gestureStrength: { type: Number, min: 0, max: 1 },
+      cameraEnergy: { type: Number, min: 0, max: 1 },
+      interruptionOverlapMs: { type: Number, min: 0, max: 650, validate: Number.isInteger },
       pace: {
         type: String,
         enum: ["fast", "balanced", "deep"],
@@ -176,6 +190,10 @@ const talkSchema = new Schema<TalkRecord>(
   },
   { timestamps: true },
 );
+
+if (process.env.NODE_ENV === "development" && models.PodcastTalk &&
+    !models.PodcastTalk.schema.path("settings.productionMode"))
+  deleteModel("PodcastTalk");
 
 export const TalkModel =
   (models.PodcastTalk as Model<TalkRecord> | undefined) ??

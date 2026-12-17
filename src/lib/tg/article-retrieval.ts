@@ -8,7 +8,7 @@ import {parse,type DefaultTreeAdapterTypes as Html} from 'parse5';
 import {publicSourceUrl,independentGroup} from './sources';
 import type {TgResearch,TgSource} from './types';
 import type {TgEvidenceStory} from './evidence-cache';
-export const ARTICLE_LIMITS={perStory:2,total:16,redirects:2,bytes:2_000_000,timeoutMs:12000,inputCharacters:20000} as const;
+export const ARTICLE_LIMITS={perStory:2,total:16,concurrent:4,redirects:2,bytes:2_000_000,timeoutMs:12000,inputCharacters:20000} as const;
 export interface ArticleDocument {
  id:string;sourceId:string;requestedUrl:string;canonicalUrl:string;finalUrl:string;headline:string;publisher:string;author:string;publishedAt?:string;modifiedAt?:string;acquiredAt:string;
  htmlSha256:string;textSha256:string;passages:{text:string;startOffset:number;endOffset:number}[];omittedParagraphs:number;
@@ -27,7 +27,21 @@ export function publicArticleAddress(ip:string){
  const [first,second]=new URL(`https://[${ip}]/`).hostname.slice(1,-1).split(':').map(v=>parseInt(v||'0',16));
  return first>=0x2000&&first<0x4000&&!(first===0x2001&&(second<0x200||second===0xdb8))&&first!==0x2002&&first!==0x3fff;
 }
-export function knownArticleLeads(sources:TgSource[]){const groups=new Set<string>();return sources.filter(s=>{const u=publicSourceUrl(s.url);if(!u||groups.has(independentGroup(u)))return false;groups.add(independentGroup(u));return true;}).slice(0,ARTICLE_LIMITS.perStory);}
+export function knownArticleLeads(sources:TgSource[],factIds:readonly string[]=[]){
+ // Prioritize the central fact before choosing one page per publisher. Only
+ // reorder this story's existing sources, leaving the ledger and IDs intact.
+ const order=new Map([...new Set(factIds)].map((id,index)=>[id,index]));
+ const ranked=order.size?[...sources].sort((a,b)=>(order.get(a.id)??order.size)-(order.get(b.id)??order.size)):sources;
+ const groups=new Set<string>();
+ return ranked.filter(s=>{
+  const url=publicSourceUrl(s.url);
+  if(!url)return false;
+  const group=independentGroup(url);
+  if(groups.has(group))return false;
+  groups.add(group);
+  return true;
+ }).slice(0,ARTICLE_LIMITS.perStory);
+}
 const element=(n:Html.Node):n is Html.Element=>'tagName'in n;
 const attr=(n:Html.Element,name:string)=>n.attrs.find(a=>a.name===name)?.value??'';
 const children=(n:Html.Node)=>'childNodes'in n?n.childNodes:[];
@@ -62,25 +76,68 @@ const defaults:ArticlePorts={resolve:hostname=>lookup(hostname,{all:true}),open:
   let bytes=0;const chunks:Buffer[]=[];res.on('error',reject);res.on('data',(chunk:Buffer)=>{bytes+=chunk.length;if(bytes>ARTICLE_LIMITS.bytes){req.destroy(Error('Article byte limit exceeded'));return;}chunks.push(chunk);});res.on('end',()=>resolve({status,contentType,location,encoding,body:Buffer.concat(chunks)}));
  });req.on('error',reject);req.end();
 })};
-export async function retrieveKnownArticles(research:TgResearch,parent:AbortSignal,ports:ArticlePorts=defaults){
- const dossier:TgEvidenceStory[]=[],attempts:ArticleAttempt[]=[],artifacts:{document:ArticleDocument;html:string}[]=[];let remaining=ARTICLE_LIMITS.total;
- for(const story of research.stories)for(const source of knownArticleLeads(research.sources.filter(s=>story.sourceIds.includes(s.id)))){
-  if(remaining<=0)break;remaining--;parent.throwIfAborted();const started=performance.now(),attempt:ArticleAttempt={storyId:story.id,url:source.url,startedAt:new Date().toISOString(),finishedAt:'',elapsedMs:0,requests:0,bytes:0};const signal=AbortSignal.any([parent,AbortSignal.timeout(ARTICLE_LIMITS.timeoutMs)]);
+/** A slot covers DNS and HTTP, including the response body. Queue by the
+ * actual destination's publisher family, not an untrusted feed label. */
+function articleSlots(){
+ const active=new Set<string>(),waiting:{group:string;start:()=>void}[]=[];
+ function dispatch(){
+  while(active.size<ARTICLE_LIMITS.concurrent){
+   const index=waiting.findIndex(job=>!active.has(job.group));
+   if(index<0)return;
+   const [job]=waiting.splice(index,1);
+   active.add(job.group);
+   job.start();
+  }
+ }
+ return (group:string)=>new Promise<()=>void>(resolve=>{
+  waiting.push({group,start:()=>resolve(()=>{active.delete(group);dispatch();})});
+  dispatch();
+ });
+}
+
+export function articleExcerpt(doc:ArticleDocument){
+ return [doc.author,doc.publisher,doc.publishedAt??'',...doc.passages.map(p=>p.text)]
+  .reduce((s,p)=>s.length+p.length+1<=1600?s+p+'\n':s,'');
+}
+
+export async function retrieveKnownArticles(research:TgResearch,parent:AbortSignal,ports:ArticlePorts=defaults,options:{prioritizeFacts?:boolean;concurrent?:boolean}={}){
+ parent.throwIfAborted();
+ const leads=research.stories.flatMap(story=>knownArticleLeads(
+   research.sources.filter(s=>story.sourceIds.includes(s.id)),
+   options.prioritizeFacts?story.facts.flatMap(fact=>fact.sourceIds):undefined,
+  ).map(source=>({story,source}))).slice(0,ARTICLE_LIMITS.total);
+ const acquire=options.concurrent?articleSlots():undefined;
+ const dossier:TgEvidenceStory[]=[],attempts:ArticleAttempt[]=[],artifacts:{document:ArticleDocument;html:string}[]=[];
+ async function download({story,source}:typeof leads[number],index:number){
+  let current=publicSourceUrl(source.url)!,group=independentGroup(current);
+  let release=await acquire?.(group);
+  const started=performance.now(),attempt:ArticleAttempt={storyId:story.id,url:source.url,startedAt:new Date().toISOString(),finishedAt:'',elapsedMs:0,requests:0,bytes:0};
+  const signal=AbortSignal.any([parent,AbortSignal.timeout(ARTICLE_LIMITS.timeoutMs)]);
   try{
-   let current=publicSourceUrl(source.url)!;
    for(let hop=0;hop<=ARTICLE_LIMITS.redirects;hop++){
+    // Release the old slot before waiting for a cross-domain redirect.
+    // Opposing redirects must never hold one another's slots.
+    if(acquire&&group!==independentGroup(current)){
+     release?.();
+     group=independentGroup(current);
+     release=await acquire(group);
+    }
     signal.throwIfAborted();const url=new URL(current),addresses=await new Promise<Address[]>((resolve,reject)=>{const abort=()=>reject(signal.reason);signal.addEventListener('abort',abort,{once:true});ports.resolve(url.hostname).then(resolve,reject).finally(()=>signal.removeEventListener('abort',abort));});
     signal.throwIfAborted();if(!addresses.length||addresses.some(a=>!publicArticleAddress(a.address)))throw Error('Unsafe DNS address rejected');const address=addresses.find(a=>a.family===4)??addresses[0];attempt.requests++;
     const response=await ports.open(url,address,signal);attempt.status=response.status;attempt.bytes+=response.body.length;if(response.body.length>ARTICLE_LIMITS.bytes)throw Error('Article byte limit exceeded');
     if([301,302,303,307,308].includes(response.status)){if(hop===ARTICLE_LIMITS.redirects||!response.location)throw Error('Redirect limit exceeded');const next=publicSourceUrl(new URL(response.location,current).href);if(!next)throw Error('Unsafe redirect target');current=next;continue;}
     if(response.status!==200)throw Error(`Article HTTP ${response.status}; no retry`);if(!/^text\/html|^application\/xhtml\+xml/iu.test(response.contentType)||response.encoding&&response.encoding!=='identity')throw Error('Unsupported article content type/encoding');
     const html=response.body.toString('utf8'),extracted=extractKnownArticle(html,source.url),doc:ArticleDocument={...extracted,id:randomUUID(),sourceId:source.id,requestedUrl:source.url,finalUrl:current,acquiredAt:new Date().toISOString(),htmlSha256:hash(response.body),textSha256:hash(JSON.stringify(extracted.passages))};
-    const item:TgEvidenceStory={storyId:story.id,retrievedAt:doc.acquiredAt,brief:JSON.stringify({kind:'dated-article-snapshot-not-a-current-verdict',document:doc}),sources:[{url:doc.canonicalUrl,title:doc.headline,publisher:doc.publisher,publishedAt:doc.publishedAt,independentGroup:source.independentGroup,evidence:[doc.author,doc.publisher,doc.publishedAt??'',...doc.passages.map(p=>p.text)].reduce((s,p)=>s.length+p.length+1<=1600?s+p+'\n':s,'')}],acquisition:{version:1,kind:'http-article',id:doc.id,sourceId:source.id,requestedUrl:doc.requestedUrl,canonicalUrl:doc.canonicalUrl,acquiredAt:doc.acquiredAt,htmlSha256:doc.htmlSha256,textSha256:doc.textSha256,contentSha256:''}};
-    item.acquisition!.contentSha256=articleEvidenceDigest(item);dossier.push(item);artifacts.push({document:doc,html});attempt.receiptId=doc.id;break;
+    const item:TgEvidenceStory={storyId:story.id,retrievedAt:doc.acquiredAt,brief:JSON.stringify({kind:'dated-article-snapshot-not-a-current-verdict',document:doc}),sources:[{url:doc.canonicalUrl,title:doc.headline,publisher:doc.publisher,publishedAt:doc.publishedAt,independentGroup:source.independentGroup,evidence:articleExcerpt(doc)}],acquisition:{version:1,kind:'http-article',id:doc.id,sourceId:source.id,requestedUrl:doc.requestedUrl,canonicalUrl:doc.canonicalUrl,acquiredAt:doc.acquiredAt,htmlSha256:doc.htmlSha256,textSha256:doc.textSha256,contentSha256:''}};
+    item.acquisition!.contentSha256=articleEvidenceDigest(item);dossier[index]=item;artifacts[index]={document:doc,html};attempt.receiptId=doc.id;break;
    }
-  }catch(error){parent.throwIfAborted();attempt.error=error instanceof Error?error.message:'Article acquisition failed';}finally{attempt.finishedAt=new Date().toISOString();attempt.elapsedMs=performance.now()-started;attempts.push(attempt);}
+  }catch(error){parent.throwIfAborted();attempt.error=error instanceof Error?error.message:'Article acquisition failed';}finally{attempt.finishedAt=new Date().toISOString();attempt.elapsedMs=performance.now()-started;attempts[index]=attempt;release?.();}
  }
- return {dossier,attempts,artifacts};
+ if(acquire)await Promise.all(leads.map(download));
+ else for(const [index,lead] of leads.entries())await download(lead,index);
+ parent.throwIfAborted();
+ // Failed pages leave holes. Completion order never decides the evidence order.
+ return {dossier:dossier.filter(Boolean),attempts,artifacts:artifacts.filter(Boolean)};
 }
 export function articleEvidenceDigest(item:TgEvidenceStory){return hash(JSON.stringify({storyId:item.storyId,retrievedAt:item.retrievedAt,brief:item.brief,sources:item.sources,acquisition:item.acquisition?{...item.acquisition,contentSha256:undefined}:undefined}));}
 /** Dated factual context only: never a replacement for a live check or A. */

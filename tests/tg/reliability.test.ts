@@ -71,6 +71,31 @@ test('incomplete structured output preserves actual usage, stays unusable and ne
  assert.doesNotMatch(JSON.stringify(events),/private|synthetic-only/);
 });
 
+test('automatic Daily resends the same corroboration payload after malformed JSON and accepts a valid negative decision',async t=>{
+ const keys=['PODCAST_AI_ENABLED','OPENAI_API_KEY','TG_RESEARCH_TRACE_DIR'] as const,old=keys.map(k=>process.env[k]);
+ Object.assign(process.env,{PODCAST_AI_ENABLED:'true',OPENAI_API_KEY:'synthetic-only'});
+ delete process.env.TG_RESEARCH_TRACE_DIR;
+ t.after(()=>keys.forEach((k,i)=>old[i]===undefined?delete process.env[k]:process.env[k]=old[i]));
+ const bodies:string[]=[], observations:ProviderObservation[]=[], failureCodes:(string|undefined)[]=[];
+ const texts=['{"checks":', 'null', '{"checks":{"candidate":{"decision":"sources"}}}'];
+ t.mock.method(globalThis,'fetch',async (_url:unknown,init:RequestInit)=>{
+  const next=texts[bodies.length];
+  bodies.push(String(init.body));
+  return Response.json({status:'completed',model:'gpt-6.1-terra',usage:{input_tokens:70_614,output_tokens:100},
+   output:[{content:[{type:'output_text',text:next}]}]});
+ });
+ let current=now.getTime();
+ const retry=dailyOpenAiRetry(undefined,async event=>{failureCodes.push(event.failure.code);},
+  {now:()=>current,wait:async ms=>{current+=ms;}},true);
+ const result=await withProviderTelemetry(async value=>{observations.push(value);},()=>generateLlmJson({model:'openai-default',
+  openai:{model:'gpt-6.1-terra'},instructions:'Synthetic',input:'Frozen dossier',schemaName:'tg_research_corroboration',schema:{type:'object'}}),undefined,undefined,retry);
+ assert.deepEqual(result.data,{checks:{candidate:{decision:'sources'}}});
+ assert.equal(bodies.length,3);
+ assert.equal(new Set(bodies).size,1);
+ assert.deepEqual(failureCodes,['invalid_structured_output','invalid_structured_output']);
+ assert.deepEqual(observations.map(value=>[value.ok,value.inputTokens]),[[false,70_614],[false,70_614],[true,70_614]]);
+});
+
 test('quota, rate limit, timeout, transport, cancellation and permanent failures have distinct retry decisions',()=>{
  for(const payload of [{error:{code:'insufficient_quota',message:'Quota'}},{error:{message:'You have no credits remaining. Add credits to continue using the API.'}}]){
   const e=new ProviderHttpError('OpenAI',429,payload);
@@ -78,6 +103,8 @@ test('quota, rate limit, timeout, transport, cancellation and permanent failures
  }
  const rate=new ProviderHttpError('OpenAI',429,{error:{code:'rate_limit_exceeded'}},'300');
  const decision=technicalRetryDecision(rate,2,now);assert.equal(decision.failure.kind,'rate_limit');assert.equal(decision.nextProductionAttemptAt,new Date(now.getTime()+300000).toISOString());assert.equal(technicalRetryDecision(rate,3,now).retry,false);
+ const daily=technicalRetryDecision(rate,5000,now,true);assert.equal(daily.retry,true);assert.equal(daily.nextProductionAttemptAt,new Date(now.getTime()+300000).toISOString());
+ assert.equal(technicalRetryDecision(new ProviderHttpError('OpenAI',429,{error:{code:'insufficient_quota'}}),5000,now,true).retry,false);
  assert.equal(classifyProviderFailure(new DOMException('timeout','TimeoutError')).kind,'timeout');
  assert.equal(classifyProviderFailure(new TypeError('fetch failed')).kind,'transport');
  assert.equal(technicalRetryDecision(new DOMException('abort','AbortError'),1).retry,false);
@@ -118,6 +145,19 @@ test('Daily OpenAI retries respect Retry-After, increase the per-call timeout an
   assert.equal(decision.failure.code,'openai_retry_window_exhausted');
   return true;
  });
+});
+
+test('automatic Daily renews a completed retry window without settling the temporary failure as permanent',async()=>{
+ const retrying=new ProviderHttpError('OpenAI',503,{}),start=now.getTime();
+ const clock={now:()=>start,wait:async()=>assert.fail('Retry-After exceeds the active window')};
+ const short=dailyOpenAiRetry(new Date(start+500).toISOString(),async()=>assert.fail('No scheduled send in this window'),clock,true);
+ await assert.rejects(short('tg_script',{timeoutMs:1000},async()=>{throw retrying;}),error=>error===retrying&&technicalRetryDecision(error,12,now,true).retry);
+ let elapsed=start,sends=0;
+ const renewed=dailyOpenAiRetry(new Date(start-1000).toISOString(),async event=>assert.equal(Date.parse(event.retryUntil!),start+30*60_000),
+  {now:()=>elapsed,wait:async ms=>{elapsed+=ms;}},true);
+ await renewed('tg_editorial_enrichment',{timeoutMs:120_000},async attempt=>assert.equal(attempt.timeoutMs,240_000));
+ await renewed('tg_script',{timeoutMs:1000},async()=>{if(++sends===1)throw retrying;});
+ assert.equal(sends,2);
 });
 
 test('Daily OpenAI temporary failures stop at the window and leave permanent failures untouched',async()=>{

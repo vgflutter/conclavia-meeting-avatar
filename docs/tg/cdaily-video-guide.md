@@ -4,6 +4,30 @@
 
 # CDaily — guida riutilizzabile per i video
 
+## Alex in studio dal 15 dicembre 2026
+
+Alex indossa Rame dal saluto «Ciao, sono Alex» alla chiusura. Sigle, servizi e copertine usano la stessa identità. La revisione salvata nel manifest determina il volto anche nei nuovi montaggi. Nel laboratorio `/podcast/tg/avatar` si possono confrontare Alex Rame, Alex Grafite e le versioni precedenti sulla stessa registrazione. [Dossier delle prove](alex-studio-portraits-20261213.md).
+
+## Daily breve dal 14 dicembre 2026
+
+Con le sigle `cdaily-bookends-alex-v1` del 14 e `cdaily-bookends-alex-rame-v1` dal 15, il profilo di produzione `broadcast` adattivo apre il corpo dinamico con la data. La grafica mostra ordine dei servizi, sezione e titolo completo. Il totale conta le notizie effettivamente lette. Lo stacco già inciso dà il via al titolo successivo. Se il riferimento manca o invade il parlato, il cambio segue la prima parola del nuovo servizio.
+
+Il campo più stretto privilegia l’inizio di una frase e rimane stabile fino al dato o alla notizia successiva. Il titolo rimane leggibile anche negli intervalli brevi. Una sottolineatura può accompagnare un solo gruppo di parole presente sia nel titolo sia nel parlato misurato. Le schede numeriche conservano le regole di selezione e il contesto approvati. I sottotitoli restano separati nel WebVTT.
+
+Meeting fornisce testi, posizioni in scaletta e tempi in `daily-render-sequence.ts`. Avatar Kit disegna grafica, globo e inquadrature tramite `@conclavia/avatar-kit/formats/tg`. Il [trattamento della voce](cdaily-voice-direction.md#parlato-del-daily-breve-dal-14-dicembre-2026) avviene in locale. Restano invariati i mood del copione, le sigle registrate e il gesto sui commenti. Nessuna nuova chiamata ai provider.
+
+Prova privata con due estratti del 13 dicembre e le sigle brevi, durata 52,76 s. Verificati 2.638 fotogrammi per formato a 50 fps e la corrispondenza delle due sigle con gli originali. In una simulazione separata sui tempi delle otto notizie del 13, tutti e sette i cambi seguono lo stacco e nessuno dei 15.133 fotogrammi dei servizi resta privo di titolo o scheda. L’edizione pubblicata rimane invariata.
+
+## Rifinitura dell'11 dicembre 2026
+
+Dal 12 dicembre il Daily italiano usa la composizione `broadcast`: inquadratura più raccolta, migliore uso dello spazio verticale, contesto mantenuto durante il parlato e gerarchia più chiara di titolo e fonte. Il render resta nel Kit canonico, con identità di Alex, sigle e tempi già approvati. I video precedenti conservano la propria selezione. [Confronti privati e verifiche](../podcast/visual-polish-20261211.md).
+
+## Ultima prova privata Alex — 8 dicembre 2026
+
+La rifinitura riparte dalla prova premium v5 del 5 dicembre. Il candidato v6 ammorbidisce le ombre di guancia e mandibola e riduce i riflessi di occhi e naso; modifica soltanto i due painter del volto nel kit isolato `.local/alex-refinement-20261208/candidate-v6`. Non è attivato nel produttore quotidiano.
+
+Confronto di 38,2 secondi sul parlato archiviato del 5 dicembre: [dettaglio prima/dopo](../../.tg-artifacts/alex-refinement-20261208/confronto-viso.mp4), [verticale](../../.tg-artifacts/alex-refinement-20261208/confronto-verticale.mp4), [orizzontale](../../.tg-artifacts/alex-refinement-20261208/confronto-orizzontale.mp4). Audio AAC e 1.910 campioni di movimento/labiale per formato identici alla v5; decodifica e riproduzione delle cinque anteprime verificate. Undici test e typecheck del candidato positivi; 28 regressioni di regia e build correnti di Meeting/Onboarding positive. Le build usano il kit canonico, non costituiscono adozione del candidato. Nessuna chiamata provider o pubblicazione. Sorgenti, patch incrementale e ricevute: [study-source.json](../../.tg-artifacts/alex-refinement-20261208/study-source.json).
+
 ## Studio petrolio dalle edizioni del 20 novembre 2026
 
 La revisione `cdaily-studio-v1` accompagna l’edizione italiana dall’apertura alla chiusura. Alex è in piedi, con luce calda dal lato delle finestre e il marchio bianco direttamente sul fondale. La regia Combinata continua a legare mood, labiale e gesti alle parole misurate. Titoli e dati hanno uno spazio dedicato a destra in orizzontale e sopra il conduttore in verticale. Un cartello numerico conserva il passaggio approvato con attribuzione, periodo e contesto della misura.

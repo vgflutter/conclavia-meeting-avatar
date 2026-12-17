@@ -3,15 +3,16 @@
 import type { LlmModelId, LlmProvider } from "@/lib/podcast/llm-models";
 import type { TalkRunAudienceCue } from "@/types/podcast-audience";
 import type { TalkResponse } from "@/types/podcast";
-import type { PodcastEmotion } from "@conclavia/avatar-kit/types/podcast";
+import type { PerformanceDirection, PerformanceNuance, PodcastEmotion } from "@conclavia/avatar-kit/performance";
 
-export interface TalkRunSentencePerformance {
+export interface TalkRunSentencePerformance extends PerformanceDirection {
   text: string;
   mood: PodcastEmotion;
   intensity: number;
   /** An acting direction for the other AI avatars, never a claim about a human. */
   listenerMood: PodcastEmotion;
   listenerIntensity: number;
+  listenerNuance?: PerformanceNuance;
 }
 
 export interface TalkRunPerformance {
@@ -167,6 +168,8 @@ export interface TalkRunMessageResponse {
   origin: TalkRunMessageOrigin;
   provider?: LlmProvider;
   model?: LlmModelId;
+  /** Native model identity reported by the completed provider response. */
+  providerModel?: string;
   content: string;
   performance?: TalkRunPerformance;
   inputTokens?: number;

@@ -4,10 +4,10 @@ import type { VideoTopicSettings } from "@/lib/podcast/video-topic";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PODCAST_VOICES } from "@conclavia/avatar-kit/lib/podcast-voice-catalog";
+import { PODCAST_VOICES, type PodcastVoiceProvider } from "@conclavia/avatar-kit/lib/podcast-voice-catalog";
 import { runPodcastRehearsal, type RehearsalVoice } from "@/lib/podcast/rehearsal-player";
 import { createSpeechAudioMixer } from "@conclavia/avatar-kit/lib/speech-audio-mixer";
-import { getLlmModel } from "@/lib/podcast/llm-models";
+import {podcastModelChoice} from '@/lib/podcast/model-choice';
 import type { Participant, TalkInput, TalkResponse } from "@/types/podcast";
 import type { TalkRunMessageResponse, TalkRunResponse } from "@/types/podcast-run";
 import { studioSelectionQuery, type StudioCast, type StudioGuestMode, type StudioThemeId } from "@/lib/podcast/studio-themes";
@@ -22,12 +22,13 @@ import { podcastPerformanceFrame } from "@/lib/podcast/performance-playback";
 import type { SpeechPlaybackProgress } from "@conclavia/avatar-kit/lib/streaming-voice-player";
 import { PodcastPerformanceText } from "./PodcastPerformanceText";
 import { PodcastMoodReadout } from "./PodcastMoodReadout";
-import { PodcastPersonalityFields } from "./PodcastPersonalityFields";
+import { PodcastPersonalityFields, type PodcastAiCapability } from "./PodcastPersonalityFields";
+import {podcastVoiceLabel,type PodcastSpeechCapability} from './PodcastAudioSelector';
 
 type RehearsalPhase = "idle" | "preparing" | "ready" | "generating" | "buffering" | "speaking" | "pause" | "complete" | "stopped" | "error";
 interface Capability {
-  ai: { enabled: boolean; ready: boolean; providers?: { openai: boolean; gemini: boolean; claude?: boolean } };
-  speech: { enabled: boolean; ready: boolean; model?: string; providers?: { kokoro: boolean; inworld: boolean } };
+  ai: PodcastAiCapability;
+  speech: PodcastSpeechCapability;
 }
 const NO_CAPABILITY: Capability = { ai: { enabled: false, ready: false }, speech: { enabled: false, ready: false } };
 const expressionOptions: Array<[PodcastEmotion, string, string]> = [
@@ -37,7 +38,7 @@ const expressionOptions: Array<[PodcastEmotion, string, string]> = [
   ["disagreement", "Disaccordo", "Disagreement"], ["surprise", "Sorpresa", "Surprise"],
 ];
 
-function voiceFor(language: string, sex: Participant["sex"], provider: "kokoro" | "inworld") {
+function voiceFor(language: string, sex: Participant["sex"], provider: PodcastVoiceProvider) {
   return PODCAST_VOICES.find((voice) => voice.provider === provider && voice.language === language && voice.gender === sex)?.id;
 }
 
@@ -75,6 +76,7 @@ export function PodcastRehearsal({ initialTheme, initialLayout = "studio", initi
   const [viseme, setViseme] = useState("rest");
   const [audioLevel, setAudioLevel] = useState(0);
   const [speechProgress, setSpeechProgress] = useState<SpeechPlaybackProgress>();
+  const [programmeSeconds, setProgrammeSeconds] = useState<number>();
   const [voices, setVoices] = useState<RehearsalVoice[]>([]);
   const [direction, setDirection] = useState<PodcastDirection>({ ...DEFAULT_DIRECTION, layout: initialLayout });
   const controllerRef = useRef<AbortController | null>(null);
@@ -115,12 +117,9 @@ export function PodcastRehearsal({ initialTheme, initialLayout = "studio", initi
 
   const preparing = phase === "preparing";
   const locked = active || preparing;
-  const aiReady = capability.ai.enabled && input.participants.every(person => {
-    const provider = getLlmModel(person.modelOverride ?? input.settings.defaultModel).provider;
-    return capability.ai.providers?.[provider] ?? (provider === "openai" && capability.ai.ready);
-  });
+  const aiReady = capability.ai.enabled && input.participants.every(person=>podcastModelChoice(person.modelOverride??input.settings.defaultModel,capability.ai).ready===true);
   const voiceProvider = input.settings.voiceProvider ?? "inworld";
-  const voiceReady = capability.speech.enabled && (capability.speech.providers?.[voiceProvider] ?? capability.speech.ready);
+  const voiceReady = (voiceProvider==='inworld'||input.language==='it')&&capability.speech.enabled && (capability.speech.providers?capability.speech.providers[voiceProvider]===true:voiceProvider==='inworld'&&capability.speech.ready);
   const readyToStart = Boolean(talk && run && aiReady && voiceReady && !locked && phase !== "complete");
   const stageTalk = run?.talkSnapshot ?? talk ?? input;
   const performanceFrame = (speech ?? lastSpeech) && direction.automatic ? podcastPerformanceFrame((speech ?? lastSpeech)!, speechProgress) : undefined;
@@ -136,7 +135,7 @@ export function PodcastRehearsal({ initialTheme, initialLayout = "studio", initi
     changeInput({ ...input, participants: input.participants.map((person, position) => position === index ? { ...person, ...values } : person) });
   }
   function changeLanguage(language: string) {
-    const provider = language === "it" ? "kokoro" : "inworld";
+    const provider:PodcastVoiceProvider = input.settings.voiceProvider==='elevenlabs'?'elevenlabs':language === "it" ? "kokoro" : "inworld";
     changeInput({ ...input, language, settings: { ...input.settings, voiceProvider: provider }, participants: input.participants.map((person) => ({ ...person, voiceId: voiceFor(language, person.sex, provider) })) });
   }
   function updatePhase(next: RehearsalPhase) {
@@ -158,7 +157,7 @@ export function PodcastRehearsal({ initialTheme, initialLayout = "studio", initi
       const preparedTalk = talk && phase !== "complete" ? talk : (await podcastRequest<{ talk: TalkResponse }>("/api/podcast/talks", { method: "POST", body: JSON.stringify(input), signal: controller.signal })).talk;
       if (mountedRef.current && !controller.signal.aborted) setTalk(preparedTalk);
       const session = await podcastRequest<{ run: TalkRunResponse }>(`/api/podcast/talks/${preparedTalk.id}/runs`, { method: "POST", signal: controller.signal });
-      if (mountedRef.current && !controller.signal.aborted) { setRun(session.run); setSpeech(null); lastPlayedSequenceRef.current = 0; speechSequenceRef.current = 0; updatePhase("ready"); }
+      if (mountedRef.current && !controller.signal.aborted) { setRun(session.run); setSpeech(null); setProgrammeSeconds(undefined); lastPlayedSequenceRef.current = 0; speechSequenceRef.current = 0; updatePhase("ready"); }
     } catch (cause) {
       if (mountedRef.current && !controller.signal.aborted) { setError(readableError(cause)); updatePhase("error"); }
     } finally { prepareRef.current = null; }
@@ -178,6 +177,7 @@ export function PodcastRehearsal({ initialTheme, initialLayout = "studio", initi
         onRun: (updated) => { if (mountedRef.current) setRun(updated); },
         onSpeech: (message) => { if (mountedRef.current) { setSpeech(message); if (message) { setSpeechProgress(undefined); speechSequenceRef.current = message.sequence; } if (!message) { setViseme("rest"); setAudioLevel(0); } } },
         onProgress: (progress) => { if (mountedRef.current && !controller.signal.aborted) setSpeechProgress(progress); },
+        onProgrammeTime: seconds => { if (mountedRef.current && !controller.signal.aborted) setProgrammeSeconds(seconds); },
         onFrame: (shape, level) => { if (mountedRef.current && !controller.signal.aborted) { setViseme(shape); setAudioLevel(level); } },
         onPhase: (next) => { if (!controller.signal.aborted) updatePhase(next); },
       });
@@ -226,7 +226,7 @@ export function PodcastRehearsal({ initialTheme, initialLayout = "studio", initi
       <div className={rehearsal.main}>
         <div className={rehearsal.stageGroup}>
           <div className={rehearsal.stage} data-testid="rehearsal-stage">
-            <PodcastStageView spokenTopic={(speech ?? lastSpeech)?.threadLabel} talk={stageTalk} direction={effectiveDirection} performance={actingCue} voices={voices} speakingIndex={phase === "speaking" ? speech?.participantIndex : undefined} audioLevel={audioLevel} viseme={viseme} />
+            <PodcastStageView spokenTopic={(speech ?? lastSpeech)?.threadLabel} talk={stageTalk} direction={effectiveDirection} performance={actingCue} voices={voices} programmeSeconds={programmeSeconds} playbackSeconds={speechProgress?.seconds} speakingIndex={phase === "speaking" ? speech?.participantIndex : undefined} audioLevel={audioLevel} viseme={viseme} recordedMessages={run?.messages} currentMessage={speech??lastSpeech??undefined} />
           </div>
           <div className={rehearsal.stageBadge} data-testid="rehearsal-stage-label"><i className={`${rehearsal.badgeDot} ${phase === "speaking" ? rehearsal.speakingDot : ""}`} />{copy("PROVA · DUE AI", "REHEARSAL · TWO AI HOSTS")}</div>
         </div>
@@ -251,14 +251,14 @@ export function PodcastRehearsal({ initialTheme, initialLayout = "studio", initi
             <Field label={copy("Lingua delle voci", "Voice language")}><select className={styles.input} value={input.language} onChange={event => changeLanguage(event.target.value)}><option value="it">Italiano</option><option value="en">English</option></select></Field>
             <Field label={copy("Ritmo della conversazione", "Conversation pace")}><select className={styles.input} data-testid="rehearsal-pace" value={input.settings.allowInterruptions ? "lively" : input.settings.pace === "deep" ? "reflective" : "natural"} onChange={event => changeInput({ ...input, settings: { ...input.settings, pace: event.target.value === "lively" ? "fast" : event.target.value === "reflective" ? "deep" : "balanced", allowInterruptions: event.target.value === "lively" } })}><option value="natural">{copy("Naturale · repliche rapide", "Natural · quick replies")}</option><option value="lively">{copy("Vivace · anche brevi sovrapposizioni", "Lively · brief overlaps too")}</option><option value="reflective">{copy("Riflessivo · più spazio alle pause", "Thoughtful · more room for pauses")}</option></select></Field>
             <PodcastVisualSettings talk={{ ...input, settings: { ...input.settings, studioLayout: direction.layout } }} direction={direction} disabled={locked} onChange={settings => { setDirection(current => ({ ...current, layout: normalizeStudioScenario(settings.studioLayout) })); changeInput({ ...input, settings }); }} />
-            <Field label={copy("Servizio delle voci", "Voice service")}><select className={styles.input} data-testid="rehearsal-voice-provider" value={voiceProvider} onChange={(event) => { const provider = event.target.value as "kokoro" | "inworld"; changeInput({ ...input, settings: { ...input.settings, voiceProvider: provider }, participants: input.participants.map((person) => ({ ...person, voiceId: voiceFor(input.language, person.sex, provider) })) }); }}><option value="kokoro" disabled={input.language !== "it"}>{copy("Kokoro locale · Nicola e Sara", "Local Kokoro · Nicola and Sara")}</option><option value="inworld">Inworld</option></select></Field>
+            <Field label={copy("Servizio delle voci", "Voice service")}><select className={styles.input} data-testid="rehearsal-voice-provider" value={voiceProvider} onChange={(event) => { const provider = event.target.value as PodcastVoiceProvider; changeInput({ ...input, settings: { ...input.settings, voiceProvider: provider }, participants: input.participants.map((person) => ({ ...person, voiceId: voiceFor(input.language, person.sex, provider) })) }); }}><option value="kokoro" disabled={input.language !== "it"}>{copy("Kokoro locale · Nicola e Sara", "Local Kokoro · Nicola and Sara")}</option><option value="inworld">Inworld</option><option value="elevenlabs" disabled={input.language!=="it"}>ElevenLabs · Alex2, Roberta, Nico</option></select></Field>
             <div className={rehearsal.people}>
               {input.participants.map((person, index) => <div className={rehearsal.person} data-testid={`personality-card-${index}`} key={index}>
                 <div className={rehearsal.personHeader}><span className={rehearsal.initial}>{person.name.slice(0, 1)}</span><div><strong>{copy("Conduttore", "Host")} {index + 1}</strong><small>{copy("PERSONALITÀ AI", "AI PERSONALITY")}</small></div></div>
                 <Field label={copy("Nome", "Name")}><input className={styles.input} required maxLength={80} value={person.name} onChange={(event) => changePerson(index, { name: event.target.value })} /></Field>
                 <Field label={copy("Voce", "Voice")}><select className={styles.input} data-testid={`rehearsal-voice-${index}`} value={person.voiceId || ""} onChange={(event) => changePerson(index, { voiceId: event.target.value })}>{PODCAST_VOICES.filter((voice) => voice.provider === voiceProvider && voice.language === input.language && voice.gender === person.sex).map((voice) => <option key={voice.id} value={voice.id}>{voice.name}</option>)}</select></Field>
-                <div className={rehearsal.voiceCaption}><i />{voiceProvider === "kokoro" ? "Kokoro" : "Inworld"} · {copy("catalogo condiviso Conclavia", "Conclavia shared catalog")}</div>
-                <PodcastPersonalityFields person={person} index={index} language={input.language} voiceProvider={input.settings.voiceProvider} defaultModel={input.settings.defaultModel} onChange={values => changePerson(index, values)} />
+                <div className={rehearsal.voiceCaption}><i />{podcastVoiceLabel(voiceProvider)} · {copy("catalogo condiviso Conclavia", "Conclavia shared catalog")}</div>
+                <PodcastPersonalityFields person={person} index={index} language={input.language} voiceProvider={input.settings.voiceProvider} defaultModel={input.settings.defaultModel} modelNames={capability.ai.models} modelReadiness={capability.ai.enabled?capability.ai.providers:{openai:false,claude:false,gemini:false}} onChange={values => changePerson(index, values)} />
               </div>)}
             </div>
           </section>
@@ -275,7 +275,7 @@ export function PodcastRehearsal({ initialTheme, initialLayout = "studio", initi
           </div>
           <div className={rehearsal.progress}><i style={{ width: `${Math.min(100, (run?.participantTurnCount ?? 0) / 8 * 100)}%` }} /></div><div className={rehearsal.stats}><span><strong>{run?.participantTurnCount ?? 0}/8</strong> {copy("interventi", "turns")}</span><span><strong>{Math.round(run?.estimatedAirtimeSeconds ?? 0)}/120</strong> s</span></div>
           <p className={rehearsal.limit}>{copy("Massimo 8 interventi e 2 minuti di parlato stimato. La replica si prepara durante l'ascolto; le pause seguono il dialogo. Il ritmo Vivace permette brevi sovrapposizioni tra i due AI.", "Up to 8 turns and 2 minutes of estimated speech. Replies prepare during listening and pauses follow the dialogue. Lively pace permits brief overlaps between the two AI hosts.")}</p>
-          {!aiReady || !voiceReady ? <p className={rehearsal.editNote}>{copy("La grafica e la preparazione sono disponibili. Per avviare entrambe le voci servono generazione AI e sintesi vocale attive sul server.", "Visuals and preparation are available. Starting both voices requires AI generation and speech synthesis to be active on the server.")}</p> : <p className={rehearsal.editNote}>{voiceProvider === "kokoro" ? copy("Avvia usa il modello AI configurato e le voci Kokoro locali, senza credito TTS. Prepara non genera risposte e non produce audio.", "Start uses the configured AI model and local Kokoro voices, with no TTS credit. Prepare does not generate responses or audio.") : copy("Avvia usa i servizi AI e Inworld configurati e ne consuma il credito. Prepara non genera risposte e non produce audio.", "Start uses the configured AI and Inworld services and consumes their credit. Prepare does not generate responses or audio.")}</p>}
+          {!aiReady || !voiceReady ? <p className={rehearsal.editNote}>{copy("La grafica e la preparazione sono disponibili. Per avviare entrambe le voci servono generazione AI e sintesi vocale attive sul server.", "Visuals and preparation are available. Starting both voices requires AI generation and speech synthesis to be active on the server.")}</p> : <p className={rehearsal.editNote}>{voiceProvider === "kokoro" ? copy("Avvia usa il modello AI configurato e le voci Kokoro locali, senza credito TTS. Prepara non genera risposte e non produce audio.", "Start uses the configured AI model and local Kokoro voices, with no TTS credit. Prepare does not generate responses or audio.") : copy(`Avvia usa i servizi AI e ${podcastVoiceLabel(voiceProvider)} configurati e ne consuma il credito. Prepara non genera risposte e non produce audio.`, `Start uses the configured AI and ${podcastVoiceLabel(voiceProvider)} services and consumes their credit. Prepare does not generate responses or audio.`)}</p>}
           <button className={styles.linkButton} style={{ marginTop: 12 }} disabled={locked || checking} onClick={() => void refreshReadiness()}>{copy("Verifica servizi", "Check services")} ↻</button>
           {talk && <p style={{ marginTop: 14 }}><Link className={styles.linkButton} href={`/podcast/${talk.id}/studio`}>{copy("Apri nella regia completa", "Open full control room")} ↗</Link></p>}
         </section>

@@ -88,7 +88,7 @@ test('each production saves a private dated dossier, source ledger, rundown and 
 });
 
 test('scoped Daily planning exposes its AI reviewers but never treats an Inworld key as the approved Alex voice',()=>{
-  const ready=tgReadiness(plan.product,{OPENAI_API_KEY:'synthetic-test',PODCAST_SPEECH_ENABLED:'true',INWORLD_API_KEY:'synthetic-test'});
+  const ready=tgReadiness({...plan.product,editorialMode:undefined},{OPENAI_API_KEY:'synthetic-test',PODCAST_SPEECH_ENABLED:'true',INWORLD_API_KEY:'synthetic-test'});
   assert.equal(ready.automaticReviewAvailable,true);
   assert.equal(ready.checks.find(c=>c.id==='ai')?.ready,true);
   assert.equal(ready.checks.find(c=>c.id==='final-review')?.ready,true);

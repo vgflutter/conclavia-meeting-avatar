@@ -6,6 +6,7 @@ import {buildSelectionRequest} from '../../src/lib/tg/selection-request';
 import {selectionConfigurationDigest,selectionProductDigest,selectionSnapshotIsCurrent,type SelectionSnapshot} from '../../src/lib/tg/selection-snapshot';
 import {openAiJsonPayload} from '../../src/lib/podcast/request-metrics';
 import {researchEdition} from '../../src/lib/tg/agents';
+import {decodeEventCatalog} from './two-level-catalog-fixture';
 import type {TgProduct,TgResearch} from '../../src/lib/tg/types';
 
 type Proposal=Omit<TgResearch['stories'][number],'sourceIds'>&{sourcePair:{first:string;second:string}};
@@ -18,7 +19,20 @@ const body=()=>{const request=buildSelectionRequest(f.product,at,f.snapshot.prev
 const sol=JSON.parse(f.solProviderPayload.output.flatMap(o=>o.content??[]).filter(c=>c.type==='output_text').map(c=>c.text??'').join('')) as {stories:Proposal[]};
 
 test('production selector preserves catalog, schema and limits while replacing its contradictory candidate policy',()=>{
- const current=body();assert.equal(current.model,'gpt-6.1-sol');assert.deepEqual({...current,model:f.baselineRequest.model,instructions:'',input:''},{...f.baselineRequest,instructions:'',input:''});assert.equal(current.input.split('<untrusted_source_ledger>')[1],f.baselineRequest.input.split('<untrusted_source_ledger>')[1]);
+ const current=body();assert.equal(current.model,'gpt-6.1-sol');
+ // The dated fixture predates removal of per-story narration quotas.
+ const expected=structuredClone(f.baselineRequest);
+ const story=(expected.text.format.schema.properties as {stories:{items:{properties:Record<string,unknown>;required:string[]}}}).stories.items;
+ assert.ok('coverageSeconds' in story.properties);
+ delete story.properties.coverageSeconds;
+ story.required=story.required.filter(k=>k!=='coverageSeconds');
+ assert.deepEqual({...current,model:expected.model,instructions:'',input:''},{...expected,instructions:'',input:''});
+ // RSS excerpts can expand. The source handles, dates, titles and groups stay fixed.
+ const table=(input:string)=>decodeEventCatalog(input.split('<untrusted_source_ledger>')[1].split('</untrusted_source_ledger>')[0]);
+ const before=table(expected.input),after=table(current.input);
+ assert.deepEqual(after.origins,before.origins);
+ assert.deepEqual(after.events.map(group=>group.map(row=>row.slice(0,4))),before.events.map(group=>group.map(row=>row.slice(0,4))));
+ for(const row of after.events.flat())assert.ok(f.snapshot.ledger[Number(String(row[0]).slice(1))].evidence.startsWith(String(row[4])));
  assert.equal(current.reasoning.effort,'low');assert.equal(current.max_output_tokens,16000);assert.equal('tools' in current,false);
  assert.ok(!/midterm|hegs?seth|trump/iu.test(current.instructions),'No event-specific instruction');
  assert.equal(f.baselineSelection.stories.length,14);assert.equal(sol.stories.length,14);
@@ -57,7 +71,7 @@ test('selection fingerprint follows the actual override and rejects the old mini
   process.env.PODCAST_OPENAI_MODEL='gpt-5.4';
   assert.equal(selectionSnapshotIsCurrent(current,f.product,1,at),true,'Changing the preparation model cannot mislabel the explicit Sol selection');
   assert.equal(selectionSnapshotIsCurrent(current,f.product,1,new Date(current.expiresAt)),false,'No freshness extension');
-  const expected=createHash('sha256').update(JSON.stringify({model:'gpt-6.1-sol',effort:'low',schema:'catalogResearchSchema-events-v3-dated-candidates-v2-enrichment-v1'})).digest('hex');
+  const expected=createHash('sha256').update(JSON.stringify({model:'gpt-6.1-sol',effort:'low',schema:'catalogResearchSchema-events-v3-dated-candidates-v2-enrichment-v2-collected-evidence'})).digest('hex');
   assert.equal(selectionConfigurationDigest(f.product),expected);
  }finally{if(prior===undefined)delete process.env.PODCAST_OPENAI_MODEL;else process.env.PODCAST_OPENAI_MODEL=prior;}
 });

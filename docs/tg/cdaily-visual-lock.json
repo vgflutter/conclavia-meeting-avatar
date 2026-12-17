@@ -64,7 +64,7 @@
     },
     {
       "path": "../conclavia-avatar-kit/src/features/characters/robot/adult-sleeve.ts",
-      "sha256": "302f133e05f21faa1ce80b906cdc69469c64d24dccf224de23641dce49b83f98"
+      "sha256": "44d367ff7ad1dc1bcb774dced1bdc080e9a88534dab0593fe5d97eac43d69333"
     },
     {
       "path": "../conclavia-avatar-kit/src/features/characters/robot/shell-hands.ts",
@@ -92,7 +92,7 @@
     },
     {
       "path": "../conclavia-avatar-kit/src/features/characters/robot/studio-tailoring.ts",
-      "sha256": "127b928f9d0f4443738ee2212f36e2665f8b5e3567341384ca7955e804f21c1d"
+      "sha256": "b7917a4e5843db85f1b38f53416f693b5e545d6c99cc628b36f17131173b8a33"
     },
     {
       "path": "src/components/tg/daily-seated-studio-video-identity.ts",
@@ -101,8 +101,55 @@
     {
       "path": "config/tg/daily-bookends-studio-seated-v1.json",
       "sha256": "e484e98251ad7ced034339d764ff2ff3c77b6cfde345a8bbf44ab3c59c236c2b"
+    },
+    {
+      "path": "config/tg/daily-bookends-brief-v1.json",
+      "sha256": "7e745bd736c0c1ec58c1069122385ee3057233fb8a37b4d2ad4d96cc9929ecf7"
+    },
+    {
+      "path": "src/components/tg/daily-alex-studio-video-identity.ts",
+      "sha256": "5cc440ad05624796f6323f2a1edf707b36a4528c8df7f1a8fb04705e6f2071c3"
+    },
+    {
+      "path": "config/tg/daily-bookends-alex-v1.json",
+      "sha256": "2727f853525948dbf4fa0c6c0be96ba32434e1ea263c8e08e57f37ffdb8b039a"
+    },
+    {
+      "path": "src/components/tg/daily-copper-studio-video-identity.ts",
+      "sha256": "6765e4f7850389192358f9c3479f838ca8d55e23873632275a193f995f69eee0"
+    },
+    {
+      "path": "config/tg/daily-bookends-alex-rame-v1.json",
+      "sha256": "1e1625e6d54c4e71ce359ee16d36552f0c1abdb14bdfdcdb8539722a7bc4e702"
+    },
+    {
+      "path": "../conclavia-avatar-kit/src/features/characters/robot/proposals/studio-couture.ts",
+      "sha256": "6a4f9f9279f7e1c09145646ae11f9ad08c12b34afc61cbf5a7d82265dc12bd13"
+    },
+    {
+      "path": "../conclavia-avatar-kit/src/features/characters/robot/proposals/studio-suspension.ts",
+      "sha256": "53ca5f38e022401a5933c146782e8c09bd7fb941d7cb20fb16cf1530573fd254"
+    },
+    {
+      "path": "../conclavia-avatar-kit/src/features/characters/robot/proposals/studio-crown.ts",
+      "sha256": "5ebe5bf5d060a3293653bc55e2a723fc82a61407d608677f1e2a6b14fcda2788"
+    },
+    {
+      "path": "../conclavia-avatar-kit/src/features/characters/robot/proposals/studio-portrait.ts",
+      "sha256": "1a9980c0f0f127e70588fdb878e6473c3cf38bbb23c1a6d0b12ca7ee78f20f49"
+    },
+    {
+      "path": "../conclavia-avatar-kit/src/features/characters/robot/proposals/portrait-optics.ts",
+      "sha256": "51d26ae649fbd21fcb6029169a89e5d2eb8decbf3e23463c20c70e51d466ab10"
+    },
+    {
+      "path": "../conclavia-avatar-kit/src/features/characters/robot/proposals/portrait-hands.ts",
+      "sha256": "4fb54dd4265df669dbe5fb8c44aace047913d9a67d46e64db412558f5f68fa1c"
     }
   ],
   "avatarAppearanceReview": "2026-10-23 — continuous-light-materials-v1; user requested avatar graphic refinement",
-  "seatedEdition": "2026-11-22 — cdaily-studio-seated-v1"
+  "seatedEdition": "2026-11-22 — cdaily-studio-seated-v1",
+  "briefEdition": "cdaily-bookends-brief-v1 — Alex 2 audio and original clips",
+  "alexEdition": "2026-12-14 — cdaily-bookends-alex-v1 · Alex A",
+  "copperEdition": "2026-12-15 — cdaily-bookends-alex-rame-v1 · Alex Rame"
 }

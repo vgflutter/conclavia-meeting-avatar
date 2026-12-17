@@ -5,7 +5,7 @@ import { loadEnvConfig } from "@next/env";
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { connectToDatabase } from "../../src/lib/mongodb";
 import { TalkRunModel } from "../../src/models/PodcastRun";
-import { defaultPodcast } from "../../src/components/podcast/podcast-defaults";
+import { defaultPodcast, newPodcast } from "../../src/components/podcast/podcast-defaults";
 import type { TalkInput, TalkResponse } from "../../src/types/podcast";
 import type { TalkRunResponse } from "../../src/types/podcast-run";
 
@@ -39,6 +39,37 @@ async function create(request: APIRequestContext, changes: Partial<TalkInput> = 
   return talk;
 }
 
+test("preparing a different topic or mode never inherits an earlier dialogue", async ({ request }) => {
+  const initial = newPodcast();
+  const talk = await create(request, {
+    ...initial, title: marker + randomUUID(), settings: { ...initial.settings, research: { ...initial.settings.research!, enabled: false } },
+  });
+  const path = "/api/podcast/talks/" + talk.id;
+  const start = () => request.post(path + "/runs");
+  const first = (await (await start()).json()).run as TalkRunResponse;
+  expect(first.talkSnapshot?.participants.map(s => s.name)).toEqual(["Alex", "Lia"]);
+  expect(first.talkSnapshot?.settings.productionMode).toBe("editorial");
+  expect(first.talkSnapshot?.participants.every(s => !!s.voiceId)).toBe(true);
+  expect((await request.patch(path, { data: talk })).status()).toBe(200);
+  expect((await (await start()).json()).run.id).toBe(first.id);
+  const changed = { ...talk, topic: "Secondo tema", settings: { ...talk.settings, productionMode: "live" } };
+  expect((await request.patch(path, { data: changed })).status()).toBe(200);
+  const second = (await (await start()).json()).run as TalkRunResponse;
+  expect(second.id).not.toBe(first.id);
+  expect(second.talkSnapshot?.topic).toBe(changed.topic);
+  expect(second.talkSnapshot?.settings.productionMode).toBe("live");
+  const original = (await (await request.get("/api/podcast/runs/" + first.id)).json()).run;
+  expect(original.status).toBe("completed");
+  expect(original.talkSnapshot.topic).toBe(talk.topic);
+  await TalkRunModel.updateOne({ _id: second.id }, { $set: { status: "generating" } });
+  expect((await request.patch(path, { data: talk })).status()).toBe(200);
+  const conflict = await start();
+  expect(conflict.status()).toBe(409);
+  expect((await conflict.json()).code).toBe("active_session");
+  expect((await (await request.get(path + "/runs")).json()).run.id).toBe(second.id);
+  await TalkRunModel.updateOne({ _id: second.id }, { $set: { status: "idle" } });
+});
+
 test("podcast CRUD, immutable run snapshots, disabled voice and cross-origin isolation", async ({ request }) => {
   const config = await (await request.get("/api/podcast/config")).json();
   expect(config.ai.enabled).toBe(false);
@@ -69,11 +100,16 @@ for (const locale of ["it", "en"] as const) {
     const it = locale === "it";
     let paidEndpoints = 0;
     page.on("request", (request) => {
-      if (/\/api\/podcast\/runs\/[^/]+\/(?:next|speech)/u.test(request.url())) paidEndpoints++;
+      if (/\/api\/podcast\/runs\/[^/]+\/(?:next|speech)/u.test(request.url()) ||
+          (request.method() === "POST" && request.url().endsWith("/research"))) paidEndpoints++;
     });
     await page.goto("/podcast/new");
     await expect(page.getByRole("navigation", { name: it ? "Navigazione principale" : "Primary navigation" })
       .getByRole("link", { name: it ? "Podcast" : "Podcasts", exact: true })).toHaveAttribute("aria-current", "page");
+    await page.getByTestId("podcast-mode-live").click();
+    await expect(page.getByTestId("podcast-mode-live")).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("checkbox", { name: it ? "Prevedi un ospite umano · con due AI" : "Include a human guest · with two AIs" }).check();
+    await page.getByTestId("podcast-research-enabled").uncheck();
     const title = marker + randomUUID();
     await page.getByLabel(it ? "Titolo del podcast" : "Podcast title", { exact: true }).fill(title);
     await page.getByLabel(it ? "Argomento" : "Topic", { exact: true }).fill("Il ruolo umano nei processi automatizzati");
@@ -92,6 +128,9 @@ for (const locale of ["it", "en"] as const) {
     const talk: TalkResponse = (await response.json()).talk;
     owned.push(talk.id);
     expect(talk.participants).toHaveLength(3);
+    expect(talk.participants[2].kind).toBe("human");
+    expect(talk.settings.productionMode).toBe("live");
+    expect(talk.settings.research?.enabled).toBe(false);
     expect(talk.participants.filter((person) => person.kind === "ai")).toHaveLength(2);
     expect(talk.centralQuestion).toBe("Quale scelta deve rimanere umana?");
     expect(talk.participants[0].personalityPrompt).toContain("ascolta senza interrompere");
@@ -99,9 +138,13 @@ for (const locale of ["it", "en"] as const) {
     expect(talk.participants[0].perspectivePrompt).toBe("");
     expect(talk.participants[0].perspectiveMode).toBe("automatic");
     expect(talk.editorialInstructions).toContain("sintesi condivisa");
-    await expect(page).toHaveURL(new RegExp(`/podcast/${talk.id}/studio$`, "u"));
+    await expect(page).toHaveURL(new RegExp(`/podcast/${talk.id}/studio$`, "u"), { timeout: 30_000 });
     await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: it ? "Crea sessione" : "Create session", exact: true })).toBeEnabled();
+    await expect(page.getByTestId("podcast-new-run")).toHaveCount(0);
+    const history = await (await page.request.get(`/api/podcast/talks/${talk.id}/runs`)).json();
+    expect(history.runs).toHaveLength(1);
+    expect(history.run.talkSnapshot.settings.productionMode).toBe("live");
+    expect(history.run.messages).toEqual([]);
     await expect(page.getByRole("button", { name: it ? /Ascolta ultimo intervento AI/u : /Play latest AI turn/u })).toBeDisabled();
     expect(paidEndpoints).toBe(0);
     await page.goto(`/podcast/${talk.id}`);

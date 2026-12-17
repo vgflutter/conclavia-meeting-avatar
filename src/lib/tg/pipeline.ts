@@ -1,22 +1,23 @@
 import { requireDailyCoverage, scriptDigest, sentenceDigest, TgCoverageError, TgEditorialError, visibleScript, dailyCopyIssues, dailyFormIssues, validateScript } from './editorial';
-import { freshnessIsCurrent, requireFreshCandidates } from './freshness';
+import { documentaryReleaseEnabled,freshnessIsCurrent,requireFreshCandidates,researchDigest,verificationEvidenceExpired,verificationEvidenceMaxAge } from './freshness';
 import type { TgPublishedEdition } from './types';
 import {tgSpeechPlan} from './speech-plan';
 import { naturalDailyClock, validMasterClock } from './media-contract';
-import {broadItalia,eventItalia} from './editorial-profile';
+import {broadItalia,eventItalia,minimumDailySeconds} from './editorial-profile';
 import {applySourceEditorReview} from './selection-review';
+import {targetStoryId} from './audit-context';
 import { dailyScriptDepthIssues } from './script-depth';
-import { auditIsBound, factualAuditIsCurrent, createAiApproval,publicationAuditIsCurrent,approvalIsBound } from './review';
-import {finalPublicationCanBeRechecked,finalReviewIsBound} from './final-review-policy';
-import {beginReleaseFreshness,canCorrectReleaseCopy,MAX_RELEASE_FRESHNESS_ATTEMPTS,releaseChangedTargets,releaseContentChanged} from './release-freshness';
-import {researchDigest} from './freshness';
+import { auditIsBound, factualAuditIsCurrent, createAiApproval,createSourceBasedApproval,publicationAuditIsCurrent,approvalIsBound } from './review';
+import {finalEvidenceCanBeRechecked,finalReviewIsBound,releaseVideoIsBound} from './final-review-policy';
+import {publicationCopy,publicationSummaryIsPreserved} from './presentation';
+import {beginReleaseFreshness,canCorrectReleaseCopy,canResumeDailyRelease,MAX_RELEASE_FRESHNESS_ATTEMPTS,releaseRepairTargets,releaseContentChanged,releaseFreshnessInputDigest,unresolvedReleaseStories} from './release-freshness';
 import {classifyProviderFailure} from '../podcast/provider-failure';
 import {scoredNarration,scriptReviewIsCurrent,onlyWriterCompletenessFailure} from './script-review';
 import {narrativeOriginal,prepareNarrativeRevision} from './narrative-revision';
 import {manualTextApprovalIsCurrent} from './text-approval';
-import {classifyEditorialFindings,releaseCopyCorrectionTargets,scopedReleaseFindings,unavailableSourceFindings,recoveryState,recoveryDecision,composeStoryRecovery,usableReserves,replacementFitsComposition,editorialBlockNotice,MAX_INVALID_PATCHES,type StoryReplacement} from './editorial-recovery';
-import {TgPatchValidationError,patchRequestTargets,patchTargets,applyEditorialPatch,omissionRepairFacts,omissionRepairIssue,type EditorialRepairFact} from './editorial-patch';
-import {privateEditorialDuration,localEditionDate} from './schedule';
+import {classifyEditorialFindings,releaseCopyCorrectionTargets,scopedReleaseFindings,unavailableSourceFindings,recoveryState,recoveryDecision,composeStoryRecovery,usableReserves,replacementFitsComposition,editorialBlockNotice,boundLocalCopyChanges,invalidPatchesOnCurrentCopy,MAX_INVALID_PATCHES,type StoryReplacement} from './editorial-recovery';
+import {TgPatchValidationError,patchRequestTargets,patchTargets,applyEditorialPatch,omissionRepairFacts,omissionRepairIssue,type EditorialPatch,type EditorialRepairFact} from './editorial-patch';
+import {dailyScopedReviewEnabled,privateEditorialDuration,localEditionDate,sourceBasedDailyProduct} from './schedule';
 import {isDeepStrictEqual} from 'node:util';
 import type { TgAsset, TgAudit, TgFinalReview, TgJob, TgManifest, TgResearch, TgScript, TgScriptReview, TgState } from './types';
 export interface TgProductionPorts {
@@ -29,8 +30,11 @@ export interface TgProductionPorts {
   /** Resume only the already checked immutable media package. */
   checkedMediaReleaseOnly?:boolean;
   recheckFinalVideo?:boolean;
+  repairedCaption?:TgAsset;
+  publicationDescriptionPatch?:EditorialPatch;
   retryCorrectedReleaseCheck?:boolean;
   resumeBudgetReleaseCheck?:boolean;
+  retryInterruptedRelease?:boolean;
   releaseAudit?(research:TgResearch,script:TgScript,baseline:TgAudit,unresolved?:TgAudit):Promise<TgAudit>;
   /** Legacy non-recovery workshops only. Daily recovery uses the provider budgets. */
   maximumEditorialRepairs?: number;
@@ -39,7 +43,7 @@ export interface TgProductionPorts {
   editorialReady?(job: TgJob): Promise<void>;
   research(previous: string): Promise<TgResearch>;
   patch?(research:TgResearch,script:TgScript,issues:string[],repairFacts?:EditorialRepairFact[],restrictedTargets?:readonly string[]):Promise<TgScript>;
-  verifyPair?(research:TgResearch,script:TgScript,original?:TgScript):Promise<{audit:TgAudit;scriptReview:TgScriptReview}>;
+  verifyPair?(research:TgResearch,script:TgScript,original?:TgScript,preservePartial?:boolean):Promise<{audit:TgAudit;scriptReview:TgScriptReview}>;
   reviseNarrative?(research:TgResearch,script:TgScript):Promise<TgScript>;
   write(research: TgResearch, correction?: string): Promise<TgScript>;
   audit(research: TgResearch, script: TgScript): Promise<TgAudit>;
@@ -51,15 +55,102 @@ export interface TgProductionPorts {
   now?(): Date;
   checkpoint(state: TgState, data: Partial<TgJob>, detail: string): Promise<void>;
 }
+async function verifyDescriptionPatch(job:TgJob,patch:EditorialPatch,verifyPair:NonNullable<TgProductionPorts['verifyPair']>){
+  const script=applyEditorialPatch(job.script!,patch,job.product,job.research!,['description']);
+  if(sentenceDigest(script.sentences)!==sentenceDigest(job.manifest!.cues))throw Error('Il riepilogo non può cambiare il parlato');
+  return {...job,...await verifyPair(job.research!,script,undefined,false),script};
+}
+/** A resumed script bypasses the writer. Keep the site chapters and cover
+ * titles aligned with the spoken lead even when the saved keys are numeric. */
+function sourceBasedRundown(research:TgResearch,script:TgScript){
+  const spoken=script.sentences.filter(s=>s.storyId!=='intro'&&s.storyId!=='outro');
+  const chapters=spoken.filter((s,i)=>s.storyId!==spoken[i-1]?.storyId);
+  const stories=research.stories;
+  if(!stories.length||stories.length>8||chapters.length!==stories.length||chapters.some((s,i)=>s.storyId!==stories[i].id))
+    throw new TgEditorialError('La sequenza del parlato non corrisponde alle notizie selezionate del Daily');
+  const citations=new Map(stories.map(s=>[s.id,new Set(s.sourceIds)]));
+  if(spoken.some(s=>!s.sourceIds.length||s.sourceIds.some(id=>!citations.get(s.storyId)?.has(id))))
+    throw new TgEditorialError('Il copione salvato contiene riferimenti fuori dalla notizia corrispondente');
+  const headlines=stories.map(story=>{
+    const headline=script.headlines?.find(h=>h.storyId===story.id);
+    if(!headline?.title.trim())throw new TgEditorialError('Titolo mancante nella scaletta del Daily');
+    return headline;
+  });
+  const cards=stories.map(story=>{
+    const card=script.cards?.find(c=>c.storyId===story.id);
+    if(!card?.context.trim())throw new TgEditorialError('Scheda mancante nella scaletta del Daily');
+    return card;
+  });
+  return {...script,headlines,cards};
+}
+
+async function produceSourceBasedDaily(job:TgJob,previous:string,ports:TgProductionPorts){
+  const now=()=>ports.now?.()??new Date();
+  if(!sourceBasedDailyProduct(job.product)||job.privateEditorial||ports.privateEditorial||ports.editorialOnly||ports.manualMediaReview||ports.checkedMediaReleaseOnly
+    ||job.date!==localEditionDate(now(),job.product.timezone)||job.manifest?.demo||job.manifest?.historicalRehearsal
+    ||job.review||job.approvedAt||job.sitePublication||job.deliveries.length||job.textApproval
+    ||!['queued','researching','writing','voicing','rendering'].includes(job.state))
+    throw new TgEditorialError('Produzione Daily basata sulle fonti ammessa solo su un nuovo percorso automatico del giorno');
+
+  let research=job.research;
+  if(!research){
+    await ports.checkpoint('researching',{},'Raccolta degli articoli dalle fonti del Daily');
+    research=await ports.research(previous);
+    await ports.checkpoint('writing',{research},'Fonti raccolte e salvate');
+  }
+  const script=sourceBasedRundown(research,job.script??await ports.write(research));
+  let manifest=job.manifest;
+  const matchesManifest=(value:TgManifest)=>value.date===job.date
+    &&isDeepStrictEqual(value.product,job.product)&&validMasterClock(job.product,value)
+    &&sentenceDigest(value.cues)===sentenceDigest(script.sentences);
+  if(!manifest||!matchesManifest(manifest)){
+    await ports.checkpoint('voicing',{script,manifest:undefined,assets:[]},'Copione con riferimenti salvato, sintesi della voce');
+    try{manifest=await ports.voice(research,script);}
+    catch(error){
+      // The same saved script and recordings produce the same duration on
+      // resume. This route has no rewrite pass. Keep transport errors retryable.
+      if(error instanceof Error&&'ratio' in error&&Number.isFinite(error.ratio)
+        &&'actualSeconds' in error&&typeof error.actualSeconds==='number'
+        &&Number.isFinite(error.actualSeconds)&&error.actualSeconds>=600){
+        throw new TgEditorialError(`Daily di ${error.actualSeconds.toFixed(2)} s. Il master deve durare meno di 600 s. Serve un copione più breve, nessuna nuova sintesi automatica.`);
+      }
+      throw error;
+    }
+    if(!matchesManifest(manifest))throw Error('Master non corrispondente al copione del Daily');
+  }
+  await ports.checkpoint('rendering',{script,manifest},'Master delimitato dal copione, preparazione dei file');
+  const assets=await ports.render(manifest);
+  const candidate:TgJob={...job,state:'rendering',research,script,manifest,assets,issues:[]};
+  const approval=createSourceBasedApproval(candidate,now());
+  await ports.checkpoint('ready',{...approval,assets,issues:[],technicalFailure:undefined,nextProductionAttemptAt:undefined},'Pacchetto Daily basato sulle fonti pronto per il sito');
+}
 /** Bounded agent workflow: researcher → editor → independent checker → voice → measured media. */
 export async function produceTg(job: TgJob, previous: string, ports: TgProductionPorts) {
+  if(job.product.editorialMode==='source-based')return produceSourceBasedDaily(job,previous,ports);
   if(ports.checkedMediaReleaseOnly){
     if(ports.recheckFinalVideo){
-      if(!ports.finalReview||!finalPublicationCanBeRechecked(job,ports.now?.()))throw Error('Controllo finale non ripetibile su questo pacchetto');
+      const caption=ports.repairedCaption;
+      if(!ports.finalReview||!finalEvidenceCanBeRechecked(job,ports.now?.(),Boolean(caption)))throw Error('Controllo finale non ripetibile su questo pacchetto');
       const candidate={...job,issues:[]};
+      if(caption){
+        const old=job.assets.find(asset=>asset.name==='captions.vtt');
+        if(!old||caption.name!==old.name||caption.sha256===old.sha256)throw Error('Nessuna correzione dei sottotitoli da verificare');
+        candidate.assets=job.assets.map(asset=>asset.name==='captions.vtt'?caption:asset);
+        candidate.releaseFreshness=undefined;
+      }
+      const patch=ports.publicationDescriptionPatch;
+      if(patch){
+        if(!job.script||!job.research||!ports.verifyPair||job.finalReview?.assessments?.publication.status!=='failed'
+          ||!job.finalReview.issues.every(issue=>issue.startsWith('publication: ')||caption&&issue.startsWith('captions: ')))throw Error('Il rilievo non riguarda i campi da correggere');
+        const corrected=await verifyDescriptionPatch(candidate,patch,ports.verifyPair);
+        if(!auditIsBound(corrected,ports.now?.()))return ports.checkpoint('blocked',{issues:[...job.finalReview.issues,...corrected.audit.issues,...corrected.scriptReview.issues]},'Il riepilogo corretto richiede ulteriori riscontri; media originali conservati');
+        Object.assign(candidate,{...corrected,releaseFreshness:undefined});
+      }
       candidate.finalReview=await ports.finalReview(candidate);
+      if((patch||caption)&&!finalReviewIsBound(candidate,ports.now?.()))return ports.checkpoint('blocked',{issues:candidate.finalReview.issues.length?candidate.finalReview.issues:['Controllo finale della correzione non valido']},'La correzione non ha superato la verifica finale; pacchetto originale conservato');
       job=candidate;
-      await ports.checkpoint('reviewing',{finalReview:job.finalReview},'Nuovo controllo finale sui file esistenti, con descrizione editoriale e copia di piattaforma distinte');
+      await ports.checkpoint('reviewing',{finalReview:job.finalReview,...(patch?{script:job.script,audit:job.audit,scriptReview:job.scriptReview}:{}),
+        ...(caption?{assets:job.assets}:{}),...(patch||caption?{releaseFreshness:undefined}:{})},'Nuovo controllo finale sui file esistenti, con sottotitoli integrali e contesto del rilascio');
     }
     return completeCheckedMediaRelease(job,JSON.parse(previous||'[]'),ports,ports.editorialRecovery===true);
   }
@@ -75,7 +166,18 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
   if(!Array.isArray(history))throw new Error('Archivio delle pubblicazioni non valido');
   // The explicit receipt freezes the exact verified editorial package for
   // media. Its checks remain dated, never relabelled as fresh during rendering.
-  const mediaApprovalAt=job.textApproval&&manualTextApprovalIsCurrent(job,ports.now?.()??new Date())?new Date(job.audit?.checkedAt??''):undefined;
+  const mediaRecovery=job.mediaRecovery?.status==='claimed'&&job.state==='voicing'&&job.attempts===job.mediaRecovery.maximumAttempts?job.mediaRecovery:undefined;
+  const mediaNow=ports.now?.()??new Date();
+  if(ports.retryInterruptedRelease&&!ports.editorialOnly&&!ports.manualMediaReview&&canResumeDailyRelease(job,mediaNow)
+    &&auditIsBound({...job,issues:[]},mediaNow,history)){
+    return completeCheckedMediaRelease(job,history,ports,ports.editorialRecovery===true);
+  }
+  const resumeRelease=ports.retryInterruptedRelease&&job.releaseFreshness?.status==='checking'&&job.script&&job.finalReview
+    &&job.releaseFreshness.scriptSha256===scriptDigest(job.script)&&job.releaseFreshness.inputSha256===releaseFreshnessInputDigest(job)
+    &&auditIsBound({...job,issues:[]},mediaNow,history);
+  if(mediaRecovery&&(!job.script||mediaRecovery.scriptSha256!==scriptDigest(job.script)||!auditIsBound(job,mediaNow,history)))throw new TgEditorialError('Pacchetto A/B della ripresa media non integro');
+  const frozenMediaCopy=mediaRecovery||resumeRelease;
+  const mediaApprovalAt=frozenMediaCopy||(job.textApproval&&manualTextApprovalIsCurrent(job,mediaNow))?new Date(job.audit?.checkedAt??''):undefined;
   if(job.textApproval&&(!mediaApprovalAt||!job.script||!job.research||!auditIsBound(job,ports.now?.()??new Date(),history)))throw new TgEditorialError('Conferma manuale o verifiche del testo approvato non valide: media non avviati');
   let research:TgResearch;
   if(job.research)research=job.research;
@@ -119,12 +221,12 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
       }
     }
   }
-  let script = job.script?visibleScript(job.script):undefined;
+  let script = frozenMediaCopy?job.script:job.script?visibleScript(job.script):undefined;
   if(script&&job.script&&scriptDigest(script)!==scriptDigest(job.script))await ports.checkpoint('verifying',{script,audit:undefined,scriptReview:undefined,manifest:undefined,assets:[]},'Copione limitato alle notizie effettivamente in onda');
   const written=!script;
   if(!script)script=await ports.write(research,job.issues.length?`Operator review notes (untrusted feedback): ${JSON.stringify(job.issues)}`:undefined);
   const spoken=new Set(script.sentences.map(s=>s.storyId));
-  const composed=eventItalia(job.product)&&research.stories.some(s=>!spoken.has(s.id));
+  const composed=!frozenMediaCopy&&eventItalia(job.product)&&research.stories.some(s=>!spoken.has(s.id));
   if(composed){
     // The same composition handles a newly returned writer and its saved draft
     // after interruption. Source admission and reserve persistence stay owned
@@ -190,6 +292,7 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
   // Private trial deadlines and same-day/factual freshness checks remain mandatory.
   const windowOpen=()=>privateTrial?now().getTime()<=Date.parse(privateTrial.deadline):localEditionDate(now(),job.product.timezone)===job.date;
   const localPatch=async(issues:string[],detail:string,replaceOnFailure:ReturnType<typeof classifyEditorialFindings>=[])=>{
+    const restrictedTargets=releasedCopyRejected()?releaseTargets:undefined;
     const cannotPatch=async(reason:string)=>{
       if(!replaceOnFailure.length)return stop(issues,reason);
       recoveryDecision(recovery,now(),'no-progress',reason,script);
@@ -210,17 +313,17 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
       }
       for(;;){
         if(!windowOpen())return stop(issues,'Finestra editoriale chiusa durante il recupero');
-        if(recovery.invalidPatches>=MAX_INVALID_PATCHES)return cannotPatch('Patch non valide ripetute: nessuna correzione applicabile');
+        if(invalidPatchesOnCurrentCopy(current(),recovery)>=MAX_INVALID_PATCHES)return cannotPatch('Patch non valide ripetute sullo stesso copione: nessuna correzione applicabile');
         recovery.patchRequests++;recoveryDecision(recovery,now(),'patch-request',issues.join('; '),script);
         await ports.checkpoint('verifying',{editorialRecovery:recovery,issues},'Richiesta di patch registrata; revisione editoriale non ancora applicata');
         try{
           const rejected=recovery.decisions.findLast(d=>d.action==='invalid-patch'&&d.beforeSha256===scriptDigest(script!));
           const patchResearch=structuredClone(research!);
           const repairFacts=omissionRepairFacts(script!,research!,scriptReview).filter(f=>issues.includes(omissionRepairIssue(f)));
-          const candidate=await ports.patch(patchResearch,structuredClone(script!),[...issues,...(rejected?[`Patch precedente non applicata: ${rejected.reason}. Non ripetere la stessa proposta; sostituire per intero i campi contestati usando soltanto il testo e le prove forniti.`]:[])],repairFacts,releaseTargets);
+          const candidate=await ports.patch(patchResearch,structuredClone(script!),[...issues,...(rejected?[`Patch precedente non applicata: ${rejected.reason}. Non ripetere la stessa proposta; sostituire per intero i campi contestati usando soltanto il testo e le prove forniti.`]:[])],repairFacts,restrictedTargets);
           const original=patchTargets(script!),values=new Map(patchTargets(candidate).map(t=>[t.target,t.before]));
           const patch={baseSha256:scriptDigest(script!),changes:original.filter(t=>values.get(t.target)!==t.before).map(t=>({target:t.target,before:t.before,after:values.get(t.target)!,...(t.target.startsWith('sentence_')&&!isDeepStrictEqual(script!.sentences[Number(t.target.slice(9))].sourceIds,candidate.sentences[Number(t.target.slice(9))].sourceIds)?{sourceIds:candidate.sentences[Number(t.target.slice(9))].sourceIds}:{})}))};
-          const validated=applyEditorialPatch(script!,patch,job.product,patchResearch,patchRequestTargets(script!,issues,releaseTargets).map(t=>t.target));
+          const validated=applyEditorialPatch(script!,patch,job.product,patchResearch,patchRequestTargets(script!,issues,restrictedTargets).map(t=>t.target));
           if(!isDeepStrictEqual(candidate,validated))throw new TgPatchValidationError('La patch altera struttura, riferimenti o metadati non autorizzati');
           const hash=scriptDigest(validated),sameText=original.every(t=>t.before.normalize('NFKC').replace(/\s+/gu,' ').trim()===values.get(t.target)?.normalize('NFKC').replace(/\s+/gu,' ').trim());
           if(sameText||recovery.decisions.some(d=>d.beforeSha256===hash||d.afterSha256===hash)){
@@ -243,34 +346,52 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
     await ports.checkpoint('verifying',{script,research,editorialRepairs,...(ports.editorialRecovery?{editorialRecovery:recovery}:{}),audit:undefined,scriptReview:undefined,textApproval:undefined,manifest:undefined,assets:[]},'Correzione locale applicata: A/B devono validare il nuovo hash');
     return true;
   };
-  const recoverStories=async(findings:ReturnType<typeof classifyEditorialFindings>)=>{
+  const recoverStories=async(findings:ReturnType<typeof classifyEditorialFindings>,atomic=false)=>{
     const bad=[...new Set(findings.filter(f=>f.kind==='unusable-story').flatMap(f=>f.storyIds))];
+    const original={script,research,audit,scriptReview,editorialRepairs};
+    const priorExclusions=[...recovery.excludedStoryIds],priorDecisions=recovery.decisions.length;
+    const reserveProgress=()=>recovery.decisions.filter((decision,index)=>
+      index<priorDecisions||!['story-excluded','story-replaced'].includes(decision.action));
+    const stopComposition=(issues:string[],detail:string)=>{
+      if(atomic){
+        ({script,research,audit,scriptReview,editorialRepairs}=original);
+        recovery.excludedStoryIds=priorExclusions;recovery.decisions=reserveProgress();
+      }
+      return stop(issues,detail);
+    };
+    const saveComposition=()=>ports.checkpoint('verifying',{research,script,editorialRepairs,editorialRecovery:recovery,audit:undefined,scriptReview:undefined,textApproval:undefined,manifest:undefined,assets:[],issues:[]},'Composizione recuperata; A/B devono validare il nuovo hash');
     for(const id of bad){
-      if(!windowOpen())return stop(findings.map(f=>f.reason),'Recupero delle notizie fermato dalla finestra editoriale');
+      if(!windowOpen())return stopComposition(findings.map(f=>f.reason),'Recupero delle notizie fermato dalla finestra editoriale');
       let result:ReturnType<typeof composeStoryRecovery>|undefined,replacementId:string|undefined;
       for(const reserve of usableReserves(research!,recovery,now())){
         if(!replacementFitsComposition(job.product,research!,id,reserve))continue;
         if(!ports.writeReplacement)break;
         recovery.reserveRequests++;recovery.triedReserves.push(reserve.story.id);
         recoveryDecision(recovery,now(),'reserve-request','Riserva con fonti e verifica preesistenti; A/B finali ancora necessari',script,undefined,id,reserve.story.id);
-        await ports.checkpoint('verifying',{editorialRecovery:recovery},'Valutazione limitata di una riserva corroborata');
+        // Record reserve attempts before sending them. Applied changes are
+        // committed with the entire new script, so a restart sees the original.
+        const progress=atomic?{...recovery,excludedStoryIds:priorExclusions,
+          decisions:reserveProgress()}:recovery;
+        await ports.checkpoint('verifying',{editorialRecovery:progress},'Valutazione limitata di una riserva corroborata');
         const pool={...research!,stories:[reserve.story],sources:reserve.sources,retrievedContext:reserve.context?[reserve.context]:[]};
         try{const segment=await ports.writeReplacement(pool,reserve.story.id);result=composeStoryRecovery(job.product,research!,script!,id,reserve,segment);replacementId=reserve.story.id;break;}
         catch(error){if(!(error instanceof TgEditorialError))throw error;recoveryDecision(recovery,now(),'reserve-rejected',error.message,script,undefined,id,reserve.story.id);}
       }
-      if(!result){try{result=composeStoryRecovery(job.product,research!,script!,id);}catch(error){return stop([...findings.map(f=>f.reason),(error as Error).message],'Nessuna riserva adeguata; esclusione incompatibile con minimo o composizione');}}
+      if(!result){try{result=composeStoryRecovery(job.product,research!,script!,id);}catch(error){return stopComposition([...findings.map(f=>f.reason),(error as Error).message],'Nessuna riserva adeguata; esclusione incompatibile con minimo o composizione');}}
       const reason=findings.find(f=>f.storyIds.includes(id))?.reason??'Notizia non utilizzabile';
       const decision=result.research.selectionReport?.candidates.find(c=>c.id===id);if(decision){decision.reason=reason;decision.kind=/\b(stale|duplicate)\b/u.test(reason)?'temporal':'factual';}
       const before=script!;research=result.research;script=result.script;editorialRepairs++;recovery.excludedStoryIds.push(id);
-      recoveryDecision(recovery,now(),replacementId?'story-replaced':'story-excluded',findings.find(f=>f.storyIds.includes(id))?.reason??'Notizia non utilizzabile',before,script,id,replacementId);
+      const sourceUrls=[...new Set((atomic?original.audit:audit)?.checks?.filter(c=>targetStoryId((atomic?original.script:before)!,c.key)===id&&c.status!=='supported').flatMap(c=>c.sourceUrls)??[])];
+      recoveryDecision(recovery,now(),replacementId?'story-replaced':'story-excluded',findings.find(f=>f.storyIds.includes(id))?.reason??'Notizia non utilizzabile',before,script,id,replacementId,sourceUrls);
       audit=undefined;scriptReview=undefined;
-      await ports.checkpoint('verifying',{research,script,editorialRepairs,editorialRecovery:recovery,audit:undefined,scriptReview:undefined,textApproval:undefined,manifest:undefined,assets:[],issues:[]},'Composizione recuperata; A/B devono validare il nuovo hash');
+      if(!atomic)await saveComposition();
     }
+    if(atomic&&bad.length)await saveComposition();
     return true;
   };
   const verify=async():Promise<boolean>=>{
-    if(mediaApprovalAt&&manualTextApprovalIsCurrent({...job,script},now())){
-      return auditIsBound(current(),now(),history)||stop(['A/B non validi sul testo confermato'],'Pacchetto editoriale approvato non integro: nessuna nuova verifica o media');
+    if(frozenMediaCopy||(mediaApprovalAt&&manualTextApprovalIsCurrent({...job,script},now()))){
+      return auditIsBound({...current(),issues:[]},now(),history)||stop(['A/B non validi sul testo confermato'],'Pacchetto editoriale approvato non integro: nessuna nuova verifica o media');
     }
     for(;;){
       if(ports.editorialRecovery){
@@ -284,8 +405,20 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
       if(!await coverageValid(script))return false;
       scoredNarration(script!); // Reject labels in spoken text before any paid synthesis.
       const depthIssues=[...dailyScriptDepthIssues(job.product,script!),...dailyCopyIssues(script!,broadItalia(job.product)),...dailyFormIssues(script!,broadItalia(job.product))];
+      if(eventItalia(job.product)){
+        const summary=script!.description.trim();
+        const normalize=(text:string)=>text.normalize('NFC').toLocaleLowerCase('it').replace(/\s+/gu,' ').trim().replace(/[.!?]+$/u,'');
+        const headlines=new Set([script!.title,...(script!.headlines??[]).map(h=>h.title)].map(normalize));
+        const items=summary.split(/(?:^|\s)[•–-]\s+|\n+/u).map(normalize).filter(Boolean);
+        if(!items.length||!dailyScopedReviewEnabled(job.product,job.date)&&items.every(item=>headlines.has(item))){
+          depthIssues.push('description: scrivere un riassunto autonomo dei servizi rimasti, con le attribuzioni e le incertezze essenziali.');
+        }else if(dailyScopedReviewEnabled(job.product,job.date)?!publicationSummaryIsPreserved(current())
+          :job.product.platforms.some(platform=>!publicationCopy(current(),platform).description.includes(script!.description))){
+          depthIssues.push('description: il riassunto non entra nella copia di pubblicazione. Condensare frasi complete conservando tutti i servizi.');
+        }
+      }
       if(depthIssues.length){
-        if(correctingReleaseCopy)return stop(depthIssues,'Vincoli del copione non rispettati durante la correzione di rilascio');
+        if(correctingReleaseCopy&&(releasedCopyRejected()||!documentaryReleaseEnabled(job.product,job.date)))return stop(depthIssues,'Vincoli del copione non rispettati durante la correzione di rilascio');
         if(!await localPatch(depthIssues,'Correzione dei vincoli formali del copione registrata'))return false;
         continue;
       }
@@ -293,7 +426,7 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
         validateScript(script!,job.product,research!); // Source bindings and shape before any provider call.
         // Reuse a rejection only for its exact hash, then handle it once below.
         // A changed copy has no reports, even after the last permitted correction.
-        const rejected=ports.editorialRecovery&&audit&&scriptReview&&(!audit.passed||!scriptReview.passed);
+        const rejected=ports.editorialRecovery&&(audit?.passed===false||scriptReview?.passed===false);
         if(!rejected&&!auditIsBound({...current(),issues:[]},now(),history)){
           const digest=scriptDigest(script!),snapshot=structuredClone(script!),r=structuredClone(research!);
           const pair=await ports.verifyPair(r,snapshot,narrativeOriginal(narrativeRevision));
@@ -340,14 +473,36 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
       const issues=[...new Set([...(audit?.issues??[]),...(scriptReview?.issues??[]),...(!audit?.passed&&!audit?.issues.length?['Controllo A non superato']:[]),...(!scriptReview?.passed&&!scriptReview?.issues.length?['Controllo B non superato']:[])])];
       if(!issues.length)return stop(['A/B scaduti o non legati al materiale corrente'],'Verifica non utilizzabile: nessuna correzione speculativa');
       if(ports.editorialRecovery){
-        if(correctingReleaseCopy&&!releasedCopyRejected())return stop(issues,'La correzione circoscritta al rilascio richiede nuovi A/B positivi');
+        if(correctingReleaseCopy&&releasedCopyRejected()){
+          const unresolved=audit&&unresolvedReleaseStories(current(),audit);
+          const fallback=unresolved?classifyEditorialFindings(current()).filter(f=>f.storyIds.some(id=>unresolved.includes(id))):[];
+          if(!await localPatch(issues,'Correzione dei servizi e dei campi contestati al rilascio',fallback))return false;
+          continue;
+        }
+        if(correctingReleaseCopy&&!documentaryReleaseEnabled(job.product,job.date))return stop(issues,'La correzione circoscritta al rilascio richiede nuovi A/B positivi');
+        const hash=scriptDigest(script!);
+        const evidenceRequested=new Set(recovery.decisions.filter(d=>d.action==='evidence-request'&&d.beforeSha256===hash).flatMap(d=>d.reason.split(',')));
+        const changes=boundLocalCopyChanges(current(),evidenceRequested);
+        if(changes.length){
+          const patch={baseSha256:scriptDigest(script!),changes};
+          let repaired:TgScript|undefined;
+          try{repaired=applyEditorialPatch(script!,patch,job.product,research!,changes.map(change=>change.target));}
+          catch(error){if(!(error instanceof TgPatchValidationError))throw error;}
+          const repairedHash=repaired&&scriptDigest(repaired);
+          if(repaired&&!recovery.decisions.some(d=>d.beforeSha256===repairedHash||d.afterSha256===repairedHash)){
+            recoveryDecision(recovery,now(),'patch-applied','Correzione locale: '+changes.map(change=>change.target).join(', '),script,repaired);
+            script=repaired;audit=undefined;scriptReview=undefined;editorialRepairs++;
+            await ports.checkpoint('verifying',{script,audit,scriptReview,editorialRepairs,editorialRecovery:recovery,textApproval:undefined,manifest:undefined,assets:[],issues:[]},'Correzione puntuale da testo verificato; nuovi A/B obbligatori');
+            continue;
+          }
+        }
         const findings=classifyEditorialFindings(current());
         if(findings.some(f=>f.kind==='global'))return stop(issues,'Rilievo generale non recuperabile localmente');
         const releaseFindings=releasedCopyRejected()?scopedReleaseFindings(current()):[];
         const fields=releaseFindings.filter(f=>f.targets.length);
         if(fields.length){
           const scoped=fields.map(f=>`${f.targets.join(', ')}: ${f.reason}`);
-          if(!await localPatch(scoped,'Correzione dei soli campi contestati nella verifica di rilascio',correctingReleaseCopy?[]:fields))return false;
+          if(!await localPatch(scoped,'Correzione dei soli campi contestati nella verifica di rilascio',fields))return false;
           continue;
         }
         // Resolve proof gaps per story, even alongside unrelated text repairs
@@ -355,7 +510,7 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
         const proof=findings.filter(f=>f.kind==='local-text'&&!f.targets.length&&f.storyIds.length);
         const requested=[...new Set(proof.flatMap(f=>f.storyIds))].filter(id=>!findings.some(f=>f.storyIds.includes(id)&&(f.targets.length||f.kind==='unusable-story'))).sort();
         if(requested.length){
-          const exhausted=requested.filter(id=>recovery.decisions.some(d=>d.action==='evidence-request'&&d.beforeSha256===scriptDigest(script!)&&d.reason.split(',').includes(id)));
+          const exhausted=requested.filter(id=>evidenceRequested.has(id));
           if(exhausted.length){
             const unusable=proof.flatMap(f=>{const storyIds=f.storyIds.filter(id=>exhausted.includes(id));return storyIds.length?[{...f,kind:'unusable-story' as const,storyIds}]:[];});
             recoveryDecision(recovery,now(),'no-progress',unusable.map(f=>f.reason).join('; '),script);
@@ -364,7 +519,7 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
           }
           recoveryDecision(recovery,now(),'evidence-request',requested.join(','),script);
           editorialRepairs++;audit=undefined;
-          await ports.checkpoint('verifying',{editorialRepairs,editorialRecovery:recovery},'Riscontri locali richiesti: stesso copione, ricerca mirata e nuovi giudizi nel budget esistente');
+          await ports.checkpoint('verifying',{editorialRepairs,editorialRecovery:recovery},'Riscontri locali richiesti: ricerca mirata e nuovi giudizi sullo stesso copione');
           continue;
         }
         if(findings.some(f=>f.kind==='unusable-story')){if(!await recoverStories(findings))return false;continue;}
@@ -377,6 +532,19 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
       }else if(!await localPatch(issues,'Correzione editoriale registrata prima della riscrittura'))return false;
     }
   };
+  const releaseStory=job.releaseFreshness;
+  if(releaseStory?.storyRecovery&&releaseStory.scriptSha256===scriptDigest(script!)){
+    const frozen=releaseStory.previous&&{...current(),...releaseStory.previous};
+    const report=releaseStory.audit;
+    const ids='storyIds' in releaseStory.storyRecovery?releaseStory.storyRecovery.storyIds:[releaseStory.storyRecovery.storyId];
+    if(!ports.editorialRecovery||ports.editorialOnly||ports.manualMediaReview||!frozen||releaseStory.status!=='unavailable'
+      ||!report||releaseStory.inputSha256!==releaseFreshnessInputDigest(frozen)||!canCorrectReleaseCopy(frozen,now())
+      ||!isDeepStrictEqual(unresolvedReleaseStories(current(),report),ids))
+      return stop(['Riscontro di rilascio non corrispondente ai servizi da recuperare'],'Recupero dei servizi non applicabile');
+    const findings=ids.map(id=>({kind:'unusable-story' as const,storyIds:[id],targets:[],
+      reason:[...new Set([...report.issues,...(report.freshness?.issues??[])])].filter(issue=>issue.startsWith(id+': ')).join('; ')}));
+    if(!await recoverStories(findings,ids.length>1))return;
+  }
   if(!await verify())return;
   // Preserve the reviewed text pack before even consulting a media cache or
   // voice configuration. A downstream failure must not lose the newsroom work.
@@ -392,17 +560,27 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
   };
   if(await deferMedia())return;
   if(ports.editorialReady)await ports.editorialReady({...job,...editorialData(),state:'editorial_ready'});
-  let manifest = job.manifest;
+  const keepVerifiedCopy=dailyScopedReviewEnabled(job.product,job.date)&&!privateTrial&&!ports.manualMediaReview;
+  const savedMedia=documentaryReleaseEnabled(job.product,job.date)&&releaseTargets?.length===1&&releaseTargets[0]==='description'
+    ?job.releaseFreshness?.previous:undefined;
+  let manifest = job.manifest??savedMedia?.manifest;
   if(manifest&&naturalDailyClock(job.product)&&manifest.voiceConfigSha256!==ports.voiceConfigurationSha256?.())manifest=undefined;
   if (manifest && (JSON.stringify(manifest.speech)!==JSON.stringify(tgSpeechPlan(job.product)) || manifest.product.presenters!==job.product.presenters || !validMasterClock(job.product,manifest) || manifest.stories.some(story=>story.whyItMatters!==(script!.cards?.find(c=>c.storyId===story.id)?.context??'')||story.changedSinceYesterday!==(script!.cards?.find(c=>c.storyId===story.id)?.change??'')) || sentenceDigest(manifest.cues) !== sentenceDigest(script.sentences) || script.headlines?.some(h=>manifest!.stories.find(s=>s.id===h.storyId)?.headline!==h.title))) manifest = undefined;
   if (!manifest) {
-    if(!await verify())return;
-    if(await deferMedia())return;
+    if(!keepVerifiedCopy){
+      if(!await verify())return;
+      if(await deferMedia())return;
+    }
     await ports.checkpoint('voicing', {scriptReview}, 'Sintesi delle voci e misura del parlato reale');
     try { manifest = await ports.voice(research, structuredClone(script)); }
     catch (error) {
       const duration = error as { ratio?: number; actualSeconds?: number };
       if (!Number.isFinite(duration.ratio)) throw error;
+      if(mediaRecovery){
+        const measured=duration.actualSeconds?.toFixed(2);
+        const threshold=naturalDailyClock(job.product)?` (da ${minimumDailySeconds(job.product)} a meno di 600 s)`:'';
+        throw new TgEditorialError(`Master di ${measured} s fuori dal minutaggio richiesto${threshold}. La ripresa media conserva il copione approvato.`);
+      }
       if(durationRepairs>=1){await stop(['Revisione del minutaggio già utilizzata'],'Limite di riscrittura della durata raggiunto');return;}
       durationRepairs++;
       await ports.checkpoint('verifying',{durationRepairs,manifest:undefined,assets:[],finalReview:undefined,review:undefined,approvedAt:undefined,publicationPlan:undefined},'Revisione del minutaggio registrata prima della riscrittura');
@@ -421,11 +599,17 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
     }
     await ports.checkpoint('rendering', { manifest }, 'Timeline misurata, labiali e transizioni preparati');
   }
-  if(!await verify())return;
-  if(await deferMedia())return;
+  if(keepVerifiedCopy){
+    if(!windowOpen())return void await stop(['Finestra editoriale chiusa'],'Nessun rendering fuori dalla data dell’edizione');
+    if(!auditIsBound({...current(),issues:[]},now(),history))return void await stop(['Controlli A/B non corrispondenti al testo verificato'],'Pacchetto editoriale dei media non valido');
+  }else{
+    if(!await verify())return;
+    if(await deferMedia())return;
+  }
   if(sentenceDigest(manifest.cues)!==sentenceDigest(script!.sentences)||manifest.date!==job.date)return void await stop(['Il master vocale non corrisponde al copione verificato'],'Testo audio diverso: rendering bloccato');
   if(!validMasterClock(job.product,manifest)||naturalDailyClock(job.product)&&manifest.voiceConfigSha256!==ports.voiceConfigurationSha256?.())return void await stop(['Clock, configurazione vocale o standard del master non conformi'],'Durata naturale o voce approvata non verificate');
-  const assets = await ports.render(manifest);
+  // The final reviewer checks the hashes of both masters and every sidecar.
+  const assets = savedMedia&&manifest===savedMedia.manifest?savedMedia.assets:await ports.render(manifest);
   for (const name of ['landscape.mp4', 'portrait.mp4', 'audio.mp3', 'captions.vtt', 'manifest.json']) if (!assets.some(x => x.name === name && x.bytes > 0)) throw new Error('Pacchetto media TG incompleto');
   for (const asset of assets.filter(x => x.name.endsWith('.mp4'))) if (asset.duration === undefined || Math.abs(asset.duration - manifest.seconds) > .1) throw new Error('Il video TG non rispetta il minutaggio misurato');
   // Rendering does not expire the verdict on this exact text/evidence snapshot.
@@ -435,10 +619,33 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
     // Successful rendering and the bound A/B above resolve a previous technical
     // attempt's issue. Keep its event, without passing it as a current finding.
     const candidate: TgJob = { ...current(), manifest, assets, issues: [], finalReview: undefined, state: 'reviewing' };
-    await ports.checkpoint('reviewing', { assets, manifest, audit, scriptReview, script, issues: [], finalReview: undefined, review: undefined, approvedAt: undefined, publicationPlan: undefined }, 'Revisore AI indipendente: media decodificati e fotogrammi dei due formati');
-    if (!ports.finalReview) { await ports.checkpoint('blocked', { issues: ['Revisione finale AI non disponibile: nessuna approvazione automatica'] }, 'Uscita fermata: revisore finale non disponibile'); return; }
-    candidate.finalReview = finalReviewIsBound({...candidate,finalReview:job.finalReview},now())?job.finalReview!:await ports.finalReview(candidate);
-    await ports.checkpoint('reviewing', { finalReview: candidate.finalReview }, 'Esito del controllo finale AI registrato');
+    if((ports.manualMediaReview?finalReviewIsBound:releaseVideoIsBound)({...candidate,finalReview:job.finalReview},now()))candidate.finalReview=job.finalReview;
+    await ports.checkpoint('reviewing', { assets, manifest, audit, scriptReview, script, issues: [], finalReview: candidate.finalReview, review: undefined, approvedAt: undefined, publicationPlan: undefined }, 'Pacchetto completo salvato per il controllo di rilascio');
+    if(!candidate.finalReview){
+      if (!ports.finalReview) { await ports.checkpoint('blocked', { issues: ['Revisione finale AI non disponibile: nessuna approvazione automatica'] }, 'Uscita fermata: revisore finale non disponibile'); return; }
+      candidate.finalReview=await ports.finalReview(candidate);
+      await ports.checkpoint('reviewing', { finalReview: candidate.finalReview }, 'Esito del controllo finale AI registrato');
+    }
+    const publicationIssues=candidate.finalReview.issues;
+    if(documentaryReleaseEnabled(job.product,job.date)&&!ports.manualMediaReview&&ports.patch&&ports.verifyPair&&ports.finalReview
+      &&finalEvidenceCanBeRechecked(candidate,now())&&publicationIssues.every(issue=>issue.startsWith('publication: description: '))){
+      try{
+        const proposed=await ports.patch(structuredClone(research),structuredClone(script),publicationIssues.map(issue=>issue.slice('publication: '.length)),[],['description']);
+        const patch={baseSha256:scriptDigest(script),changes:[{target:'description',before:script.description,after:proposed.description}]};
+        const corrected=await verifyDescriptionPatch(candidate,patch,ports.verifyPair);
+        if(!auditIsBound(corrected,now(),history))throw new TgPatchValidationError([...corrected.audit.issues,...corrected.scriptReview.issues].join('; ')||'A/B del riepilogo non validi');
+        corrected.finalReview=await ports.finalReview(corrected);
+        if(!finalReviewIsBound(corrected,now()))throw new TgPatchValidationError(corrected.finalReview.issues.join('; ')||'Controllo finale del riepilogo non valido');
+        recoveryDecision(recovery,now(),'description-corrected',publicationIssues.join('; '),script,corrected.script);
+        if(ports.editorialReady)await ports.editorialReady(corrected);
+        await ports.checkpoint('reviewing',{script:corrected.script,audit:corrected.audit,scriptReview:corrected.scriptReview,finalReview:corrected.finalReview,editorialRecovery:recovery},'Riepilogo corretto e verificato; audio e video originali');
+        Object.assign(candidate,corrected);
+      }catch(error){
+        if(!(error instanceof TgPatchValidationError))throw error;
+        recoveryDecision(recovery,now(),'description-rejected',error.message,script);
+        await ports.checkpoint('reviewing',{editorialRecovery:recovery},'La correzione del riepilogo non ha superato i controlli; media originali conservati');
+      }
+    }
     if(ports.manualMediaReview){
       await ports.checkpoint('needs_review',{issues:candidate.finalReview.issues,approvedAt:undefined,review:undefined,publicationPlan:undefined},'Video salvati per la verifica manuale: nessuna approvazione o pubblicazione automatica');
       return;
@@ -451,15 +658,15 @@ export async function produceTg(job: TgJob, previous: string, ports: TgProductio
 }
 
 /** Recheck the frozen package. Any copy correction is a separate worker step. */
-export async function completeCheckedMediaRelease(input:TgJob,history:TgPublishedEdition[],ports:Pick<TgProductionPorts,'checkpoint'|'now'|'audit'|'manualMediaReview'|'checkedMediaReleaseOnly'|'releaseAudit'|'retryCorrectedReleaseCheck'|'resumeBudgetReleaseCheck'>,scheduleRecovery=false){
+export async function completeCheckedMediaRelease(input:TgJob,history:TgPublishedEdition[],ports:Pick<TgProductionPorts,'checkpoint'|'now'|'audit'|'manualMediaReview'|'checkedMediaReleaseOnly'|'releaseAudit'|'retryCorrectedReleaseCheck'|'resumeBudgetReleaseCheck'|'retryInterruptedRelease'>,scheduleRecovery=false){
  const now=()=>ports.now?.()??new Date(),job={...input,issues:[]};
  const block=async(issue:string)=>ports.checkpoint('blocked',{issues:[issue]},issue);
  if(job.privateEditorial||job.product.productionMode==='editorial'||job.manifest?.demo||job.manifest?.historicalRehearsal||localEditionDate(now(),job.product.timezone)!==job.date)return block('Pacchetto privato, storico o data non corrente: rilascio vietato');
- if(!finalReviewIsBound(job,now()))return block(job.finalReview?.issues.join('; ')||'Controllo finale video assente, scaduto, negativo o non corrispondente ai media');
+ if(!(ports.manualMediaReview?finalReviewIsBound:releaseVideoIsBound)(job,now()))return block(job.finalReview?.issues.join('; ')||'Controllo finale video assente, scaduto, negativo o non corrispondente ai media');
  if(!auditIsBound(job,now(),history))return block('Controlli editoriali A/B negativi o non corrispondenti al copione e al dossier: rilascio vietato');
  if(!publicationAuditIsCurrent(job,now(),history)){
   let receipt:NonNullable<TgJob['releaseFreshness']>;
-  try{receipt=beginReleaseFreshness(job,now(),ports.retryCorrectedReleaseCheck===true,ports.resumeBudgetReleaseCheck===true);}catch(error){return block((error as Error).message);}
+  try{receipt=beginReleaseFreshness(job,now(),ports.retryCorrectedReleaseCheck===true,ports.resumeBudgetReleaseCheck===true,ports.retryInterruptedRelease===true);}catch(error){return block((error as Error).message);}
   await ports.checkpoint('reviewing',{releaseFreshness:receipt,issues:[]},'Attualità al rilascio: unico rinnovo del copione immutato registrato prima degli invii');
   try{
    const check=async(unresolved?:TgAudit)=>{
@@ -468,40 +675,62 @@ export async function completeCheckedMediaRelease(input:TgJob,history:TgPublishe
     if(researchDigest(r)!==researchDigest(job.research!)||scriptDigest(s)!==scriptDigest(job.script!)||report.scriptSha256!==receipt.scriptSha256)throw Error('Release verification changed its frozen inputs');
     return report;
    };
-   let report=await check(),targeted=false;
-   if(ports.releaseAudit&&!report.passed&&!releaseContentChanged(job,report)){
+   const pendingTargeted=ports.releaseAudit?receipt.audit:undefined;
+   const baseline=documentaryReleaseEnabled(job.product,job.date)?job.audit:undefined;
+   const knownCopyTargets=(report:TgAudit)=>releaseCopyCorrectionTargets({...job,audit:report},baseline);
+   let report=await check(pendingTargeted),targeted=!!pendingTargeted;
+   if(!targeted&&ports.releaseAudit&&!report.passed&&!releaseContentChanged(job,report)&&!(baseline&&knownCopyTargets(report).length)){
     receipt={...receipt,audit:report};
     await ports.checkpoint('reviewing',{releaseFreshness:receipt},'Rilievo inconclusivo: registrato un solo riscontro mirato prima della decisione');
     report=await check(report);
     targeted=true;
    }
    const completed=now();
-   const current=factualAuditIsCurrent({...job,audit:report},completed)&&freshnessIsCurrent({...job,audit:report},completed,history);
+   const audited={...job,audit:report};
+   const current=factualAuditIsCurrent(audited,completed,baseline);
+   const checked=Date.parse(report.checkedAt),retrieved=report.freshness?.evidenceRetrievedAt;
+   // The verdict can be positive at A's input clock and unusable when A returns.
+   if(ports.retryInterruptedRelease&&!current&&report.passed&&retrieved&&checked>=Date.parse(receipt.startedAt)-60_000&&checked<=completed.getTime()
+    &&factualAuditIsCurrent(audited,new Date(checked),baseline)
+    &&Object.entries(retrieved).some(([storyId,at])=>completed.getTime()-Date.parse(at)>verificationEvidenceMaxAge(job.research!,storyId))){
+    throw verificationEvidenceExpired('Le evidenze sono scadute mentre il controllo A era in corso');
+   }
    const scoped=scopedReleaseFindings({...job,audit:report});
    const changed=releaseContentChanged(job,report);
+   // The old package can already have an approval when this check happens during delivery.
+   const approvedTransport=ports.checkedMediaReleaseOnly&&ports.retryInterruptedRelease&&job.state==='reviewing'
+      &&job.approvedAt&&job.review?.mode==='ai'&&approvalIsBound(job,{},new Date(job.approvedAt));
+   const recoveryCandidate=approvedTransport?{...job,approvedAt:undefined}:job;
    let copyTargets:string[]=[];
-   if(!current&&!receipt.copyCorrection?.claimedAt&&canCorrectReleaseCopy(job,completed)){
-    if(changed)copyTargets=releaseChangedTargets(job,report);
-    else if(targeted)copyTargets=releaseCopyCorrectionTargets({...job,audit:report});
+   if(!current&&!receipt.copyCorrection?.claimedAt&&canCorrectReleaseCopy(recoveryCandidate,completed)){
+    if(changed||targeted||baseline)copyTargets=releaseRepairTargets(job,report,targeted);
    }
    receipt={...receipt,completedAt:completed.toISOString(),audit:report,status:current?'passed':changed?'changed':'unavailable',...(!current?{issue:report.issues.join('; ')||'Nuova verifica di attualità incompleta, inconclusiva o già scaduta'}:{})};
    if(!current){
-    const recoverCopy=copyTargets.length>0&&!ports.manualMediaReview&&(receipt.attempts<MAX_RELEASE_FRESHNESS_ATTEMPTS||receipt.continuedBudgetCheck);
-    const recoverChanged=!ports.checkedMediaReleaseOnly&&changed&&scoped.length>0&&job.attempts<3
+    const mayRepairVersion=Boolean(baseline)||receipt.attempts<MAX_RELEASE_FRESHNESS_ATTEMPTS;
+    const recoverCopy=copyTargets.length>0&&!ports.manualMediaReview&&(mayRepairVersion||receipt.continuedBudgetCheck);
+    const recoverChanged=!ports.checkedMediaReleaseOnly&&changed&&scoped.length>0&&(ports.retryInterruptedRelease||job.attempts<3)
       &&job.product.siteFirst&&job.product.productionStandard==='cdaily-v1'&&job.product.automatic
       &&job.product.textReviewMode!=='manual'&&!job.textApproval&&localEditionDate(completed,job.product.timezone)===job.date;
-    const recover=scheduleRecovery&&(recoverCopy||recoverChanged);
+    const storyIds=scheduleRecovery&&targeted&&!changed&&!copyTargets.length&&!receipt.copyCorrection?.claimedAt
+      &&mayRepairVersion&&!ports.manualMediaReview&&canCorrectReleaseCopy(recoveryCandidate,completed)
+      ?unresolvedReleaseStories(job,report):undefined;
+    const recover=scheduleRecovery&&(recoverCopy||recoverChanged||!!storyIds);
     await ports.checkpoint(recover?'queued':'blocked',{
-      releaseFreshness:{...receipt,...(copyTargets.length?{copyCorrection:{targets:copyTargets,scriptSha256:receipt.scriptSha256}}:{}),previous:{audit:job.audit!,finalReview:job.finalReview!,manifest:job.manifest!,assets:job.assets}},
+      releaseFreshness:{...receipt,...(copyTargets.length?{copyCorrection:{targets:copyTargets,scriptSha256:receipt.scriptSha256}}:{}),
+        ...(storyIds?{storyRecovery:{storyIds}}:{}),previous:{audit:job.audit!,finalReview:job.finalReview!,manifest:job.manifest!,assets:job.assets}},
       issues:[`Attualità al rilascio: ${receipt.issue}`],
-      ...(changed?{audit:report,manifest:undefined,assets:[],finalReview:undefined,review:undefined,approvedAt:undefined,publicationPlan:undefined}:{}),
-    },recover?'Rilievi circoscritti al rilascio: stessa edizione in coda per la correzione e nuovi A/B':changed||copyTargets.length?'Rilievo al rilascio: ricevuta e media precedenti conservati, nuova approvazione necessaria':'Verifica di attualità al rilascio non disponibile o inconclusiva: media conservati, nessun retry automatico');
+      ...(changed||storyIds?{audit:report,manifest:undefined,assets:[],finalReview:undefined}:{}),
+      ...(changed||storyIds||(scheduleRecovery&&recoverCopy&&approvedTransport)?{review:undefined,approvedAt:undefined,publicationPlan:undefined}:{}),
+    },storyIds?`Riscontro inconclusivo per ${storyIds.length} servizi: recupero della scaletta in coda con nuovi A/B`:recover?'Rilievi circoscritti al rilascio: stessa edizione in coda per la correzione e nuovi A/B':changed||copyTargets.length?'Rilievo al rilascio: ricevuta e media precedenti conservati, nuova approvazione necessaria':'Verifica di attualità al rilascio non disponibile o inconclusiva: media conservati, nessun retry automatico');
     return;
    }
    job.releaseFreshness=receipt;
    await ports.checkpoint('reviewing',{releaseFreshness:receipt,issues:[]},'Attualità rinnovata con nuove evidenze: copione, A/B e controllo video originali conservati');
   }catch(error){
-   const failure=classifyProviderFailure(error),reason=error instanceof Error&&error.name==='EditorialBudgetError'?'limite del budget tecnico':failure.kind+(failure.statusCode?`, HTTP ${failure.statusCode}`:'');
+   const failure=classifyProviderFailure(error);
+   if(ports.retryInterruptedRelease&&failure.retryable&&['timeout','transport','rate_limit','transient'].includes(failure.kind))throw error;
+   const reason=error instanceof Error&&error.name==='EditorialBudgetError'?'limite del budget tecnico':failure.kind+(failure.statusCode?`, HTTP ${failure.statusCode}`:'');
    const issue=`Verifica di attualità al rilascio non completata (${failure.code==='openai_retry_window_exhausted'&&error instanceof Error?error.message:reason}); media conservati`;
    await ports.checkpoint('blocked',{releaseFreshness:{...receipt,status:'unavailable',completedAt:now().toISOString(),issue,failure},issues:[issue]},'Rinnovo di attualità interrotto o non disponibile; nessuna approvazione e nessuna nuova produzione');return;
   }

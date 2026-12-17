@@ -4,11 +4,9 @@ import {connectToDatabase} from '../../src/lib/mongodb';
 import {TgRunModel} from '../../src/models/tg/TgRun';
 import {TgEditionModel} from '../../src/models/tg/TgEdition';
 import {serializeJob} from '../../src/lib/tg/store';
-import {loadPublishedHistory} from '../../src/lib/tg/history';
+import {loadSiteHistory} from '../../src/lib/tg/history';
 import {assertSiteReady,publishEditionToSite,reconcileSitePublication,publishRecordedEditionToSite,recordedSiteContext,type RecordedSiteRequest} from '../../src/lib/tg/site-publication';
-import {auditIsCurrent,approvalIsBound} from '../../src/lib/tg/review';
-import {finalReviewIsBound} from '../../src/lib/tg/final-review-policy';
-import {editionSlot} from '../../src/lib/tg/schedule';
+import {siteUploadDiagnostics} from '../../src/lib/tg/site-upload-diagnostics';
 async function main(){
  if(process.env.TG_SITE_PUBLISH_ENABLED!=='true'||!process.env.TG_SITE_PUBLIC_DIR||process.env.TG_PUBLISH_ENABLED==='true')throw Error('Website-only runtime required');
  await connectToDatabase();
@@ -35,14 +33,13 @@ async function main(){
  if(action==='diagnose-upload'){
   if(!jobId)throw Error('Upload job required');
   const raw=await TgRunModel.findById(jobId).lean();if(!raw)return console.log(JSON.stringify({jobExists:false}));
-  const job=serializeJob(raw),at=new Date(),approved=new Date(job.approvedAt??'');
-  return console.log(JSON.stringify({jobExists:true,state:job.state,hasCutoff:'closesAt' in editionSlot(job.product,job.date),current:{audit:auditIsCurrent(job,at),final:finalReviewIsBound(job,at),approval:approvalIsBound(job,{},at)},atApproval:Number.isFinite(approved.getTime())?{audit:auditIsCurrent(job,approved),final:finalReviewIsBound(job,approved),approval:approvalIsBound(job,{},approved)}:undefined}));
+  return console.log(JSON.stringify(siteUploadDiagnostics(serializeJob(raw),new Date())));
  }
  if(action==='validate-upload'){
   if(!jobId)throw Error('Upload job required');
   const job=serializeJob(await TgRunModel.findById(jobId).lean().orFail());
   if(job.sitePublication?.bundleSha256===job.review?.bundleSha256&&job.sitePublication)return console.log(JSON.stringify({alreadyPublished:true,url:job.sitePublication.url}));
-  assertSiteReady(job,await loadPublishedHistory(job.edition,job.date,new Date()),new Date());
+  assertSiteReady(job,await loadSiteHistory(job,new Date()),new Date());
   return console.log(JSON.stringify({schema:1,jobId,publicationKey:job.review!.bundleSha256,date:job.date,assets:['portrait.mp4','landscape.mp4','audio.mp3','captions.vtt'].map(name=>{const a=job.assets.find(a=>a.name===name);if(!a)throw Error('Missing approved asset');return{name:a.name,bytes:a.bytes,sha256:a.sha256};})}));
  }
  if(action==='configure'){
@@ -60,11 +57,11 @@ async function main(){
   const job=serializeJob(record),now=new Date();
   try{
    const recovered=await reconcileSitePublication(job,process.env.TG_SITE_PUBLIC_DIR,now);
-   const history=recovered?[]:await loadPublishedHistory(job.edition,job.date,now);
+   const history=recovered?[]:await loadSiteHistory(job,now);
    const receipt=recovered??await publishEditionToSite(job,process.env.TG_SITE_PUBLIC_DIR,history,now,async()=>{
     const latest=await TgRunModel.findById(job.id).lean().orFail(),fresh=serializeJob(latest);
     if(fresh.review?.bundleSha256!==job.review?.bundleSha256||fresh.revision!==job.revision)throw Error('Edition changed before publication');
-    assertSiteReady(fresh,await loadPublishedHistory(job.edition,job.date,new Date()),new Date());
+    assertSiteReady(fresh,await loadSiteHistory(fresh,new Date()),new Date());
    });
    const update=await TgRunModel.updateOne({_id:job.id,'review.bundleSha256':receipt.bundleSha256,revision:job.revision},{$set:{sitePublication:receipt}});
    if(update.matchedCount!==1)throw Error('Website receipt requires reconciliation');

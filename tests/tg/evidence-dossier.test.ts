@@ -172,12 +172,15 @@ test('worker technical resume keeps the draft and completed A/B requests, retryi
 
 test('a real hard token stop preserves the completed draft and counters without another provider request',async t=>{
  const j=setup(t),p=provider(t,j),root=await mkdtemp(path.join(os.tmpdir(),'cdaily-hard-stop-draft-'));process.env.TG_ARTIFACT_DIR=root;
+ // This historical fixture is private. Exercise the runner that actually
+ // enforces the token ceiling, keeping the synthetic provider and text-only mode.
+ delete j.privateEditorial;
  t.after(()=>rm(root,{recursive:true,force:true}));
  j.research!.dossier=(await retrieveAuditEvidence(j.research!,j.script!,new AbortController().signal)).data;
  const hash=scriptDigest(j.script!),attempts=j.attempts,dir=path.join(root,j.id);await mkdir(dir,{recursive:true});
  const receipt={kind:'provider',callId:'preserved-paid-call',operation:'tg_script',model:'gpt-5.4',inputTokens:1600000,outputTokens:1000,ok:true,attempt:1};
  await writeFile(path.join(dir,'provider-calls.jsonl'),JSON.stringify(receipt)+'\n');
- const runtime={signal:new AbortController().signal,editorialOnly:true,readJob:async()=>j,checkpoint:async(state:TgJob['state'],data:Partial<TgJob>)=>{Object.assign(j,data,{state});}},count=p.requests.length;
+ const runtime={signal:new AbortController().signal,editorialOnly:true,enforceTokenLimits:true,readJob:async()=>j,checkpoint:async(state:TgJob['state'],data:Partial<TgJob>)=>{Object.assign(j,data,{state});}},count=p.requests.length;
  try{await runProductionJob(j,[],runtime);assert.fail('Hard ceiling must block');}catch(error){assert.match((error as Error).message,/limite di sicurezza interno/);await recordProductionFailure(j,error,runtime);}
  await saveProductionDiagnostics(j.id,runtime);
  assert.equal(p.requests.length,count);assert.equal(j.state,'failed');assert.equal(j.attempts,attempts);assert.equal(scriptDigest(j.script!),hash);assert.equal(j.textApproval,undefined);assert.deepEqual(j.assets,[]);

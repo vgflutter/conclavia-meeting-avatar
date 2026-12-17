@@ -82,7 +82,7 @@ test('a changed nonbinding sourcePair cannot reintroduce the old reference-misma
  assert.equal(enriched.stories.length,14);assert.equal(enriched.sources.some(s=>s.id===fixture.snapshot.ledger[Number(uncited.slice(1))].id),false);
 });
 
-for(const mode of ['drop','add','reorder','priority','headline','core-date','comparison','rewrite-fact','remove-original-reference','invalid-reference','malformed-fact'])test(`nonconservative enrichment is rejected explicitly: ${mode}`,async t=>{
+for(const mode of ['drop','add','reorder','priority','headline','core-date','comparison','rewrite-fact','remove-original-reference','invalid-reference','malformed-fact'])test(`nonconservative enrichment keeps the original unapproved candidates: ${mode}`,async t=>{
  const h=offline(t,data=>{
   if(mode==='drop')data.stories.pop();
   if(mode==='add')data.stories.push({...data.stories[0],id:'invented'});
@@ -97,8 +97,13 @@ for(const mode of ['drop','add','reorder','priority','headline','core-date','com
   if(mode==='malformed-fact')data.stories[0].facts.push({text:'Invalid payload.',sourceIds:null as unknown as string[]});
   return data;
  });
- await assert.rejects(h.run(),/Arricchimento non conservativo|Identificativo fonte non presente/u);
- assert.equal(h.requests.length,2,'No retry or silent partial return');
+ const kept=await h.run();
+ assert.deepEqual(h.requests.map(r=>r.name),['tg_source_selection','tg_editorial_enrichment']);
+ const original=await h.run(false);
+ assert.deepEqual(kept.stories,original.stories);
+ assert.deepEqual(kept.sources,original.sources);
+ assert.equal(kept.selectionReport?.candidates.length,0);
+ assert.ok(kept.warnings.some(w=>w.startsWith('Arricchimento ignorato, candidate originali conservate:')));
 });
 
 test('one RSS origin and an unresolved preferred anchor remain researchable after enrichment, never independent proof',async t=>{
@@ -134,8 +139,11 @@ test('newly corroborated reserves use the actual judgement time, without redatin
  assert.equal(JSON.stringify(pool),before);for(const s of fresh.sources)assert.deepEqual(s,pool.sources.find(v=>v.id===s.id));
 });
 
-for(const {acquired,transient} of [{acquired:false,transient:false},{acquired:true,transient:false},{acquired:false,transient:true}])test(`actual production runner: ${transient?'same enrichment request recovers from three timeouts':acquired?'HTTP documents reach research with stable IDs':'HTTP unavailability preserves existing research'} after selection`,async t=>{
- const h=offline(t);t.mock.timers.enable({apis:['Date'],now:at.getTime()});
+for(const {acquired,transient,changedChronology} of [{acquired:false,transient:false},{acquired:true,transient:false},{acquired:false,transient:true},{acquired:false,transient:false,changedChronology:true}])test(`actual production runner: ${changedChronology?'guard against the 4 December enrichment failure keeps the candidates for corroboration':transient?'same enrichment request recovers from three timeouts':acquired?'HTTP documents reach research with stable IDs':'HTTP unavailability preserves existing research'} after selection`,async t=>{
+ const h=offline(t,changedChronology?data=>{
+  data.stories[0].changedSinceYesterday+=' Contesto aggiunto dall’arricchimento.';
+  return data;
+ }:undefined);t.mock.timers.enable({apis:['Date'],now:at.getTime()});
  const waits:number[]=[];
  if(transient)t.mock.method(timers,'setTimeout',async(ms:number)=>{waits.push(ms);t.mock.timers.setTime(Date.now()+ms);});
  const dnsCalls=t.mock.method(dns,'lookup',(async()=>{if(!acquired)throw Error('Offline DNS unavailable');return[{address:'93.184.216.34',family:4}];}) as unknown as typeof dns.lookup);
@@ -166,7 +174,12 @@ for(const {acquired,transient} of [{acquired:false,transient:false},{acquired:tr
  });
  await assert.rejects(runProductionJob(job,[],{editorialOnly:true,retryTemporaryOpenAi:true,signal:signal(),readJob:async()=>job,checkpoint:async(state,data)=>{Object.assign(job,data,{state});}}),e=>e===stop);
  assert.deepEqual(h.requests.map(r=>r.name),['tg_source_selection','tg_editorial_enrichment']);
- const incoming=job.coverageRecovery!.rounds[0].incoming!;assert.equal(incoming.stories.length,14);assert.equal(incoming.sources.length,73);
+ const incoming=job.coverageRecovery!.rounds[0].incoming!;assert.equal(incoming.stories.length,14);
+ if(changedChronology){
+  assert.equal(incoming.stories[0].changedSinceYesterday,fixture.original.stories[0].changedSinceYesterday);
+  assert.ok(incoming.warnings.some(w=>w.startsWith('Arricchimento ignorato')));
+  assert.equal(job.coverageRecovery!.rounds.length,1);
+ }else assert.equal(incoming.sources.length,73);
  assert.equal(job.script,undefined);assert.equal(job.audit,undefined);assert.equal(job.approvedAt,undefined);assert.deepEqual(job.assets,[]);
  const records=(await readFile(path.join(dir,job.id,'provider-calls.jsonl'),'utf8')).split('\n').filter(Boolean).map(l=>JSON.parse(l));
  const enrichmentCalls=records.filter(r=>r.kind==='provider'&&r.operation==='tg_editorial_enrichment');

@@ -20,17 +20,26 @@ test('TG articulation respects PCM silence and bilabial closure; eight moods are
     stories:[{id:'s',headline:'Prova di recitazione',whyItMatters:'Fixture grafica: nessuna notizia reale.',sourceIds:[]}],sources:[],
     cues:[{text:'Una frase campione per confrontare la recitazione.',mood,intensity:.8,speaker:0,storyId:'s',sourceIds:[],start:0,end:4,frameSeconds:1,levels:[level,level,level,level],phones:[{start:0,end:4,viseme}]}]},false);
    api.frame(1);
+   const {layout,actors}=api.sample(),{mouthOpen,mouthAmplitude}=actors[0];
    // Smaller head: screen mouth is near local y=180, below the animated eyes.
-   return {pixels:(()=>{const a=api.sample().layout.actors[0],x=a.x*1.5,y=(a.y+a.scale*180)*1.5;return Array.from(c.getImageData(Math.round(x-51),Math.round(y-19),102,38).data)})(),image:canvas.toDataURL('image/png')};
+   const a=layout.actors[0],x=a.x*1.5,y=(a.y+a.scale*180)*1.5;
+   return {mouthOpen,mouthAmplitude,pixels:Array.from(c.getImageData(Math.round(x-51),Math.round(y-19),102,38).data),image:canvas.toDataURL('image/png')};
   };
+  // Chrome can rasterize the first frame differently across the entire
+  // canvas, including the static backdrop. Prime the same draw/readback
+  // path once. Each prepare resets the pose before the measured frame.
+  sample('attention',.8,'a');
   const quiet=sample('attention',0,'a'),closed=sample('attention',.8,'mbp'),rest=sample('attention',.8,'rest'),open=sample('attention',.8,'a');
   const rounded=sample('attention',.8,'u');
   const moods=['attention','curiosity','doubt','agreement','amusement','empathy','disagreement','surprise'];
   return {quiet:quiet.pixels,closed:closed.pixels,rest:rest.pixels,open:open.pixels,rounded:rounded.pixels,
+    mouths:[quiet,closed,rest,open,rounded].map(({mouthOpen,mouthAmplitude})=>({mouthOpen,mouthAmplitude})),
     diagnostic:[{name:'quiet',image:quiet.image},{name:'closed',image:closed.image},{name:'rest',image:rest.image},{name:'open',image:open.image}],
     moods:moods.map(mood=>({mood,image:sample(mood,.65,'e').image}))};
  });
  for(const sample of [...result.diagnostic,...result.moods.map(s=>({name:s.mood,image:s.image}))]) await writeFile(info.outputPath(`daily-studio-${sample.name}.png`),Buffer.from(sample.image.split(',')[1],'base64'));
+ for(const mouth of result.mouths.slice(0,3))expect(mouth).toEqual({mouthOpen:false,mouthAmplitude:0});
+ for(const mouth of result.mouths.slice(3)){expect(mouth.mouthOpen).toBe(true);expect(mouth.mouthAmplitude).toBeGreaterThan(0);}
  expect(result.closed).toEqual(result.quiet);expect(result.rest).toEqual(result.quiet);
  const diff=(a:number[],b:number[])=>a.reduce((sum,x,i)=>sum+Math.abs(x-b[i]),0)/a.length;
  expect(diff(result.open,result.quiet)).toBeGreaterThan(.3);

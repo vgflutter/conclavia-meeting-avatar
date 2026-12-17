@@ -26,6 +26,7 @@ const args=process.argv.slice(2),option=(key:string)=>args.find(a=>a.startsWith(
 let phase='initializing';
 async function main(){
  if(process.env.TG_PUBLISH_ENABLED!=='false')throw Error('La prova richiede pubblicazione esplicitamente disabilitata');
+ if(args.includes('--verified-daily')){const {runVerifiedDailyMedia}=await import('./verified-daily-media');return runVerifiedDailyMedia(args);}
  if(args.includes('--historical')){const {runHistoricalMedia}=await import('./historical-rehearsal-media');return runHistoricalMedia(args);}
  const id=option('rehearsal');if(!id)throw Error('Indicare la sessione privata con --rehearsal');
  const date=localEditionDate(new Date(),'Europe/Rome'),workspace=editorialWorkspace(process.cwd(),date,id),{directory}=workspace;

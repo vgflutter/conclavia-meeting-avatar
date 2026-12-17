@@ -5,6 +5,7 @@ import {auditIsCurrent} from './review';
 import {scriptDigest} from './editorial';
 import {scoredNarration} from './script-review';
 import {artifactRoot} from './artifacts';
+import {localEditionDate} from './schedule';
 import type {TgJob,TgProduct,TgResearch,TgScript} from './types';
 
 export interface HistoricalMediaReceipt {
@@ -27,6 +28,18 @@ export function validateHistoricalSource(job:TgJob,expectedScript:string,revisio
  // This clock is ONLY a verification of archived evidence, never a rendering clock.
  if(!auditIsCurrent(job,new Date(Math.max(a,b)+1)))throw Error('Gli esiti A/B originali non validano il medesimo snapshot storico');
  return {sourceSnapshotSha256:sourceHash(job),scriptSha256:expectedScript,scoreSha256:createHash('sha256').update(scoredNarration(job.script).scoreMarkup).digest('hex'),originalACheckedAt:job.audit!.checkedAt,originalBCheckedAt:job.scriptReview!.checkedAt};
+}
+/** Exact editorial verdicts can authorize a same-day render in a private
+ * directory. The source keeps its original product and verdict identities. */
+export function assertVerifiedDailyMediaSource(job:TgJob,id:string,product:TgProduct,date:string,research:TgResearch,script:TgScript){
+ const expected=scriptDigest(script),base=path.resolve('.tg-artifacts/verified-daily-media');
+ const root=path.join(base,date,id,expected,'artifacts');
+ if(!/^[a-f0-9]{24}$/u.test(id)||job.id!==id||job.date!==date||date!==localEditionDate(new Date(),'Europe/Rome')
+  ||job.privateEditorial?.kind!=='private-editorial'||job.privateEditorial.publicationEligible!==false
+  ||!product.automatic||!product.siteFirst||sha(product)!==sha(job.product)||sha(research)!==sha(job.research)
+  ||process.env.TG_PUBLISH_ENABLED!=='false'||artifactRoot()!==root||realpathSync(root)!==root)
+  throw Error('Il copione verificato richiede lo stesso job e una destinazione privata');
+ validateHistoricalSource(job,expected,job.revision??-1);
 }
 export function createHistoricalReceipt(source:TgJob,input:{confirmed:boolean;reviewer:string;scriptSha256:string;revision:number;privateJobId:string;artifactRoot:string}):HistoricalMediaReceipt {
  if(input.confirmed!==true||!input.reviewer?.trim()||!/^[a-f\d]{24}$/u.test(input.privateJobId)||input.privateJobId===source.id)throw Error('Serve approvazione esplicita per un identificativo privato distinto');

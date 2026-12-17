@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import timers from 'node:timers/promises';
 import {mkdtemp,readFile,rm,writeFile,readdir} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import {alex2Config,alex2ConfigStatus} from '../../src/lib/tg/alex2-config';
+import {alex2Config,alex2ConfigStatus,verifyAlex2Identity} from '../../src/lib/tg/alex2-config';
 import {alex2Passages,assembleAlex2Take,recordAlex2Passages,type Alex2Passage} from '../../src/lib/tg/alex2-speech';
 import {dailyClosing,dailyGreeting} from '../../src/lib/tg/editorial';
 import {dailyScriptDepthIssues} from '../../src/lib/tg/script-depth';
@@ -14,9 +15,78 @@ import {alex2ConfigDigest} from '../../src/lib/tg/alex2-config';
 import {TG_PRODUCTS} from '../../src/lib/tg/config';
 import {mediaCheckIssues} from '../../src/lib/tg/final-review-policy';
 import {synthesize} from '../../src/lib/tg/media';
+import {classifyProviderFailure} from '../../src/lib/podcast/provider-failure';
+import {technicalRetryDecision} from '../../src/lib/tg/technical-retry';
 import type {TgManifest,TgSentence} from '../../src/lib/tg/types';
 
 const sentence=(text:string,storyId='news'):TgSentence=>({text,storyId,speaker:0,mood:'attention',intensity:.5,intent:'explain',sourceIds:[]});
+
+const identityConfig={apiKey:'offline-only',voiceId:'synthetic-voice-id',model:'eleven_v4' as const,settings:undefined};
+test('voice identity defers long Retry-After to the worker and stops after two local retries',async t=>{
+ let status=401,calls=0;
+ const waits:number[]=[];
+ t.mock.method(timers,'setTimeout',async(ms:number)=>{waits.push(ms);});
+ t.mock.method(globalThis,'fetch',async()=>{calls++;return new Response('private provider details',{status,headers:status===429?{'retry-after':'360'}:{}});});
+ const now=new Date('2026-12-08T05:30:00Z');
+ for(const [code,kind,retry] of [[401,'permanent',false],[403,'permanent',false],[404,'permanent',false],[429,'rate_limit',true],[503,'transient',true]] as const){
+  status=code;
+  await assert.rejects(verifyAlex2Identity(AbortSignal.timeout(5000),identityConfig),error=>{
+   const decision=technicalRetryDecision(error,8,now,true);
+   assert.equal(decision.failure.kind,kind);assert.equal(decision.failure.statusCode,status);assert.equal(decision.retry,retry);
+   if(status===429)assert.equal(decision.nextProductionAttemptAt,'2026-12-08T05:36:00.000Z');
+   assert.doesNotMatch((error as Error).message,/private provider details/u);return true;
+  });
+ }
+ assert.equal(calls,7);
+ assert.deepEqual(waits,[2000,5000]);
+});
+test('only the identity GET retries a short throttle and a connection failure before accepting Alex',async t=>{
+ const waits:number[]=[],requests:string[]=[];
+ const signal=AbortSignal.timeout(5000);
+ t.mock.method(timers,'setTimeout',async(ms:number,_:unknown,options:{signal:AbortSignal})=>{
+  assert.equal(options.signal,signal);
+  waits.push(ms);
+ });
+ t.mock.method(globalThis,'fetch',async(input:string,init:RequestInit)=>{
+  requests.push((init.method??'GET')+' '+input);
+  if(requests.length===1)return Response.json({detail:{status:'system_busy'}},{status:429,headers:{'retry-after':'4'}});
+  if(requests.length===2)throw new TypeError('fetch failed');
+  return Response.json({voice_id:identityConfig.voiceId,name:'Alex 2 - daily'});
+ });
+ assert.equal(await verifyAlex2Identity(signal,identityConfig),identityConfig);
+ assert.deepEqual(waits,[4000,5000]);
+ assert.deepEqual(requests,Array(3).fill('GET https://api.elevenlabs.io/v1/voices/'+identityConfig.voiceId));
+});
+test('identity retries stop for exhausted quota, identity mismatch and malformed HTTP 200',async t=>{
+ let calls=0;
+ const replies=[
+  Response.json({detail:{status:'quota_exceeded',message:'private diagnostic'}},{status:429}),
+  Response.json({voice_id:identityConfig.voiceId,name:'Another voice'}),
+  Response.json({voice_id:'unexpected',name:'Alex 2 - daily'}),
+ ];
+ t.mock.method(globalThis,'fetch',async()=>replies[calls++]);
+ t.mock.method(timers,'setTimeout',async()=>assert.fail('unexpected retry'));
+ const check=()=>verifyAlex2Identity(AbortSignal.timeout(5000),identityConfig);
+ await assert.rejects(check(),error=>{
+  const failure=classifyProviderFailure(error);
+  assert.equal(failure.kind,'credits_exhausted');
+  assert.equal(failure.retryable,false);
+  assert.doesNotMatch((error as Error).message,/private diagnostic/u);
+  return true;
+ });
+ await assert.rejects(check(),/nessuna sostituzione automatica/);
+ await assert.rejects(check(),/ElevenLabs API 502/);
+ assert.equal(calls,3);
+});
+test('aborting the identity GET or the backoff cancels every subsequent attempt',async t=>{
+ let calls=0;
+ const controller=new AbortController();
+ t.mock.method(globalThis,'fetch',async()=>{calls++;return new Response(null,{status:503});});
+ t.mock.method(timers,'setTimeout',async()=>{controller.abort();});
+ await assert.rejects(verifyAlex2Identity(controller.signal,identityConfig),{name:'AbortError'});
+ await assert.rejects(verifyAlex2Identity(controller.signal,identityConfig),{name:'AbortError'});
+ assert.equal(calls,1);
+});
 function passage(sentences:TgSentence[]):Alex2Passage{
   const text=sentences.map(s=>s.text).join(' '), tokens=text.split(/\s+/u);
   const words=tokens.map((text,i)=>({text,start:.1+i*.25,end:.28+i*.25}));
@@ -182,4 +252,36 @@ test('completed takes reuse PCM and timing; changed cache or uncertain paid call
     await assert.rejects(recordAlex2Passages('2'.repeat(24),lines,AbortSignal.timeout(10000)),/già iniziata/);
     assert.equal(paid,2,'uncertain successful/failed synthesis is never automatically rebilled');
   }finally{globalThis.fetch=original;for(const [key,value]of Object.entries(saved)){if(value===undefined)delete process.env[key];else process.env[key]=value;}await rm(directory,{recursive:true,force:true});}
+});
+
+test('the automatic Daily resumes a definitively refused voice request with identical text and leaves other refusals stopped',async t=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),'daily-alex2-rate-'));
+  const values={ELEVENLABS_API_KEY:'synthetic-test-key',TG_IT_ELEVENLABS_VOICE_ID:'synthetic-voice-id',TG_ELEVENLABS_MODEL_ID:'eleven_v4',TG_ARTIFACT_DIR:directory};
+  const saved=Object.fromEntries(Object.keys(values).map(k=>[k,process.env[k]]));Object.assign(process.env,values);
+  t.after(async()=>{for(const [key,value]of Object.entries(saved)){if(value===undefined)delete process.env[key];else process.env[key]=value;}await rm(directory,{recursive:true,force:true});});
+  const bodies:string[]=[];
+  let code:string|undefined='system_busy';
+  t.mock.method(globalThis,'fetch',async (_url:unknown,init?:RequestInit)=>{
+    if(init?.method!=='POST')return Response.json({voice_id:values.TG_IT_ELEVENLABS_VOICE_ID,name:'Alex 2 - daily'});
+    bodies.push(String(init.body));
+    if(code)return Response.json({detail:{code}},{status:429,headers:{'Retry-After':'600'}});
+    const text=(JSON.parse(String(init.body)).text as string).replace(/\[[a-z, -]+\] /gu,''),chars=[...text];
+    return Response.json({audio_base64:Buffer.alloc(48000).toString('base64'),alignment:{characters:chars,character_start_times_seconds:chars.map((_,i)=>i*.02),character_end_times_seconds:chars.map((_,i)=>(i+1)*.02)}});
+  });
+  const record=(id:string)=>recordAlex2Passages(id.repeat(24),[sentence('Ciao Daily.')],AbortSignal.timeout(10000),{retryRefusedVoice:true});
+  await assert.rejects(record('1'),error=>{
+    assert.deepEqual(classifyProviderFailure(error),{kind:'rate_limit',retryable:true,statusCode:429,code:'system_busy',retryAfterMs:600000});
+    const now=new Date('2026-12-01T08:00:00Z');
+    assert.equal(technicalRetryDecision(error,6,now,true).nextProductionAttemptAt,'2026-12-01T08:10:00.000Z');
+    return true;
+  });
+  code=undefined;
+  await record('1');
+  await record('1');
+  assert.equal(bodies.length,2);
+  assert.equal(bodies[0],bodies[1]);
+  code='daily_generation_limit_reached';
+  await assert.rejects(record('2'),/Registrazione Alex 2 non completata/u);
+  await assert.rejects(record('2'),/già iniziata/u);
+  assert.equal(bodies.length,3);
 });

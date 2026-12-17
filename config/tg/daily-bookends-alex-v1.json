@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "revision": "cdaily-bookends-alex-v1",
+  "opening": {
+    "landscape": {
+      "file": "assets/tg/daily-bookends-alex-v1/opening-landscape.mp4",
+      "sha256": "e33ec205883d9a26669977d5ec7cf7e8c337b8c139456a55c1b47083d33d87f1"
+    },
+    "portrait": {
+      "file": "assets/tg/daily-bookends-alex-v1/opening-portrait.mp4",
+      "sha256": "ff201f82df905f6658c9bd4c503b4b2501bc2a3474a41f09c8e24b8560cb9952"
+    }
+  },
+  "closing": {
+    "landscape": {
+      "file": "assets/tg/daily-bookends-alex-v1/closing-landscape.mp4",
+      "sha256": "1d5d23b851a19bf661b690ae1d1a1aaa5c0c32aa75f8894b582c5c5277c0f788"
+    },
+    "portrait": {
+      "file": "assets/tg/daily-bookends-alex-v1/closing-portrait.mp4",
+      "sha256": "c3511c2ad9a23c8ce052720045df3460feda25f101dec3f4a4a42706db2c6e69"
+    }
+  }
+}

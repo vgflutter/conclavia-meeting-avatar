@@ -67,6 +67,7 @@ type SeatedTake = {
   source?: AlexMotion;
   headCenter?: Point;
   joined?: boolean;
+  nod?: number;
 };
 
 /** Head and jacket use one set of vertices through the neck and lapels. */
@@ -124,6 +125,13 @@ function trackedDigits(hand: Point[], limb: AlexLimb): Placement {
   };
 }
 
+/** Project a retargeted stroke onto the seated portrait's contact plane. */
+export function supportedWrist(base: Point, travel: Point, mark: number, unload: number): Point {
+  const rise = Math.max(0, -travel[1]) + unload * 15;
+  const lift = rise * ease(rise / 12);
+  return [base[0] + mark + travel[0] * ease(lift / 36), base[1] - lift];
+}
+
 function paintedForearm(
   binding: ReturnType<typeof sleeve>, base: Point, wristAt: Point, hand: Point[], sign: 1 | -1,
   phase: number, roll: number, clearance: number, rig: ArmRig, movingFingers?: FingerPose, limb?: AlexLimb,
@@ -135,7 +143,12 @@ function paintedForearm(
   const wristFlex = clamp('wristFlexion' in rig && typeof rig.wristFlexion === 'number'
     ? rig.wristFlexion : 0, -.55, .55);
   const turn = clamp(-roll * .18 + wristFlex * phase * .13 - clearance * .025, -.17, .05);
-  const orientation = limb ? limb.palm - sign * clearance * .025 : sign * turn;
+  const rise = Math.max(0, wy - wristAt[1]);
+  const release = ease(rise / 36);
+  // The projected palm cannot roll through the table as the heel lands.
+  // Fade the rotation in after departure, and leave the photographed rest flat.
+  const orientation = limb ? (joined ? clamp(limb.palm, -.26, .26) * release
+    : limb.palm - sign * clearance * .025) : sign * turn;
   const palm = rotateAt(base, wristAt, orientation);
   const retarget = limb && trackedDigits(hand, limb);
   const curls = [g.indexCurl, g.middleCurl, g.ringCurl, g.littleCurl];
@@ -157,8 +170,15 @@ function paintedForearm(
     const skin = joined ? ease((material + 132) / 64) : ease((material + 94) / 81);
     if (skin === 0) return binding.at(x, y);
     if (retarget && limb) {
-      const follow = ease((along - 35) / 70) * fingerMotion;
+      const follow = ease((along - 35) / 70) * fingerMotion * (joined ? .28 + release * .72 : 1);
       const point = follow ? blend([x, y], retarget(x, y), follow) : [x, y] as Point;
+      if (joined) {
+        const landed = palm(...point);
+        // Local finger motion can unload the tips while the heel stays put.
+        // As the hand rises the naturally lowered fingers have room to open.
+        landed[1] -= Math.max(0, landed[1] - y - 1) * (1 - release);
+        return blend(binding.at(x, y), landed, skin);
+      }
       const contact = 1 - ease(limb.clearance / .43);
       point[1] -= Math.max(0, point[1] - y - 1.5) * contact;
       return blend(binding.at(x, y), palm(...point), skin);
@@ -202,9 +222,19 @@ export function articulations(
   const roll = clamp(shift / 780 + motion.torso * .52 + (motion.chestTilt ?? 0) * .80, -.052, .052);
   const lean = clamp((motion.chestLean ?? acting.lean) * 150 + breath * 8, -10, 17);
   const hip: Point = [555, front ? 1233 : 1250];
-  const torso = rotateAt(hip, source ? [hip[0] + source.hip[0], hip[1] + source.hip[1] - breath]
-    : [hip[0] + shift * .19, hip[1] - lean * .35],
-  source ? clamp(source.tilt + pressure * .023, -.065, .065) : roll);
+  const directed = take?.nod !== undefined;
+  const trunk = directed ? rotateAt(hip, hip, pressure * .017)
+    : rotateAt(hip, source ? [hip[0] + source.hip[0], hip[1] + source.hip[1] - (take?.joined ? 0 : breath)]
+      : [hip[0] + shift * .19, hip[1] - lean * .35],
+    source ? clamp(source.tilt + pressure * .023, -.065, .065) : roll);
+  const torso: Placement = (x, y) => {
+    const [u, v] = trunk(x, y);
+    if (!take?.joined) return [u, v];
+    // The weight settles into the upper back. The hem stays at the desk,
+    // while a small measured inhale lifts the sternum and collar together.
+    const upper = 1 - ease((y - 681) / 498);
+    return [u + upper * pressure * 7, v - upper * breath * (directed ? 1.8 : 4.2)];
+  };
   function shoulderAt([x, y]: Point, height: number, contact: number, side: -1 | 1, limb?: AlexLimb): Point {
     const [u, v] = torso(x, y);
     if (limb) return [u + limb.clavicle[0] + side * contact * 3,
@@ -215,9 +245,15 @@ export function articulations(
   const [wx, wy] = near[2];
   const [fx, fy] = far[2];
   const [nearPlace, farPlace] = take?.support.wrists ?? [0, 0];
+  const place = (base: Point, wrist: Point, mark: number, unload: number): Point => {
+    if (!directed) return supportedWrist(base, wrist, mark, unload);
+    const [x, y] = supportedWrist(base, [0, 0], mark, unload);
+    return [x + wrist[0], y + Math.min(0, wrist[1])];
+  };
   const nearLead = take ? clamp(nearRig.g.sweep ?? 0, -.4, .4) * 22 : 0;
   const reach = clamp(nearRig.g.reach, -.4, .55);
-  const nearWrist: Point = nearSource ? [
+  const nearWrist: Point = nearSource && take?.joined ? place(near[2], nearSource.wrist, nearPlace, a)
+    : nearSource ? [
     wx + nearSource.wrist[0] + nearPlace * (1 - nearSource.clearance * .35),
     wy + nearSource.wrist[1] - 8 * a,
   ] : [
@@ -225,7 +261,8 @@ export function articulations(
     wy - phase * (front ? 107 : 132) - 9 * a,
   ];
   const farRelease = take?.farPhase ?? ease((farRig.g.lift - .10) / .30);
-  const farWrist: Point = farSource ? [
+  const farWrist: Point = farSource && take?.joined ? place(far[2], farSource.wrist, farPlace, b)
+    : farSource ? [
     fx + farSource.wrist[0] + farPlace * (front ? 1 - farSource.clearance * .35 : .44),
     fy + farSource.wrist[1] - (front ? 8 : 4) * b,
   ] : [
@@ -239,8 +276,9 @@ export function articulations(
   const hinge: Point = [front ? 559 : 509, 595];
   const [nx, ny] = torso(...hinge);
   const center = take?.headCenter ?? hinge;
-  const head = source ? rotateAt(center, [center[0] + source.head[0] + pressure * 8 + look * 2,
-    center[1] + source.head[1] - breath * 1.5], source.headTurn + pressure * .013)
+  const head = directed ? rotateAt(hinge, [nx + look * 3, ny + (take?.nod ?? 0) * .72], -pressure * .009 + look * .015)
+    : source ? rotateAt(center, [center[0] + source.head[0] + pressure * 8 + look * 2,
+    center[1] + source.head[1] - breath * (take?.joined ? 3.2 : 1.5)], source.headTurn + pressure * .013)
     : rotateAt(hinge, [
     nx + clamp(acting.yaw * 62 + look * 5, -11, 11),
     ny + clamp(acting.pitch * 144 + acting.downcast * 8 - lean * .42 + breath * 1.6, -13, 13),

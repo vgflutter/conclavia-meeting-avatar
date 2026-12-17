@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {classifyEditorialFindings,composeStoryRecovery,recoveryState,usableReserves,editorialBlockNotice} from '../../src/lib/tg/editorial-recovery';
-import {applyEditorialPatch,TgPatchValidationError} from '../../src/lib/tg/editorial-patch';
+import {applyEditorialPatch,patchRequestTargets,TgPatchValidationError} from '../../src/lib/tg/editorial-patch';
 import {scriptDigest,validateScript} from '../../src/lib/tg/editorial';
-import {scoredNarration} from '../../src/lib/tg/script-review';
+import {scoredNarration,validateScriptReview} from '../../src/lib/tg/script-review';
 import {produceTg,type TgProductionPorts} from '../../src/lib/tg/pipeline';
 import {scriptReviewFixture} from './fixtures';
 import {validateFreshness} from '../../src/lib/tg/freshness';
@@ -14,7 +14,7 @@ import mongoose from 'mongoose';
 import {randomBytes} from 'node:crypto';
 import {TgRunModel} from '../../src/models/tg/TgRun';
 import {claimJob,checkpoint,serializeJob} from '../../src/lib/tg/store';
-import {patchEdition} from '../../src/lib/tg/agents';
+import {buildScriptReviewRequest,patchEdition} from '../../src/lib/tg/agents';
 import {classifyProviderFailure} from '../../src/lib/podcast/provider-failure';
 
 const capture=JSON.parse(readFileSync(new URL('./fixtures/editorial-recovery-20261028.json',import.meta.url),'utf8')) as {provenance:{scriptSha256:string};job:TgJob};
@@ -102,6 +102,39 @@ test('real Lancet comparison can be removed by a single exact patch without rewr
  for(let i=0;i<s.sentences.length;i++)if(i!==27)assert.deepEqual(corrected.sentences[i],s.sentences[i]);
  assert.deepEqual(corrected.headlines,s.headlines);assert.deepEqual(s,before);
 });
+test('29 November recovery shape: a single remaining service keeps its spoken context and uncertainty in the summary',async()=>{
+ const job=base();
+ Object.assign(job.product,{editorialProfile:'italia-events-v3',siteFirst:true});
+ const research=job.research!,script=job.script!;
+ const retained=research.stories.find(story=>story.id!==gimbe)!;
+ research.stories=research.stories.filter(story=>[retained.id,gimbe].includes(story.id));
+ const lead='A Gaza City due addetti alla sicurezza di Medici senza frontiere sono stati uccisi venerdì sera.';
+ const caveat='L’esercito israeliano afferma che i due appartenevano a Hamas. L’affiliazione resta da verificare.';
+ const original=script.sentences.find(sentence=>sentence.storyId===retained.id)!;
+ script.sentences=script.sentences.flatMap(sentence=>sentence===original?[{...original,text:lead},{...original,text:caveat}]
+  :sentence.storyId===retained.id||!['intro','outro',gimbe].includes(sentence.storyId)?[]:[sentence]);
+ script.cards=undefined;
+ script.headlines=[{storyId:retained.id,title:'Gaza, uccisi due addetti di MSF'},{storyId:gimbe,title:'Il servizio escluso'}];
+
+ const recovered=composeStoryRecovery(job.product,research,script,gimbe);
+ assert.deepEqual(recovered.script.sentences.filter(s=>s.storyId===retained.id).map(s=>s.text),[lead,caveat]);
+ assert.equal(recovered.script.description,`• ${lead} ${caveat}`);
+ const future=buildScriptReviewRequest(job.product,'2026-11-30',recovered.research,recovered.script);
+ assert.match(future.instructions,/distinguishes when the event happened from when a source reported it/u);
+ assert.doesNotMatch(buildScriptReviewRequest(job.product,'2026-11-29',recovered.research,recovered.script).instructions,/Check material chronology before media/u);
+
+ Object.assign(job,{...recovered,audit:undefined,scriptReview:undefined});
+ job.script!.description='• Gaza, uccisi due addetti di MSF.';
+ const steps:string[]=[];
+ await assert.rejects(produceTg(job,'[]',{...ports(job),patch:async(r,s,issues)=>{
+  steps.push('summary');assert.match(issues.join(' '),/description: scrivere un riassunto autonomo/u);
+  return applyEditorialPatch(s,{baseSha256:scriptDigest(s),changes:[{target:'description',before:s.description,after:`• ${lead} ${caveat}`}]},job.product,r);
+ },verifyPair:async(_research,s)=>{
+  steps.push('A/B');assert.equal(s.description,`• ${lead} ${caveat}`);
+  throw Error('Stop fixture at the independent review');
+ }}),/Stop fixture at the independent review/u);
+ assert.deepEqual(steps,['summary','A/B']);
+});
 test('a historical count of three does not prevent local recovery; the changed copy still requires new A/B',async()=>{
  const j=base(),attempts=j.attempts,original=structuredClone(j.script);let reviews=0;
  const needsReview=new Error('Recovered draft still requires independent review');
@@ -109,6 +142,71 @@ test('a historical count of three does not prevent local recovery; the changed c
  assert.equal(j.state,'verifying');assert.equal(j.attempts,attempts);assert.equal(j.editorialRepairs,4);assert.equal(reviews,1);
  assert.deepEqual(j.script!.sentences,original!.sentences.filter(s=>s.storyId!==gimbe));
  assert.equal(j.audit,undefined);assert.equal(j.scriptReview,undefined);assert.equal(j.textApproval,undefined);
+});
+test('the 1 December summary failure is assigned to description by B before media on future editions',()=>{
+ const job=base(),script=job.script!,research=job.research!;
+ job.product.editorialProfile='italia-events-v3';
+ const legacyDate='2026-12-01',date='2026-12-02',options={editorialEconomy:false,dossierReview:false};
+ script.description='• Le osservazioni riguardano il prelievo sulle banche e i crediti Superbonus.\n\n• Accordo quadro per i siti italiani firmato il 30 novembre.';
+ const request=buildScriptReviewRequest(job.product,date,research,script,undefined,options);
+ assert.equal(JSON.parse(request.input).script.description,script.description);
+ assert.ok(request.schema.required.includes('descriptionIssue'));
+ assert.match(request.instructions,/Name the essential actor, event and place/u);
+ assert.equal(JSON.parse(buildScriptReviewRequest(job.product,legacyDate,research,script,undefined,options).input).script.description,undefined);
+ const response={reviewedSentenceCount:script.sentences.length,summary:'Revisione del testo e del contesto documentato.',findings:[]};
+ const review=(raw:unknown)=>validateScriptReview(raw,job.product,date,research,script,'mock',new Date(date+'T06:00:00Z'),undefined,options);
+ assert.throws(()=>review(response),/verifica del riepilogo autonomo mancante/u);
+ assert.equal(review({...response,descriptionIssue:''}).passed,true);
+ const issue='Il riepilogo omette la BCE come autrice delle osservazioni e STMicroelectronics come soggetto dell’accordo.';
+ const checked=review({...response,descriptionIssue:issue});
+ assert.equal(checked.passed,false);
+ assert.ok(checked.clauses.every(clause=>clause.content));
+ const findings=classifyEditorialFindings({...job,audit:undefined,scriptReview:checked});
+ assert.deepEqual(findings,[{kind:'structure',reason:'description: '+issue,targets:['description'],storyIds:[]}]);
+ assert.deepEqual(patchRequestTargets(script,findings.map(f=>f.reason)).map(target=>target.target),['description']);
+});
+
+test('local rundown recovery keeps the identity of every retained service in the social summary',()=>{
+ const job=base(),script=job.script!,research=job.research!;
+ job.product.editorialProfile='italia-events-v3';
+ const retained=research.stories.find(story=>story.id!==gimbe)!;
+ const headline=script.headlines!.find(item=>item.storyId===retained.id)!;
+ const card=script.cards!.find(item=>item.storyId===retained.id)!;
+ headline.title='La BCE segnala rischi per il credito';
+ card.context='Le osservazioni riguardano il prelievo sulle banche.';
+ card.change='La disciplina resta in revisione.';
+ const recovered=composeStoryRecovery(job.product,research,script,gimbe);
+ assert.match(recovered.script.description,/• La BCE segnala rischi per il credito\. Le osservazioni riguardano il prelievo sulle banche\. La disciplina resta in revisione\./u);
+ assert.deepEqual(recovered.script.sentences,script.sentences.filter(sentence=>sentence.storyId!==gimbe));
+});
+test('truncated card copy is replaced before another A/B without asking for a patch or changing narration',async()=>{
+ const job=technicalFlow();
+ job.product.editorialProfile='italia-events-v3';
+ const card=job.script!.cards![0],index=job.script!.sentences.findIndex(s=>s.storyId===card.storyId);
+ const complete='Il decreto resta all’esame delle commissioni.';
+ job.script!.sentences[index].text=complete+' La decisione definitiva spetta al Parlamento.';
+ card.context='Il decreto resta all’esame delle commiss.';
+ card.change='La decisione definitiva spetta al Parlam.';
+ const before=structuredClone(job.script!.sentences);
+ let reviews=0;
+ await produceTg(job,'[]',{...ports(job),patch:forbidden,verifyPair:async(r,s)=>{
+  reviews++;
+  const pair=verdicts(job,r,s);
+  if(reviews===1){
+   const source=r.sources.find(item=>s.sentences[index].sourceIds.includes(item.id))!.url;
+   pair.audit.checks=[{key:`sentence_${index}`,status:'supported',sourceUrls:[source],evidence:'Verificato nella fonte della stessa notizia.'},
+    ...['context_0','change_0'].map(key=>({key,status:'unsupported' as const,sourceUrls:[source],evidence:'Il campo è troncato.'}))];
+   pair.audit.issues=['context_0: Il campo è troncato.','change_0: Il campo è troncato.'];
+   pair.audit.passed=false;
+  }
+  return pair;
+ }});
+ assert.equal(job.state,'editorial_ready');
+ assert.equal(reviews,2);
+ assert.equal(job.script!.cards![0].context,complete);
+ assert.equal(job.script!.cards![0].change,'');
+ assert.deepEqual(job.script!.sentences,before);
+ assert.equal(job.editorialRecovery!.patchRequests,0);
 });
 test('offline technical replay excludes the stale slot, patches only the comparison, then reruns both checks on the final hash',async()=>{
  const j=technicalFlow(),original=structuredClone(j.script!);let rounds=0,patches=0;const hashes:string[]=[];

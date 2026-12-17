@@ -27,6 +27,9 @@
 .labNavigation>summary::after{content:'▾';margin-left:8px}
 .labNavigation[open]>summary{background:#e9efea}
 .labNavigation>div{position:absolute;right:0;top:100%;z-index:20;display:grid;min-width:245px;padding:8px;background:#fff;border:1px solid #dce3dc;border-radius:10px;box-shadow:0 12px 32px #172c3618}
+/* The studio opens this navigation on entry. Keep the player controls accessible. */
+.labNavigation[open]:has(a[aria-current=page]){flex-basis:100%;min-width:0}
+.labNavigation[open]:has(a[aria-current=page])>div{position:static;display:flex;flex-wrap:wrap;width:100%;min-width:0;box-sizing:border-box;box-shadow:none}
 .queue{top:calc(var(--workspace-header-height,110px) + 16px)}
 .queue select{font-size:12px;min-height:40px}
 .tabs{gap:7px}.tabs button{font-size:12px;min-height:40px;padding:8px 10px}

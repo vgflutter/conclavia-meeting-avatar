@@ -1,5 +1,5 @@
 import timers from 'node:timers/promises';
-import {classifyProviderFailure,ProviderResponseError,ProviderRetryWindowError,type ProviderFailure} from '../podcast/provider-failure';
+import {classifyProviderFailure,ProviderResponseError,ProviderRetryWindowError,type ProviderFailure,type ProviderResponseUsage} from '../podcast/provider-failure';
 import type {OpenAiRetry} from '../podcast/provider-telemetry';
 import {dailySiteProduct,localEditionDate} from './schedule';
 import type {TgJob} from './types';
@@ -19,6 +19,13 @@ const OPENAI_RETRY_TIMEOUT_MS=240_000;
 const OPENAI_RETRY_INITIAL_DELAY_MS=30_000;
 const OPENAI_RETRY_MAX_DELAY_MS=300_000;
 const temporaryOpenAiFailures=new Set(['rate_limit','timeout','transport','transient']);
+
+/** Only the structured web-evidence adapter can request a compact retry. The
+ * ordinary/manual failure policy remains permanent unless the Daily wrapper
+ * explicitly grants its single continuation. */
+export class WebEvidenceOutputLimitError extends ProviderResponseError{
+ constructor(usage:ProviderResponseUsage){super('La ricerca web è stata troncata al limite di 10.000 token',usage,'max_output_tokens');}
+}
 
 export const DAILY_WORKER_INTERRUPTED='Tentativi esauriti dopo un’interruzione del worker';
 export type DailyRecoveryRequest='openai'|'interrupted';
@@ -58,25 +65,35 @@ export function dailyOpenAiRetry(
  const stop=new AbortController();
  return async(operation,options,send)=>{
   const waitSignal=options.signal?AbortSignal.any([options.signal,stop.signal]):stop.signal;
-  // An interrupted worker can make a single new enrichment request with the
-  // known useful timeout while keeping the previous retry deadline.
-  const timeoutMs=operation==='tg_editorial_enrichment'&&deadline!==undefined&&deadline<=clock.now()
+  // The full enrichment dossier repeatedly needed the longer timeout.
+  const timeoutMs=operation==='tg_editorial_enrichment'&&(persistent||deadline!==undefined&&deadline<=clock.now())
    ?Math.max(options.timeoutMs,OPENAI_RETRY_TIMEOUT_MS):options.timeoutMs;
   let delay=OPENAI_RETRY_INITIAL_DELAY_MS,attempt={...options,timeoutMs};
   const fallback=options.model===DAILY_EDITORIAL_MODEL?DAILY_TECHNICAL_FALLBACK:
    /^gpt-5\.4-mini(?:-\d{4}-\d{2}-\d{2})?$/u.test(options.model??'')?'gpt-6.1-sol':undefined;
   let inputAnomaly:typeof CORROBORATION_INPUT_ANOMALY|typeof EDITORIAL_PATCH_INPUT_ANOMALY|undefined;
+  let compactWebRetry=false;
   for(let count=1;;count++){
    waitSignal.throwIfAborted();
    try{return await send(attempt);}
    catch(error){
     options.signal?.throwIfAborted();
-    const failure=classifyProviderFailure(error);
+    let failure=classifyProviderFailure(error);
     if(failure.kind==='credits_exhausted'||failure.statusCode===401||failure.statusCode===403){
      stop.abort(error);
      throw error;
     }
     waitSignal.throwIfAborted();
+    if(persistent&&operation==='tg_web_evidence'&&error instanceof WebEvidenceOutputLimitError){
+     if(compactWebRetry)throw new ProviderResponseError('La ricerca web è stata troncata anche nell’unica ripresa compatta; nessun ulteriore invio automatico',error.providerUsage,'daily_web_output_retry_exhausted');
+     compactWebRetry=true;
+     failure={kind:'transient',retryable:true,code:'max_output_tokens'};
+    }else if(compactWebRetry&&failure.retryable){
+     // The compact continuation is one actual send, not another retry loop.
+     throw new ProviderResponseError('L’unica ripresa compatta della ricerca web non è stata completata; nessun ulteriore invio automatico',
+      error instanceof ProviderResponseError?error.providerUsage:{},'daily_web_output_retry_failed',
+      {...failure,retryable:false,code:'daily_web_output_retry_failed'});
+    }
     if(!failure.retryable||!temporaryOpenAiFailures.has(failure.kind))throw error;
     if(operation==='tg_research_corroboration'&&failure.code===CORROBORATION_INPUT_ANOMALY)inputAnomaly=failure.code;
     if(operation==='tg_editorial_patch'&&failure.code===EDITORIAL_PATCH_INPUT_ANOMALY)inputAnomaly=failure.code;

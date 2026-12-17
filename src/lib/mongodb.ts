@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { getMongoConnectionOptions } from "./mongodb-options";
 
 function getMongoUri(): string {
   const uri = process.env.MONGODB_URI;
@@ -31,11 +32,7 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     return cache.connection;
   }
 
-  cache.promise ??= mongoose.connect(getMongoUri(), {
-    ...(process.env.MONGODB_DB_NAME ? { dbName: process.env.MONGODB_DB_NAME } : {}),
-    bufferCommands: false,
-    serverSelectionTimeoutMS: 10_000,
-  });
+  cache.promise ??= mongoose.connect(getMongoUri(), getMongoConnectionOptions(process.env));
 
   try {
     cache.connection = await cache.promise;

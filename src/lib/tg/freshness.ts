@@ -1,11 +1,17 @@
 import {CENTRAL_EVIDENCE_WINDOW_MS} from './editorial-profile';
 import { createHash } from 'node:crypto';
-import { scriptDigest, TgEditorialError } from './editorial';
+import { auditTargets,scriptDigest,TgEditorialError } from './editorial';
+import {dailySiteProduct} from './schedule';
 import {independentOrigins} from './sources';
-import type { TgFreshnessCheck, TgFreshnessReview, TgJob, TgPublishedEdition, TgResearch, TgScript } from './types';
+import type { TgAudit,TgFreshnessCheck,TgFreshnessReview,TgJob,TgProduct,TgPublishedEdition,TgResearch,TgScript } from './types';
+import {ProviderResponseError} from '../podcast/provider-failure';
 
 export const STATIC_EVIDENCE_MAX_AGE_MS=30*60_000;
 export const VERIFICATION_EVIDENCE_MAX_AGE_MS=5*60_000;
+export function verificationEvidenceExpired(message:string){
+ const code='daily_verification_evidence_expired';
+ return new ProviderResponseError(message,{},code,{kind:'transient',retryable:true,code});
+}
 /** Reuse retrieval, never a reviewer verdict or an unbound research brief. */
 /** Only explicitly dated, non-provisional statistical releases may retain
  * their original receipt for 30 minutes. Unknown/live events keep five minutes. */
@@ -64,13 +70,16 @@ export function requireFreshCandidates(research:TgResearch, now:Date, _history:T
   const issues=sourceIssues(research,now,options.candidateOnly);
   if(issues.length)throw new TgEditorialError(issues.join('; '));
 }
-export function freshnessSchema(research:TgResearch,_history:TgPublishedEdition[],webByStory:Record<string,string[]>) {
+export function documentaryReleaseEnabled(product:TgProduct,date:string){
+  return product.edition==='it'&&product.automatic&&dailySiteProduct(product)&&date>='2026-12-03';
+}
+export function freshnessSchema(research:TgResearch,_history:TgPublishedEdition[],webByStory:Record<string,string[]>,documentaryRelease=false) {
   const str={type:'string'};
   const object=<T extends Record<string,unknown>>(properties:T)=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
   return object({checks:object(Object.fromEntries(research.stories.map(story=>[story.id,object({
     status:{type:'string',enum:['new','update','duplicate','stale','unverifiable']},
     development:{type:'string',maxLength:700},eventDate:{type:'string',maxLength:10,description:'Date of the described occurrence, YYYY-MM-DD; may be future for a verified pending event explicitly presented as such in the script. Preserve the announcement date and pending status in development/evidence. Source publication and retrieval dates remain separate.'},evidence:{type:'string',maxLength:1000},
-    latest:object({status:{type:'string',enum:['current','superseded','unverifiable']},evidence:{type:'string',minLength:20,maxLength:1000},webUrls:{type:'array',maxItems:4,items:webByStory[story.id]?.length?{type:'string',enum:webByStory[story.id]}:str},supersededText:{type:'string',maxLength:1000},replacementText:{type:'string',maxLength:1000}}),
+    latest:object({status:{type:'string',enum:['current','superseded','unverifiable',...(documentaryRelease?['documented']:[])]},evidence:{type:'string',minLength:20,maxLength:1000},webUrls:{type:'array',maxItems:4,items:webByStory[story.id]?.length?{type:'string',enum:webByStory[story.id]}:str},supersededText:{type:'string',maxLength:1000},replacementText:{type:'string',maxLength:1000}}),
     sourcePair:{anyOf:story.sourceIds.flatMap(first=>{
       const a=research.sources.find(s=>s.id===first);
       const second=story.sourceIds.filter(id=>!!a&&research.sources.some(s=>s.id===id&&independentOrigins(a,s)));
@@ -81,12 +90,24 @@ export function freshnessSchema(research:TgResearch,_history:TgPublishedEdition[
     previousStoryKeys:{type:'array',maxItems:0,items:str},
   })])))});
 }
-function checkIssues(checks:TgFreshnessCheck[],research:TgResearch,now:Date) {
+function documentedStories(research:TgResearch,script:TgScript,baseline?:TgAudit){
+  const prior=baseline?.freshness,checks=baseline?.checks,hash=scriptDigest(script);
+  if(!baseline?.passed||baseline.issues.length||baseline.researchRequired?.length||baseline.scriptSha256!==hash
+    ||!prior?.passed||prior.issues.length||prior.scriptSha256!==hash||prior.researchSha256!==researchDigest(research)||!checks)return new Set<string>();
+  const byKey=new Map(checks.map(check=>[check.key,check]));
+  if(checks.length!==byKey.size||checks.some(check=>check.status!=='supported')
+    ||auditTargets(script).some(target=>target.factual&&!byKey.get(target.key)?.sourceUrls.length))return new Set<string>();
+  return new Set(prior.checks.filter(check=>['new','update'].includes(check.status)&&check.latest?.status==='current').map(check=>check.storyId));
+}
+function checkIssues(checks:TgFreshnessCheck[],research:TgResearch,script:TgScript,now:Date,baseline?:TgAudit) {
   const issues:string[]=[];
+  const documented=checks.some(check=>check.latest?.status==='documented')?documentedStories(research,script,baseline):undefined;
   if(checks.length!==research.stories.length||new Set(checks.map(c=>c.storyId)).size!==checks.length)issues.push('Il controllo di attualità non copre tutte le storie');
   for(const story of research.stories){
     const c=checks.find(c=>c.storyId===story.id);
-    if(!c?.latest||c.latest.status!=='current')issues.push(`${story.id}: dati aggiornati ${c?.latest?.status??'non verificati'} — ${c?.latest?.evidence??'manca il confronto con gli aggiornamenti più recenti'}`);
+    const datedFact=c?.latest?.status==='documented'&&documented?.has(story.id)
+      &&c.eventDate<=now.toISOString().slice(0,10)&&!c.latest.supersededText.trim()&&!c.latest.replacementText.trim();
+    if(c?.latest?.status!=='current'&&!datedFact)issues.push(`${story.id}: dati aggiornati ${c?.latest?.status??'non verificati'} — ${c?.latest?.evidence??'manca il confronto con gli aggiornamenti più recenti'}`);
     if(!c||!['new','update'].includes(c.status)){issues.push(`${story.id}: ${c?.status??'controllo mancante'} — ${c?.evidence??'attualità non provata'}`);continue;}
     // Resolve the reviewer's explicit URL citations to the same admitted,
     // story-bound originals as its IDs. Dossier membership alone is not a citation.
@@ -99,7 +120,7 @@ function checkIssues(checks:TgFreshnessCheck[],research:TgResearch,now:Date) {
     // A's latest judgement still needs current evidence. Actually acquired RSS
     // can supply it within the SAME receipt window; an empty lookup alone cannot.
     const acquired=Date.parse(research.collectedAt),rssCurrent=Number.isFinite(acquired)&&acquired<=now.getTime()&&now.getTime()-acquired<=verificationEvidenceMaxAge(research,story.id);
-    if(!c.latest?.webUrls.length&&!rssCurrent)issues.push(`${story.id}: aggiornamenti senza riscontri contemporanei: ricerca vuota e acquisizione RSS scaduta`);
+    if(!datedFact&&!c.latest?.webUrls.length&&!rssCurrent)issues.push(`${story.id}: aggiornamenti senza riscontri contemporanei: ricerca vuota e acquisizione RSS scaduta`);
   }
   return issues;
 }
@@ -114,7 +135,7 @@ function evidenceTimesAreCurrent(research:TgResearch,oldest:string,now:Date,time
  return Math.min(...values)===at&&research.stories.every((s,i)=>Number.isFinite(values[i])&&values[i]<=now.getTime()+60_000&&now.getTime()-values[i]<=verificationEvidenceMaxAge(research,s.id));
 }
 /** Model verdicts never select their own clock or source catalog. */
-export function validateFreshness(value:unknown,research:TgResearch,script:TgScript,history:TgPublishedEdition[],webByStory:Record<string,string[]>,now:Date,evidenceCheckedAt=now.toISOString(),evidenceRetrievedAt?:Record<string,string>):TgFreshnessReview {
+export function validateFreshness(value:unknown,research:TgResearch,script:TgScript,history:TgPublishedEdition[],webByStory:Record<string,string[]>,now:Date,evidenceCheckedAt=now.toISOString(),evidenceRetrievedAt?:Record<string,string>,baseline?:TgAudit):TgFreshnessReview {
   const raw=value as {checks?:Record<string,Omit<TgFreshnessCheck,'storyId'>>};
   if(!raw?.checks||typeof raw.checks!=='object'||Object.keys(raw.checks).length!==research.stories.length)throw new TgEditorialError('Verifica di attualità incompleta');
   const checks=research.stories.map(story=>{
@@ -122,21 +143,21 @@ export function validateFreshness(value:unknown,research:TgResearch,script:TgScr
     const pair=(c as typeof c&{sourcePair?:{first:string;second:string}})?.sourcePair;
     if(pair)c.sourceIds=[...new Set([pair.first,pair.second,...(Array.isArray(c.sourceIds)?c.sourceIds:[])])];
     const latest=c?.latest;
-    if(!latest||!['current','superseded','unverifiable'].includes(latest.status)||typeof latest.evidence!=='string'||latest.evidence.trim().length<20||latest.evidence.length>1000||!Array.isArray(latest.webUrls)||latest.webUrls.length>4||latest.webUrls.some(url=>!webByStory[story.id]?.includes(url))||typeof latest.supersededText!=='string'||latest.supersededText.length>1000||typeof latest.replacementText!=='string'||latest.replacementText.length>1000||latest.status==='superseded'&&(!latest.supersededText.trim()||!latest.replacementText.trim()))throw new TgEditorialError(`Confronto con gli aggiornamenti incompleto: ${story.id}`);
+    if(!latest||!['current','superseded','unverifiable','documented'].includes(latest.status)||typeof latest.evidence!=='string'||latest.evidence.trim().length<20||latest.evidence.length>1000||!Array.isArray(latest.webUrls)||latest.webUrls.length>4||latest.webUrls.some(url=>!webByStory[story.id]?.includes(url))||typeof latest.supersededText!=='string'||latest.supersededText.length>1000||typeof latest.replacementText!=='string'||latest.replacementText.length>1000||latest.status==='superseded'&&(!latest.supersededText.trim()||!latest.replacementText.trim()))throw new TgEditorialError(`Confronto con gli aggiornamenti incompleto: ${story.id}`);
     if(!c||!['new','update','duplicate','stale','unverifiable'].includes(c.status)||typeof c.eventDate!=='string'||typeof c.development!=='string'||typeof c.evidence!=='string'||c.development.length>700||c.evidence.length>1000||!Array.isArray(c.sourceIds)||c.sourceIds.length>8||c.sourceIds.some(id=>typeof id!=='string')||!Array.isArray(c.webUrls)||c.webUrls.length>4||c.webUrls.some(url=>!webByStory[story.id]?.includes(url))||!Array.isArray(c.previousStoryKeys)||c.previousStoryKeys.length>28||c.previousStoryKeys.some(key=>typeof key!=='string'))throw new TgEditorialError(`Verifica di attualità incompleta: ${story.id}`);
     return {...c,storyId:story.id};
   });
   const start=newsWindowStart(now);
-  const issues=[...sourceIssues(research,now),...checkIssues(checks,research,now)];
+  const issues=[...sourceIssues(research,now),...checkIssues(checks,research,script,now,evidenceRetrievedAt?baseline:undefined)];
   if(!evidenceTimesAreCurrent(research,evidenceCheckedAt,now,evidenceRetrievedAt))issues.push('Ricerca degli aggiornamenti non contemporanea alla verifica');
   return {version:1,checkedAt:now.toISOString(),evidenceCheckedAt,...(evidenceRetrievedAt?{evidenceRetrievedAt:{...evidenceRetrievedAt}}:{}),researchSha256:researchDigest(research),scriptSha256:scriptDigest(script),historySha256:historyDigest(history),windowStart:new Date(start).toISOString(),previousStoryKeys:[],checks,issues,passed:!issues.length};
 }
-export function freshnessIsCurrent(job:Pick<TgJob,'research'|'script'|'audit'>,now=new Date(),_history?:TgPublishedEdition[]) {
+export function freshnessIsCurrent(job:Pick<TgJob,'research'|'script'|'audit'>,now=new Date(),_history?:TgPublishedEdition[],baseline?:TgAudit) {
   void _history; // Historical fingerprints remain diagnostic, not eligibility gates.
   try {
   const f=job.audit?.freshness,at=Date.parse(f?.checkedAt??''),start=Date.parse(f?.windowStart??'');
   if(!job.research||!job.script||!f||f.version!==1||!f.passed||f.issues.length||!Number.isFinite(at)||at>now.getTime()+60000||now.getTime()-at>=FRESHNESS_MAX_AGE_MS||!Number.isFinite(start)||start<at-NEWS_WINDOW_MS||start>at||f.researchSha256!==researchDigest(job.research)||f.scriptSha256!==scriptDigest(job.script))return false;
   if(!evidenceTimesAreCurrent(job.research,f.evidenceCheckedAt??'',new Date(at),f.evidenceRetrievedAt)||f.evidenceRetrievedAt&&!evidenceTimesAreCurrent(job.research,f.evidenceCheckedAt??'',now,f.evidenceRetrievedAt))return false;
-  return !sourceIssues(job.research,now).length&&!checkIssues(f.checks,job.research,now).length;
+  return !sourceIssues(job.research,now).length&&!checkIssues(f.checks,job.research,job.script,now,f.evidenceRetrievedAt?baseline:undefined).length;
   } catch { return false; }
 }

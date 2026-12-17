@@ -1,7 +1,6 @@
 import 'server-only';
 import { readFile } from 'node:fs/promises';
-import path from 'node:path';
-import { jobDirectory } from './artifacts';
+import { artifactPath } from './artifacts';
 import type { TgJob, TgPlatform } from './types';
 import { publicationCopy } from './presentation';
 import { startMetricoolTikTok, pollMetricoolTikTok, verifyMetricoolTarget } from './metricool';
@@ -32,7 +31,7 @@ export async function startDelivery(job: TgJob, platform: TgPlatform, mediaUrl: 
     const token = await youtubeToken(prefix, signal), auth = { Authorization: `Bearer ${token}` };
     const channels = await json('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true', { headers: auth }, signal);
     if (!channels.items?.some((x: {id: string}) => x.id === required(prefix + 'YOUTUBE_CHANNEL_ID'))) throw new Error('Il canale YouTube autorizzato non corrisponde all’edizione TG');
-    const data = await readFile(path.join(jobDirectory(job.id), 'landscape.mp4'));
+    const data = await readFile(artifactPath(job.id, 'landscape.mp4'));
     let location=hooks.remoteSession;
     if(!location){
       await hooks.beforeMutation?.();

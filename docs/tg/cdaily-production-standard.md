@@ -2,7 +2,19 @@
 
 # CDaily — standard approvato per ogni nuova puntata
 
-> **Nuove edizioni dal 21 novembre 2026.** Avvio sul Mac alle **06:30 Europe/Rome** e pubblicazione sul sito appena il pacchetto supera i controlli. Il Daily ordinario usa token e riserve come dati di monitoraggio. I gate editoriali e multimediali, il limite di richieste e i tentativi tecnici determinano l’avanzamento. [Calendario e gestione della produzione](cdaily-mac-producer.md).
+Dal 14 dicembre 2026 Alex conduce il Daily Italia automatico delle **06:00**
+con il ritratto Alex A, senza barba, nelle sigle, nei servizi e sulle copertine. La voce tecnica resta
+Alex 2. Il [contratto corrente](cdaily-automatic-release.md) prevale sulle
+indicazioni storiche di orario e identità riportate sotto.
+
+**Pubblicazione automatica, decisione dell'11 dicembre 2026:** il riferimento
+operativo è [il contratto semplificato](cdaily-automatic-release.md). Le note
+storiche sotto conservano i riferimenti del prodotto; non reintroducono cutoff,
+conferme manuali o minimi indicativi superati. Correttezza dei fatti, integrità dei
+media e ricevuta della consegna restano necessarie. Preferenze stilistiche e
+derivati accessori hanno esiti separati.
+
+> **Produzione corrente.** Avvio sul Mac alle **06:30 Europe/Rome** e pubblicazione sul sito appena il pacchetto supera i controlli. Il Daily ordinario e la prova `daily:test` registrano token, richieste e tentativi come dati di monitoraggio. Restano necessari i controlli editoriali e multimediali. [Calendario e gestione della produzione](cdaily-mac-producer.md).
 
 > **Identità visiva dal 20 novembre 2026.** Il produttore Mac usa lo Studio petrolio con Alex in piedi, marchio bianco, cartelli adattivi e sigle video versionate. Il suono delle sigle è quello del master approvato. I controlli di rilascio ricevono i due formati Full HD e il WebVTT. [Guida di produzione](cdaily-video-guide.md#studio-petrolio-dalle-edizioni-del-20-novembre-2026).
 
@@ -26,7 +38,7 @@ Consolidato il **23 ottobre 2026**, dopo l'approvazione dell'utente: «partendo 
 
 **Pipeline del copione aggiornata:** [fonti ampliate, score espressivo e controlli AI A/B prima dei media](cdaily-text-production-pipeline-20261023.md). Il saluto automatico ora include il giorno dell’edizione; il secondo revisore è obbligatorio anche sulle riprese e dopo le riscritture.
 
-## Riferimento visivo da conservare
+## Riferimento visivo storico da conservare
 
 - Master approvato: `avatar-refined-presence-20261023`, media **`12c91abdf743`**. [Rivedi](http://127.0.0.1:3107/daily-launch/revisions/avatar-refined-presence-20261023/index.html). [Dossier e immagini](cdaily-avatar-presence-20261023.md).
 - Alex adulto, ibrido umano/robot, volto chiaro, espressioni leggibili, tempie sintetiche, collo articolato, giacca petrolio snella. Finitura `sculpted`, mani `anatomical`, postura `standing`.

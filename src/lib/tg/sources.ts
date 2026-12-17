@@ -1,5 +1,6 @@
 import { XMLParser } from 'fast-xml-parser';
 import { createHash } from 'node:crypto';
+import {execFile} from 'node:child_process';
 import {recordSelectionArtifact,selectionArtifactsEnabled} from '../podcast/provider-telemetry';
 import type { TgEdition, TgSource } from './types';
 export const TG_FEEDS = [
@@ -37,6 +38,9 @@ export const TG_FEEDS = [
   { id: 'ansa-sport', name: 'ANSA', group: 'ansa', edition: 'it', url: 'https://www.ansa.it/sito/notizie/sport/sport_rss.xml' },
   { id: 'ansa-cultura', name: 'ANSA', group: 'ansa', edition: 'it', url: 'https://www.ansa.it/sito/notizie/cultura/cultura_rss.xml' },
   { id: 'sole24ore-economia', name: 'Il Sole 24 Ore', group: 'ilsole24ore.com', edition: 'it', url: 'https://www.ilsole24ore.com/rss/economia.xml' },
+  { id: 'corriere', name: 'Corriere della Sera', group: 'corriere.it', edition: 'it', url: 'https://xml2.corriereobjects.it/feed-hp/homepage-restyle-2025.xml' },
+  { id: 'lastampa', name: 'La Stampa', group: 'lastampa.it', edition: 'it', url: 'https://www.lastampa.it/rss/copertina.xml' },
+  { id: 'sole24ore-home', name: 'Il Sole 24 Ore', group: 'ilsole24ore.com', edition: 'it', url: 'https://www.ilsole24ore.com/rss/homepage.xml' },
   { id: 'bbc-world', name: 'BBC News', group: 'bbc', edition: 'world', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
   { id: 'guardian-world', name: 'The Guardian', group: 'guardian', edition: 'world', url: 'https://www.theguardian.com/world/rss' },
   { id: 'npr-world', name: 'NPR', group: 'npr', edition: 'world', url: 'https://feeds.npr.org/1004/rss.xml' },
@@ -51,11 +55,11 @@ export const TG_SEARCH_DOMAINS = ['ilfattoquotidiano.it','today.it','ilmanifesto
  'focustaiwan.tw','en.yna.co.kr','ons.gov.uk','gov.uk','consiglio.regione.umbria.it','unc.mil','mit.gov.it',
  // Direct evidence for the Italy-focused pilot. Bank host carries the MEF PDF,
  // not an extra independent confirmation of that same press release.
- 'agenas.gov.it','regione.puglia.it','ingv.it','regione.sicilia.it','protezionecivile.it','protezionecivilesicilia.it','bancobpm.it','dt.mef.gov.it',
- 'agi.it','ilsole24ore.com','repubblica.it','tgcom24.mediaset.it','open.online','governo.it',
- 'mef.gov.it','inps.it','cgiamestre.com',
+ 'agenas.gov.it','pne.agenas.it','i-com.it','regione.puglia.it','ingv.it','regione.sicilia.it','protezionecivile.it','protezionecivilesicilia.it','bancobpm.it','dt.mef.gov.it',
+ 'agi.it','corriere.it','lastampa.it','ilsole24ore.com','repubblica.it','tgcom24.mediaset.it','open.online','governo.it',
+ 'mef.gov.it','inps.it','inail.it','cgiamestre.com',
  // Primary evidence endpoints, not additional wire/publisher independence.
- 'gazzettaufficiale.it','srbija.gov.rs','tse.jus.br','formula1.com','esmo.org','nejm.org','dana-farber.org',
+ 'gazzettaufficiale.it','arera.it','internazionale.it','srbija.gov.rs','tse.jus.br','formula1.com','esmo.org','nejm.org','dana-farber.org',
  'romacinemafest.it','fidal.it','european-athletics.com','swiss-athletics.ch'];
 const parser = new XMLParser({ ignoreAttributes: false, parseTagValue: false, processEntities: false });
 export function plain(value: unknown, max = 800): string {
@@ -74,6 +78,7 @@ export function independentGroup(url: string) {
   if(host==='rainews.it'||host.endsWith('.rainews.it'))return 'rai';
   if(host==='agi.it'||host.endsWith('.agi.it'))return 'agi';
   if(host==='adnkronos.com'||host.endsWith('.adnkronos.com'))return 'adnkronos';
+  if(host==='pne.agenas.it'||host.endsWith('.pne.agenas.it')||host==='agenas.gov.it'||host.endsWith('.agenas.gov.it'))return 'agenas.gov.it';
   if(host==='euronews.com'||host.endsWith('.euronews.com'))return 'euronews';
   if(host==='mediaset.it'||host.endsWith('.mediaset.it'))return 'mediaset.it';
   if (host.includes('bbc.')) return 'bbc';
@@ -96,7 +101,7 @@ export function parseFeedDate(value:unknown){
 }
 export interface FeedParseHealth {rawItems:number;limitDropped:number;filteredItems:number}
 export interface FeedHealth {parse?:FeedParseHealth;id:string;publisher:string;group:string;status:'ok'|'empty-or-stale'|'unavailable';articles:number;within24Hours:number;within36Hours:number}
-export interface FeedCollectionHealth {rawItems?:number;limitDropped?:number;filteredItems?:number;urlDuplicates?:number;collectedAt:string;feeds:FeedHealth[];articles:number;origins:number;within24Hours:number}
+export interface FeedCollectionHealth {frontPagesRead?:number;rawItems?:number;limitDropped?:number;filteredItems?:number;urlDuplicates?:number;collectedAt:string;feeds:FeedHealth[];articles:number;origins:number;within24Hours:number}
 export interface FeedItemDecision {index:number;originalUrl:string;originalDate:string;title:string;evidence:string;sourceId?:string;decision:'accepted'|'filtered';reason:string}
 export function parseFeed(xml: string, feed: typeof TG_FEEDS[number], now: Date, days = 1,health?:FeedParseHealth,decisions?:FeedItemDecision[]): TgSource[] {
   if (Buffer.byteLength(xml) > 1_000_000 || /<!DOCTYPE|<!ENTITY/iu.test(xml)) throw new Error('Feed XML non consentito');
@@ -217,8 +222,19 @@ export function eventCatalogView(ledger:readonly TgSource[],excerptLimit:number,
 /** Every available RSS description reaches selection, within the existing
  * 550-character per-source bound. Legacy arguments remain compatible with
  * saved snapshots; table allocation must not turn real evidence into blanks. */
-export function eventCatalogText(ledger:readonly TgSource[],_excerptLimit:number,_now:Date,fullCollectedEvidence=false){
- const view=eventCatalogView(ledger,0,!fullCollectedEvidence),groups=view.events.map(group=>group.map(row=>Number(String(row[0]).slice(1))));
+export function eventCatalogText(ledger:readonly TgSource[],_excerptLimit:number,_now:Date,fullCollectedEvidence=false,groupedPrefix=ledger.length){
+ return encodeCatalog(ledger,fullCollectedEvidence,groupedPrefix,0);
+}
+
+function encodeCatalog(ledger:readonly TgSource[],fullCollectedEvidence:boolean,groupedPrefix:number,omitExcerptsBefore:number){
+ const view=eventCatalogView(ledger.slice(0,groupedPrefix),0,!fullCollectedEvidence&&omitExcerptsBefore===0);
+ const groups=view.events.map(group=>group.map(row=>Number(String(row[0]).slice(1))));
+ // Additional references must not regroup, reorder or renumber any of the
+ // original rows. Keep them as independent rows, including new publishers.
+ for(let i=groupedPrefix;i<ledger.length;i++){
+  groups.push([i]);
+  if(!view.origins.includes(ledger[i].independentGroup))view.origins.push(ledger[i].independentGroup);
+ }
  const norm=(text:string)=>text.normalize('NFKC').replace(/\s+/gu,' ').trim().toLocaleLowerCase('it');
  const common=(values:string[],reverse=false)=>{let value=values[0]??'';for(const text of values)while(!(reverse?text.endsWith(value):text.startsWith(value)))value=reverse?value.slice(1):value.slice(0,-1);return value;};
  const prefix=common(ledger.map(s=>s.publishedAt));let suffix=common(ledger.map(s=>s.publishedAt),true);
@@ -226,14 +242,23 @@ export function eventCatalogText(ledger:readonly TgSource[],_excerptLimit:number
  const header={columns:view.columns,origins:view.origins,publishedAtPrefix:prefix,publishedAtSuffix:suffix,encoding:fullCollectedEvidence?'TAB-separated rows from the complete collected catalog, not event admission or corroboration. Backslash/TAB/CR/LF escaped as \\/\\t/\\r/\\n. publishedAt = prefix + cell + suffix. Each excerpt preserves the entire already-collected RSS description; the RSS capture may itself be incomplete, and is not proof of full article access. Empty excerpt means headline evidence only. Publication dates and original source bindings are retained; no publisher or later timestamp automatically settles conflicting claims.':'TAB-separated rows; blank lines preserve the existing conservative grouping hints, not verified events. Backslash/TAB/CR/LF escaped as \\/\\t/\\r/\\n. publishedAt = prefix + cell + suffix. Each available RSS description is a verbatim prefix up to 550 characters, possibly incomplete; do not infer the missing continuation. Empty excerpt = RSS contains no text beyond its title, still eligible as HEADLINE ONLY. Excerpts are not importance, source independence or corroboration judgments. Full original URLs, attribution and text remain in the local immutable ledger.'};
  const encode=(value:unknown)=>String(value).replace(/\\/gu,'\\\\').replace(/\t/gu,'\\t').replace(/\r/gu,'\\r').replace(/\n/gu,'\\n');
  return JSON.stringify(header)+'\n'+groups.map(group=>group.map(i=>{
-  const source=ledger[i],text=norm(source.evidence),excerpt=text&&!text.startsWith('headline only;')&&text!==norm(source.title)?(fullCollectedEvidence?source.evidence:source.evidence.slice(0,550)):'';
+  const source=ledger[i],text=i<omitExcerptsBefore?'':norm(source.evidence),excerpt=text&&!text.startsWith('headline only;')&&text!==norm(source.title)?(fullCollectedEvidence?source.evidence:source.evidence.slice(0,550)):'';
   return [`s${i}`,view.origins.indexOf(source.independentGroup),source.publishedAt.slice(prefix.length,source.publishedAt.length-suffix.length||undefined),source.title,excerpt].map(encode).join('\t');
  }).join('\n')).join('\n\n');
 }
 /** Preserve the existing headline/reference admission bound and event coverage.
  * Descriptions then use the existing 550-character per-source bound; the
  * unchanged provider consumption guard owns total request/token/cost limits. */
-export function eventSourceCatalog(sources:readonly TgSource[],now:Date,maximum=240){
+export function eventSourceCatalog(collected:readonly TgSource[],now:Date,maximum=240,supplementSince?:number,variants:readonly TgSource[]=[]){
+ // Reuse the spare reference budget for the extra press feeds. Their older
+ // backlog must not displace the existing bulletin, even on a crowded day.
+ const pressIds=new Set(['corriere','lastampa','sole24ore-home']);
+ // A newer homepage copy can win deduplication without removing a section's URL.
+ const originalIds=new Set(variants.filter(s=>!pressIds.has(s.feedId??'')).map(s=>s.id));
+ const isExtra=(s:TgSource)=>pressIds.has(s.feedId??'')&&!originalIds.has(s.id);
+ const split=supplementSince!==undefined&&collected.some(s=>!isExtra(s)&&Date.parse(s.publishedAt)>=supplementSince);
+ const sources=split?collected.filter(s=>!isExtra(s)):collected;
+ const press=split?collected.filter(isExtra):[];
  const events=sourceEvents(sources),byId=new Map(sources.map(s=>[s.id,s])),fresh=(s:TgSource)=>Date.parse(s.publishedAt)>=now.getTime()-36*3600000;
  const compare=(a:TgSource,b:TgSource)=>Number(fresh(b))-Number(fresh(a))||b.publishedAt.localeCompare(a.publishedAt)||a.id.localeCompare(b.id);
  const copies=new Set<string>();
@@ -261,22 +286,90 @@ export function eventSourceCatalog(sources:readonly TgSource[],now:Date,maximum=
   add(core);extras.push(group.articles.filter(s=>!core.includes(s)));
  }
  for(let i=0;i<Math.max(0,...extras.map(g=>g.length));i++)for(const group of extras)if(group[i])add([group[i]]);
+ const groupedPrefix=ledger.length;
+ if(supplementSince!==undefined&&groupedPrefix<980){
+  // Only the automatic source-based Daily uses this spare space. The original
+  // admission budget counts headlines and metadata. Charge each additional
+  // row in full, including its RSS text. Singleton encoding bounds all groups.
+  const extra=[...denied].filter(([,reason])=>reason==='context-byte-limit')
+   .map(([id])=>byId.get(id)!).filter(s=>Date.parse(s.publishedAt)>=supplementSince&&Date.parse(s.publishedAt)<=now.getTime()+300_000)
+   .sort(compare);
+  if(press.length)extra.push(...balancedSourceLedger(press.filter(s=>Date.parse(s.publishedAt)>=supplementSince),now,980,980));
+  let admitted=0,upper=Math.min(extra.length,980-groupedPrefix);
+  while(admitted<upper){
+   const count=upper===extra.length?upper:Math.ceil((admitted+upper)/2);
+   const expanded=ledger.concat(extra.slice(0,count));
+   if(Buffer.byteLength(encodeCatalog(expanded,false,groupedPrefix,groupedPrefix))<=byteLimit)admitted=count;
+   else upper=count-1;
+  }
+  ledger=ledger.concat(extra.slice(0,admitted));
+ }
+ if(press.length)events.push(...sourceEvents(press));
  const shown=new Set(ledger.map(s=>s.id));
- return {ledger,excerptLimit:550,byteLimit,baselineBytes,events:events.map(event=>({...event,presentedSourceIds:event.sourceIds.filter(id=>shown.has(id)),decision:event.sourceIds.some(id=>shown.has(id))?'presented' as const:'not-presented-budget' as const,rule:'event-headlines-first-with-available-rss-descriptions',articles:event.sourceIds.map(id=>({sourceId:id,decision:shown.has(id)?'presented':copies.has(id)?'duplicate-claim-same-origin':'not-presented-budget',reason:shown.has(id)?'admitted-to-selector-context':copies.has(id)?'identical-claim-same-origin':denied.get(id)??'context-byte-limit'}))}))};
+ return {ledger,...(ledger.length>groupedPrefix?{groupedPrefix}:{}),excerptLimit:550,byteLimit,baselineBytes,events:events.map(event=>({...event,presentedSourceIds:event.sourceIds.filter(id=>shown.has(id)),decision:event.sourceIds.some(id=>shown.has(id))?'presented' as const:'not-presented-budget' as const,rule:'event-headlines-first-with-available-rss-descriptions',articles:event.sourceIds.map(id=>({sourceId:id,decision:shown.has(id)?'presented':copies.has(id)?'duplicate-claim-same-origin':'not-presented-budget',reason:shown.has(id)?'admitted-to-selector-context':copies.has(id)?'identical-claim-same-origin':denied.get(id)??'context-byte-limit'}))}))};
 }
+async function boundedBody(response:Response,limit:number){
+ if(!response.ok||!response.body)throw Error('Risorsa non disponibile');
+ const reader=response.body.getReader(),chunks:Uint8Array[]=[];
+ let bytes=0;
+ try{
+  for(;;){
+   const {done,value}=await reader.read();
+   if(done)return Buffer.concat(chunks);
+   if((bytes+=value.byteLength)>limit)throw Error('Risorsa troppo grande');
+   chunks.push(value);
+  }
+ }finally{await reader.cancel().catch(()=>undefined);reader.releaseLock();}
+}
+
+function recognizePages(scans:string[],signal:AbortSignal){
+ return new Promise<string[]>((resolve,reject)=>{
+  const child=execFile('/usr/bin/swift',['scripts/tg/press-headlines.swift'],{signal,killSignal:'SIGKILL'},(error,stdout)=>{
+   if(error)return reject(error);
+   try{resolve(JSON.parse(stdout));}catch(e){reject(e);}
+  });
+  child.stdin?.on('error',reject).end(JSON.stringify(scans));
+ });
+}
+
+/** Optional salience hints from today's existing Rai feed. No new citation
+ * handles, stored images or separate job. A missing scan never costs a story. */
+export async function readFrontPages(sources:TgSource[],date:string,parent:AbortSignal,fetcher=fetch,recognize=recognizePages){
+ parent.throwIfAborted();
+ const day=new Date(date).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});
+ const gallery=sources.find(s=>s.independentGroup==='rai'&&/prime pagine/iu.test(s.title)
+  &&(' '+s.title.toLowerCase()+' ').includes(' '+day+' ')&&s.url.startsWith('https://www.rainews.it/photogallery/'+date.slice(0,4)+'/'));
+ if(!gallery)return [];
+ const signal=AbortSignal.any([parent,AbortSignal.timeout(15_000)]);
+ const downloads=AbortSignal.any([signal,AbortSignal.timeout(5_000)]);
+ const get=async(url:string)=>boundedBody(await fetcher(url,{signal:downloads,redirect:'error'}),1_500_000);
+ try{
+  const html=(await get(gallery.url)).toString();
+  const data=html.match(/<rainews-photogallery\b[^>]*?\bdata=(["'])([\s\S]*?)\1/u)?.[2];
+  if(!data)return [];
+  const images:{title:string;image:string}[]=JSON.parse(data.replaceAll('&quot;','"').replaceAll('&amp;','&')).images;
+  const pages=images.filter(p=>typeof p?.title==='string'&&typeof p.image==='string'&&/^\/dl\/img\/\d{4}\/\d{2}\/\d{2}\/[\w.-]+\.jpe?g$/iu.test(p.image)).slice(0,10);
+  const scans=await Promise.all(pages.map(p=>get('https://www.rainews.it'+p.image).then(b=>b.toString('base64'),()=>'')));
+  if(!scans.some(Boolean))return [];
+  const titles=await recognize(scans,signal);
+  parent.throwIfAborted();
+  return pages.flatMap((p,i)=>scans[i]&&titles[i]?[plain(p.title,50)+' — '+plain(titles[i],200)]:[]);
+ }catch{
+  parent.throwIfAborted();
+  return [];
+ }
+}
+
 export async function collectFeeds(edition: TgEdition, now: Date, signal: AbortSignal, days = 1, fetcher = fetch) {
   const results = await Promise.allSettled(TG_FEEDS.filter(feed => feed.edition === edition).map(async feed => {
     let httpStatus:number|undefined;
     try{
     const response = await fetcher(feed.url, { signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]), redirect: 'error', headers: { 'User-Agent': 'ConclaviaTG/1.0 (+https://conclavia.me)' } });
     httpStatus=response.status;
-    if (!response.ok || !response.body) throw new Error(feed.id);
-    const reader = response.body.getReader(); let bytes = 0; const chunks: Uint8Array[] = [];
-    try { while (true) { const part = await reader.read(); if (part.done) break; bytes += part.value.byteLength; if (bytes > 1_000_000) throw new Error('Feed troppo grande'); chunks.push(part.value); } }
-    finally { await reader.cancel().catch(() => undefined); reader.releaseLock(); }
+    const body=await boundedBody(response,1_000_000);
     const parse:FeedParseHealth={rawItems:0,limitDropped:0,filteredItems:0};
     const decisions=selectionArtifactsEnabled()?[] as FeedItemDecision[]:undefined;
-    const items=parseFeed(Buffer.concat(chunks).toString('utf8'), feed, now, days,parse,decisions);
+    const items=parseFeed(body.toString('utf8'), feed, now, days,parse,decisions);
     await recordSelectionArtifact('rss-feed',{edition,collectedAt:now.toISOString(),days,feed,httpStatus,parse,decisions,items});
     return {items,parse};
     }catch(error){await recordSelectionArtifact('rss-feed',{edition,collectedAt:now.toISOString(),days,feed,httpStatus,status:'unavailable',reason:'fetch-or-parse-error'});throw error;}

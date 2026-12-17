@@ -23,7 +23,7 @@ async function main(){
  await connectToDatabase();
  const original=await TgRunModel.findById(id).lean();
  if(!original||original.edition!=='it'||original.state!=='needs_review'||original.approvedAt||original.review?.decision==='approved'||await TgDeliveryModel.exists({jobId:id}))throw Error('Only an unapproved Italian local pilot without deliveries can be replaced');
- const now=new Date(),product=parseProduct({...original.product,name:'Conclavia Daily · Italia',seconds,presenters:2,enabled:false,automatic:false});
+ const now=new Date(),product=parseProduct({...original.product,editorialMode:undefined,name:'Conclavia Daily · Italia',seconds,presenters:2,enabled:false,automatic:false});
  const stageId=resume??randomBytes(12).toString('hex'),stage=jobDirectory(stageId),owner='native-italian-trial-'+randomUUID(),revision=original.revision??0;
  let job:TgJob=resume?JSON.parse(await readFile(path.join(stage,'.trial-checkpoint.json'),'utf8')):{...serializeJob(original),id:stageId,date:localEditionDate(now,product.timezone),product,state:'queued',coverageRecovery:undefined,coverageRecoveryHistory:undefined,research:undefined,script:undefined,audit:undefined,manifest:undefined,assets:[],issues:[],events:[],deliveries:[],approvedAt:undefined,review:undefined,publicationPlan:undefined};
  if(job.product.edition!=='it'||job.product.seconds!==seconds||job.product.presenters!==2||job.date!==localEditionDate(now,product.timezone))throw Error('Trial checkpoint does not match today and the requested format');

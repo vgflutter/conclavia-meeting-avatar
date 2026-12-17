@@ -10,6 +10,7 @@ import {elevenLabsSpeechPcm,ElevenLabsSpeechError} from '@conclavia/avatar-kit/s
 import type {TgSentence} from '../../src/lib/tg/types';
 import type {SpeechWord} from '@conclavia/avatar-kit/speech';
 import {alex2Config,alex2ConfigDigest} from '../../src/lib/tg/alex2-config';
+import {technicalRetryDecision} from '../../src/lib/tg/technical-retry';
 
 test('only equivalent integer spellings can reconcile ASR; different facts remain blocked',()=>{
  assert.equal(reviewedAsrSpellings('Oggi ventisei ottobre',[{text:'Oggi',start:0,end:.2},{text:'26',start:.2,end:.5},{text:'ottobre',start:.5,end:.8}])[1].text,'ventisei');
@@ -159,14 +160,18 @@ test('alignment still rejects beyond four minutes before ASR and never accepts m
   assert.equal(calls,2,'invalid measured transcripts remain cached, never automatically requested twice');
  }finally{globalThis.fetch=fetcher;if(key===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=key;await rm(directory,{recursive:true,force:true});}
 });
-test('invalid native timing reuses the exact take and one measured ASR; uncertain ASR never causes a second synthesis',async()=>{
+test('the recorder retries explicit ASR throttling on the same take and preserves uncertain requests',async()=>{
  const directory=await mkdtemp(path.join(os.tmpdir(),'daily-aligned-')),fetcher=globalThis.fetch;
  const values={TG_ARTIFACT_DIR:directory,ELEVENLABS_API_KEY:'synthetic',OPENAI_API_KEY:'synthetic',TG_IT_ELEVENLABS_VOICE_ID:'synthetic-voice',TG_ELEVENLABS_MODEL_ID:'eleven_v4'};
  const previous=Object.fromEntries(Object.keys(values).map(k=>[k,process.env[k]]));Object.assign(process.env,values);
- let speech=0,asr=0,fail=false;
+ let speech=0,asr=0,fail=false,refusal:string|undefined;
  globalThis.fetch=async(url,init)=>{
   if(String(url).includes('/voices/'))return Response.json({voice_id:values.TG_IT_ELEVENLABS_VOICE_ID,name:'Alex 2 - daily'});
-  if(String(url).includes('/audio/transcriptions')){asr++;if(fail)throw Error('uncertain');return Response.json({words:['Ciao,','oggi','è','il','26','ottobre.'].map((word,i)=>({word,start:i*.3,end:word==='è'?i*.3:i*.3+.25}))});}
+  if(String(url).includes('/audio/transcriptions')){
+   asr++;if(fail)throw Error('uncertain');
+   if(refusal)return Response.json({error:{code:refusal,message:'private diagnostic'}},{status:429,headers:{'Retry-After':'600'}});
+   return Response.json({words:['Ciao,','oggi','è','il','26','ottobre.'].map((word,i)=>({word,start:i*.3,end:word==='è'?i*.3:i*.3+.25}))});
+  }
   assert.equal(init?.method,'POST');speech++;
   const text=JSON.parse(String(init?.body)).text as string,characters=[...text],pcm=Buffer.alloc(4*48000);
   for(let i=0;i<pcm.length/2;i++)pcm.writeInt16LE(Math.round(Math.sin(i*.2)*4000),i*2);
@@ -174,14 +179,34 @@ test('invalid native timing reuses the exact take and one measured ASR; uncertai
  };
  try{
   const lines=[{text:'Ciao, oggi è il ventisei ottobre.',storyId:'intro',speaker:0 as const,mood:'attention' as const,intensity:.5,sourceIds:[]}];
-  const first=await recordAlex2Passages('1'.repeat(24),lines,AbortSignal.timeout(10000));
+  const record=(id:string)=>recordAlex2Passages(id.repeat(24),lines,AbortSignal.timeout(10000),{retryRefusedVoice:true});
+  const first=await record('1');
   assert.equal(first[0].timingSource,'whisper-1-verified-anchors');assert.ok(first[0].words.some(w=>w.text.includes('ventisei')));
-  const again=await recordAlex2Passages('1'.repeat(24),lines,AbortSignal.timeout(10000));
+  const again=await record('1');
   assert.deepEqual(again[0].pcm,first[0].pcm);assert.equal(speech,1);assert.equal(asr,1);
   assert.ok((await readdir(path.join(directory,'1'.repeat(24),'.speech/alex2'))).some(n=>n.endsWith('.response.json')));
-  fail=true;await assert.rejects(recordAlex2Passages('2'.repeat(24),lines,AbortSignal.timeout(10000)),/HTTP non ricevuto, fase timing, adapter 503/);
-  await assert.rejects(recordAlex2Passages('2'.repeat(24),lines,AbortSignal.timeout(10000)));
+  fail=true;await assert.rejects(record('2'),/HTTP non ricevuto, fase timing, adapter 503/);
+  await assert.rejects(record('2'),/esito incerto/);
   assert.equal(speech,2);assert.equal(asr,2,'uncertain transcript requests are not automatically rebilled');
+  fail=false;refusal='rate_limit_exceeded';
+  const now=new Date('2026-12-05T05:30:00Z');
+  await assert.rejects(record('3'),error=>{
+   const decision=technicalRetryDecision(error,6,now,true);
+   assert.equal(decision.failure.kind,'rate_limit');
+   assert.equal(decision.nextProductionAttemptAt,'2026-12-05T05:40:00.000Z');
+   assert.doesNotMatch((error as Error).message,/private diagnostic/u);
+   return true;
+  });
+  refusal=undefined;assert.deepEqual((await record('3'))[0].words,first[0].words);
+  assert.equal(speech,3,'the retry only requests ASR');assert.equal(asr,4);
+  refusal='insufficient_quota';
+  await assert.rejects(record('4'),error=>{
+   const decision=technicalRetryDecision(error,1,now,true);
+   assert.equal(decision.failure.kind,'credits_exhausted');assert.equal(decision.retry,false);
+   return true;
+  });
+  refusal=undefined;await record('4');
+  assert.equal(speech,4,'a resumed quota refusal also uses the saved take');assert.equal(asr,6);
  }finally{globalThis.fetch=fetcher;for(const [k,v] of Object.entries(previous)){if(v===undefined)delete process.env[k];else process.env[k]=v;}await rm(directory,{recursive:true,force:true});}
 });
 
@@ -272,9 +297,10 @@ test('ASR response is saved before validation and failures retain HTTP and adapt
   assert.ok(JSON.parse(await readFile(file+'.asr-response.json','utf8')).words.length);
   await assert.rejects(alignAlex2Pcm(file,['Ciao'],pcm,signal),/HTTP 200, fase timing, adapter 502/);assert.equal(calls,1);
   globalThis.fetch=async()=>{calls++;return new Response('secret provider detail',{status:429});};
-  await assert.rejects(alignAlex2Pcm(path.join(dir,'rate'),['Ciao'],pcm,signal),error=>{
+  const unknown=()=>alignAlex2Pcm(path.join(dir,'rate'),['Ciao'],pcm,signal,[],undefined,true,true);
+  await assert.rejects(unknown(),error=>{
    assert.match((error as Error).message,/HTTP 429, fase timing, adapter 429; risposta non disponibile/);assert.doesNotMatch((error as Error).message,/secret/);return true;
   });
-  await assert.rejects(alignAlex2Pcm(path.join(dir,'rate'),['Ciao'],pcm,signal),/esito incerto/);assert.equal(calls,2);
+  await assert.rejects(unknown(),/esito incerto/);assert.equal(calls,2);
  }finally{globalThis.fetch=fetcher;if(key===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=key;await rm(dir,{recursive:true,force:true});}
 });

@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {lstatSync} from 'node:fs';
 import {readFile,writeFile,mkdtemp,mkdir,cp,rm} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import {DAILY_FIXED_OPENING,DAILY_FIXED_CLOSING,hasDailyFixedBookends} from '../../src/lib/tg/narrative-policy';
+import {DAILY_FIXED_OPENING,DAILY_FIXED_CLOSING,hasDailyFixedBookends,dailyBookendCopy,BRIEF_DAILY_CLAIM} from '../../src/lib/tg/narrative-policy';
 import {dailyGreeting,withDailyGreeting,withDailyClosing,scriptDigest} from '../../src/lib/tg/editorial';
 import {alex2Passages,assembleAlex2Take,readDailyBookends,dailyBookendPassage} from '../../src/lib/tg/alex2-speech';
 import {alex2Config,alex2ConfigDigest} from '../../src/lib/tg/alex2-config';
@@ -17,10 +18,17 @@ import {mediaCommand} from '../../src/lib/tg/final-review-media';
 import {assertNewsSeparatorAudio} from '../../src/lib/tg/news-separators';
 import {NEWS_SEPARATOR} from '../../src/lib/tg/news-separator-policy';
 import {captionsVtt,inspectCaptionText} from '../../src/lib/tg/timeline';
-import {DAILY_SEATED_STUDIO_STYLE,DAILY_STUDIO_STYLE,LEGACY_DAILY_BOOKENDS,SEATED_DAILY_BOOKENDS,STUDIO_DAILY_BOOKENDS,dailyBookendRevision} from '../../src/lib/tg/bookend-revision';
+import {parseAgentSchedule} from '../../src/lib/tg/agent-schedule';
+import {ALEX_DAILY_BOOKENDS,AMBRA_DAILY_BOOKENDS,BRIEF_DAILY_BOOKENDS,COPPER_DAILY_BOOKENDS,DAILY_SEATED_STUDIO_STYLE,DAILY_STUDIO_STYLE,LEGACY_DAILY_BOOKENDS,SEATED_DAILY_BOOKENDS,STUDIO_DAILY_BOOKENDS,dailyBookendRevision,isBriefDailyBookendRevision} from '../../src/lib/tg/bookend-revision';
 
 const line=(text:string,storyId='story-a'):TgSentence=>({text,storyId,speaker:0,mood:'attention',intensity:.5,intent:'explain',sourceIds:[]});
 const bookended=(body:TgSentence[],date='2026-11-07')=>withDailyClosing(withDailyGreeting({title:'Prova tecnica sintetica',description:'Non è una puntata.',sentences:body},'it',date,'reviewed'),'it','reviewed');
+
+// Ambra is an optional private recording. Even a partial install or dangling
+// symlink must exercise readDailyBookends and fail its normal integrity checks.
+const ambraAbsent=['config/tg/daily-bookends-ambra-v1.json','assets/tg/daily-bookends-ambra-v1']
+ .every(file=>!lstatSync(file,{throwIfNoEntry:false}));
+const mediaOptions=(revision:string)=>({skip:revision===AMBRA_DAILY_BOOKENDS&&ambraAbsent?'Private Ambra recording not installed':false});
 
 test('new production copy has reusable exact bookends and one spoken edition date; historical greetings stay unchanged',()=>{
  const body=[line('Un fatto sintetico, senza notizie reali.')],script=bookended(body);
@@ -39,6 +47,69 @@ test('new production copy has reusable exact bookends and one spoken edition dat
  assert.equal(hasDailyFixedBookends([{...script.sentences[0],intensity:.9},...script.sentences.slice(1)]),false,'changed performance cannot reuse different paid delivery');
 });
 
+test('only automatic Italian Daily moves from Alex A on the 14th to copper on the 15th, retaining the brief script',async()=>{
+ const product=parseAgentSchedule(JSON.parse(await readFile('config/tg/daily-agent.json','utf8'))).product;
+ assert.equal(dailyBookendRevision('2026-12-13',product),STUDIO_DAILY_BOOKENDS);
+ assert.equal(dailyBookendRevision('2026-12-14',product),ALEX_DAILY_BOOKENDS);
+ for(const date of ['2026-12-15','2027-01-01'])assert.equal(dailyBookendRevision(date,product),COPPER_DAILY_BOOKENDS);
+ for(const change of [{automatic:false},{edition:'world' as const},{programme:'ma-quindi' as const}]){
+  assert.equal(dailyBookendRevision('2026-12-14',{...product,...change}),STUDIO_DAILY_BOOKENDS);
+  assert.equal(dailyBookendRevision('2026-12-15',{...product,...change}),STUDIO_DAILY_BOOKENDS);
+ }
+ assert.equal(dailyGreeting('it','2026-12-14',AMBRA_DAILY_BOOKENDS),'Ciao, sono Ambra. Questo è Conclavia Daily. Le notizie che contano, spiegate bene. Oggi è il quattordici dicembre 2026.');
+ assert.deepEqual(dailyBookendCopy(true),dailyBookendCopy(BRIEF_DAILY_BOOKENDS));
+ assert.deepEqual(dailyBookendCopy(ALEX_DAILY_BOOKENDS),dailyBookendCopy(BRIEF_DAILY_BOOKENDS));
+ assert.deepEqual(dailyBookendCopy(COPPER_DAILY_BOOKENDS),dailyBookendCopy(BRIEF_DAILY_BOOKENDS));
+ assert.equal(dailyGreeting('it','2026-12-14',ALEX_DAILY_BOOKENDS),dailyGreeting('it','2026-12-14',BRIEF_DAILY_BOOKENDS));
+ assert.deepEqual(dailyBookendCopy(AMBRA_DAILY_BOOKENDS).closing,dailyBookendCopy(BRIEF_DAILY_BOOKENDS).closing);
+ const active=await readDailyBookends('2026-12-14',dailyBookendRevision('2026-12-14',product));
+ const opening=await dailyBookendPassage(active,'opening');
+ assert.equal(opening.sentences[0].text,'Ciao, sono Alex.');
+ assert.equal(active.opening.seconds,5.92);
+ const score=[...opening.sentences,line('Storia sintetica.'),...dailyBookendCopy(true).closing];
+ assert.ok(hasDailyFixedBookends(score,ALEX_DAILY_BOOKENDS));
+ assert.ok(hasDailyFixedBookends(score,COPPER_DAILY_BOOKENDS));
+ assert.ok(hasDailyFixedBookends(score,BRIEF_DAILY_BOOKENDS));
+ assert.ok(!hasDailyFixedBookends(score,AMBRA_DAILY_BOOKENDS));
+});
+
+test('Alex swaps only four MP4 files and preserves the archived audio and timing',async()=>{
+ const date='2026-12-15';
+ const [alex,brief,copper]=await Promise.all(([ALEX_DAILY_BOOKENDS,BRIEF_DAILY_BOOKENDS,COPPER_DAILY_BOOKENDS] as const)
+  .map(revision=>readDailyBookends(date,revision)));
+ assert.equal(copper.revision,COPPER_DAILY_BOOKENDS);
+ assert.equal(copper.voiceConfigSha256,brief.voiceConfigSha256);
+ assert.deepEqual(copper.newsSeparator,brief.newsSeparator);
+ assert.equal(alex.revision,ALEX_DAILY_BOOKENDS);
+ assert.equal(brief.revision,BRIEF_DAILY_BOOKENDS);
+ assert.equal(alex.voiceConfigSha256,brief.voiceConfigSha256);
+ assert.deepEqual(alex.newsSeparator,brief.newsSeparator);
+ for(const name of ['opening','closing'] as const){
+  const {videos,...sound}=alex[name],{videos:archived,...prior}=brief[name];
+  const {videos:updated,...retained}=copper[name];
+  assert.deepEqual(retained,prior);
+  assert.deepEqual(sound,prior);
+  assert.equal(sound.pcm,`assets/tg/daily-bookends-brief-v1/${name}-voice.pcm`);
+  assert.equal(sound.audio,`assets/tg/daily-bookends-brief-v1/${name}.wav`);
+  for(const format of ['landscape','portrait'] as const){
+   assert.equal(videos[format].file,`assets/tg/daily-bookends-alex-v1/${name}-${format}.mp4`);
+   assert.equal(archived[format].file,`assets/tg/daily-bookends-brief-v1/${name}-${format}.mp4`);
+   assert.notEqual(videos[format].sha256,archived[format].sha256);
+   assert.equal(updated[format].file,`assets/tg/daily-bookends-alex-rame-v1/${name}-${format}.mp4`);
+   assert.notEqual(updated[format].sha256,videos[format].sha256);
+  }
+ }
+});
+
+test('private Ambra recording stays bound to its own voice and videos',mediaOptions(AMBRA_DAILY_BOOKENDS),async()=>{
+ const ambra=await readDailyBookends('2026-12-15',AMBRA_DAILY_BOOKENDS);
+ assert.equal(ambra.revision,AMBRA_DAILY_BOOKENDS);
+ assert.equal((await dailyBookendPassage(ambra,'opening')).sentences[0].text,'Ciao, sono Ambra.');
+ for(const name of ['opening','closing'] as const)for(const format of ['landscape','portrait'] as const){
+  assert.equal(ambra[name].videos[format].file,`assets/tg/daily-bookends-ambra-v1/${name}-${format}.mp4`);
+ }
+});
+
 test('Italian dates elide the article before a vowel without splitting the existing connected take',()=>{
  const body=[line('Un fatto sintetico, senza notizie reali.')];
  for(const [date,day]of [['2026-11-08','otto'],['2026-11-11','undici']]){
@@ -52,8 +123,8 @@ test('Italian dates elide the article before a vowel without splitting the exist
  assert.match(bookended(body,'2026-11-18').sentences[2].text,/Oggi è il diciotto/u);
 });
 
-for(const [date,revision] of [['2026-11-07',LEGACY_DAILY_BOOKENDS],['2026-11-22',SEATED_DAILY_BOOKENDS]] as const)
-for(const format of ['landscape','portrait'] as const)test(`${date} ${format} concatenation preserves every fixed frame and starts video at audio zero`,async()=>{
+for(const [date,revision] of [['2026-11-07',LEGACY_DAILY_BOOKENDS],['2026-11-22',SEATED_DAILY_BOOKENDS],['2026-12-14',BRIEF_DAILY_BOOKENDS],['2026-12-15',AMBRA_DAILY_BOOKENDS],['2026-12-16',COPPER_DAILY_BOOKENDS]] as const)
+for(const format of ['landscape','portrait'] as const)test(`${date} ${revision} ${format} concatenation preserves every fixed frame and starts video at audio zero`,mediaOptions(revision),async()=>{
  const assets=await readDailyBookends(date,revision),directory=await mkdtemp(path.join(os.tmpdir(),'daily-fixed-video-')),signal=AbortSignal.timeout(30000);
  try{
   const size=format==='portrait'?'1080x1920':'1920x1080',seconds=assets.opening.seconds+1+assets.closing.seconds;
@@ -132,17 +203,24 @@ for(const [date,spokenDay,revision] of [
  ['2026-11-13','tredici',LEGACY_DAILY_BOOKENDS],
  ['2026-11-20','venti',STUDIO_DAILY_BOOKENDS],
  ['2026-11-22','ventidue',SEATED_DAILY_BOOKENDS],
+ ['2026-12-14','quattordici',ALEX_DAILY_BOOKENDS],
+ ['2026-12-15','quindici',COPPER_DAILY_BOOKENDS],
 ] as const)test(`actual synthesize ${date}: approved sound contract, one cached dynamic voice request, fixed bookends intact`,async()=>{
  const cwd=process.cwd(),directory=await mkdtemp(path.join(os.tmpdir(),'daily-bookend-production-')),network=globalThis.fetch;
  const env={ELEVENLABS_API_KEY:'synthetic-test-key',TG_ELEVENLABS_API_KEY:'synthetic-test-key',TG_IT_ELEVENLABS_VOICE_ID:'synthetic-voice-id',TG_ELEVENLABS_MODEL_ID:'eleven_v4',TG_IT_ELEVENLABS_SETTINGS:undefined,TG_ARTIFACT_DIR:path.join(directory,'artifacts'),PODCAST_SPEECH_ENABLED:'true'};
  const previous=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));
  for(const [k,v] of Object.entries(env))if(v===undefined)delete process.env[k];else process.env[k]=v;
+ const brief=isBriefDailyBookendRevision(revision),month=brief?'dicembre':'novembre',fixed=dailyBookendCopy(revision);
+ const scheduled=parseAgentSchedule(JSON.parse(await readFile(path.join(cwd,'config/tg/daily-agent.json'),'utf8'))).product;
  let posts=0;
  try{
   await cp(path.join(cwd,'assets/tg/daily-bookends-v1'),path.join(directory,'assets/tg/daily-bookends-v1'),{recursive:true});
   await mkdir(path.join(directory,'config/tg'),{recursive:true});
-  const meta=JSON.parse(await readFile(path.join(cwd,'config/tg/daily-bookends-v1.json'),'utf8'));meta.voiceConfigSha256=alex2ConfigDigest(alex2Config());
-  await writeFile(path.join(directory,'config/tg/daily-bookends-v1.json'),JSON.stringify(meta));
+  const audioLabel=(brief?BRIEF_DAILY_BOOKENDS:LEGACY_DAILY_BOOKENDS).slice(1);
+  const meta=JSON.parse(await readFile(path.join(cwd,'config/tg',audioLabel+'.json'),'utf8'));meta.voiceConfigSha256=alex2ConfigDigest(alex2Config());
+  await writeFile(path.join(directory,'config/tg',audioLabel+'.json'),JSON.stringify(meta));
+  // The former Alex videos are deliberately absent on this synthetic host.
+  if(brief)await cp(path.join(cwd,'assets/tg',audioLabel),path.join(directory,'assets/tg',audioLabel),{recursive:true,filter:file=>!file.endsWith('.mp4')});
   if(revision!==LEGACY_DAILY_BOOKENDS){
    const label=revision.slice(1);
    const assetDirectory=`assets/tg/${label}`,config=`config/tg/${label}.json`;
@@ -154,25 +232,44 @@ for(const [date,spokenDay,revision] of [
    assert.ok(String(url).startsWith('https://api.elevenlabs.io/'));
    if(init?.method!=='POST')return Response.json({voice_id:env.TG_IT_ELEVENLABS_VOICE_ID,name:'Alex 2 - daily'});
    posts++;const request=JSON.parse(String(init.body)),text=request.text.replace(/\[[a-z, -]+\] /gu,'') as string;
-   assert.ok(text.startsWith(`Oggi è il ${spokenDay} novembre 2026.`));
-   assert.ok(!text.includes('Ciao, sono Alex')&&!text.includes('Scrivicelo nei commenti'));
-   assert.equal(request.previous_text,DAILY_FIXED_OPENING.map(s=>s.text).join(' '));
-   assert.equal(request.next_text,DAILY_FIXED_CLOSING.map(s=>s.text).join(' '));
+   assert.ok(text.startsWith(`Oggi è il ${spokenDay} ${month} 2026.`));
+   assert.ok(!text.includes('Ciao, sono')&&!text.includes('Scrivicelo nei commenti'));
+   assert.equal(request.previous_text,fixed.opening.map(s=>s.text).join(' '));
+   assert.equal(request.next_text,fixed.closing.map(s=>s.text).join(' '));
    const chars=[...text],seconds=70,step=(seconds-.4)/chars.length,pcm=Buffer.alloc(seconds*48000);
    chars.forEach((char,i)=>{if(/\s/u.test(char))return;for(let sample=Math.ceil((.1+i*step+.001)*24000);sample<Math.floor((.1+(i+1)*step-.001)*24000);sample++)pcm.writeInt16LE(Math.round(Math.sin(sample*.12)*2000),sample*2);});
    return Response.json({audio_base64:pcm.toString('base64'),alignment:{characters:chars,character_start_times_seconds:chars.map((_,i)=>.1+i*step),character_end_times_seconds:chars.map((_,i)=>.1+(i+1)*step)}});
   };
-  const script=bookended([line('Un primo evento sintetico viene spiegato con il contesto necessario per comprendere protagonisti e conseguenze.'),line('Un secondo evento sintetico viene spiegato attraverso fatti documentati e un confronto utile per comprendere il cambiamento.','story-b')],date);
-  const product={...TG_PRODUCTS[0],productionStandard:'cdaily-v1' as const,editorialProfile:'italia-events-v3' as const,textReviewMode:'ai' as const},research={stories:[],sources:[],collectedAt:'2026-11-07T06:00:00Z',searchCalls:0,warnings:[]},id='b'.repeat(24);
+  const historical=bookended([line('Un primo evento sintetico viene spiegato con il contesto necessario per comprendere protagonisti e conseguenze.'),line('Un secondo evento sintetico viene spiegato attraverso fatti documentati e un confronto utile per comprendere il cambiamento.','story-b')],date);
+  const script=brief?withDailyClosing(withDailyGreeting({...historical,sentences:historical.sentences.filter(s=>s.storyId.startsWith('story-'))},'it',date,revision),'it',revision):historical;
+  const product=brief?scheduled:{...TG_PRODUCTS[0],productionStandard:'cdaily-v1' as const,editorialProfile:'italia-events-v3' as const,textReviewMode:'ai' as const},research={stories:[],sources:[],collectedAt:'2026-11-07T06:00:00Z',searchCalls:0,warnings:[]},id='b'.repeat(24);
   const manifest=await synthesize(id,product,date,research,script,AbortSignal.timeout(30000));
-  assert.equal(posts,1);assert.equal(manifest.bookends?.openingSeconds,8.42);assert.equal(validMasterClock(product,manifest),true);
+  assert.equal(posts,1);assert.equal(manifest.bookends?.openingSeconds,brief?5.92:8.42);assert.equal(validMasterClock(product,manifest),true);
   assert.equal(manifest.bookends?.revision,revision);
   assert.equal(manifest.bookends?.stingStarts.length,date==='2026-11-07'?0:1,'future production requires a separator; archived editions retain their original contract');
   const first=manifest.cues.filter(c=>c.storyId==='story-a').at(-1)!,second=manifest.cues.find(c=>c.storyId==='story-b')!;
   if(date==='2026-11-07')assert.ok(second.start-first.end<1,'the historical route preserves the native gap');
   else assert.ok(Math.abs(second.start-first.end-1.10)<2/24000,'approved acoustic voice-to-voice gap');
-  const sequence=dailyRenderSequence(manifest);assert.deepEqual(sequence.scenes[0].lines,[`${Number(date.slice(-2))} novembre 2026`]);
+  const sequence=dailyRenderSequence(manifest);assert.deepEqual(sequence.scenes[0].lines,[`${Number(date.slice(-2))} ${month} 2026`]);
   if(date==='2026-11-20')assert.equal(sequence.styleReference,DAILY_STUDIO_STYLE);
+  if(brief){
+   assert.equal(sequence.styleReference,DAILY_STUDIO_STYLE);
+   assert.equal(sequence.claim,BRIEF_DAILY_CLAIM);
+   assert.ok(!/minut|second|\d/iu.test(sequence.claim));
+   assert.equal(manifest.cues[0].text,'Ciao, sono Alex.');
+   assert.ok(hasDailyFixedBookends(script.sentences,revision));assert.ok(!hasDailyFixedBookends(script.sentences,AMBRA_DAILY_BOOKENDS));
+   assert.equal(dailyBookendRevision('2026-12-13',product),STUDIO_DAILY_BOOKENDS);
+   assert.equal(dailyBookendRevision(date,{...product,automatic:false}),STUDIO_DAILY_BOOKENDS);
+   assert.deepEqual(withDailyClosing(withDailyGreeting(script,'it',date,revision),'it',revision),script);
+   const pointer=manifest.cues.find(c=>c.intent==='point-down')!;
+   const stroke=pointer.choreography!.strokes.find(s=>s.kind==='point-down')!;
+   assert.equal(pointer.gestureWord,'commenti');
+   assert.ok(Math.abs(stroke.apex-pointer.gestureAccent!)<1e-9,'word onset is preserved after shifting to the master clock');
+   assert.ok(stroke.hold>=1.15);
+   assert.ok(Math.abs(pointer.performanceWindow!.end-manifest.cues.at(-1)!.end)<1e-9);
+   assert.deepEqual(pointer.choreography,meta.closing.cues[1].choreography);
+   assert.equal(Number((manifest.seconds-manifest.bookends!.closingStart).toFixed(2)),7.32);
+  }
   if(date==='2026-11-22')assert.equal(sequence.styleReference,DAILY_SEATED_STUDIO_STYLE);
   await synthesize(id,product,date,research,script,AbortSignal.timeout(30000));assert.equal(posts,1,'a repeated media call does not rebill the saved dynamic take');
   const {mediaCommand}=await import('../../src/lib/tg/final-review-media');
@@ -202,6 +299,41 @@ for(const [date,spokenDay,revision] of [
  }finally{
   globalThis.fetch=network;process.chdir(cwd);for(const [k,v] of Object.entries(previous))if(v===undefined)delete process.env[k];else process.env[k]=v;await rm(directory,{recursive:true,force:true});
  }
+});
+
+for(const revision of [STUDIO_DAILY_BOOKENDS,BRIEF_DAILY_BOOKENDS,AMBRA_DAILY_BOOKENDS,ALEX_DAILY_BOOKENDS,COPPER_DAILY_BOOKENDS] as const)
+test(`${revision}: only the brief mix lifts speech presence and tames a sibilant burst without ducking the next phrase`,mediaOptions(revision),async()=>{
+ const dir=await mkdtemp(path.join(os.tmpdir(),'daily-dialogue-')),rate=24000,signal=AbortSignal.timeout(30000);
+ try{
+   const assets=await readDailyBookends('2026-12-14',revision),openingSeconds=assets.opening.seconds,closingStart=openingSeconds+6;
+   const raw=Buffer.alloc(2*Math.round(rate*(closingStart+assets.closing.seconds)));
+   // Equal levels of lower midrange and presence, plus a loud, bright burst.
+   for(let i=0;i<6*rate;i++){
+    const t=i/rate,a=2*Math.PI*t;
+    const value=.12*(Math.sin(290*a)+Math.sin(1900*a))+(t>2&&t<3 ? .25 : .01)*Math.sin(8400*a);
+    raw.writeInt16LE(Math.round(value*32767),2*(Math.round(openingSeconds*rate)+i));
+   }
+   await writeFile(path.join(dir,'raw.wav'),wave(raw));
+   await mixDailyBookends(dir,assets,{revision,openingSeconds,closingStart,stingStarts:[]},signal);
+   const pcm=await mediaCommand('ffmpeg',['-v','error','-ss',String(openingSeconds),'-t','6','-i',path.join(dir,'track.wav'),'-ar',String(rate),'-ac','1','-f','f32le','pipe:1'],signal,1000000);
+   // Measure the tone ratio in 200 ms windows so loudness matching cancels.
+   function level(start:number,hz:number){
+    const from=Math.round(start*rate);let x=0,y=0;
+    for(let i=0;i<rate/5;i++){
+     const s=pcm.readFloatLE((from+i)*4),a=2*Math.PI*hz*i/rate;
+     x+=s*Math.cos(a);y+=s*Math.sin(a);
+    }
+    return Math.hypot(x,y);
+   }
+   const presence=(t:number)=>20*Math.log10(level(t,1900)/level(t,290));
+   const brightness=(t:number,amplitude:number)=>20*Math.log10(level(t,8400)/amplitude/level(t,290));
+   const before=presence(1),attenuation=brightness(1,.01)-brightness(2.1,.25),after=presence(3.25);
+   if(isBriefDailyBookendRevision(revision)){
+    assert.ok(before>2.5&&before<4.5);
+    assert.ok(attenuation>1&&attenuation<5,'sibilant burst triggers de-essing');
+   }else assert.ok(Math.abs(before)<.1&&Math.abs(attenuation)<.1,'legacy voice remains uncoloured');
+   assert.ok(Math.abs(before-after)<.15,'presence recovers by the next phrase');
+ }finally{await rm(dir,{recursive:true,force:true});}
 });
 
 test('the legacy mixer can still reproduce archived separators only when their times are supplied explicitly',async()=>{

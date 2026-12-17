@@ -1,5 +1,6 @@
 import type { StudioCast, StudioGuestMode, StudioThemeId } from "./studio-themes";
 import type { StudioScenarioId } from "./studio-scenarios";
+import type {Participant,TalkInput} from '@/types/podcast';
 
 type Copy = { it: string; en: string };
 export const STUDIO_STYLE_FAMILIES = [
@@ -41,6 +42,19 @@ export function getStudioStyleGuide(theme: StudioThemeId) {
   const guide = STUDIO_STYLE_GUIDES[theme];
   return { family: STUDIO_STYLE_FAMILIES.find(item => item.id === guide.family)!, formats: guide.suitedTo.map(id => STUDIO_FORMATS.find(item => item.id === id)!) };
 }
-export function matchesStudioFormat(settings: Partial<VisualSelection>, format: StudioFormat) {
-  return (Object.keys(format.selection) as Array<keyof VisualSelection>).every(key => settings[key] === format.selection[key]);
+function formatSelection(settings:Partial<VisualSelection>,format:StudioFormat,participants?:readonly Pick<Participant,'kind'|'studioPortrait'>[]):VisualSelection{
+  const selection:VisualSelection={...format.selection};
+  if(format.id==='debate'&&participants?.some(p=>p.studioPortrait==='alex-graphite'))selection.studioCast='contemporary';
+  if(participants?.length===3&&participants.every(person=>person.kind==='ai'))selection.studioGuest=settings.studioGuest==='auto'?'auto':'hidden';
+  return selection;
+}
+
+/** A visual template never replaces an AI speaker with an empty guest seat. */
+export function applyPodcastFormat(talk:Pick<TalkInput,'settings'|'participants'>,format:StudioFormat):TalkInput['settings']&VisualSelection{
+  return {...talk.settings,...formatSelection(talk.settings,format,talk.participants)};
+}
+
+export function matchesStudioFormat(settings: Partial<VisualSelection>, format: StudioFormat,participants?:readonly Pick<Participant,'kind'|'studioPortrait'>[]) {
+  const selected=formatSelection(settings,format,participants);
+  return (Object.keys(format.selection) as Array<keyof VisualSelection>).every(key => settings[key] === selected[key]);
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {mkdtemp,rm} from 'node:fs/promises';
+import {mkdtemp,rm,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {notifyEditorialStop,editorialAlertMessage} from '../../scripts/tg/mac-editorial-alert.mjs';
@@ -16,7 +16,15 @@ test('local blocking alert includes cause, remaining options and deduplicates th
   assert.equal(editorialAlertMessage({...result,state:'editorial_ready'}),undefined);
  }finally{await rm(dir,{recursive:true,force:true});}
 });
-test('notification failure leaves a private diagnostic instead of restarting production',async()=>{
+test('a failed notification is retried on the next tick and deduplicated only after delivery',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'cdaily-alert-failed-'));
- try{assert.equal((await notifyEditorialStop({date:'2026-10-28',state:'failed',editorialNotice:{at:'now',reason:'Errore',uncontestedStoryIds:[],recoverable:false,secondsRemaining:0,attemptsRemaining:0,repairsRemaining:0}},dir,()=>{throw Error('Notifications unavailable');})).sent,false);}finally{await rm(dir,{recursive:true,force:true});}
+ const result={date:'2026-10-28',state:'failed',editorialNotice:{at:'now',reason:'Errore',uncontestedStoryIds:[],recoverable:false,secondsRemaining:0,attemptsRemaining:0,repairsRemaining:0}};
+ let calls=0;const notify=()=>{if(++calls===1)throw Error('Notifications unavailable');};
+ try{
+  assert.equal((await notifyEditorialStop(result,dir,notify)).sent,false);
+  assert.equal(JSON.parse(await readFile(join(dir,'mac-last-editorial-alert.json'),'utf8')).sent,false);
+  assert.equal((await notifyEditorialStop(result,dir,notify)).sent,true);
+  assert.equal((await notifyEditorialStop(result,dir,notify)).duplicate,true);
+  assert.equal(calls,2);
+ }finally{await rm(dir,{recursive:true,force:true});}
 });
